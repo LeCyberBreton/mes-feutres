@@ -19,14 +19,14 @@ Open it on your phone, then add it to your home screen (iPhone, in Safari: Share
 - One set per page, with all its numbers shown as colored dots.
 - Per number: quantity in stock (− / +), “out of stock”, “buy later”.
 - Search by number or by color, filters All · Out of stock · In stock · Buy later, sort by hue.
-- Shopping list (out of stock + to buy), copyable in one tap.
+- Shopping list (out of stock + to buy): quantity per marker, price and shop link per set, estimated total, a “Bought” button that updates your stock, share or copy in one tap.
 - **One coloring page = one project**: photograph the strip of printed color dots above your drawing and the app spots every color and suggests the closest marker in your collection (all sets together). If the best match is out of stock, it suggests an in-stock replacement; each choice can be changed with a tap. A project keeps its palette, a thumbnail, a name, notes and a status, and what you need to buy for it can be copied in one tap.
 - “Similar colors” on every marker, and replacements suggested when it is out of stock.
 - An **Undo** button after the important actions (stock, deleting a set or a project…).
 - Color editor for the missing dots: palette, fine sliders, `#RRGGBB` code, or a color picker on a photo.
 - Add and edit your own sets.
 - Built-in user guide (⋯ menu).
-- Backup and restore through a file.
+- Backup and restore through a file, with merging of two backups (add what is missing, or let the backup win).
 - English and French.
 - Works offline after the first visit.
 
@@ -46,7 +46,7 @@ The colors provided are approximate (read from screens or photos); the missing o
 
 ## Privacy
 
-No account, no server, no analytics, no third-party service. Stock, chosen colors and projects are saved only in the browser of the device (local storage). Photos are analyzed on the device and never uploaded: only a small thumbnail is kept in the project. This repository contains no personal data: everyone who uses the app starts with their own empty notebook.
+No account, no server, no analytics, no third-party service. Stock, chosen colors, projects, prices and links are saved only in the browser of the device (local storage). Photos are analyzed on the device and never uploaded: only a small thumbnail is kept in the project. This repository contains no personal data: everyone who uses the app starts with their own empty notebook.
 
 As a consequence, data does not travel from one device to another. A backup (see “Getting started”) lets you recover it after changing phones or clearing the browser data.
 

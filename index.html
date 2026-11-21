@@ -443,6 +443,38 @@ details.hp[open]>summary::after{transform:rotate(90deg)}
 .pj-btns{display:flex;gap:8px;padding:2px 14px 14px;flex-wrap:wrap}
 .pj-notes{padding:14px 16px 0;margin:0}
 
+/* ---- shopping list: quantities, prices, links, totals ---- */
+.cmeta{display:flex;flex-wrap:wrap;gap:8px;padding:6px 16px 4px}
+.chipb{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--soft);font-size:13px;font-weight:600;color:var(--ink);max-width:100%;min-width:0;text-decoration:none}
+.chipb .ic{width:14px;height:14px;flex:none}
+.chipb.dim{background:transparent;color:var(--mute);border:1.5px dashed var(--dash);padding:4.5px 11px}
+a.chipb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-flex}
+.qs{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}
+.qs i{font-style:normal;font-weight:700;min-width:20px;text-align:center;font-size:15px}
+.qs em{font-style:normal;color:var(--mute);font-size:13px;margin:0 2px}
+.qb{width:34px;height:34px;border-radius:50%;background:var(--soft);display:inline-grid;place-items:center;flex:none}
+.qb .ic{width:16px;height:16px}
+.qb:disabled{opacity:.35}
+.qb.rm{background:transparent;color:var(--mute);border:1.5px solid var(--line)}
+.gfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px 4px;border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}
+.cfoot{flex:none;padding:6px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+.cfoot:empty{display:none}
+.ctot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px 10px}
+.ctot span{font-weight:650;font-size:16px}
+.ctot small{display:block;color:var(--mute);font-weight:500;font-size:12.5px}
+.ctot b{font-size:21px;white-space:nowrap}
+.crow{display:flex;gap:10px}
+.crow .btn{flex:1;padding:14px 12px}
+.fchips{display:flex;gap:8px;margin:-6px 0 14px}
+.fchips .chip{padding:7px 16px}
+.mg p{margin:8px 0;font-size:14.5px;line-height:1.4}
+.hint2{color:var(--mute);font-size:12.5px;line-height:1.4;margin:6px 6px 0;text-align:center}
+.pad details{margin:14px 0 0}
+.mrow{padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+.mrow small{display:block;color:var(--mute);font-size:13px;margin-top:1px}
+/* keep the undo message above the list's footer buttons */
+body:has(.cfoot:not(:empty)) .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
+
 </style>
 </head>
 <body>
@@ -470,7 +502,7 @@ let LANG = 'fr';
   }
   LANG = s;
 })();
-const EN = {"Noir": "Black", "Blanc": "White", "Gris très clair": "Very light gray", "Gris clair": "Light gray", "Gris": "Gray", "Gris foncé": "Dark gray", "Chargement…": "Loading…", "✓ Enregistré dans ton compte": "✓ Saved to your account", "Enregistrement…": "Saving…", "Hors connexion — modifications gardées, nouvel essai…": "Offline — changes kept, retrying…", "Synchronisation lente — tes modifications sont gardées": "Slow sync — your changes are kept", "Non enregistré": "Not saved", "✓ Enregistré sur ce téléphone": "✓ Saved on this phone", "Mode local — gardé sur cet appareil seulement": "Local mode — kept on this device only", "Aperçu — rien n’est conservé après fermeture": "Preview — nothing is kept after closing", "Synchronisation interrompue — recharge la page": "Sync interrupted — reload the page", "Patiente, chargement en cours…": "Please wait, still loading…", "Rouge": "Red", "Rose": "Pink", "Bordeaux": "Burgundy", "Orange": "Orange", "Marron": "Brown", "Pêche": "Peach", "Beige": "Beige", "Jaune": "Yellow", "Olive": "Olive", "Crème": "Cream", "Vert anis": "Lime green", "Vert": "Green", "Turquoise": "Turquoise", "Bleu": "Blue", "Violet": "Purple", "Lilas": "Lilac", "Prune": "Plum", "Magenta": "Magenta", "espace plein": "storage full", "accès refusé": "access denied", "échec": "failed", "Produit": "Product", "Coffret": "Set", "épuisé": "out of stock", "réserve {0}": "{0} in stock", "à acheter": "buy later", "Fermer": "Close", "Mes feutres": "My markers", "Notice d’utilisation": "User guide", "À racheter": "Shopping list", "Menu": "Menu", "Rechercher coffrets et feutres": "Search sets and markers", "Ajouter un coffret": "Add a set", "Aucun coffret": "No sets", "coul.": "colors", "{0} coffrets": "{0} sets", "Autres": "Other", "résultat": "result", "résultats": "results", "Voir les {0} résultats ›": "See all {0} results ›", "Feutres": "Markers", "Aucun résultat.": "No results.", "Épuisés": "Out of stock", "En réserve": "In stock", " · {0} pièces": " · {0} pieces", "Aucun produit. Touche + pour en ajouter.": "No products. Tap + to add one.", "Pense à sauvegarder": "Remember to back up", "Dernière sauvegarde il y a {0}.": "Last backup {0} ago.", "Aucune sauvegarde pour l’instant.": "No backup yet.", "Tes données sont sur ce téléphone seulement.": "Your data is on this phone only.", "Sauvegarder": "Back up", "jour": "day", "jours": "days", "Tous": "All", "À acheter": "Buy later", "Sans couleur": "No color", "Teinte": "Hue", "Ce produit n’a pas encore de coffret.": "This product has no set yet.", "Aucun numéro dans ce coffret.": "No numbers in this set.", "Non reconnus : ": "Not recognized: ", "Définir les numéros": "Set the numbers", "{0} / {1} couleurs connues": "{0} / {1} colors known", "Les autres pastilles sont grises.": "The other dots are gray.", "Les pastilles sont grises pour l’instant.": "The dots are gray for now.", "Définir": "Set colors", "Aucun feutre ne correspond.": "No marker matches.", "{0} (modifiable via ⋯ › Modifier le coffret)": "{0} (change it via ⋯ › Edit this set)", "numéro masqué": "hidden number", "numéros masqués": "hidden numbers", "Plus d’actions": "More actions", "Numéro sur le capuchon ou couleur": "Number on the cap or color", "coffret": "set", "coffrets": "sets", "feutre": "marker", "feutres": "markers", "épuisés": "out of stock", "{0} en réserve": "{0} in stock", "Aucun coffret.": "No sets.", "Modifiée par toi": "Edited by you", "Couleur estimée — à vérifier": "Estimated color — please check", "Couleur relevée à l’écran (approx.)": "Color read from the screen (approx.)", "Non définie — touche pour choisir": "Not set — tap to choose", "Dans le coffret {0}": "In set {0}", "Épuisé": "Out of stock", "n° {0} sur {1}": "#{0} of {1}", "Retirer un feutre de la réserve": "Remove one marker from stock", "Ajouter un feutre à la réserve": "Add one marker to stock", "Acheter plus tard": "Buy later", "Couleur": "Color", "Je l’ai de nouveau": "I have it again", "Je ne l’ai plus": "I’ve run out", "Précédent": "Previous", "Retirer du coffret": "Remove from set", "Suivant": "Next", "Prends en photo la planche de couleurs de ton coffret (ou fais une capture d’écran d’un nuancier), puis touche la couleur voulue sur l’image.": "Take a photo of your set’s color chart (or a screenshot of one), then tap the color you want on the image.", "Choisir une photo": "Choose a photo", "Astuce : lumière du jour, sans flash, appareil bien à plat. La couleur d’une photo reste approximative.": "Tip: daylight, no flash, camera held flat. A photo’s color is only approximate.", "Zoom arrière": "Zoom out", "Zoom avant": "Zoom in", "Autre photo": "Another photo", "Touche la couleur voulue. Fais glisser pour te déplacer ; zoome pour viser précisément.": "Tap the color you want. Drag to move around; zoom in to aim precisely.", "Touche une couleur : elle est enregistrée et on passe au numéro suivant.": "Tap a color: it is saved and we move on to the next number.", "Touche la couleur la plus proche, puis ajuste-la dans « Réglage fin ».": "Tap the closest color, then adjust it in “Fine tuning”.", "{0} : moins": "{0}: less", "{0} : plus": "{0}: more", "Code couleur hexadécimal": "Hexadecimal color code", "Palette": "Palette", "Réglage fin": "Fine tuning", "Photo": "Photo", "Intensité": "Saturation", "Luminosité": "Lightness", "Glisse le curseur, ou touche − / + (maintiens pour aller plus vite) pour ajuster d’un cran.": "Drag the slider, or tap − / + (hold to go faster) to adjust one step at a time.", "Valider et passer au suivant": "Confirm and go to the next", "Passer": "Skip", "Terminer": "Done", "Enregistrer cette couleur": "Save this color", "Revenir à la couleur d’origine": "Back to the original color", "Effacer la couleur": "Clear the color", "Aucune couleur pour l’instant.": "No color yet.", "Couleur d’avant": "Previous color", "Couleur du n° {0}": "Color of #{0}", "Définir les couleurs": "Set colors", "Numéro précédent": "Previous number", "n° {0}": "#{0}", "{0} sur {1}": "{0} of {1}", "pas de couleur": "no color", "Numéro suivant": "Next number", "Aller au n°": "Go to #", "Aller au numéro": "Go to number", "Toutes les couleurs sont définies ✓": "All colors are set ✓", "feutre épuisé": "marker out of stock", "feutres épuisés": "markers out of stock", "{0} · {1} de rechange": "{0} · {1} spare", "Aucun feutre épuisé.": "No marker is out of stock.", "Rien en réserve pour l’instant.": "Nothing in stock yet.", "référence": "number", "références": "numbers", "pièce": "piece", "pièces": "pieces", "Rien à racheter.": "Nothing to buy.", "À racheter :": "Shopping list:", "{0} · épuisés et « acheter plus tard »": "{0} · out of stock and “buy later”", "Liste vide": "Empty list", "Plus tard": "Later", "Retirer de la liste": "Remove from list", "Acheté": "Bought", "Rien à racheter pour l’instant.<br>Les feutres « Je ne l’ai plus » et « Acheter plus tard » apparaissent ici.": "Nothing to buy for now.<br>Markers marked “I’ve run out” or “Buy later” show up here.", "Copier la liste": "Copy the list", "Un feutre : la pastille a sa couleur et son numéro.": "A marker: the dot shows its color and its number.", "Le rond bleu indique combien d’exemplaires tu as <b>en réserve<\/b>.": "The blue circle shows how many copies you have <b>in stock<\/b>.", "Pastille pâle avec une croix : le feutre est <b>épuisé<\/b>.": "Pale dot with a cross: the marker is <b>out of stock<\/b>.", "Pastille grise en pointillés : sa <b>couleur n’est pas encore définie<\/b>.": "Dashed gray dot: its <b>color is not set yet<\/b>.", "Petit sac : à <b>racheter plus tard<\/b>.": "Small bag: <b>buy later<\/b>.", "Mes feutres — mode d’emploi": "My markers — how to use it", "Mes feutres · version {0}": "My markers · version {0}", "C’est parti": "Let’s go", "Enregistrer": "Save", "Exemples : <b>1-120<\/b> · <b>600-959<\/b> · <b>001-010, 013-166<\/b> · <b>5, 8, 12<\/b> · <b>BG101, BG102<\/b>": "Examples: <b>1-120<\/b> · <b>600-959<\/b> · <b>001-010, 013-166<\/b> · <b>5, 8, 12<\/b> · <b>BG101, BG102<\/b>", "Marque": "Brand", "Ex. GuangNa": "E.g. GuangNa", "Ex. Marqueurs acryliques": "E.g. Acrylic markers", "Nom du coffret": "Set name", "Ex. 120 couleurs": "E.g. 120 colors", "Numéros sur les capuchons": "Numbers on the caps", "Nouveau coffret": "New set", "Une marque, un produit et son coffret.": "A brand, a product and its set.", "Ajouter": "Add", "Indique la marque et le produit.": "Enter the brand and the product.", "Donne un nom au coffret.": "Give the set a name.", "Numéros non reconnus : ": "Numbers not recognized: ", "Indique au moins un numéro (ex. 1-120).": "Enter at least one number (e.g. 1-120).", "Coffret ajouté": "Set added", "Modifier le coffret": "Edit set", "Réafficher {0}": "Show {0} again", "Supprimer ce coffret": "Delete this set", "Coffret enregistré": "Set saved", "Renommer le produit": "Rename the product", "Le nom du produit est vide.": "The product name is empty.", "Produit renommé": "Product renamed", "Sauvegarde": "Backup", "{0} sur {1} feutres": "{0} out of {1} markers", "Exporter": "Export", "Enregistrer ou partager la sauvegarde": "Save or share the backup", "Télécharger la sauvegarde (.json)": "Download the backup (.json)", "Copier la sauvegarde": "Copy the backup", "Afficher le texte de la sauvegarde": "Show the backup text", "Restaurer": "Restore", "Choisir un fichier .json": "Choose a .json file", "…ou colle ici le texte d’une sauvegarde": "…or paste the text of a backup here", "Vérifier": "Check", "couleur connue": "color known", "couleurs connues": "colors known", "dernière sauvegarde le {0}": "last backup on {0}", "jamais sauvegardé": "never backed up", "{0} en réserve · {1} épuisés · {2} couleurs perso · {3} coffrets modifiés": "{0} in stock · {1} out of stock · {2} custom colors · {3} edited sets", "Copié": "Copied", "Ajouter un coffret ou un produit": "Add a set or a product", "Sauvegarde et restauration": "Backup and restore", "Modifier ce coffret": "Edit this set", "Ajouter un coffret à ce produit": "Add a set to this product", "N° {0} retiré du coffret": "#{0} removed from the set", "Choisis d’abord une couleur": "Choose a color first", "Couleur enregistrée": "Color saved", "Couleur réinitialisée": "Color reset", "Noté comme acheté": "Marked as bought", "Liste copiée": "List copied", "Copie impossible ici": "Copy not possible here", "Numéros réaffichés": "Numbers shown again", "Toucher encore pour confirmer": "Tap again to confirm", "Coffret supprimé": "Set deleted", "Sauvegarde copiée": "Backup copied", "Copie impossible — sélectionne le texte": "Copy failed — select the text", "Fichier enregistré": "File saved", "Téléchargement impossible — utilise « Copier »": "Download failed — use “Copy”", "Sauvegarde Mes feutres": "My markers backup", "Sauvegarde envoyée ✓": "Backup sent ✓", "Téléchargement indisponible ici — utilise « Copier »": "Download unavailable here — use “Copy”", "Ce texte n’est pas une sauvegarde valide.": "This text is not a valid backup.", "Sauvegarde reconnue : {0}.": "Backup recognized: {0}.", "Remplacer mes données": "Replace my data", "Sauvegarde restaurée": "Backup restored", "Non reconnu : ": "Not recognized: ", "= {0} (de {1} à {2})": "= {0} (from {1} to {2})", "Chargement de la photo…": "Loading the photo…", "Photo illisible : essaie une autre image": "Photo unreadable: try another image", "Photo prête : touche une couleur": "Photo ready: tap a color", "Lecture du fichier impossible": "Could not read the file", "Numéro introuvable dans ce coffret": "Number not found in this set", "Marqueurs acryliques": "Acrylic markers", "Marqueurs fins 0,7–1 mm (ZX-1805)": "Fine markers 0.7–1 mm (ZX-1805)", "Marqueurs 238 couleurs": "238-color markers", "Stylos gel 1 mm": "Gel pens 1 mm", "Feutres à alcool": "Alcohol markers", "360 couleurs": "360 colors", "120 couleurs": "120 colors", "164 couleurs": "164 colors", "238 couleurs": "238 colors", "144 couleurs": "144 colors", "72 couleurs": "72 colors", "80 couleurs": "80 colors", "Glitter color (pailleté) · SG": "Glitter color · SG", "Couleur relevée sur le nuancier (approx.)": "Color read from the swatch chart (approx.)", "Couleur relevée sur la photo (approx.)": "Color read from the photo (approx.)", "Mes feutres — carnet de feutres et de marqueurs de coloriage": "My markers — coloring marker notebook", "Annuler": "Undo", "Quasi identique": "Almost identical", "Très proche": "Very close", "Proche": "Close", "À peu près": "Roughly", "Différent": "Different", "Épuisé : tes remplaçants": "Out of stock: your replacements", "Aucune couleur proche en stock.": "No similar color in stock.", "Couleurs proches": "Similar colors", "Marqué comme épuisé": "Marked as out of stock", "Noté : tu l’as de nouveau": "Noted: you have it again", "Photo d’un nuancier : trouver les feutres": "Photo of a color chart: find the markers", "projet": "project", "projets": "projects", "Retiré de la liste": "Removed from the list", "Annulé": "Undone", "Projet": "Project", "Trouver les feutres d’un coloriage": "Find the markers for a coloring page", "Prends en photo la palette de couleurs imprimée sur la page : l’appli cherche les feutres les plus proches dans tous tes coffrets.": "Take a photo of the color palette printed on the page: the app finds the closest markers across all your sets.", "couleur": "color", "couleurs": "colors", "Terminé": "Done", "Mes projets": "My projects", "Nouveau": "New", "Projet du {0}": "Project of {0}", "couleur repérée": "color found", "couleurs repérées": "colors found", "Aucune pastille repérée : touche la photo pour en ajouter": "No color dots found: tap the photo to add some", "Aucun feutre assez proche": "No marker close enough", "Rien en stock qui ressemble à cette couleur.": "Nothing in stock looks like this color.", "Le plus proche, le n° {0}, est épuisé.": "The closest one, no. {0}, is out of stock.", "Couleur lue sur la photo": "Color read from the photo", "Choisir un autre feutre": "Pick another marker", "Retirer cette couleur": "Remove this color", "Tout est en stock": "Everything is in stock", "Tu as de quoi colorier cette page.": "You have what you need to color this page.", "À racheter pour ce projet": "To buy for this project", "{0} · déjà dans ta liste de courses": "{0} · already on your shopping list", "Ouvrir ma liste de courses": "Open my shopping list", "Analyse de la photo…": "Analyzing the photo…", "Je repère les pastilles de couleur.": "Looking for the color dots.", "Nom du projet": "Project name", "Feutres proposés": "Suggested markers", "Notes": "Notes", "Pour quel dessin, quelle technique…": "Which drawing, which technique…", "Supprimer ce projet": "Delete this project", "{0} à racheter": "{0} to buy", "En cours": "In progress", "Aucune pastille repérée. Touche la photo, sur une pastille, pour en ajouter.": "No color dots found. Tap a dot on the photo to add it.", "Aucune couleur dans ce projet.": "No colors in this project.", "À racheter pour « {0} » :": "To buy for “{0}”:", "Feutres pour « {0} » :": "Markers for “{0}”:", "Couleur retirée": "Color removed", "Choix automatique": "Automatic choice", "Le plus proche que tu as en stock": "The closest one you have in stock", "Couleur ajoutée": "Color added", "Copier tous les feutres du projet": "Copy all the project’s markers", "Projet supprimé": "Project deleted", "Voir la photo": "Show the photo", "Masquer la photo": "Hide the photo", "Touche la photo pour ajouter une couleur, ✕ pour en retirer.": "Tap the photo to add a color, ✕ to remove one.", "Ici, c’est le papier : touche une pastille de couleur.": "That’s just paper: tap a color dot."};
+const EN = {"Noir": "Black", "Blanc": "White", "Gris très clair": "Very light gray", "Gris clair": "Light gray", "Gris": "Gray", "Gris foncé": "Dark gray", "Chargement…": "Loading…", "✓ Enregistré dans ton compte": "✓ Saved to your account", "Enregistrement…": "Saving…", "Hors connexion — modifications gardées, nouvel essai…": "Offline — changes kept, retrying…", "Synchronisation lente — tes modifications sont gardées": "Slow sync — your changes are kept", "Non enregistré": "Not saved", "✓ Enregistré sur ce téléphone": "✓ Saved on this phone", "Mode local — gardé sur cet appareil seulement": "Local mode — kept on this device only", "Aperçu — rien n’est conservé après fermeture": "Preview — nothing is kept after closing", "Synchronisation interrompue — recharge la page": "Sync interrupted — reload the page", "Patiente, chargement en cours…": "Please wait, still loading…", "Rouge": "Red", "Rose": "Pink", "Bordeaux": "Burgundy", "Orange": "Orange", "Marron": "Brown", "Pêche": "Peach", "Beige": "Beige", "Jaune": "Yellow", "Olive": "Olive", "Crème": "Cream", "Vert anis": "Lime green", "Vert": "Green", "Turquoise": "Turquoise", "Bleu": "Blue", "Violet": "Purple", "Lilas": "Lilac", "Prune": "Plum", "Magenta": "Magenta", "espace plein": "storage full", "accès refusé": "access denied", "échec": "failed", "Produit": "Product", "Coffret": "Set", "épuisé": "out of stock", "réserve {0}": "{0} in stock", "à acheter": "buy later", "Fermer": "Close", "Mes feutres": "My markers", "Notice d’utilisation": "User guide", "À racheter": "Shopping list", "Menu": "Menu", "Rechercher coffrets et feutres": "Search sets and markers", "Ajouter un coffret": "Add a set", "Aucun coffret": "No sets", "coul.": "colors", "{0} coffrets": "{0} sets", "Autres": "Other", "résultat": "result", "résultats": "results", "Voir les {0} résultats ›": "See all {0} results ›", "Feutres": "Markers", "Aucun résultat.": "No results.", "Épuisés": "Out of stock", "En réserve": "In stock", " · {0} pièces": " · {0} pieces", "Aucun produit. Touche + pour en ajouter.": "No products. Tap + to add one.", "Pense à sauvegarder": "Remember to back up", "Dernière sauvegarde il y a {0}.": "Last backup {0} ago.", "Aucune sauvegarde pour l’instant.": "No backup yet.", "Tes données sont sur ce téléphone seulement.": "Your data is on this phone only.", "Sauvegarder": "Back up", "jour": "day", "jours": "days", "Tous": "All", "À acheter": "Buy later", "Sans couleur": "No color", "Teinte": "Hue", "Ce produit n’a pas encore de coffret.": "This product has no set yet.", "Aucun numéro dans ce coffret.": "No numbers in this set.", "Non reconnus : ": "Not recognized: ", "Définir les numéros": "Set the numbers", "{0} / {1} couleurs connues": "{0} / {1} colors known", "Les autres pastilles sont grises.": "The other dots are gray.", "Les pastilles sont grises pour l’instant.": "The dots are gray for now.", "Définir": "Set colors", "Aucun feutre ne correspond.": "No marker matches.", "{0} (modifiable via ⋯ › Modifier le coffret)": "{0} (change it via ⋯ › Edit this set)", "numéro masqué": "hidden number", "numéros masqués": "hidden numbers", "Plus d’actions": "More actions", "Numéro sur le capuchon ou couleur": "Number on the cap or color", "coffret": "set", "coffrets": "sets", "feutre": "marker", "feutres": "markers", "épuisés": "out of stock", "{0} en réserve": "{0} in stock", "Aucun coffret.": "No sets.", "Modifiée par toi": "Edited by you", "Couleur estimée — à vérifier": "Estimated color — please check", "Couleur relevée à l’écran (approx.)": "Color read from the screen (approx.)", "Non définie — touche pour choisir": "Not set — tap to choose", "Dans le coffret {0}": "In set {0}", "Épuisé": "Out of stock", "n° {0} sur {1}": "#{0} of {1}", "Retirer un feutre de la réserve": "Remove one marker from stock", "Ajouter un feutre à la réserve": "Add one marker to stock", "Acheter plus tard": "Buy later", "Couleur": "Color", "Je l’ai de nouveau": "I have it again", "Je ne l’ai plus": "I’ve run out", "Précédent": "Previous", "Retirer du coffret": "Remove from set", "Suivant": "Next", "Prends en photo la planche de couleurs de ton coffret (ou fais une capture d’écran d’un nuancier), puis touche la couleur voulue sur l’image.": "Take a photo of your set’s color chart (or a screenshot of one), then tap the color you want on the image.", "Choisir une photo": "Choose a photo", "Astuce : lumière du jour, sans flash, appareil bien à plat. La couleur d’une photo reste approximative.": "Tip: daylight, no flash, camera held flat. A photo’s color is only approximate.", "Zoom arrière": "Zoom out", "Zoom avant": "Zoom in", "Autre photo": "Another photo", "Touche la couleur voulue. Fais glisser pour te déplacer ; zoome pour viser précisément.": "Tap the color you want. Drag to move around; zoom in to aim precisely.", "Touche une couleur : elle est enregistrée et on passe au numéro suivant.": "Tap a color: it is saved and we move on to the next number.", "Touche la couleur la plus proche, puis ajuste-la dans « Réglage fin ».": "Tap the closest color, then adjust it in “Fine tuning”.", "{0} : moins": "{0}: less", "{0} : plus": "{0}: more", "Code couleur hexadécimal": "Hexadecimal color code", "Palette": "Palette", "Réglage fin": "Fine tuning", "Photo": "Photo", "Intensité": "Saturation", "Luminosité": "Lightness", "Glisse le curseur, ou touche − / + (maintiens pour aller plus vite) pour ajuster d’un cran.": "Drag the slider, or tap − / + (hold to go faster) to adjust one step at a time.", "Valider et passer au suivant": "Confirm and go to the next", "Passer": "Skip", "Terminer": "Done", "Enregistrer cette couleur": "Save this color", "Revenir à la couleur d’origine": "Back to the original color", "Effacer la couleur": "Clear the color", "Aucune couleur pour l’instant.": "No color yet.", "Couleur d’avant": "Previous color", "Couleur du n° {0}": "Color of #{0}", "Définir les couleurs": "Set colors", "Numéro précédent": "Previous number", "n° {0}": "#{0}", "{0} sur {1}": "{0} of {1}", "pas de couleur": "no color", "Numéro suivant": "Next number", "Aller au n°": "Go to #", "Aller au numéro": "Go to number", "Toutes les couleurs sont définies ✓": "All colors are set ✓", "feutre épuisé": "marker out of stock", "feutres épuisés": "markers out of stock", "{0} · {1} de rechange": "{0} · {1} spare", "Aucun feutre épuisé.": "No marker is out of stock.", "Rien en réserve pour l’instant.": "Nothing in stock yet.", "référence": "number", "références": "numbers", "pièce": "piece", "pièces": "pieces", "Rien à racheter.": "Nothing to buy.", "À racheter :": "Shopping list:", "Liste vide": "Empty list", "Plus tard": "Later", "Retirer de la liste": "Remove from list", "Acheté": "Bought", "Rien à racheter pour l’instant.<br>Les feutres « Je ne l’ai plus » et « Acheter plus tard » apparaissent ici.": "Nothing to buy for now.<br>Markers marked “I’ve run out” or “Buy later” show up here.", "Copier la liste": "Copy the list", "Un feutre : la pastille a sa couleur et son numéro.": "A marker: the dot shows its color and its number.", "Le rond bleu indique combien d’exemplaires tu as <b>en réserve<\/b>.": "The blue circle shows how many copies you have <b>in stock<\/b>.", "Pastille pâle avec une croix : le feutre est <b>épuisé<\/b>.": "Pale dot with a cross: the marker is <b>out of stock<\/b>.", "Pastille grise en pointillés : sa <b>couleur n’est pas encore définie<\/b>.": "Dashed gray dot: its <b>color is not set yet<\/b>.", "Petit sac : à <b>racheter plus tard<\/b>.": "Small bag: <b>buy later<\/b>.", "Mes feutres — mode d’emploi": "My markers — how to use it", "Mes feutres · version {0}": "My markers · version {0}", "C’est parti": "Let’s go", "Enregistrer": "Save", "Exemples : <b>1-120<\/b> · <b>600-959<\/b> · <b>001-010, 013-166<\/b> · <b>5, 8, 12<\/b> · <b>BG101, BG102<\/b>": "Examples: <b>1-120<\/b> · <b>600-959<\/b> · <b>001-010, 013-166<\/b> · <b>5, 8, 12<\/b> · <b>BG101, BG102<\/b>", "Marque": "Brand", "Ex. GuangNa": "E.g. GuangNa", "Ex. Marqueurs acryliques": "E.g. Acrylic markers", "Nom du coffret": "Set name", "Ex. 120 couleurs": "E.g. 120 colors", "Numéros sur les capuchons": "Numbers on the caps", "Nouveau coffret": "New set", "Une marque, un produit et son coffret.": "A brand, a product and its set.", "Ajouter": "Add", "Indique la marque et le produit.": "Enter the brand and the product.", "Donne un nom au coffret.": "Give the set a name.", "Numéros non reconnus : ": "Numbers not recognized: ", "Indique au moins un numéro (ex. 1-120).": "Enter at least one number (e.g. 1-120).", "Coffret ajouté": "Set added", "Modifier le coffret": "Edit set", "Réafficher {0}": "Show {0} again", "Supprimer ce coffret": "Delete this set", "Coffret enregistré": "Set saved", "Renommer le produit": "Rename the product", "Le nom du produit est vide.": "The product name is empty.", "Produit renommé": "Product renamed", "Sauvegarde": "Backup", "{0} sur {1} feutres": "{0} out of {1} markers", "Exporter": "Export", "Enregistrer ou partager la sauvegarde": "Save or share the backup", "Télécharger la sauvegarde (.json)": "Download the backup (.json)", "Copier la sauvegarde": "Copy the backup", "Afficher le texte de la sauvegarde": "Show the backup text", "Restaurer": "Restore", "Choisir un fichier .json": "Choose a .json file", "…ou colle ici le texte d’une sauvegarde": "…or paste the text of a backup here", "Vérifier": "Check", "couleur connue": "color known", "couleurs connues": "colors known", "dernière sauvegarde le {0}": "last backup on {0}", "jamais sauvegardé": "never backed up", "Copié": "Copied", "Ajouter un coffret ou un produit": "Add a set or a product", "Sauvegarde et restauration": "Backup and restore", "Modifier ce coffret": "Edit this set", "Ajouter un coffret à ce produit": "Add a set to this product", "N° {0} retiré du coffret": "#{0} removed from the set", "Choisis d’abord une couleur": "Choose a color first", "Couleur enregistrée": "Color saved", "Couleur réinitialisée": "Color reset", "Noté comme acheté": "Marked as bought", "Liste copiée": "List copied", "Copie impossible ici": "Copy not possible here", "Numéros réaffichés": "Numbers shown again", "Toucher encore pour confirmer": "Tap again to confirm", "Coffret supprimé": "Set deleted", "Sauvegarde copiée": "Backup copied", "Copie impossible — sélectionne le texte": "Copy failed — select the text", "Fichier enregistré": "File saved", "Téléchargement impossible — utilise « Copier »": "Download failed — use “Copy”", "Sauvegarde Mes feutres": "My markers backup", "Sauvegarde envoyée ✓": "Backup sent ✓", "Téléchargement indisponible ici — utilise « Copier »": "Download unavailable here — use “Copy”", "Ce texte n’est pas une sauvegarde valide.": "This text is not a valid backup.", "Sauvegarde reconnue : {0}.": "Backup recognized: {0}.", "Remplacer mes données": "Replace my data", "Sauvegarde restaurée": "Backup restored", "Non reconnu : ": "Not recognized: ", "= {0} (de {1} à {2})": "= {0} (from {1} to {2})", "Chargement de la photo…": "Loading the photo…", "Photo illisible : essaie une autre image": "Photo unreadable: try another image", "Photo prête : touche une couleur": "Photo ready: tap a color", "Lecture du fichier impossible": "Could not read the file", "Numéro introuvable dans ce coffret": "Number not found in this set", "Marqueurs acryliques": "Acrylic markers", "Marqueurs fins 0,7–1 mm (ZX-1805)": "Fine markers 0.7–1 mm (ZX-1805)", "Marqueurs 238 couleurs": "238-color markers", "Stylos gel 1 mm": "Gel pens 1 mm", "Feutres à alcool": "Alcohol markers", "360 couleurs": "360 colors", "120 couleurs": "120 colors", "164 couleurs": "164 colors", "238 couleurs": "238 colors", "144 couleurs": "144 colors", "72 couleurs": "72 colors", "80 couleurs": "80 colors", "Glitter color (pailleté) · SG": "Glitter color · SG", "Couleur relevée sur le nuancier (approx.)": "Color read from the swatch chart (approx.)", "Couleur relevée sur la photo (approx.)": "Color read from the photo (approx.)", "Mes feutres — carnet de feutres et de marqueurs de coloriage": "My markers — coloring marker notebook", "Annuler": "Undo", "Quasi identique": "Almost identical", "Très proche": "Very close", "Proche": "Close", "À peu près": "Roughly", "Différent": "Different", "Épuisé : tes remplaçants": "Out of stock: your replacements", "Aucune couleur proche en stock.": "No similar color in stock.", "Couleurs proches": "Similar colors", "Marqué comme épuisé": "Marked as out of stock", "Noté : tu l’as de nouveau": "Noted: you have it again", "Photo d’un nuancier : trouver les feutres": "Photo of a color chart: find the markers", "projet": "project", "projets": "projects", "Retiré de la liste": "Removed from the list", "Annulé": "Undone", "Projet": "Project", "Trouver les feutres d’un coloriage": "Find the markers for a coloring page", "Prends en photo la palette de couleurs imprimée sur la page : l’appli cherche les feutres les plus proches dans tous tes coffrets.": "Take a photo of the color palette printed on the page: the app finds the closest markers across all your sets.", "couleur": "color", "couleurs": "colors", "Terminé": "Done", "Mes projets": "My projects", "Nouveau": "New", "Projet du {0}": "Project of {0}", "couleur repérée": "color found", "couleurs repérées": "colors found", "Aucune pastille repérée : touche la photo pour en ajouter": "No color dots found: tap the photo to add some", "Aucun feutre assez proche": "No marker close enough", "Rien en stock qui ressemble à cette couleur.": "Nothing in stock looks like this color.", "Le plus proche, le n° {0}, est épuisé.": "The closest one, no. {0}, is out of stock.", "Couleur lue sur la photo": "Color read from the photo", "Choisir un autre feutre": "Pick another marker", "Retirer cette couleur": "Remove this color", "Tout est en stock": "Everything is in stock", "Tu as de quoi colorier cette page.": "You have what you need to color this page.", "À racheter pour ce projet": "To buy for this project", "{0} · déjà dans ta liste de courses": "{0} · already on your shopping list", "Ouvrir ma liste de courses": "Open my shopping list", "Analyse de la photo…": "Analyzing the photo…", "Je repère les pastilles de couleur.": "Looking for the color dots.", "Nom du projet": "Project name", "Feutres proposés": "Suggested markers", "Notes": "Notes", "Pour quel dessin, quelle technique…": "Which drawing, which technique…", "Supprimer ce projet": "Delete this project", "{0} à racheter": "{0} to buy", "En cours": "In progress", "Aucune pastille repérée. Touche la photo, sur une pastille, pour en ajouter.": "No color dots found. Tap a dot on the photo to add it.", "Aucune couleur dans ce projet.": "No colors in this project.", "À racheter pour « {0} » :": "To buy for “{0}”:", "Feutres pour « {0} » :": "Markers for “{0}”:", "Couleur retirée": "Color removed", "Choix automatique": "Automatic choice", "Le plus proche que tu as en stock": "The closest one you have in stock", "Couleur ajoutée": "Color added", "Copier tous les feutres du projet": "Copy all the project’s markers", "Projet supprimé": "Project deleted", "Voir la photo": "Show the photo", "Masquer la photo": "Hide the photo", "Touche la photo pour ajouter une couleur, ✕ pour en retirer.": "Tap the photo to add a color, ✕ to remove one.", "Ici, c’est le papier : touche une pastille de couleur.": "That’s just paper: tap a color dot.", "Acheter un de moins": "Buy one less", "Acheter un de plus": "Buy one more", "{0} le feutre": "{0} each", "Prix et lien": "Price and link", "Tout acheté": "All bought", "Total estimé": "Estimated total", "hors {0} sans prix": "excluding {0} without a price", "Partager": "Share", "Copier": "Copy", "Achats notés : {0}": "Marked as bought: {0}", "Prix d’un feutre": "Price of one marker", "Sert à calculer le total de la liste. Laisse vide pour ne rien calculer.": "Used to work out the total of the list. Leave empty to skip it.", "Devise": "Currency", "La même pour tous les coffrets.": "The same for all sets.", "Lien d’achat": "Shop link", "L’adresse de la page où tu rachètes ce coffret.": "The address of the page where you buy this set.", "Ouvrir le lien": "Open the link", "Effacer le prix et le lien": "Clear price and link", "Prix non reconnu (ex. {0})": "Price not recognized (e.g. {0})", "Lien non reconnu : il doit ressembler à https://…": "Link not recognized: it should look like https://…", "Prix et lien enregistrés": "Price and link saved", "Prix et lien effacés": "Price and link cleared", "Liste de courses": "Shopping list", "réglage de courses": "shopping setting", "réglages de courses": "shopping settings", "à racheter": "to buy", "rien": "nothing", "et {0} autres…": "and {0} more…", "ici : {0}": "here: {0}", "sauvegarde : {0}": "backup: {0}", "Rien de nouveau : tout est déjà dans tes données.": "Nothing new: everything is already in your data.", "Nouveautés": "New items", "Valeurs différentes": "Different values", "Ajouter ce qui manque": "Add what is missing", "Tes données ne changent pas : seules les nouveautés sont ajoutées.": "Your data stays as it is: only the new items are added.", "Fusionner : la sauvegarde l’emporte": "Merge: the backup wins", "Ajoute les nouveautés et remplace les valeurs différentes par celles de la sauvegarde.": "Adds the new items and replaces the different values with the backup’s.", "Voir les différences": "See the differences", "Tout est remplacé : ce qui n’est pas dans la sauvegarde disparaît.": "Everything is replaced: whatever is not in the backup disappears.", "Rien à fusionner": "Nothing to merge", "Sauvegarde ajoutée à tes données": "Backup added to your data", "Sauvegarde fusionnée": "Backup merged", "couleur perso": "custom color", "couleurs perso": "custom colors", "coffret modifié": "edited set", "coffrets modifiés": "edited sets"};
 function T(k, ...a) {
   const s = LANG === 'en' && Object.prototype.hasOwnProperty.call(EN, k) ? EN[k] : k;
   return a.length ? s.replace(/\{(\d+)\}/g, (m, i) => (a[+i] != null ? a[+i] : m)) : s;
@@ -766,6 +798,7 @@ const ICON = {
   share: '<path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M5 12v7.5h14V12"/>',
   globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.3 2.4 3.5 5.3 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.3-3.5-8.5s1.2-6.1 3.5-8.5z"/>',
   swap: '<path d="M4.5 8.5h13.5l-3.5-3.5"/><path d="M19.5 15.5H6l3.5 3.5"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   blank: ''
 };
 const ic = (n, cls) => `<svg class="ic${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n] || ''}</svg>`;
@@ -890,19 +923,20 @@ function parseSpec(str) {
 
 /* ===================== state ===================== */
 /* S = { v, s:{ "set:num":[reserve,out,buyLater] }, c:{ "set:num":"RRGGBB" }, e:{ setId:{n,u,x,p,z} }, p:{ productId:{b,n,z} }, f:{ w:1 },
-        j:{ projectId:{ n:name, no:notes, st:0|1 (in progress / done), at:created, t:thumbnail (jpeg data URL), p:[[hex,"set:num" or "",x,y],…], z:1 deleted } } } */
+        j:{ projectId:{ n:name, no:notes, st:0|1 (in progress / done), at:created, t:thumbnail (jpeg data URL), p:[[hex,"set:num" or "",x,y],…], z:1 deleted } },
+        k:{ cu:currency, q:{ "set:num": quantity to buy (0 = 1) }, g:{ setId:{ pr:price of one marker, ln:shop link } } } } */
 const LS = 'feutres-v1';
 const DOC = 'inv/state';
 const STANDALONE = /*STANDALONE*/true;
 const SEED = /*SEED*/null;
-const APP_VER = '2.3';
+const APP_VER = '2.4';
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } };
 const markBackup = () => lsSet('feutres-bk', String(Date.now()));
 function norm(o) {
   o = isObj(o) ? o : {};
   o.v = 1;
-  for (const k of ['s', 'c', 'e', 'p', 'f', 'j']) if (!isObj(o[k])) o[k] = {};
+  for (const k of ['s', 'c', 'e', 'p', 'f', 'j', 'k']) if (!isObj(o[k])) o[k] = {};
   return o;
 }
 function applyPatch(t, p) {
@@ -1063,6 +1097,53 @@ async function replaceState(st) {
 window.addEventListener('pagehide', () => { flush(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
 
+/* ===================== merging a backup into the data you already have ===================== */
+/* Pure functions (no screen, no storage): they compare two states and build patches that `change()` can apply and undo. */
+const MG_KEYS = ['s', 'c', 'e', 'p', 'j', 'k'];          /* the parts of a state a backup can bring over (flags like "welcome shown" stay local) */
+const mgEmpty = v => v == null || v === '' || v === 0 || v === false || (Array.isArray(v) && v.every(x => !x));
+const mgSame = (a, b) => JSON.stringify(a == null ? null : a) === JSON.stringify(b == null ? null : b);
+const mgStock = v => Array.isArray(v) ? [v[0] | 0, v[1] ? 1 : 0, v[2] ? 1 : 0] : [0, 0, 0];
+function mgPut(o, path, v) {
+  let t = o;
+  for (let i = 0; i < path.length - 1; i++) { if (!isObj(t[path[i]])) t[path[i]] = {}; t = t[path[i]]; }
+  t[path[path.length - 1]] = clone(v);
+}
+/* What the backup `bk` would bring into the state `cur`.
+   keep : only what is missing here (nothing you have is touched)
+   all  : the same, plus the backup's value wherever both have one and they differ (a deletion in the backup counts as a difference)
+   cat  : { s|c|e|j|k : { add, diff } } number of entries concerned (e = sets and products together)
+   rows : the stock entries that differ, [{ key, a: [reserve, out, buyLater] here, b: … in the backup }]
+   add, diff : the totals */
+function mergePlan(cur, bk) {
+  const keep = {}, over = {}, ent = {}, rows = [];
+  const note = (cat, id, kind) => {
+    const k = cat + '\u0001' + id, e = ent[k] || (ent[k] = { cat, kind: '' });
+    if (kind === 'diff') e.kind = 'diff'; else if (!e.kind) e.kind = 'add';
+  };
+  const walk = (c, b, path) => {
+    for (const k in b) {
+      if (!path.length && MG_KEYS.indexOf(k) < 0) continue;
+      const bv = b[k]; if (bv === undefined) continue;
+      const cv = isObj(c) ? c[k] : undefined, p = path.concat(k);
+      if (isObj(bv)) { walk(cv, bv, p); continue; }
+      if (mgEmpty(bv)) continue;                                   /* nothing to bring over */
+      const root = p[0], cat = root === 'p' ? 'e' : root, id = p.slice(1, root === 'k' ? 3 : 2).join('/'), st = root === 's';
+      const a = st ? mgStock(cv) : cv, bb = st ? mgStock(bv) : bv;
+      if (mgEmpty(a)) {
+        if (k === 'z') { mgPut(over, p, bv); note(cat, id, 'diff'); }      /* the backup deleted it: only when the backup wins */
+        else { mgPut(keep, p, bv); note(cat, id, 'add'); }
+      } else if (!mgSame(a, bb)) {
+        mgPut(over, p, bv); note(cat, id, 'diff');
+        if (st && rows.length < 500) rows.push({ key: p[1], a, b: bb });
+      }
+    }
+  };
+  walk(cur, bk, []);
+  const cat = {}; let add = 0, diff = 0;
+  for (const k in ent) { const e = ent[k], c = cat[e.cat] || (cat[e.cat] = { add: 0, diff: 0 }); c[e.kind]++; if (e.kind === 'diff') diff++; else add++; }
+  return { keep, all: applyPatch(clone(keep), over), cat, rows, add, diff };
+}
+
 /* ===================== model ===================== */
 let M = { prods: [], pmap: {}, smap: {} };
 function buildModel() {
@@ -1121,7 +1202,13 @@ function markerOf(L) {
   const set = M.smap[L.props.sid];
   return set && set.list.indexOf(L.props.num) >= 0 ? mInfo(set, L.props.num) : null;
 }
-function setStock(key, r, o, b, msg) { const p = { s: { [key]: [r | 0, o ? 1 : 0, b ? 1 : 0] } }; if (msg) changeU(p, msg); else change(p); }
+/* the patch for one marker's stock; leaving the shopping list also forgets the quantity that was set there */
+function stockPart(key, r, o, b) {
+  const p = { s: { [key]: [r | 0, o ? 1 : 0, b ? 1 : 0] } };
+  if (!o && !b && S.k && S.k.q && S.k.q[key]) p.k = { q: { [key]: 0 } };
+  return p;
+}
+function setStock(key, r, o, b, msg) { const p = stockPart(key, r, o, b); if (msg) changeU(p, msg); else change(p); }
 
 /* ---- nearest colours across every set (perceptual distance, CIEDE2000) ---- */
 function colIndex() {
@@ -1690,38 +1777,106 @@ KINDS.list = {
 };
 
 /* ---- cart ---- */
+/* what is bought: a quantity per marker (S.k.q, 0 = 1), a price and a shop link per set (S.k.g), one currency for everything (S.k.cu) */
+const kq = key => { const v = (S.k && S.k.q ? S.k.q[key] : 0) | 0; return v > 1 ? Math.min(99, v) : 1; };
+const kg = sid => (S.k && S.k.g && isObj(S.k.g[sid])) ? S.k.g[sid] : {};
+const kPrice = sid => { const v = +kg(sid).pr; return v > 0 ? v : 0; };
+const kLink = sid => { const l = kg(sid).ln; return typeof l === 'string' && /^https?:\/\//i.test(l) ? l : ''; };
+const kCur = () => (S.k && typeof S.k.cu === 'string' ? S.k.cu.replace(/[<>&"'`\\]/g, '').trim().slice(0, 4) : '') || (LANG === 'en' ? '$' : '€');
+const r2 = n => Math.round(n * 100) / 100;
+function fmtNum(n, group) {
+  try { return n.toLocaleString(LANG === 'en' ? 'en-US' : 'fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: group !== false }); } catch (e) { return n.toFixed(2); }
+}
+function fmtMoney(n) { const c = kCur(), s = fmtNum(n); return LANG === 'en' && /^[$£€¥]$/.test(c) ? c + s : s + ' ' + c; }
+const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } };
+/* "1,20", "1.2 €", "12" -> { v: 1.2 }; empty -> { v: 0 } (no price); anything else -> { err: 1 } */
+function parsePrice(s) {
+  s = String(s == null ? '' : s).trim();
+  if (!s) return { v: 0 };
+  const m = /^(\d{1,5})(?:[.,](\d{1,2}))?$/.exec(s.replace(/[^\d.,]/g, ''));
+  return m ? { v: r2(+(m[1] + '.' + (m[2] || '0'))) } : { err: 1 };
+}
+/* "https://shop.example/x", "shop.example/x" -> a web address; empty -> { v: '' }; anything that is not an http(s) address -> { err: 1 } */
+function parseLink(s) {
+  let t = String(s == null ? '' : s).trim();
+  if (!t) return { v: '' };
+  if (!/^https?:\/\//i.test(t)) {
+    if (/^[a-z][a-z0-9+.-]*:\/\//i.test(t) || /^(javascript|data|vbscript|file|blob|mailto|tel|sms):/i.test(t)) return { err: 1 };
+    t = 'https://' + t.replace(/^\/+/, '');
+  }
+  return (t.length > 600 || /\s/.test(t) || !/^https?:\/\/[^/?#]+\.[^/?#]+/i.test(t)) ? { err: 1 } : { v: t };
+}
 function cartGroups() {
   const gs = [];
   for (const P of M.prods) for (const s of P.sets) {
     const arr = s.list.map(k => mInfo(s, k)).filter(m => m.o || m.b);
-    if (arr.length) gs.push({ P, s, arr });
+    if (!arr.length) continue;
+    arr.forEach(m => { m.q = kq(m.key); });
+    const q = arr.reduce((a, m) => a + m.q, 0), pr = kPrice(s.id);
+    gs.push({ P, s, arr, q, pr, ln: kLink(s.id), sub: pr ? r2(pr * q) : 0 });
   }
   return gs;
 }
+function cartTotals(gs) {
+  let n = 0, pieces = 0, total = 0, unpriced = 0;
+  for (const g of gs) { n += g.arr.length; pieces += g.q; if (g.pr) total += g.sub; else unpriced++; }
+  return { n, pieces, total: r2(total), unpriced, priced: gs.length - unpriced };
+}
+/* the whole list as text: quantities, prices and links included, ready for a message */
 function cartText() {
   const gs = cartGroups();
   if (!gs.length) return T('Rien à racheter.');
-  return [T('À racheter :')].concat(gs.map(g => `${g.P.brand} ${g.P.name} (${setShort(g.s)}): ` + g.arr.map(m => m.num + (m.o ? ' (' + T('épuisé') + ')' : '')).join(', '))).join('\n');
+  const t = cartTotals(gs);
+  const out = [T('À racheter :') + ' ' + plural(t.pieces, T('feutre'), T('feutres')) + (t.priced ? ' · ≈ ' + fmtMoney(t.total) : '')];
+  for (const g of gs) {
+    out.push('', `${g.P.brand} ${g.P.name} (${setShort(g.s)})`);
+    out.push(g.arr.map(m => m.num + (m.q > 1 ? ' ×' + m.q : '') + (m.o ? ' (' + T('épuisé') + ')' : '')).join(', '));
+    if (g.pr) out.push(`${g.q} × ${fmtMoney(g.pr)} = ${fmtMoney(g.sub)}`);
+    if (g.ln) out.push(g.ln);
+  }
+  return out.join('\n');
+}
+function cartItemHTML(g, m) {
+  const c = m.color, sid = esc(g.s.id), num = esc(m.num), at = `data-set="${sid}" data-num="${num}"`;
+  const qs = `<span class="qs"><button class="qb" data-act="cqty" ${at} data-d="-1" aria-label="${T('Acheter un de moins')}"${m.q <= 1 ? ' disabled' : ''}>${ic('minus')}</button><i>${m.q}</i><button class="qb" data-act="cqty" ${at} data-d="1" aria-label="${T('Acheter un de plus')}">${ic('plus')}</button>${g.pr ? `<em>${fmtMoney(r2(g.pr * m.q))}</em>` : ''}${m.b ? `<button class="qb rm" data-act="cunbuy" ${at} aria-label="${T('Retirer de la liste')}">${ic('x')}</button>` : ''}</span>`;
+  return `<div class="li"><span class="dot${c ? '' : ' unk'}"${c ? ` style="--c:#${c};--t:${textOn(c)}"` : ''}>${numHTML(m.num)}</span>
+    <div class="tx"><b>${esc(g.P.brand)} ${esc(m.num)}</b><small>${m.o ? `<span class="tg o">${T('Épuisé')}</span>` : ''}${m.b ? `<span class="tg b">${T('Plus tard')}</span>` : ''}</small>${qs}</div>
+    <div class="acts"><button class="pillbtn main" data-act="cbought" ${at}>${T('Acheté')}</button></div></div>`;
+}
+function cartGroupHTML(g) {
+  const sid = esc(g.s.id);
+  const meta = (g.pr
+    ? `<button class="chipb" data-act="cprice" data-set="${sid}">${ic('edit')}${T('{0} le feutre', fmtMoney(g.pr))}</button>`
+    : `<button class="chipb dim" data-act="cprice" data-set="${sid}">${ic('plus')}${T('Prix et lien')}</button>`) +
+    (g.ln ? `<a class="chipb" href="${esc(g.ln)}" target="_blank" rel="noopener noreferrer">${ic('link')}${esc(hostOf(g.ln))}</a>` : '');
+  const foot = g.arr.length > 1
+    ? `<div class="gfoot"><span>${plural(g.q, T('feutre'), T('feutres'))}${g.sub ? ' · ' + fmtMoney(g.sub) : ''}</span><button class="pillbtn" data-act="cboughtall" data-set="${sid}">${T('Tout acheté')}</button></div>` : '';
+  return `<div class="glabel">${esc(g.P.brand)} <small>${esc(g.P.name)} · ${esc(setFull(g.s))}</small></div><div class="cmeta">${meta}</div>` + g.arr.map(m => cartItemHTML(g, m)).join('') + foot;
+}
+function cartFootHTML(t) {
+  const share = typeof navigator.share === 'function', un = t.unpriced ? plural(t.unpriced, T('coffret'), T('coffrets')) : '';
+  return (t.priced ? `<div class="ctot"><span>${T('Total estimé')}${t.unpriced ? `<small>${T('hors {0} sans prix', un)}</small>` : ''}</span><b>${fmtMoney(t.total)}</b></div>` : '') +
+    `<div class="crow">${share ? `<button class="btn" data-act="cshare">${T('Partager')}</button>` : ''}<button class="btn ghost" data-act="ccopy">${share ? T('Copier') : T('Copier la liste')}</button></div>`;
 }
 KINDS.cart = {
   draw(L) {
     L.sheet.classList.add('mid');
-    L.sheet.innerHTML = head(T('À racheter'), '') + '<div class="sh-scroll" data-r="body"></div><div class="pad" data-r="foot" style="padding-bottom:14px"></div>';
+    L.sheet.innerHTML = head(T('À racheter'), '') + '<div class="sh-scroll" data-r="body"></div><div class="cfoot" data-r="foot"></div>';
     this.update(L);
   },
   update(L) {
-    const gs = cartGroups();
-    const n = gs.reduce((a, g) => a + g.arr.length, 0);
-    setR(L.el, 'sub', n ? T('{0} · épuisés et « acheter plus tard »', plural(n, T('feutre'), T('feutres'))) : T('Liste vide'));
-    setR(L.el, 'body', gs.map(g => `<div class="glabel">${esc(g.P.brand)} <small>${esc(g.P.name)} · ${esc(setFull(g.s))}</small></div>` + g.arr.map(m => {
-      const c = m.color;
-      return `<div class="li"><span class="dot${c ? '' : ' unk'}"${c ? ` style="--c:#${c};--t:${textOn(c)}"` : ''}>${numHTML(m.num)}</span>
-        <div class="tx"><b>${esc(g.P.brand)} ${esc(m.num)}</b><small>${m.o ? `<span class="tg o">${T('Épuisé')}</span>` : ''}${m.b ? `<span class="tg b">${T('Plus tard')}</span>` : ''}</small></div>
-        <div class="acts">${m.b ? `<button class="pillbtn" data-act="cunbuy" data-set="${esc(g.s.id)}" data-num="${esc(m.num)}" aria-label="${T('Retirer de la liste')}">${ic('x')}</button>` : ''}<button class="pillbtn main" data-act="cbought" data-set="${esc(g.s.id)}" data-num="${esc(m.num)}">${T('Acheté')}</button></div></div>`;
-    }).join('')).join('') || `<p class="empty">${T('Rien à racheter pour l’instant.<br>Les feutres « Je ne l’ai plus » et « Acheter plus tard » apparaissent ici.')}</p>`);
-    setR(L.el, 'foot', n ? `<button class="btn ghost" data-act="ccopy">${T('Copier la liste')}</button>` : '');
+    const gs = cartGroups(), t = cartTotals(gs);
+    setR(L.el, 'sub', t.n ? (t.pieces === t.n ? plural(t.n, T('feutre'), T('feutres')) : plural(t.n, T('référence'), T('références')) + ' · ' + plural(t.pieces, T('feutre'), T('feutres'))) : T('Liste vide'));
+    setR(L.el, 'body', gs.map(cartGroupHTML).join('') || `<p class="empty">${T('Rien à racheter pour l’instant.<br>Les feutres « Je ne l’ai plus » et « Acheter plus tard » apparaissent ici.')}</p>`);
+    setR(L.el, 'foot', t.n ? cartFootHTML(t) : '');
   }
 };
+/* the patch that records a purchase: the quantity joins the reserve (a marker that had run out puts the first one in use) and the marker leaves the list */
+function boughtPatch(ms) {
+  const p = {};
+  for (const m of ms) applyPatch(p, stockPart(m.key, Math.min(99, m.r + kq(m.key) - (m.o ? 1 : 0)), 0, 0));
+  return p;
+}
 
 /* ---- notice d’utilisation ---- */
 let welcomed = false;
@@ -1763,8 +1918,10 @@ function helpSectionsFR(local) {
     <li><b>Précédent / Suivant</b> : passe au numéro voisin sans fermer la fiche.</li></ul>`]);
   a.push(['bag', 'Liste de courses', `
     <p>Le sac en haut de l’accueil rassemble les feutres épuisés et ceux marqués « acheter plus tard ».</p>
-    <ul><li><b>Acheté</b> : le feutre sort de la liste et ton stock est mis à jour.</li>
-    <li><b>Copier la liste</b> : pour l’envoyer par message ou l’emporter en magasin.</li></ul>`]);
+    <ul><li><b>− / +</b> : la quantité à racheter de chaque feutre.</li>
+    <li><b>Acheté</b> : le feutre sort de la liste et ta réserve augmente de la quantité achetée. <b>Tout acheté</b> en fait autant pour un coffret entier. « Annuler » rattrape une erreur.</li>
+    <li><b>Prix et lien</b>, sous le nom du coffret : note le prix d’un feutre et l’adresse de la page où tu le rachètes. Le total de la liste se calcule tout seul, et le lien s’ouvre d’un toucher.</li>
+    <li><b>Partager</b> ou <b>Copier</b> : la liste complète (quantités, prix, liens) à envoyer par message ou à emporter en magasin.</li></ul>`]);
   a.push(['palette', 'Les couleurs des pastilles', `
     <p>Beaucoup de pastilles ont déjà leur couleur, relevée sur des captures d’écran : elle est <b>approximative</b>. Les pastilles <b>grises en pointillés</b> n’ont pas encore de couleur : à toi de les définir.</p>
     <ul><li><b>Un seul feutre</b> : touche sa pastille, puis <b>Couleur</b>.</li>
@@ -1789,9 +1946,11 @@ function helpSectionsFR(local) {
   a.push(['save', 'Sauvegarder ses données', local ? `
     <p>Tes données sont enregistrées <b>sur ce téléphone</b>, dans le navigateur. Si tu changes de téléphone ou si tu effaces les données du navigateur, elles disparaissent.</p>
     <p>Fais une sauvegarde de temps en temps : ⋯ › <b>Sauvegarde et restauration</b>, puis enregistre le fichier (ou envoie-le-toi par message ou par e-mail).</p>
-    <p>Pour restaurer, par exemple sur un nouveau téléphone : ouvre l’appli, ⋯ › Sauvegarde et restauration › <b>Choisir un fichier</b>.</p>` : `
+    <p>Pour restaurer, par exemple sur un nouveau téléphone : ouvre l’appli, ⋯ › Sauvegarde et restauration › <b>Choisir un fichier</b>.</p>
+    <p>Pour <b>réunir deux appareils</b> (le tien et celui d’une autre personne, par exemple), ouvre la sauvegarde de l’autre : l’appli propose d’<b>ajouter ce qui manque</b> sans toucher à tes données, ou de laisser la sauvegarde l’emporter. « Annuler » reste possible ensuite.</p>` : `
     <p>Tes données sont enregistrées dans ton espace Claude : elles suivent ton compte, sur tous tes appareils.</p>
-    <p>Tu peux aussi exporter une copie : ⋯ › <b>Sauvegarde et restauration</b>.</p>`]);
+    <p>Tu peux aussi exporter une copie : ⋯ › <b>Sauvegarde et restauration</b>.</p>
+    <p>Pour <b>réunir</b> la sauvegarde d’une autre personne avec tes données, ouvre-la au même endroit : l’appli propose d’<b>ajouter ce qui manque</b> sans toucher à tes données, ou de laisser la sauvegarde l’emporter.</p>`]);
   if (STANDALONE) a.push(['share', 'Installer comme une appli', `
     <p>Pour l’avoir sur l’écran d’accueil, comme une vraie appli :</p>
     <ul><li><b>iPhone (Safari)</b> : touche le bouton Partager, puis <b>Sur l’écran d’accueil</b>.</li>
@@ -1817,8 +1976,10 @@ function helpSectionsEN(local) {
     <li><b>Previous / Next</b>: jump to the neighboring number without closing the card.</li></ul>`]);
   a.push(['bag', 'Shopping list', `
     <p>The bag at the top of the home screen gathers the markers that are out of stock and those marked “buy later”.</p>
-    <ul><li><b>Bought</b>: the marker leaves the list and your stock is updated.</li>
-    <li><b>Copy the list</b>: to send it in a message or take it to the shop.</li></ul>`]);
+    <ul><li><b>− / +</b>: how many of each marker to buy.</li>
+    <li><b>Bought</b>: the marker leaves the list and your stock goes up by the quantity bought. <b>All bought</b> does the same for a whole set. “Undo” fixes a mistake.</li>
+    <li><b>Price and link</b>, under the set name: enter the price of one marker and the address of the page where you buy it. The total of the list adds itself up, and the link opens with one tap.</li>
+    <li><b>Share</b> or <b>Copy</b>: the full list (quantities, prices, links) to send in a message or take to the shop.</li></ul>`]);
   a.push(['palette', 'The colors of the dots', `
     <p>Many dots already have their color, read from screenshots: it is <b>approximate</b>. The <b>dashed gray</b> dots have no color yet: it is up to you to set them.</p>
     <ul><li><b>A single marker</b>: tap its dot, then <b>Color</b>.</li>
@@ -1843,9 +2004,11 @@ function helpSectionsEN(local) {
   a.push(['save', 'Backing up your data', local ? `
     <p>Your data is saved <b>on this phone</b>, in the browser. If you change phones or clear the browser data, it disappears.</p>
     <p>Make a backup from time to time: ⋯ › <b>Backup and restore</b>, then save the file (or send it to yourself by message or e-mail).</p>
-    <p>To restore, for example on a new phone: open the app, then ⋯ › Backup and restore › <b>Choose a file</b>.</p>` : `
+    <p>To restore, for example on a new phone: open the app, then ⋯ › Backup and restore › <b>Choose a file</b>.</p>
+    <p>To <b>bring two devices together</b> (yours and someone else’s, for example), open the other person’s backup: the app offers to <b>add what is missing</b> without touching your data, or to let the backup win. “Undo” is still possible afterwards.</p>` : `
     <p>Your data is saved in your Claude space: it follows your account, on all your devices.</p>
-    <p>You can also export a copy: ⋯ › <b>Backup and restore</b>.</p>`]);
+    <p>You can also export a copy: ⋯ › <b>Backup and restore</b>.</p>
+    <p>To <b>combine</b> another person’s backup with your data, open it in the same place: the app offers to <b>add what is missing</b> without touching your data, or to let the backup win.</p>`]);
   if (STANDALONE) a.push(['share', 'Install it like an app', `
     <p>To have it on your home screen, like a real app:</p>
     <ul><li><b>iPhone (Safari)</b>: tap the Share button, then <b>Add to Home Screen</b>.</li>
@@ -1890,10 +2053,11 @@ function openLangMenu() {
 /* ---- forms ---- */
 function fieldHTML(f) {
   const id = 'f_' + f.id;
-  const common = `data-f="${f.id}" id="${id}" autocomplete="off"${f.list ? ` list="${id}_l"` : ''}${f.ph ? ` placeholder="${esc(f.ph)}"` : ''}${f.live ? ' data-in="nums"' : ''}`;
+  const common = `data-f="${f.id}" id="${id}" autocomplete="off"${f.list ? ` list="${id}_l"` : ''}${f.ph ? ` placeholder="${esc(f.ph)}"` : ''}${f.live ? ' data-in="nums"' : ''}${f.im ? ` inputmode="${f.im}"` : ''}${f.im === 'url' ? ' autocapitalize="none" autocorrect="off" spellcheck="false"' : ''}${f.max ? ` maxlength="${f.max}"` : ''}`;
   const inp = f.area ? `<textarea ${common} rows="3" spellcheck="false">${esc(f.value || '')}</textarea>` : `<input type="text" ${common} value="${esc(f.value || '')}">`;
   const dl = f.list ? `<datalist id="${id}_l">${f.list.map(v => `<option value="${esc(v)}">`).join('')}</datalist>` : '';
-  return `<label class="field"><span>${esc(f.label)}</span>${inp}${dl}${f.hint ? `<small>${f.hint}</small>` : ''}${f.live ? '<div class="prev" data-r="numprev"></div>' : ''}</label>`;
+  const chips = f.chips ? `<div class="fchips">${f.chips.map(v => `<button type="button" class="chip" data-act="fchip" data-t="${f.id}" data-v="${esc(v)}">${esc(v)}</button>`).join('')}</div>` : '';
+  return `<label class="field"><span>${esc(f.label)}</span>${inp}${dl}${f.hint ? `<small>${f.hint}</small>` : ''}${f.live ? '<div class="prev" data-r="numprev"></div>' : ''}</label>${chips}`;
 }
 KINDS.form = {
   draw(L) {
@@ -2000,13 +2164,55 @@ function backupSummary(st) {
   let res = 0, out = 0;
   for (const k in (st.s || {})) { const v = st.s[k]; if (Array.isArray(v)) { if (v[0] > 0) res++; if (v[1]) out++; } }
   const nj = Object.keys(isObj(st.j) ? st.j : {}).filter(k => isObj(st.j[k]) && !st.j[k].z).length;
-  return T('{0} en réserve · {1} épuisés · {2} couleurs perso · {3} coffrets modifiés', res, out, n(st.c), n(st.e)) + (nj ? ' · ' + plural(nj, T('projet'), T('projets')) : '');
+  return [T('{0} en réserve', res), plural(out, T('épuisé'), T('épuisés')), plural(n(st.c), T('couleur perso'), T('couleurs perso')), plural(n(st.e), T('coffret modifié'), T('coffrets modifiés'))].concat(nj ? [plural(nj, T('projet'), T('projets'))] : []).join(' · ');
 }
 function parseBackup(txt) {
   let o; try { o = JSON.parse(txt); } catch (e) { return null; }
   if (isObj(o) && isObj(o.state)) o = o.state;
-  if (!isObj(o) || !(isObj(o.s) || isObj(o.c) || isObj(o.e) || isObj(o.p) || isObj(o.j))) return null;
+  if (!isObj(o) || !(isObj(o.s) || isObj(o.c) || isObj(o.e) || isObj(o.p) || isObj(o.j) || isObj(o.k))) return null;
   return o;
+}
+
+/* ---- merging a backup (see merge.js) ---- */
+function mgUnit(c, n) {
+  return c === 's' ? plural(n, T('feutre'), T('feutres')) : c === 'c' ? plural(n, T('couleur'), T('couleurs')) : c === 'e' ? plural(n, T('coffret'), T('coffrets')) :
+    c === 'j' ? plural(n, T('projet'), T('projets')) : plural(n, T('réglage de courses'), T('réglages de courses'));
+}
+const mgList = (plan, kind) => ['s', 'c', 'e', 'j', 'k'].filter(c => plan.cat[c] && plan.cat[c][kind]).map(c => mgUnit(c, plan.cat[c][kind])).join(' · ');
+function stockWord(a) {
+  const w = [];
+  if (a[0] > 0) w.push(T('{0} en réserve', a[0]));
+  if (a[1]) w.push(T('épuisé'));
+  if (a[2]) w.push(T('à racheter'));
+  return w.join(', ') || T('rien');
+}
+function mgRowsHTML(plan) {
+  const lim = 40, more = plan.rows.length - lim, nb = more > 0 ? T('et {0} autres…', more) : '';
+  return plan.rows.slice(0, lim).map(r => {
+    const i = r.key.indexOf(':'), set = M.smap[r.key.slice(0, i)], name = set ? set.product.brand + ' ' + r.key.slice(i + 1) : r.key;
+    return `<div class="mrow"><b>${esc(name)}</b><small>${esc(T('ici : {0}', stockWord(r.a)))} · ${esc(T('sauvegarde : {0}', stockWord(r.b)))}</small></div>`;
+  }).join('') + (nb ? `<div class="mrow"><small>${nb}</small></div>` : '');
+}
+function bkPreviewHTML(plan, st) {
+  let h = `<div class="prev">${T('Sauvegarde reconnue : {0}.', esc(backupSummary(st)))}</div>`;
+  if (!plan.add && !plan.diff) h += `<div class="prev" style="margin-top:10px">${T('Rien de nouveau : tout est déjà dans tes données.')}</div>`;
+  else {
+    h += '<div class="mg">';
+    if (plan.add) h += `<p><b>${T('Nouveautés')}</b> · ${esc(mgList(plan, 'add'))}</p>`;
+    if (plan.diff) h += `<p><b>${T('Valeurs différentes')}</b> · ${esc(mgList(plan, 'diff'))}</p>`;
+    h += '</div>';
+    if (plan.add) h += `<button class="btn" style="margin-top:12px" data-act="bkmerge">${T('Ajouter ce qui manque')}</button><p class="hint2">${T('Tes données ne changent pas : seules les nouveautés sont ajoutées.')}</p>`;
+    if (plan.diff) h += `<button class="btn ghost" style="margin-top:12px" data-act="bkmergeb">${T('Fusionner : la sauvegarde l’emporte')}</button><p class="hint2">${T('Ajoute les nouveautés et remplace les valeurs différentes par celles de la sauvegarde.')}</p>`;
+    if (plan.rows.length) h += `<details><summary>${T('Voir les différences')}</summary>${mgRowsHTML(plan)}</details>`;
+  }
+  return h + `<button class="btn danger" style="margin-top:16px" data-act="bkapply" data-l0="${T('Remplacer mes données')}">${T('Remplacer mes données')}</button><p class="hint2">${T('Tout est remplacé : ce qui n’est pas dans la sauvegarde disparaît.')}</p>`;
+}
+function bkMerge(L, which, msg) {
+  if (!L.props.bk) return;
+  if (mode === 'load' || (mode === 'db' && !ready)) { toast(T('Patiente, chargement en cours…')); return; }
+  const patch = mergePlan(S, L.props.bk)[which];
+  if (!Object.keys(patch).length) { toast(T('Rien à fusionner')); return; }
+  changeU(patch, msg); closeLayer(L);
 }
 
 /* ===================== actions ===================== */
@@ -2099,12 +2305,49 @@ const ACT = {
   qskip(t, L) { const set = M.smap[L.props.sid]; if (!set) return; L.props.idx = (L.props.idx + 1) % set.list.length; KINDS.qc.update(L); },
   qok(t, L) { if (isHex(L.props.hex)) qcApply(L, L.props.hex); },
   /* cart */
+  cqty(t) {
+    const set = M.smap[t.dataset.set]; if (!set) return;
+    const m = mInfo(set, t.dataset.num), q = Math.max(1, Math.min(99, kq(m.key) + (+t.dataset.d || 0)));
+    change({ k: { q: { [m.key]: q > 1 ? q : 0 } } });
+  },
   cbought(t) {
     const set = M.smap[t.dataset.set]; if (!set) return;
-    const m = mInfo(set, t.dataset.num);
-    if (m.o) setStock(m.key, m.r, 0, 0, T('Noté comme acheté')); else setStock(m.key, Math.min(99, m.r + 1), 0, 0, T('Noté comme acheté'));
+    changeU(boughtPatch([mInfo(set, t.dataset.num)]), T('Noté comme acheté'));
+  },
+  cboughtall(t) {
+    const set = M.smap[t.dataset.set]; if (!set) return;
+    const ms = set.list.map(k => mInfo(set, k)).filter(m => m.o || m.b), n = plural(ms.length, T('feutre'), T('feutres'));
+    if (ms.length) changeU(boughtPatch(ms), T('Achats notés : {0}', n));
   },
   cunbuy(t) { const set = M.smap[t.dataset.set]; if (!set) return; const m = mInfo(set, t.dataset.num); setStock(m.key, m.r, m.o, 0, T('Retiré de la liste')); },
+  cprice(t) {
+    const set = M.smap[t.dataset.set]; if (!set) return;
+    const pr = kPrice(set.id), ln = kLink(set.id), eg = LANG === 'en' ? '1.20' : '1,20';
+    openForm({
+      title: T('Prix et lien'), sub: set.product.brand + ' · ' + set.product.name + ' · ' + setFull(set),
+      fields: [
+        { id: 'pr', label: T('Prix d’un feutre'), value: pr ? fmtNum(pr, false) : '', ph: eg, im: 'decimal', hint: T('Sert à calculer le total de la liste. Laisse vide pour ne rien calculer.') },
+        { id: 'cu', label: T('Devise'), value: kCur(), ph: '€', max: 4, chips: ['€', '$', '£', 'CHF'], hint: T('La même pour tous les coffrets.') },
+        { id: 'ln', label: T('Lien d’achat'), value: ln, ph: 'https://…', im: 'url', hint: T('L’adresse de la page où tu rachètes ce coffret.') }
+      ],
+      extra: (ln ? `<a class="btn ghost" style="margin-top:10px" href="${esc(ln)}" target="_blank" rel="noopener noreferrer">${T('Ouvrir le lien')}</a>` : '') +
+        ((pr || ln) ? `<button class="btn danger" style="margin-top:10px" data-act="cclear" data-set="${esc(set.id)}">${T('Effacer le prix et le lien')}</button>` : ''),
+      onSubmit(v) {
+        const p = parsePrice(v.pr); if (p.err) return T('Prix non reconnu (ex. {0})', eg);
+        const l = parseLink(v.ln); if (l.err) return T('Lien non reconnu : il doit ressembler à https://…');
+        const cu = v.cu.trim().slice(0, 4), patch = { k: { g: { [set.id]: { pr: p.v, ln: l.v } } } };
+        if (cu && cu !== (S.k && S.k.cu)) patch.k.cu = cu;
+        changeU(patch, T('Prix et lien enregistrés'));
+      }
+    });
+  },
+  cclear(t, L) { changeU({ k: { g: { [t.dataset.set]: { pr: 0, ln: '' } } } }, T('Prix et lien effacés')); if (L) closeLayer(L); },
+  fchip(t, L) { const el = L && $('[data-f="' + t.dataset.t + '"]', L.el); if (el) el.value = t.dataset.v; },
+  async cshare() {
+    const txt = cartText();
+    try { if (navigator.share) { await navigator.share({ title: T('Liste de courses'), text: txt }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    copyText(txt, T('Liste copiée')).then(ok => { if (!ok) toast(T('Copie impossible ici')); });
+  },
   ccopy() { copyText(cartText(), T('Liste copiée')).then(ok => { if (!ok) toast(T('Copie impossible ici')); }); },
   /* forms */
   fsubmit(t, L) {
@@ -2152,13 +2395,16 @@ const ACT = {
     const ta = $('[data-f="bkpaste"]', L.el), st = parseBackup(ta.value.trim());
     if (!st) { setR(L.el, 'bkprev', `<div class="prev bad">${T('Ce texte n’est pas une sauvegarde valide.')}</div>`); L.props.bk = null; return; }
     L.props.bk = st;
-    setR(L.el, 'bkprev', `<div class="prev">${T('Sauvegarde reconnue : {0}.', esc(backupSummary(st)))}</div><button class="btn danger" style="margin-top:10px" data-act="bkapply" data-l0="${T('Remplacer mes données')}">${T('Remplacer mes données')}</button>`);
+    setR(L.el, 'bkprev', bkPreviewHTML(mergePlan(S, st), st));
+    const pv = $('[data-r="bkprev"]', L.el); if (pv && pv.scrollIntoView) pv.scrollIntoView({ block: 'start', behavior: 'smooth' });
   },
+  bkmerge(t, L) { bkMerge(L, 'keep', T('Sauvegarde ajoutée à tes données')); },
+  bkmergeb(t, L) { bkMerge(L, 'all', T('Sauvegarde fusionnée')); },
   bkapply(t, L) {
     if (!L.props.bk) return;
     armed(L, 'ap', t, T('Toucher encore pour confirmer'), async () => {
-      const ok = await replaceState(L.props.bk);
-      if (ok) { toast(T('Sauvegarde restaurée')); closeLayer(L); }
+      const prev = clone(S), ok = await replaceState(L.props.bk);
+      if (ok) { toast(T('Sauvegarde restaurée'), () => { replaceState(prev).then(r => { if (r) toast(T('Annulé')); }); }); closeLayer(L); }
     });
   }
 };

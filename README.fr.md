@@ -19,7 +19,7 @@ Ouvre-le sur ton téléphone, puis ajoute-le à l’écran d’accueil (iPhone, 
 - Un coffret par page, avec tous ses numéros sous forme de pastilles colorées.
 - Par numéro : quantité en réserve (− / +), « épuisé », « à racheter ».
 - Recherche par numéro ou par couleur, filtres Tous · Épuisés · En réserve · À acheter, tri par teinte.
-- Liste de courses (épuisés + à racheter), copiable en un geste.
+- Liste de courses (épuisés + à racheter) : quantité par feutre, prix et lien d’achat par coffret, total estimé, bouton « Acheté » qui met la réserve à jour, partage ou copie en un geste.
 - **Un coloriage = un projet** : photographie la palette de pastilles imprimée au-dessus de ton dessin, l’appli repère chaque couleur et propose le feutre le plus proche de ta collection (tous coffrets confondus). Si le meilleur est épuisé, elle propose un remplaçant en réserve ; chaque choix se change d’un toucher. Un projet garde sa palette, une miniature, un nom, des notes et un statut, et ce qu’il faut racheter se copie en un geste.
 - « Couleurs proches » sur chaque feutre, et remplaçants proposés quand il est épuisé.
 - Bouton **Annuler** après les actions importantes (stock, suppression d’un coffret ou d’un projet…).
@@ -27,7 +27,7 @@ Ouvre-le sur ton téléphone, puis ajoute-le à l’écran d’accueil (iPhone, 
 - Ajout et modification de ses propres coffrets.
 - Notice d’utilisation intégrée (menu ⋯).
 - Français et anglais, au choix.
-- Sauvegarde et restauration dans un fichier.
+- Sauvegarde et restauration dans un fichier, avec fusion de deux sauvegardes (ajouter ce qui manque, ou laisser la sauvegarde l’emporter).
 - Utilisable sans connexion après la première ouverture.
 
 ## Coffrets déjà inclus
@@ -46,7 +46,7 @@ Les couleurs renseignées sont approximatives (relevées sur des écrans ou des 
 
 ## Confidentialité
 
-Pas de compte, pas de serveur, pas de statistiques, aucun service tiers. Le stock, les couleurs choisies et les projets sont enregistrés uniquement dans le navigateur de l’appareil (stockage local). Les photos sont analysées sur l’appareil, rien n’est envoyé : seule une petite miniature est conservée dans le projet. Ce dépôt ne contient aucune donnée personnelle : chaque personne qui ouvre l’appli démarre avec un carnet vide.
+Pas de compte, pas de serveur, pas de statistiques, aucun service tiers. Le stock, les couleurs choisies, les projets, les prix et les liens sont enregistrés uniquement dans le navigateur de l’appareil (stockage local). Les photos sont analysées sur l’appareil, rien n’est envoyé : seule une petite miniature est conservée dans le projet. Ce dépôt ne contient aucune donnée personnelle : chaque personne qui ouvre l’appli démarre avec un carnet vide.
 
 Conséquence : les données ne passent pas d’un appareil à l’autre. Une sauvegarde (voir « Pour bien démarrer ») permet de les retrouver après un changement de téléphone ou l’effacement des données du navigateur.
 
