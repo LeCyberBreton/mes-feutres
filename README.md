@@ -4,6 +4,10 @@ Carnet de feutres, marqueurs et stylos de coloriage, pensé pour le téléphone 
 
 **Ouvrir l’appli : https://lecyberbreton.github.io/mes-feutres/**
 
+## Pour bien démarrer
+
+Ouvre-le sur ton téléphone, puis ajoute-le à l’écran d’accueil (iPhone, dans Safari : Partager › Sur l’écran d’accueil ; Android, dans Chrome : menu ⋮ › Installer l’application). Fais-le avant de saisir quoi que ce soit, puis ouvre toujours l’appli depuis son icône. La notice s’affiche au premier lancement ; on la retrouve dans le menu ⋯ › Notice d’utilisation. Pense à faire une sauvegarde de temps en temps (menu ⋯ › Sauvegarde et restauration).
+
 ## Fonctions
 
 - Un coffret par page, avec tous ses numéros sous forme de pastilles colorées.
@@ -24,9 +28,8 @@ Carnet de feutres, marqueurs et stylos de coloriage, pensé pour le téléphone 
 | GuangNa | Marqueurs acryliques | 120 couleurs | à saisir | à définir |
 | Flysea | Marqueurs fins 0,7–1 mm (ZX-1805) | 164 couleurs | 001–010, 013–166 | toutes |
 | Languo | Marqueurs | 238 couleurs | 1–238 | à définir |
-| Languo | Stylos gel 1 mm | 144 couleurs | codes BG… | toutes |
-| Languo | Stylos gel 1 mm | 216 couleurs | 1–216 | à définir |
-| Languo | Stylos gel 1 mm | 72 couleurs | 1–72 | à définir |
+| Languo | Stylos gel 1 mm | 144 couleurs · Standard · BG | codes BG… | toutes |
+| Languo | Stylos gel 1 mm | 72 couleurs · Glitter color (pailleté) · SG | codes SG… | toutes |
 | Chen Rui | Feutres à alcool | 80 couleurs | 1–80 | à définir |
 
 Les couleurs renseignées sont approximatives (relevées à l’écran) ; celles qui manquent se définissent dans l’appli.
@@ -35,14 +38,7 @@ Les couleurs renseignées sont approximatives (relevées à l’écran) ; celles
 
 Pas de compte, pas de serveur, pas de statistiques, aucun service tiers. Le stock et les couleurs choisies sont enregistrés uniquement dans le navigateur de l’appareil (stockage local). Ce dépôt ne contient aucune donnée personnelle : chaque personne qui ouvre l’appli démarre avec un carnet vide.
 
-Conséquence : les données ne passent pas d’un appareil à l’autre. Penser à faire une sauvegarde (menu ⋯ › Sauvegarde et restauration) avant de changer de téléphone ou d’effacer les données du navigateur.
-
-## Installer sur l’écran d’accueil
-
-- iPhone (Safari) : Partager › Sur l’écran d’accueil.
-- Android (Chrome) : menu ⋮ › Installer l’application.
-
-À faire avant de saisir ses données ; ouvrir ensuite l’appli depuis son icône.
+Conséquence : les données ne passent pas d’un appareil à l’autre. Une sauvegarde (voir « Pour bien démarrer ») permet de les retrouver après un changement de téléphone ou l’effacement des données du navigateur.
 
 ## Détails techniques
 
