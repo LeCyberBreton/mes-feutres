@@ -18,17 +18,18 @@ Carnet de feutres, marqueurs et stylos de coloriage, pensé pour le téléphone 
 
 ## Coffrets déjà inclus
 
-| Marque | Produit | Coffret | Numéros |
-|---|---|---|---|
-| GuangNa | Marqueurs acryliques | 360 couleurs | 600–959 |
-| GuangNa | Marqueurs acryliques | 120 couleurs | à saisir |
-| Flysea | Marqueurs fins 0,7–1 mm (ZX-1805) | 164 couleurs | 001–010, 013–188 |
-| Languo | Marqueurs | 238 couleurs | 1–238 |
-| Languo | Stylos gel 1 mm | 216 couleurs | 1–216 |
-| Languo | Stylos gel 1 mm | 72 couleurs | 1–72 |
-| Chen Rui | Feutres à alcool | 80 couleurs | 1–80 |
+| Marque | Produit | Coffret | Numéros | Couleurs |
+|---|---|---|---|---|
+| GuangNa | Marqueurs acryliques | 360 couleurs | 600–959 | toutes |
+| GuangNa | Marqueurs acryliques | 120 couleurs | à saisir | à définir |
+| Flysea | Marqueurs fins 0,7–1 mm (ZX-1805) | 164 couleurs | 001–010, 013–166 | toutes |
+| Languo | Marqueurs | 238 couleurs | 1–238 | à définir |
+| Languo | Stylos gel 1 mm | 144 couleurs | codes BG… | toutes |
+| Languo | Stylos gel 1 mm | 216 couleurs | 1–216 | à définir |
+| Languo | Stylos gel 1 mm | 72 couleurs | 1–72 | à définir |
+| Chen Rui | Feutres à alcool | 80 couleurs | 1–80 | à définir |
 
-Les couleurs déjà renseignées sont approximatives (relevées à l’écran) ; celles qui manquent se définissent dans l’appli.
+Les couleurs renseignées sont approximatives (relevées à l’écran) ; celles qui manquent se définissent dans l’appli.
 
 ## Confidentialité
 
