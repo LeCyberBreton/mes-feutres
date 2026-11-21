@@ -5,24 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Mes feutres — carnet de feutres et de marqueurs de coloriage</title>
-<meta name="description" content="Numéros, couleurs, réserve et liste de courses de tes feutres de coloriage. Gratuit, sans compte, directement sur ton téléphone.">
+<meta name="description" content="Carnet de feutres de coloriage : numéros, couleurs, réserve, liste de courses. Gratuit, sans compte. — Coloring-marker notebook: numbers, colors, stock, shopping list. Free, no account.">
 <link rel="canonical" href="https://lecyberbreton.github.io/mes-feutres/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mes feutres">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://lecyberbreton.github.io/mes-feutres/">
-<meta property="og:title" content="Mes feutres — le carnet de tes feutres de coloriage">
-<meta property="og:description" content="Numéros, couleurs, réserve et liste de courses de tes feutres de coloriage. Gratuit, sans compte, directement sur ton téléphone.">
+<meta property="og:title" content="Mes feutres — le carnet de tes feutres de coloriage · Your coloring-marker notebook">
+<meta property="og:description" content="Carnet de feutres de coloriage : numéros, couleurs, réserve, liste de courses. Gratuit, sans compte. — Coloring-marker notebook: numbers, colors, stock, shopping list. Free, no account.">
 <meta property="og:image" content="https://lecyberbreton.github.io/mes-feutres/preview.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mes feutres : une grille de pastilles de couleur numérotées, avec la réserve de certains feutres.">
+<meta property="og:image:alt" content="Mes feutres — My markers : une grille de pastilles de couleur numérotées / a grid of numbered color dots.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mes feutres — le carnet de tes feutres de coloriage">
-<meta name="twitter:description" content="Numéros, couleurs, réserve et liste de courses de tes feutres de coloriage. Gratuit, sans compte, directement sur ton téléphone.">
+<meta name="twitter:title" content="Mes feutres — le carnet de tes feutres de coloriage · Your coloring-marker notebook">
+<meta name="twitter:description" content="Carnet de feutres de coloriage : numéros, couleurs, réserve, liste de courses. Gratuit, sans compte. — Coloring-marker notebook: numbers, colors, stock, shopping list. Free, no account.">
 <meta name="twitter:image" content="https://lecyberbreton.github.io/mes-feutres/preview.png">
-<meta name="twitter:image:alt" content="Mes feutres : une grille de pastilles de couleur numérotées, avec la réserve de certains feutres.">
+<meta name="twitter:image:alt" content="Mes feutres — My markers : une grille de pastilles de couleur numérotées / a grid of numbered color dots.">
 <meta name="theme-color" content="#FBF6F1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1C1917" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -343,17 +344,57 @@ details.hp[open]>summary::after{transform:rotate(90deg)}
 .dot .lg{font-size:.58em;letter-spacing:-.4px;line-height:1.1;white-space:nowrap}
 .setc .tg{display:inline-block;max-width:100%;color:var(--ink);font-weight:600;font-size:12px;line-height:1.35;margin:3px 0 4px}
 
+/* language button + menu title */
+.statrow{display:flex;align-items:center;gap:10px;margin-top:-2px}
+.statrow .stat{flex:1;min-width:0;margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.langbtn{flex:none;display:inline-flex;align-items:center;gap:5px;height:26px;margin:-4px 0;padding:0 11px 0 8px;border-radius:13px;background:var(--soft);color:var(--ink);font-size:12px;font-weight:700;letter-spacing:.3px}
+.langbtn .ic{width:15px;height:15px}
+.langbtn:active{filter:brightness(.94)}
+.sh-title .langbtn{margin:0 2px 0 0}
+.mh{padding:14px 18px 4px;font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.2px}
+@media (max-width:344px){.title h1{font-size:24px}.title{gap:6px}.top-row .ibtn{width:40px;height:40px}.top-row{gap:2px}}
+
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="layers"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<noscript>Cette page a besoin de JavaScript.</noscript>
+<noscript>Cette page a besoin de JavaScript. · This page needs JavaScript.</noscript>
 <script>
 (function () {
 'use strict';
 const CAT = {"v":1,"products":[{"id":"guangna-acryl","brand":"GuangNa","name":"Marqueurs acryliques","sets":[{"id":"gn-360","name":"360 couleurs","nums":"600-959","colors":{"600":"FFFFFF","601":"3CA4D9","602":"5ECDBD","603":"FEDB4D","604":"FB904A","605":"DE4E58","606":"D66DA8","607":"5C4F9E","608":"23559E","609":"2B887D","610":"9AA7A0","611":"252628","612":"F391A8","613":"6A5179","614":"7BC674","615":"FDD13C","616":"2C8FB6","617":"36638D","618":"E1975A","619":"CF776D","620":"916B62","621":"1F7CB9","622":"5D937C","623":"A686B7","624":"F8D2C5","625":"FCCAA5","626":"FBF7B7","627":"BDEABF","628":"A4DFDD","629":"A7B6D7","630":"E3BEAB","631":"E46D42","632":"E15F49","633":"82A0A2","634":"5B803D","635":"BCB1D9","636":"2371A1","637":"A29E71","638":"C3BB96","639":"A9775C","640":"AAB16D","641":"8DB197","642":"747963","643":"7A624A","644":"D09364","645":"DDC48B","646":"E4D9B9","647":"AFB93E","648":"D8E86B","649":"FBB872","650":"2E83C4","651":"7C87C5","652":"D5BE6E","653":"46B8B0","654":"EBBF9C","655":"F89ABE","656":"FCD671","657":"A9B141","658":"F4B6CF","659":"206FB1","660":"ED72A8","661":"FF9680","662":"A3FC86","663":"FB784A","664":"D43A44","665":"69A446","666":"BF5B97","667":"F1766E","668":"5BBD74","669":"A1D37A","670":"7298D6","671":"C94E7A","672":"965048","673":"2A4C93","674":"AC4C57","675":"7D5067","676":"3E7845","677":"FA8686","678":"3A326E","679":"616159","680":"3F4447","681":"8AB5C5","682":"799854","683":"F9E6AE","684":"FCCD89","685":"82CFA1","686":"BCC0B2","687":"78AF3A","688":"1D4255","689":"89C0DE","690":"7A9A8F","691":"F48E7F","692":"F6828F","693":"4A5D6B","694":"3A7176","695":"3B8A8E","696":"8EAE7C","697":"4D5D42","698":"C9BBDE","699":"AB92BC","700":"EDEB7C","701":"FEE7BB","702":"FACB87","703":"FBE2C4","704":"FEC8AC","705":"934C5E","706":"F9FDEE","707":"D9DCB1","708":"614F45","709":"4F4744","710":"ED6675","711":"E9738D","712":"FE87BF","713":"F06582","714":"E27690","715":"DE434B","716":"FEC4C0","717":"EFD09A","718":"FBDCA5","719":"FFF2C5","720":"FDECC0","721":"FDE9D0","722":"40B0BB","723":"FBCDD7","724":"FBE4C2","725":"F58843","726":"91447C","727":"C3CD52","728":"3A9C6D","729":"E7D686","730":"F2FDC1","731":"D2B589","732":"FEF99E","733":"FEEA79","734":"E7C9D3","735":"BCCE78","736":"E4ECE1","737":"AEEFD1","738":"ECDEC4","739":"935274","740":"4C9F4D","741":"8C9661","742":"776DB4","743":"6F5AA7","744":"E2D7E7","745":"7DA6DA","746":"3A537C","747":"647890","748":"4C8FA2","749":"6490AD","750":"698C9F","751":"DCCFBC","752":"DAC8BC","753":"C9B89E","754":"DDB4A0","755":"D59480","756":"C2816F","757":"B18C5F","758":"A28871","759":"787169","760":"CE2623","761":"F8728A","762":"FEACBA","763":"272E40","764":"313447","765":"FBFB69","766":"FFFD86","767":"588B8F","768":"9CBEBD","769":"6A4B50","770":"977A7E","771":"D8C7BF","772":"CB858F","773":"B1A7B2","774":"2E687C","775":"B9CAA6","776":"4A3C3B","777":"FDE956","778":"683E66","779":"462F35","780":"773B3B","781":"B13446","782":"EF493B","783":"F16045","784":"BA4138","785":"DD5F37","786":"FEB229","787":"CCC246","788":"9E9552","789":"5C583F","790":"636131","791":"364532","792":"657F66","793":"787B42","794":"28723D","795":"26463B","796":"305241","797":"265358","798":"2180A0","799":"35A3A4","800":"2B6B6A","801":"E5E3D4","802":"F8B952","803":"D6D8CD","804":"CED0CB","805":"7C8282","806":"364451","807":"323232","808":"433741","809":"D1F5D1","810":"DFCE88","811":"C3B064","812":"B9A25F","813":"D4AC3B","814":"D9A657","815":"CDA337","816":"A58844","817":"C0913F","818":"C4EEDA","819":"74D3D9","820":"4EB9CD","821":"B8EAEB","822":"74C8EC","823":"459ABF","824":"245478","825":"CCCBD0","826":"B7B7CF","827":"8D96B3","828":"8A98C2","829":"E8DBD2","830":"C0CDE0","831":"876776","832":"7C508B","833":"A5619E","834":"F4D7D3","835":"EAD6D7","836":"FEF8EC","837":"FEE8DA","838":"FBE2E5","839":"DFA2A9","840":"EBC8B4","841":"C6E8DA","842":"B6E0DE","843":"B6CFBC","844":"A2BDAE","845":"89C549","846":"91C546","847":"D8D041","848":"DFDDB7","849":"AE9A3B","850":"64D1BC","851":"ADC89F","852":"A2A03C","853":"C5C0AC","854":"EF949D","855":"EEEC65","856":"C1D977","857":"778786","858":"C9C997","859":"F29573","860":"596969","861":"ACBAA9","862":"F5E4D4","863":"A6673B","864":"7D5033","865":"877767","866":"8D7149","867":"6E4A32","868":"D5A155","869":"9D5F50","870":"9B8C75","871":"FBE4B8","872":"FDD7CA","873":"F5BDC8","874":"F0DAA8","875":"B76245","876":"EEF395","877":"FEF5D4","878":"E3F9EC","879":"E0EFF2","880":"ECE8E7","881":"FEF9E5","882":"FEFAD7","883":"FDFDE5","884":"E5E8DF","885":"BCE7D3","886":"F0FCD8","887":"FBF6D0","888":"A3CEDE","889":"8FDCE6","890":"5EC4DD","891":"48B2E2","892":"3BA7B4","893":"2D94BD","894":"3292CE","895":"1761A8","896":"2B4E74","897":"28448E","898":"CDE5F1","899":"ACC0E1","900":"6472BB","901":"44488F","902":"5F4C83","903":"FCC5CB","904":"F88CC6","905":"E982B7","906":"E160A1","907":"DC528E","908":"DD749C","909":"D3629A","910":"E04D83","911":"F6DAB5","912":"FEC9A9","913":"F7C5A4","914":"F1C391","915":"E4A57A","916":"EF9B6C","917":"FFE5D6","918":"F0B2A7","919":"C56779","920":"C9656F","921":"CE6D64","922":"BC4E57","923":"A13B50","924":"FAF6DB","925":"F2D88D","926":"ECD299","927":"E8BE96","928":"E9B792","929":"FEDF8C","930":"FFA82C","931":"D68A34","932":"C48039","933":"FAF273","934":"FBB32D","935":"F9B627","936":"F3A84D","937":"FA6D1D","938":"D6CE3F","939":"D4D24B","940":"C1DB9C","941":"389D65","942":"2B7657","943":"CCB032","944":"CE9733","945":"8A7641","946":"93763C","947":"8A6731","948":"705C37","949":"E2E4D7","950":"A2A695","951":"ABB1B1","952":"A2A8A4","953":"849086","954":"92A7AC","955":"E7F0DF","956":"8F9885","957":"BBB6A3","958":"A18770","959":"87877F"},"est":["714","828"]},{"id":"gn-120","name":"120 couleurs","nums":"","colors":{}}]},{"id":"flysea-zx1805","brand":"Flysea","name":"Marqueurs fins 0,7–1 mm (ZX-1805)","sets":[{"id":"fl-164","name":"164 couleurs","nums":"001-010,013-166","colors":{"001":"E43E52","002":"FEE44F","003":"FD85B2","004":"FB855D","005":"635BB0","006":"1363AC","007":"02946D","008":"84685D","009":"21231E","010":"FEFEFC","013":"F2B1C9","014":"4497CD","015":"9CA64D","016":"FCC68A","017":"C3B2D6","018":"F9D7B1","019":"85CFDC","020":"AEA17E","021":"3D7979","022":"77E0D9","023":"725EA5","024":"737373","025":"7D8790","026":"0F7979","027":"8C7265","028":"774068","029":"395060","030":"EB864E","031":"01A29C","032":"4F69BD","033":"3A99C9","034":"FA8FA1","035":"F1446F","036":"299865","037":"A86E9E","038":"FBAA7F","039":"FDC18B","040":"DCB594","041":"BCA094","042":"EF987D","043":"F2B4A9","044":"A3714C","045":"F0836E","046":"FCDCA9","047":"DCB5B6","048":"F6C896","049":"BE8A62","050":"775D50","051":"7B6A5A","052":"C03E31","053":"6E3432","054":"6B3332","055":"625243","056":"593C3E","057":"AC9285","058":"CEB4A7","059":"9C6369","060":"C26B57","061":"AAC8E4","062":"667C91","063":"4D5959","064":"5B7C51","065":"40726F","066":"D4D756","067":"729368","068":"DD9A56","069":"415E59","070":"868D49","071":"AFACA7","072":"6F7B7B","073":"82C790","074":"1C7EBF","075":"C5AA5D","076":"FD9A3C","077":"CB4781","078":"E23C2E","079":"536770","080":"F9CE65","081":"FCC29C","082":"D9AA9A","083":"2DB4AD","084":"FCAD50","085":"EA6F71","086":"EB97BB","087":"83C57E","088":"0098C9","089":"FC40B1","090":"E3E76C","091":"D071CD","092":"0E8C80","093":"EC97C0","094":"765CA5","095":"64AA90","096":"B6E8DC","097":"EEB2E5","098":"CEB862","099":"7EB3DD","100":"285D85","101":"E84E56","102":"AE856F","103":"B8DBEE","104":"87B2C3","105":"EDF2F5","106":"D0DBB0","107":"8AC02C","108":"51904A","109":"A64473","110":"945A56","111":"F2DCE8","112":"99A3AC","113":"C0579A","114":"F0E33C","115":"D17977","116":"63A2B3","117":"534487","118":"42A2BB","119":"E2EECA","120":"F7E69E","121":"F5A75C","122":"EAD8D4","123":"85A7D5","124":"757444","125":"2B5297","126":"9D8D9A","127":"365B75","128":"C5BEAB","129":"624E4D","130":"BAA3BF","131":"74C8D2","132":"5A592B","133":"EAEA88","134":"C4AD83","135":"D8D0C3","136":"A9C0DF","137":"A9DBDC","138":"39B475","139":"C2D583","140":"F3E96D","141":"BB9E26","142":"DD685E","143":"E0505A","144":"E53A32","145":"F2C8CC","146":"D56094","147":"DBDADF","148":"9BA3C7","149":"9F949C","150":"2F3350","151":"253741","152":"485484","153":"C2DB7F","154":"E3E494","155":"E5EC85","156":"DAC7C0","157":"1E87A5","158":"706866","159":"D49EB5","160":"614A5E","161":"EEE7DF","162":"F3A37E","163":"F9F1E4","164":"E4D3E5","165":"9495C5","166":"2C7E7C"}}]},{"id":"languo-238","brand":"Languo","name":"Marqueurs 238 couleurs","sets":[{"id":"lg-238","name":"238 couleurs","nums":"1-238","colors":{}}]},{"id":"languo-gel","brand":"Languo","name":"Stylos gel 1 mm","sets":[{"id":"lgel-144","name":"144 couleurs","tag":"Standard · BG","nums":"BG902, BG903, BG904, BG906, BG907, BG909, BG801, BG803, BG804, BG805, BG807, BG809, BG701, BG702, BG704, BG705, BG707, BG709, BG501, BG502, BG503, BG505, BG506, BG508, BG601, BG602, BG603, BG604, BG606, BG609, BG111, BG112, BG113, BG114, BG116, BG117, BG121, BG122, BG124, BG125, BG126, BG128, BG161, BG162, BG164, BG166, BG167, BG169, BG132, BG133, BG135, BG136, BG137, BG139, BG171, BG173, BG175, BG176, BG177, BG178, BG181, BG183, BG184, BG185, BG187, BG189, BG151, BG152, BG154, BG155, BG157, BG158, BG191, BG192, BG193, BG196, BG197, BG199, BG03, BG204, BG203, BG304, BG303, BG104, BG02, BG202, BG102, BG201, BG301, BG101, BG402, BG403, BG404, BG405, BG407, BG409, BG-201-2, BG-202-2, BG-203-2, BG205, BG206, BG209, BG211, BG213, BG214, BG215, BG217, BG219, BG221, BG222, BG225, BG226, BG227, BG229, BG232, BG233, BG234, BG236, BG237, BG238, BG241, BG242, BG243, BG245, BG248, BG249, BG251, BG252, BG256, BG257, BG258, BG259, BG261, BG262, BG263, BG265, BG267, BG269, BG271, BG272, BG273, BG275, BG276, BG278","colors":{"BG902":"FAE766","BG903":"FFE286","BG904":"FE9C79","BG906":"F1484B","BG907":"924348","BG909":"925948","BG801":"EDFDD8","BG803":"9ADFA9","BG804":"BDD074","BG805":"A4C55C","BG807":"33865C","BG809":"42735E","BG701":"ABE9DA","BG702":"65BFC0","BG704":"9AE1E7","BG705":"66BCD7","BG707":"275785","BG709":"1D407A","BG501":"B29FD6","BG502":"D08BDB","BG503":"8E74CF","BG505":"5068B2","BG506":"A752B9","BG508":"ED71C5","BG601":"FCFAED","BG602":"FAE4D6","BG603":"FEF3D7","BG604":"FDE9D0","BG606":"FAD8BD","BG609":"C8886D","BG111":"FEFEFE","BG112":"E6E8DB","BG113":"B3B6AF","BG114":"7B8787","BG116":"495458","BG117":"161B1E","BG121":"FBDFDE","BG122":"F7C4CD","BG124":"F98AB4","BG125":"E0609D","BG126":"F7738B","BG128":"BB5874","BG161":"FAA5A8","BG162":"F78487","BG164":"EA4241","BG166":"F76C73","BG167":"D56466","BG169":"C05662","BG132":"E7DCC6","BG133":"E3C6A8","BG135":"CE9979","BG136":"856B5C","BG137":"AA6754","BG139":"503E3E","BG171":"FAF577","BG173":"FAE150","BG175":"FDD371","BG176":"FD9F47","BG177":"DBA63E","BG178":"CDAD26","BG181":"4ECEB7","BG183":"BEFF87","BG184":"FDFD8F","BG185":"FEB767","BG187":"BFB0DB","BG189":"FF88AE","BG151":"3E6867","BG152":"2E4B53","BG154":"484654","BG155":"685163","BG157":"4E494D","BG158":"1A2F4E","BG191":"FDF3D8","BG192":"FBE7C2","BG193":"F8D59B","BG196":"FBCCC6","BG197":"E8AEA2","BG199":"DF9A8B","BG03":"7FD49D","BG204":"6FC175","BG203":"83B05F","BG304":"799761","BG303":"54955B","BG104":"334630","BG02":"9FE5E3","BG202":"5EB4B5","BG102":"3C7B8A","BG201":"799DA9","BG301":"304F6B","BG101":"273238","BG402":"F4AD8D","BG403":"F7FFB1","BG404":"9CFFAD","BG405":"95DEE4","BG407":"EF93A8","BG409":"B27FCE","BG-201-2":"FFFFD8","BG-202-2":"FBFFE4","BG-203-2":"F6FAE9","BG205":"FDF0E7","BG206":"FFFBDE","BG209":"F8FCE3","BG211":"D4D7C6","BG213":"9AAEAC","BG214":"BBBDA5","BG215":"94987F","BG217":"CDBFA4","BG219":"B68580","BG221":"F7B672","BG222":"BE8162","BG225":"C87261","BG226":"D07F61","BG227":"815242","BG229":"58442C","BG232":"9FD5E1","BG233":"97C1C0","BG234":"91CCB6","BG236":"2A8F8B","BG237":"32828B","BG238":"247E96","BG241":"E6E7BB","BG242":"CCE6B9","BG243":"82BE82","BG245":"52A086","BG248":"597449","BG249":"255F51","BG251":"F4E9F1","BG252":"DDD0EC","BG256":"98AAD8","BG257":"A7A8C6","BG258":"AFA0C7","BG259":"7F78A4","BG261":"FF6243","BG262":"F16251","BG263":"F85C4F","BG265":"FE545D","BG267":"C34841","BG269":"752F2F","BG271":"EFF27D","BG272":"D5EA6B","BG273":"89C353","BG275":"B7C553","BG276":"ACB22A","BG278":"449538"}},{"id":"lgel-72","name":"72 couleurs","tag":"Glitter color (pailleté) · SG","nums":"SG-01, SG-02, SG-03, SG-04, SG-05, SG-06, SG-81, SG-82, SG-83, SG-84, SG-85, SG-86, SG-111, SG-112, SG-113, SG-114, SG-115, SG-116, SG-71, SG-72, SG-73, SG-74, SG-75, SG-76, SG-61, SG-62, SG-63, SG-64, SG-65, SG-66, SG-51, SG-52, SG-53, SG-54, SG-55, SG-56, SG-41, SG-42, SG-43, SG-44, SG-45, SG-46, SG-101, SG-102, SG-103, SG-104, SG-105, SG-106, SG-21, SG-22, SG-23, SG-24, SG-25, SG-26, SG-91, SG-92, SG-93, SG-94, SG-95, SG-96, SG-11, SG-12, SG-13, SG-14, SG-15, SG-16, SG-31, SG-32, SG-33, SG-34, SG-35, SG-36","colors":{"SG-01":"F8D2CF","SG-02":"F5BBC9","SG-03":"E3D3E6","SG-04":"BCD7E9","SG-05":"C8E5E7","SG-06":"F1ECD6","SG-81":"E1E6E9","SG-82":"D2D2D2","SG-83":"E4D5E1","SG-84":"F8DDD6","SG-85":"CADBEA","SG-86":"EBD6C7","SG-111":"D8EAC2","SG-112":"C1E7F8","SG-113":"EDD3E3","SG-114":"F6CED2","SG-115":"EEEBA1","SG-116":"F6D7B1","SG-71":"F5C389","SG-72":"F2BC3A","SG-73":"EAA452","SG-74":"E17B47","SG-75":"9F6855","SG-76":"816A4B","SG-61":"DFDD8A","SG-62":"AEC86F","SG-63":"ACB356","SG-64":"819F5C","SG-65":"687146","SG-66":"7D7A44","SG-51":"B0DCCE","SG-52":"64BD7A","SG-53":"7EC9B3","SG-54":"21B5A1","SG-55":"41B4B2","SG-56":"489289","SG-41":"A1D0DD","SG-42":"56AFD1","SG-43":"27ADBF","SG-44":"6F8EBD","SG-45":"5069A8","SG-46":"4D54A2","SG-101":"636CB0","SG-102":"7A66AA","SG-103":"9963A5","SG-104":"6D528A","SG-105":"A9579A","SG-106":"A84767","SG-21":"F5C4BF","SG-22":"F0AEC7","SG-23":"E6808D","SG-24":"C06A5C","SG-25":"A64B52","SG-26":"AA4D72","SG-91":"889DB5","SG-92":"B091A0","SG-93":"CCC48F","SG-94":"9EA2AA","SG-95":"819690","SG-96":"A49682","SG-11":"ED82B2","SG-12":"8572AF","SG-13":"60A6D9","SG-14":"768BC3","SG-15":"6DC7C7","SG-16":"AA744C","SG-31":"E64129","SG-32":"EF8722","SG-33":"FAEC4E","SG-34":"9DC83A","SG-35":"33BBC6","SG-36":"6069AF"},"src":"Couleur relevée sur le nuancier (approx.)"}]},{"id":"chenrui-alcool","brand":"Chen Rui","name":"Feutres à alcool","sets":[{"id":"cr-80","name":"80 couleurs","nums":"1, 2, 3, 5, 6, 8, 12, 15, 22, 24, 26, 28, 31, 34, 35, 37, 41, 42, 45, 46, 47, 48, 50, 52, 54, 55, 58, 59, 61, 63, 64, 66, 69, 70, 72, 73, 75, 76, 81, 84, 85, 87, 89, 91, 93, 95, 96, 98, 100, 102, 103, 109, 120, 122, 123, 125, 131, 137, 140, 143, 147, 163, 167, 174, 179, 182, 183, 198, CG0.5, CG3, CG5, CG6, GG1, GG3, GG5, BG3, BG5, BG7, WG5, WG7","colors":{"1":"88314A","2":"9E214B","3":"DD4063","5":"DD3D55","6":"F647C6","8":"FA92B3","12":"FB4050","15":"F6325E","22":"FE8B5E","24":"FED255","26":"BA9865","28":"D39F89","31":"CEA12A","34":"F1B219","35":"E5CC1D","37":"F6DA22","41":"E4C965","42":"808B55","45":"F8F860","46":"0DDC84","47":"67AF50","48":"9CBE22","50":"065866","52":"109B69","54":"25A88B","55":"13BE85","58":"1DCBC5","59":"8EE09D","61":"36BCBA","63":"39BFDD","64":"1074B8","66":"41AFD2","69":"172B60","70":"0C4EB3","72":"132683","73":"4331A9","75":"C7C6DF","76":"1F90DC","81":"6A389E","84":"FDB5E6","85":"851968","87":"6B2074","89":"D967B7","91":"864037","93":"D99366","95":"AA654B","96":"E99C61","98":"715D57","100":"B89C59","102":"C19563","103":"C1654A","109":"BFAE93","120":"060606","122":"DF7A2E","123":"D0DA32","125":"E238A9","131":"D5C7BE","137":"E8C2E0","140":"E7AA96","143":"B4E2EE","147":"BC6EB0","163":"B3C081","167":"85B163","174":"9DA686","179":"54B6BA","182":"A0BFC3","183":"68ACE1","198":"E587D0","CG0.5":"B2B0B8","CG3":"908E98","CG5":"8F959D","CG6":"575F6B","GG1":"9F98A2","GG3":"9EA0A8","GG5":"81878D","BG3":"8BB4BF","BG5":"91AEBD","BG7":"2D3C48","WG5":"9F948F","WG7":"978C8C"},"src":"Couleur relevée sur la photo (approx.)"}]}]};
+/* ===================== language (FR / EN) ===================== */
+/* The French wording is the key; EN (generated from en.json by build.py) holds the English text.
+   French, or any text without an entry, is shown as written. Placeholders: {0}, {1}… */
+const LANG_KEY = 'feutres-lang';
+const TITLE0 = document.title;
+let LANG = 'fr';
+(function () {
+  let s = '';
+  try { s = localStorage.getItem(LANG_KEY) || ''; } catch (e) { /* ignore */ }
+  if (s !== 'fr' && s !== 'en') {                  /* no choice made yet: French browsers get French, all others English */
+    let nl = '';
+    try { nl = String((navigator.languages && navigator.languages[0]) || navigator.language || ''); } catch (e) { /* ignore */ }
+    s = /^fr([-_]|$)/i.test(nl) ? 'fr' : 'en';
+  }
+  LANG = s;
+})();
+const EN = {"Noir": "Black", "Blanc": "White", "Gris très clair": "Very light gray", "Gris clair": "Light gray", "Gris": "Gray", "Gris foncé": "Dark gray", "Chargement…": "Loading…", "✓ Enregistré dans ton compte": "✓ Saved to your account", "Enregistrement…": "Saving…", "Hors connexion — modifications gardées, nouvel essai…": "Offline — changes kept, retrying…", "Synchronisation lente — tes modifications sont gardées": "Slow sync — your changes are kept", "Non enregistré": "Not saved", "✓ Enregistré sur ce téléphone": "✓ Saved on this phone", "Mode local — gardé sur cet appareil seulement": "Local mode — kept on this device only", "Aperçu — rien n’est conservé après fermeture": "Preview — nothing is kept after closing", "Synchronisation interrompue — recharge la page": "Sync interrupted — reload the page", "Patiente, chargement en cours…": "Please wait, still loading…", "Rouge": "Red", "Rose": "Pink", "Bordeaux": "Burgundy", "Orange": "Orange", "Marron": "Brown", "Pêche": "Peach", "Beige": "Beige", "Jaune": "Yellow", "Olive": "Olive", "Crème": "Cream", "Vert anis": "Lime green", "Vert": "Green", "Turquoise": "Turquoise", "Bleu": "Blue", "Violet": "Purple", "Lilas": "Lilac", "Prune": "Plum", "Magenta": "Magenta", "espace plein": "storage full", "accès refusé": "access denied", "échec": "failed", "Produit": "Product", "Coffret": "Set", "épuisé": "out of stock", "réserve {0}": "{0} in stock", "à acheter": "buy later", "Fermer": "Close", "Mes feutres": "My markers", "Notice d’utilisation": "User guide", "À racheter": "Shopping list", "Menu": "Menu", "Rechercher coffrets et feutres": "Search sets and markers", "Ajouter un coffret": "Add a set", "Aucun coffret": "No sets", "coul.": "colors", "{0} coffrets": "{0} sets", "Autres": "Other", "résultat": "result", "résultats": "results", "Voir les {0} résultats ›": "See all {0} results ›", "Feutres": "Markers", "Aucun résultat.": "No results.", "Épuisés": "Out of stock", "En réserve": "In stock", " · {0} pièces": " · {0} pieces", "Aucun produit. Touche + pour en ajouter.": "No products. Tap + to add one.", "Pense à sauvegarder": "Remember to back up", "Dernière sauvegarde il y a {0}.": "Last backup {0} ago.", "Aucune sauvegarde pour l’instant.": "No backup yet.", "Tes données sont sur ce téléphone seulement.": "Your data is on this phone only.", "Sauvegarder": "Back up", "jour": "day", "jours": "days", "Tous": "All", "À acheter": "Buy later", "Sans couleur": "No color", "Teinte": "Hue", "Ce produit n’a pas encore de coffret.": "This product has no set yet.", "Aucun numéro dans ce coffret.": "No numbers in this set.", "Non reconnus : ": "Not recognized: ", "Définir les numéros": "Set the numbers", "{0} / {1} couleurs connues": "{0} / {1} colors known", "Les autres pastilles sont grises.": "The other dots are gray.", "Les pastilles sont grises pour l’instant.": "The dots are gray for now.", "Définir": "Set colors", "Aucun feutre ne correspond.": "No marker matches.", "{0} (modifiable via ⋯ › Modifier le coffret)": "{0} (change it via ⋯ › Edit this set)", "numéro masqué": "hidden number", "numéros masqués": "hidden numbers", "Plus d’actions": "More actions", "Numéro sur le capuchon ou couleur": "Number on the cap or color", "coffret": "set", "coffrets": "sets", "feutre": "marker", "feutres": "markers", "épuisés": "out of stock", "{0} en réserve": "{0} in stock", "Aucun coffret.": "No sets.", "Modifiée par toi": "Edited by you", "Couleur estimée — à vérifier": "Estimated color — please check", "Couleur relevée à l’écran (approx.)": "Color read from the screen (approx.)", "Non définie — touche pour choisir": "Not set — tap to choose", "Dans le coffret {0}": "In set {0}", "Épuisé": "Out of stock", "n° {0} sur {1}": "#{0} of {1}", "Retirer un feutre de la réserve": "Remove one marker from stock", "Ajouter un feutre à la réserve": "Add one marker to stock", "Acheter plus tard": "Buy later", "Couleur": "Color", "Je l’ai de nouveau": "I have it again", "Je ne l’ai plus": "I’ve run out", "Précédent": "Previous", "Retirer du coffret": "Remove from set", "Suivant": "Next", "Prends en photo la planche de couleurs de ton coffret (ou fais une capture d’écran d’un nuancier), puis touche la couleur voulue sur l’image.": "Take a photo of your set’s color chart (or a screenshot of one), then tap the color you want on the image.", "Choisir une photo": "Choose a photo", "Astuce : lumière du jour, sans flash, appareil bien à plat. La couleur d’une photo reste approximative.": "Tip: daylight, no flash, camera held flat. A photo’s color is only approximate.", "Zoom arrière": "Zoom out", "Zoom avant": "Zoom in", "Autre photo": "Another photo", "Touche la couleur voulue. Fais glisser pour te déplacer ; zoome pour viser précisément.": "Tap the color you want. Drag to move around; zoom in to aim precisely.", "Touche une couleur : elle est enregistrée et on passe au numéro suivant.": "Tap a color: it is saved and we move on to the next number.", "Touche la couleur la plus proche, puis ajuste-la dans « Réglage fin ».": "Tap the closest color, then adjust it in “Fine tuning”.", "{0} : moins": "{0}: less", "{0} : plus": "{0}: more", "Code couleur hexadécimal": "Hexadecimal color code", "Palette": "Palette", "Réglage fin": "Fine tuning", "Photo": "Photo", "Intensité": "Saturation", "Luminosité": "Lightness", "Glisse le curseur, ou touche − / + (maintiens pour aller plus vite) pour ajuster d’un cran.": "Drag the slider, or tap − / + (hold to go faster) to adjust one step at a time.", "Valider et passer au suivant": "Confirm and go to the next", "Passer": "Skip", "Terminer": "Done", "Enregistrer cette couleur": "Save this color", "Revenir à la couleur d’origine": "Back to the original color", "Effacer la couleur": "Clear the color", "Aucune couleur pour l’instant.": "No color yet.", "Couleur d’avant": "Previous color", "Couleur du n° {0}": "Color of #{0}", "Définir les couleurs": "Set colors", "Numéro précédent": "Previous number", "n° {0}": "#{0}", "{0} sur {1}": "{0} of {1}", "pas de couleur": "no color", "Numéro suivant": "Next number", "Aller au n°": "Go to #", "Aller au numéro": "Go to number", "Toutes les couleurs sont définies ✓": "All colors are set ✓", "feutre épuisé": "marker out of stock", "feutres épuisés": "markers out of stock", "{0} · {1} de rechange": "{0} · {1} spare", "Aucun feutre épuisé.": "No marker is out of stock.", "Rien en réserve pour l’instant.": "Nothing in stock yet.", "référence": "number", "références": "numbers", "pièce": "piece", "pièces": "pieces", "Rien à racheter.": "Nothing to buy.", "À racheter :": "Shopping list:", "{0} · épuisés et « acheter plus tard »": "{0} · out of stock and “buy later”", "Liste vide": "Empty list", "Plus tard": "Later", "Retirer de la liste": "Remove from list", "Acheté": "Bought", "Rien à racheter pour l’instant.<br>Les feutres « Je ne l’ai plus » et « Acheter plus tard » apparaissent ici.": "Nothing to buy for now.<br>Markers marked “I’ve run out” or “Buy later” show up here.", "Copier la liste": "Copy the list", "Un feutre : la pastille a sa couleur et son numéro.": "A marker: the dot shows its color and its number.", "Le rond bleu indique combien d’exemplaires tu as <b>en réserve<\/b>.": "The blue circle shows how many copies you have <b>in stock<\/b>.", "Pastille pâle avec une croix : le feutre est <b>épuisé<\/b>.": "Pale dot with a cross: the marker is <b>out of stock<\/b>.", "Pastille grise en pointillés : sa <b>couleur n’est pas encore définie<\/b>.": "Dashed gray dot: its <b>color is not set yet<\/b>.", "Petit sac : à <b>racheter plus tard<\/b>.": "Small bag: <b>buy later<\/b>.", "Mes feutres — mode d’emploi": "My markers — how to use it", "Mes feutres · version {0}": "My markers · version {0}", "C’est parti": "Let’s go", "Enregistrer": "Save", "Exemples : <b>1-120<\/b> · <b>600-959<\/b> · <b>001-010, 013-166<\/b> · <b>5, 8, 12<\/b> · <b>BG101, BG102<\/b>": "Examples: <b>1-120<\/b> · <b>600-959<\/b> · <b>001-010, 013-166<\/b> · <b>5, 8, 12<\/b> · <b>BG101, BG102<\/b>", "Marque": "Brand", "Ex. GuangNa": "E.g. GuangNa", "Ex. Marqueurs acryliques": "E.g. Acrylic markers", "Nom du coffret": "Set name", "Ex. 120 couleurs": "E.g. 120 colors", "Numéros sur les capuchons": "Numbers on the caps", "Nouveau coffret": "New set", "Une marque, un produit et son coffret.": "A brand, a product and its set.", "Ajouter": "Add", "Indique la marque et le produit.": "Enter the brand and the product.", "Donne un nom au coffret.": "Give the set a name.", "Numéros non reconnus : ": "Numbers not recognized: ", "Indique au moins un numéro (ex. 1-120).": "Enter at least one number (e.g. 1-120).", "Coffret ajouté": "Set added", "Modifier le coffret": "Edit set", "Réafficher {0}": "Show {0} again", "Supprimer ce coffret": "Delete this set", "Coffret enregistré": "Set saved", "Renommer le produit": "Rename the product", "Le nom du produit est vide.": "The product name is empty.", "Produit renommé": "Product renamed", "Sauvegarde": "Backup", "{0} sur {1} feutres": "{0} out of {1} markers", "Exporter": "Export", "Enregistrer ou partager la sauvegarde": "Save or share the backup", "Télécharger la sauvegarde (.json)": "Download the backup (.json)", "Copier la sauvegarde": "Copy the backup", "Afficher le texte de la sauvegarde": "Show the backup text", "Restaurer": "Restore", "Choisir un fichier .json": "Choose a .json file", "…ou colle ici le texte d’une sauvegarde": "…or paste the text of a backup here", "Vérifier": "Check", "couleur connue": "color known", "couleurs connues": "colors known", "dernière sauvegarde le {0}": "last backup on {0}", "jamais sauvegardé": "never backed up", "{0} en réserve · {1} épuisés · {2} couleurs perso · {3} coffrets modifiés": "{0} in stock · {1} out of stock · {2} custom colors · {3} edited sets", "Copié": "Copied", "Ajouter un coffret ou un produit": "Add a set or a product", "Sauvegarde et restauration": "Backup and restore", "Modifier ce coffret": "Edit this set", "Ajouter un coffret à ce produit": "Add a set to this product", "N° {0} retiré du coffret": "#{0} removed from the set", "Choisis d’abord une couleur": "Choose a color first", "Couleur enregistrée": "Color saved", "Couleur réinitialisée": "Color reset", "Noté comme acheté": "Marked as bought", "Liste copiée": "List copied", "Copie impossible ici": "Copy not possible here", "Numéros réaffichés": "Numbers shown again", "Toucher encore pour confirmer": "Tap again to confirm", "Coffret supprimé": "Set deleted", "Sauvegarde copiée": "Backup copied", "Copie impossible — sélectionne le texte": "Copy failed — select the text", "Fichier enregistré": "File saved", "Téléchargement impossible — utilise « Copier »": "Download failed — use “Copy”", "Sauvegarde Mes feutres": "My markers backup", "Sauvegarde envoyée ✓": "Backup sent ✓", "Téléchargement indisponible ici — utilise « Copier »": "Download unavailable here — use “Copy”", "Ce texte n’est pas une sauvegarde valide.": "This text is not a valid backup.", "Sauvegarde reconnue : {0}.": "Backup recognized: {0}.", "Remplacer mes données": "Replace my data", "Sauvegarde restaurée": "Backup restored", "Non reconnu : ": "Not recognized: ", "= {0} (de {1} à {2})": "= {0} (from {1} to {2})", "Chargement de la photo…": "Loading the photo…", "Photo illisible : essaie une autre image": "Photo unreadable: try another image", "Photo prête : touche une couleur": "Photo ready: tap a color", "Lecture du fichier impossible": "Could not read the file", "Numéro introuvable dans ce coffret": "Number not found in this set", "Marqueurs acryliques": "Acrylic markers", "Marqueurs fins 0,7–1 mm (ZX-1805)": "Fine markers 0.7–1 mm (ZX-1805)", "Marqueurs 238 couleurs": "238-color markers", "Stylos gel 1 mm": "Gel pens 1 mm", "Feutres à alcool": "Alcohol markers", "360 couleurs": "360 colors", "120 couleurs": "120 colors", "164 couleurs": "164 colors", "238 couleurs": "238 colors", "144 couleurs": "144 colors", "72 couleurs": "72 colors", "80 couleurs": "80 colors", "Glitter color (pailleté) · SG": "Glitter color · SG", "Couleur relevée sur le nuancier (approx.)": "Color read from the swatch chart (approx.)", "Couleur relevée sur la photo (approx.)": "Color read from the photo (approx.)", "Mes feutres — carnet de feutres et de marqueurs de coloriage": "My markers — coloring marker notebook"};
+function T(k, ...a) {
+  const s = LANG === 'en' && Object.prototype.hasOwnProperty.call(EN, k) ? EN[k] : k;
+  return a.length ? s.replace(/\{(\d+)\}/g, (m, i) => (a[+i] != null ? a[+i] : m)) : s;
+}
+function applyLang() {
+  const h = document.documentElement;
+  h.setAttribute('lang', LANG);
+  document.title = T(TITLE0);
+  const m = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+  if (m) m.setAttribute('content', T('Mes feutres'));
+}
+applyLang();
+
 /* ===================== helpers ===================== */
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -361,7 +402,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 const clone = o => JSON.parse(JSON.stringify(o));
 const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const fold = s => String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-const plural = (n, a, b) => n + ' ' + (n > 1 ? b : a);
+const plural = (n, a, b) => n + ' ' + ((LANG === 'en' ? n === 1 : n <= 1) ? a : b);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const rid = () => 'u' + Date.now().toString(36).slice(-5) + Math.random().toString(36).slice(2, 5);
 
@@ -389,7 +430,9 @@ const ICON = {
   help: '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.8"/><circle cx="12" cy="16.6" r=".6" fill="currentColor"/>',
   book: '<path d="M5 5.5a2 2 0 0 1 2-2h11.5v15H7a2 2 0 0 0-2 2z"/><path d="M5 18.5v-13"/><path d="M9 8h6.5"/>',
   undo: '<path d="M9.5 6 4.5 11l5 5"/><path d="M5 11h9.5a4.5 4.5 0 0 1 0 9H11"/>',
-  share: '<path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M5 12v7.5h14V12"/>'
+  share: '<path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M5 12v7.5h14V12"/>',
+  globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.3 2.4 3.5 5.3 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.3-3.5-8.5s1.2-6.1 3.5-8.5z"/>',
+  blank: ''
 };
 const ic = (n, cls) => `<svg class="ic${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n] || ''}</svg>`;
 
@@ -428,40 +471,44 @@ function shiftL(hex, d) {
 }
 function colorName(hex) {
   const [h, s, l] = rgb2hsl(...hex2rgb(hex));
-  if (l < 0.09) return 'Noir';
+  if (l < 0.09) return T('Noir');
   if (s < 0.09 || (s < 0.16 && (l > 0.9 || l < 0.22))) {
-    if (l > 0.94) return 'Blanc';
-    if (l > 0.8) return 'Gris très clair';
-    if (l > 0.62) return 'Gris clair';
-    if (l > 0.36) return 'Gris';
-    return 'Gris foncé';
+    if (l > 0.94) return T('Blanc');
+    if (l > 0.8) return T('Gris très clair');
+    if (l > 0.62) return T('Gris clair');
+    if (l > 0.36) return T('Gris');
+    return T('Gris foncé');
   }
   if (s < 0.22 && l > 0.2 && l < 0.92) {            /* barely coloured: "gris bleuté", "gris chaud"… */
-    const t = (h < 20 || h >= 340) ? 'rosé' : h < 70 ? 'chaud' : h < 165 ? 'verdâtre' : h < 260 ? 'bleuté' : 'violacé';
-    return (l > 0.72 ? 'Gris clair ' : l < 0.36 ? 'Gris foncé ' : 'Gris ') + t;
+    const ti = (h < 20 || h >= 340) ? 0 : h < 70 ? 1 : h < 165 ? 2 : h < 260 ? 3 : 4, lv = l > 0.72 ? 1 : l < 0.36 ? 2 : 0;
+    if (LANG === 'en') { const adj = ['pinkish', 'warm', 'greenish', 'bluish', 'purplish'][ti]; return (lv ? (lv === 1 ? 'Light ' : 'Dark ') + adj : adj[0].toUpperCase() + adj.slice(1)) + ' gray'; }
+    return ['Gris ', 'Gris clair ', 'Gris foncé '][lv] + ['rosé', 'chaud', 'verdâtre', 'bleuté', 'violacé'][ti];
   }
   let base, mod = true;
-  if (h < 12 || h >= 348) { base = 'Rouge'; if (l > 0.74 || (l > 0.56 && s < 0.78)) { base = 'Rose'; mod = false; } else if (l < 0.27) { base = 'Bordeaux'; mod = false; } }
+  if (h < 12 || h >= 348) { base = T('Rouge'); if (l > 0.74 || (l > 0.56 && s < 0.78)) { base = T('Rose'); mod = false; } else if (l < 0.27) { base = T('Bordeaux'); mod = false; } }
   else if (h < 40) {
-    base = 'Orange';
-    if ((l < 0.42 && s < 0.8) || l < 0.32) { base = 'Marron'; mod = l < 0.2; }
-    else if (l > 0.8) { base = 'Pêche'; mod = false; }
-    else if (s < 0.55 && l > 0.6) { base = 'Beige'; mod = false; }
+    base = T('Orange');
+    if ((l < 0.42 && s < 0.8) || l < 0.32) { base = T('Marron'); mod = l < 0.2; }
+    else if (l > 0.8) { base = T('Pêche'); mod = false; }
+    else if (s < 0.55 && l > 0.6) { base = T('Beige'); mod = false; }
   }
   else if (h < 68) {
-    base = 'Jaune';
-    if (l < 0.4) { base = 'Olive'; mod = false; }
-    else if (l > 0.85) { base = 'Crème'; mod = false; }
-    else if (s < 0.4 && l > 0.6) { base = 'Beige'; mod = false; }
+    base = T('Jaune');
+    if (l < 0.4) { base = T('Olive'); mod = false; }
+    else if (l > 0.85) { base = T('Crème'); mod = false; }
+    else if (s < 0.4 && l > 0.6) { base = T('Beige'); mod = false; }
   }
-  else if (h < 100) base = 'Vert anis';
-  else if (h < 165) base = 'Vert';
-  else if (h < 195) base = 'Turquoise';
-  else if (h < 258) base = 'Bleu';
-  else if (h < 295) { base = 'Violet'; if (l > 0.78) { base = 'Lilas'; mod = false; } }
-  else { base = 'Rose'; if (l < 0.3) { base = 'Prune'; mod = false; } else if (s > 0.55 && l < 0.62) { base = 'Magenta'; } }
-  if (mod && l > 0.68) base += ' clair';
-  else if (mod && l < 0.3) base += ' foncé';
+  else if (h < 100) base = T('Vert anis');
+  else if (h < 165) base = T('Vert');
+  else if (h < 195) base = T('Turquoise');
+  else if (h < 258) base = T('Bleu');
+  else if (h < 295) { base = T('Violet'); if (l > 0.78) { base = T('Lilas'); mod = false; } }
+  else { base = T('Rose'); if (l < 0.3) { base = T('Prune'); mod = false; } else if (s > 0.55 && l < 0.62) { base = T('Magenta'); } }
+  if (mod && (l > 0.68 || l < 0.3)) {
+    const lt = l > 0.68;
+    if (LANG === 'en') base = (lt ? 'Light ' : 'Dark ') + base.toLowerCase();
+    else base += lt ? ' clair' : ' foncé';
+  }
   return base;
 }
 /* "d4857a", "#D4857A", "f80" -> "D4857A" (or '' when invalid) */
@@ -513,7 +560,7 @@ const LS = 'feutres-v1';
 const DOC = 'inv/state';
 const STANDALONE = /*STANDALONE*/true;
 const SEED = /*SEED*/null;
-const APP_VER = '2.1';
+const APP_VER = '2.2';
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } };
 const markBackup = () => lsSet('feutres-bk', String(Date.now()));
@@ -629,15 +676,15 @@ function startLocal() {
 }
 function statusText() {
   switch (stat.code) {
-    case 'load': return 'Chargement…';
-    case 'saved': return '✓ Enregistré dans ton compte';
-    case 'saving': return 'Enregistrement…';
-    case 'wait': return 'Hors connexion — modifications gardées, nouvel essai…';
-    case 'slow': return 'Synchronisation lente — tes modifications sont gardées';
-    case 'error': return 'Non enregistré' + (stat.msg ? ' (' + stat.msg + ')' : '');
-    case 'local': return STANDALONE ? '✓ Enregistré sur ce téléphone' : 'Mode local — gardé sur cet appareil seulement';
-    case 'mem': return 'Aperçu — rien n’est conservé après fermeture';
-    case 'dead': return 'Synchronisation interrompue — recharge la page';
+    case 'load': return T('Chargement…');
+    case 'saved': return T('✓ Enregistré dans ton compte');
+    case 'saving': return T('Enregistrement…');
+    case 'wait': return T('Hors connexion — modifications gardées, nouvel essai…');
+    case 'slow': return T('Synchronisation lente — tes modifications sont gardées');
+    case 'error': return T('Non enregistré') + (stat.msg ? ' (' + T(stat.msg) + ')' : '');
+    case 'local': return STANDALONE ? T('✓ Enregistré sur ce téléphone') : T('Mode local — gardé sur cet appareil seulement');
+    case 'mem': return T('Aperçu — rien n’est conservé après fermeture');
+    case 'dead': return T('Synchronisation interrompue — recharge la page');
   }
   return '';
 }
@@ -646,7 +693,7 @@ function backupText() {
   return JSON.stringify({ app: 'feutres', v: 1, at: new Date().toISOString(), state: S }, null, 1);
 }
 async function replaceState(st) {
-  if (mode === 'load' || (mode === 'db' && !ready)) { toast('Patiente, chargement en cours…'); return false; }
+  if (mode === 'load' || (mode === 'db' && !ready)) { toast(T('Patiente, chargement en cours…')); return false; }
   st = norm(clone(st));
   if (S.f && S.f.w) st.f = Object.assign({}, st.f, { w: 1 });
   for (let i = 0; i < 60 && flushing; i++) await sleep(50);
@@ -674,8 +721,8 @@ function buildModel() {
     const o = { id, brand: pv.b != null ? pv.b : b, name: pv.n != null ? pv.n : n, custom, sets: [] };
     prods.push(o); pmap[id] = o;
   };
-  for (const p of CAT.products) mkProd(p.id, p.brand, p.name, false);
-  for (const id in pov) if (!pmap[id] && !pov[id].z) mkProd(id, pov[id].b || '', pov[id].n || 'Produit', true);
+  for (const p of CAT.products) mkProd(p.id, p.brand, T(p.name), false);
+  for (const id in pov) if (!pmap[id] && !pov[id].z) mkProd(id, pov[id].b || '', pov[id].n || T('Produit'), true);
   const addSet = (id, pid, name, nums, colors, custom, est, tag, src) => {
     const ev = eov[id] || {};
     if (ev.z) return;
@@ -687,8 +734,8 @@ function buildModel() {
     const s = { id, pid, name: ev.n != null ? ev.n : name, nums: u, list, errors: ps.errors, hidden: ps.list.length - list.length, colors: colors || {}, est: new Set(est || []), tag: tag || '', src: src || '', custom, product: P };
     P.sets.push(s); smap[id] = s;
   };
-  for (const p of CAT.products) for (const s of p.sets) addSet(s.id, p.id, s.name, s.nums, s.colors, false, s.est, s.tag, s.src);
-  for (const id in eov) if (!smap[id] && eov[id].p && !eov[id].z) addSet(id, eov[id].p, eov[id].n || 'Coffret', eov[id].u || '', {}, true);
+  for (const p of CAT.products) for (const s of p.sets) addSet(s.id, p.id, T(s.name), s.nums, s.colors, false, s.est, s.tag && T(s.tag), s.src && T(s.src));
+  for (const id in eov) if (!smap[id] && eov[id].p && !eov[id].z) addSet(id, eov[id].p, eov[id].n || T('Coffret'), eov[id].u || '', {}, true);
   return { prods, pmap, smap };
 }
 function mInfo(set, num) {
@@ -714,7 +761,7 @@ function totals() {
   for (const P of M.prods) for (const s of P.sets) { const x = setStats(s); t.out += x.out; t.res += x.res; t.sum += x.sum; t.cart += x.cart; t.known += x.known; t.all += x.total; }
   return t;
 }
-const shortName = n => String(n).replace(/\s*(couleurs?|coul\.?)\s*$/i, '');
+const shortName = n => String(n).replace(/\s*(couleurs?|coul\.?|colou?rs?)\s*$/i, '');
 const setFull = s => s.name + (s.tag ? ' · ' + s.tag : '');                  /* "72 couleurs · Glitter color (pailleté) · SG" */
 const setShort = s => shortName(s.name) + (s.tag ? ' · ' + s.tag : '');       /* "72 · Glitter color (pailleté) · SG" */
 function markerOf(L) {
@@ -736,7 +783,7 @@ function filtered(set, f, q, sort) {
       if (/^\d+$/.test(qn)) { if (!n.includes(qn) && n.replace(/^0+/, '') !== qn.replace(/^0+/, '')) continue; }
       else {
         const fn = fold(n);
-        if (!(fn.includes(qn) || (qs !== qn && fn.includes(qs)) || (!hy && qs.length > 1 && fn.replace(/-/g, '').includes(qs)) || (m.color && fold(colorName(m.color)).includes(qn)))) continue;
+        if (!(fn.includes(qn) || (qs !== qn && fn.includes(qs)) || (!hy && qs.length > 1 && fn.replace(/-/g, '').includes(qs)) || (m.color && fold(colorName(m.color)).includes(LANG === 'en' ? qn.replace(/grey/g, 'gray') : qn)))) continue;
       }
     }
     out.push(m);
@@ -753,7 +800,7 @@ function numHTML(n) {
 }
 function dotHTML(m) {
   const c = m.color, set = m.set;
-  const lab = `${set.product.brand} ${m.num}${m.o ? ', épuisé' : ''}${m.r ? ', réserve ' + m.r : ''}${m.b ? ', à acheter' : ''}`;
+  const lab = `${set.product.brand} ${m.num}${m.o ? ', ' + T('épuisé') : ''}${m.r ? ', ' + T('réserve {0}', m.r) : ''}${m.b ? ', ' + T('à acheter') : ''}`;
   return `<button class="dotb" data-act="mk" data-set="${esc(set.id)}" data-num="${esc(m.num)}" aria-label="${esc(lab)}"><span class="dot${c ? '' : ' unk'}${m.o ? ' out' : ''}"${c ? ` style="--c:#${c};--t:${textOn(c)}"` : ''}>${numHTML(m.num)}</span>${m.o ? '<i class="bo">×</i>' : (m.r > 0 ? `<i class="br">${m.r}</i>` : '')}${m.b ? `<i class="bb">${ic('bag')}</i>` : ''}</button>`;
 }
 
@@ -810,25 +857,27 @@ function renderStatus() {
   const t = statusText(), bad = ['error', 'dead', 'wait'].includes(stat.code);
   $$('[data-r="stat"]').forEach(el => { el.textContent = t; el.classList.toggle('err', bad); });
 }
-const closeBtn = `<button class="ibtn s" data-act="close" aria-label="Fermer">${ic('x')}</button>`;
+const closeBtn = { toString: () => `<button class="ibtn s" data-act="close" aria-label="${T('Fermer')}">${ic('x')}</button>` };   /* evaluated at each use, so a language change is picked up */
 const head = (title, sub, extra) => `<div class="grab"></div><div class="sh-head"><div class="sh-title"><div class="tt"><h2>${title}</h2>${sub != null ? `<p data-r="sub">${sub}</p>` : ''}</div>${extra || ''}${closeBtn}</div></div>`;
 
 /* ===================== home ===================== */
-const SKELETON = `
+const SKELETON = () => `
 <header class="top">
   <div class="top-row">
-    <div class="title"><h1>Mes feutres</h1><span class="cnt" data-r="cnt"></span></div>
-    <button class="ibtn" data-act="help" aria-label="Notice d’utilisation">${ic('help')}</button>
-    <button class="ibtn" data-act="tile" data-k="cart" aria-label="À racheter">${ic('bag')}<span class="nbadge" data-r="cartn"></span></button>
-    <button class="ibtn" data-act="hmenu" aria-label="Menu">${ic('more')}</button>
+    <div class="title"><h1>${T('Mes feutres')}</h1><span class="cnt" data-r="cnt"></span></div>
+    <button class="ibtn" data-act="help" aria-label="${T('Notice d’utilisation')}">${ic('help')}</button>
+    <button class="ibtn" data-act="tile" data-k="cart" aria-label="${T('À racheter')}">${ic('bag')}<span class="nbadge" data-r="cartn"></span></button>
+    <button class="ibtn" data-act="hmenu" aria-label="${T('Menu')}">${ic('more')}</button>
   </div>
-  <div class="stat" data-r="stat"></div>
+  <div class="statrow"><div class="stat" data-r="stat"></div>${langBtn()}</div>
 </header>
-<div class="homesearch"><label class="search">${ic('search')}<input type="search" data-in="hq" placeholder="Rechercher coffrets et feutres" autocomplete="off" enterkeyhint="search"></label></div>
+<div class="homesearch"><label class="search">${ic('search')}<input type="search" data-in="hq" placeholder="${T('Rechercher coffrets et feutres')}" autocomplete="off" enterkeyhint="search"></label></div>
 <div class="tiles" data-r="tiles"></div>
 <div data-r="bk"></div>
 <main data-r="home"></main>
-<button class="fab" data-act="newset" aria-label="Ajouter un coffret">${ic('plus')}</button>`;
+<button class="fab" data-act="newset" aria-label="${T('Ajouter un coffret')}">${ic('plus')}</button>`;
+/* language button: shows the current language, opens the FR / EN choice */
+const langBtn = () => `<button class="langbtn" data-act="lang" aria-label="Langue · Language">${ic('globe')}<span>${LANG.toUpperCase()}</span></button>`;
 
 function mosaicHTML(set) {
   const cols = [];
@@ -844,8 +893,8 @@ function pcardHTML(P) {
   let out = 0, res = 0, best = null, bk = -1;
   for (const s of P.sets) { const t = setStats(s); out += t.out; res += t.res; if (t.known > bk) { bk = t.known; best = s; } }
   const names = P.sets.slice().sort((a, b) => (parseInt(shortName(a.name)) || 0) - (parseInt(shortName(b.name)) || 0)).map(s => shortName(s.name));
-  const sub = !names.length ? 'Aucun coffret' : (names.every(n => /^\d+$/.test(n)) ? names.join(', ') + ' coul.' : P.sets.map(s => s.name).join(', '));
-  const pills = (P.sets.length > 1 ? `<span class="pill l">${P.sets.length} coffrets</span>` : '') +
+  const sub = !names.length ? T('Aucun coffret') : (names.every(n => /^\d+$/.test(n)) ? names.join(', ') + ' ' + T('coul.') : P.sets.map(s => s.name).join(', '));
+  const pills = (P.sets.length > 1 ? `<span class="pill l">${T('{0} coffrets', P.sets.length)}</span>` : '') +
     ((out || res) ? `<span class="pill r">${out ? `<span>${ic('noway')}${out}</span>` : ''}${res ? `<span>${ic('layers')}${res}</span>` : ''}</span>` : '');
   return `<button class="pcard${P.sets.length > 1 ? ' stack' : ''}" data-act="prod" data-pid="${esc(P.id)}"><div class="pimg">${mosaicHTML(best)}${pills}</div><div class="ptxt"><b>${esc(P.name)}</b><small>${esc(sub)}</small></div></button>`;
 }
@@ -853,7 +902,7 @@ function groupBrands(prods) {
   const groups = [], idx = {};
   for (const P of prods) {
     const k = fold(P.brand || '—');
-    if (!(k in idx)) { idx[k] = groups.length; groups.push({ brand: P.brand || 'Autres', items: [] }); }
+    if (!(k in idx)) { idx[k] = groups.length; groups.push({ brand: P.brand || T('Autres'), items: [] }); }
     groups[idx[k]].items.push(P);
   }
   return groups;
@@ -867,20 +916,20 @@ function searchHTML(qn) {
     const arr = filtered(s, 'all', ui.hq, 'num');
     if (!arr.length) continue;
     found += arr.length;
-    grp += `<div class="glabel">${esc(P.brand)} <small>${esc(setFull(s))} · ${plural(arr.length, 'résultat', 'résultats')}</small></div><div class="grid sm">${arr.slice(0, 20).map(dotHTML).join('')}</div>` +
-      (arr.length > 20 ? `<button class="more" data-act="prod" data-pid="${esc(P.id)}" data-sid="${esc(s.id)}" data-q="1">Voir les ${arr.length} résultats ›</button>` : '');
+    grp += `<div class="glabel">${esc(P.brand)} <small>${esc(setFull(s))} · ${plural(arr.length, T('résultat'), T('résultats'))}</small></div><div class="grid sm">${arr.slice(0, 20).map(dotHTML).join('')}</div>` +
+      (arr.length > 20 ? `<button class="more" data-act="prod" data-pid="${esc(P.id)}" data-sid="${esc(s.id)}" data-q="1">${T('Voir les {0} résultats ›', arr.length)}</button>` : '');
   }
-  if (grp) h += `<h4 class="sec">Feutres</h4>` + grp;
-  return h || '<p class="empty">Aucun résultat.</p>';
+  if (grp) h += `<h4 class="sec">${T('Feutres')}</h4>` + grp;
+  return h || `<p class="empty">${T('Aucun résultat.')}</p>`;
 }
 function tilesHTML(t) {
-  return `<button class="tile out" data-act="tile" data-k="out"><b>${t.out}</b><small>Épuisés</small></button>
-<button class="tile res" data-act="tile" data-k="res"><b>${t.res}</b><small>En réserve${t.sum > t.res ? ' · ' + t.sum + ' pièces' : ''}</small></button>
-<button class="tile buy" data-act="tile" data-k="cart"><b>${t.cart}</b><small>À racheter</small></button>`;
+  return `<button class="tile out" data-act="tile" data-k="out"><b>${t.out}</b><small>${T('Épuisés')}</small></button>
+<button class="tile res" data-act="tile" data-k="res"><b>${t.res}</b><small>${T('En réserve')}${t.sum > t.res ? T(' · {0} pièces', t.sum) : ''}</small></button>
+<button class="tile buy" data-act="tile" data-k="cart"><b>${t.cart}</b><small>${T('À racheter')}</small></button>`;
 }
 function renderHomeBody() {
   const qn = fold(ui.hq.trim());
-  setR(document, 'home', qn ? searchHTML(qn) : (M.prods.length ? brandsHTML(M.prods) : '<p class="empty">Aucun produit. Touche + pour en ajouter.</p>'));
+  setR(document, 'home', qn ? searchHTML(qn) : (M.prods.length ? brandsHTML(M.prods) : `<p class="empty">${T('Aucun produit. Touche + pour en ajouter.')}</p>`));
 }
 const lastBackup = () => +lsGet('feutres-bk') || 0;
 function bkBannerHTML() {
@@ -888,7 +937,7 @@ function bkBannerHTML() {
   const n = Object.keys(S.s).length + Object.keys(S.c).length + Object.keys(S.e).length, last = lastBackup();
   const days = last ? Math.floor((Date.now() - last) / 864e5) : 999;
   if (n < (last ? 8 : 15) || days < 30) return '';
-  return `<div class="note"><div><b>Pense à sauvegarder</b><br><span>${last ? 'Dernière sauvegarde il y a ' + plural(days, 'jour', 'jours') + '.' : 'Aucune sauvegarde pour l’instant.'} Tes données sont sur ce téléphone seulement.</span></div><button class="btn sm" data-act="bkopen">Sauvegarder</button></div>`;
+  return `<div class="note"><div><b>${T('Pense à sauvegarder')}</b><br><span>${last ? T('Dernière sauvegarde il y a {0}.', plural(days, T('jour'), T('jours'))) : T('Aucune sauvegarde pour l’instant.')} ${T('Tes données sont sur ce téléphone seulement.')}</span></div><button class="btn sm" data-act="bkopen">${T('Sauvegarder')}</button></div>`;
 }
 function renderHome() {
   const t = totals();
@@ -917,23 +966,23 @@ function chipsHTML(L, set) {
   const t = set ? setStats(set) : { total: 0, out: 0, res: 0, buy: 0, known: 0 };
   if (L.props.f === 'buy' && !t.buy) L.props.f = 'all';
   if (L.props.f === 'nocol' && t.known >= t.total) L.props.f = 'all';
-  const defs = [['all', 'Tous', t.total], ['out', 'Épuisés', t.out], ['res', 'En réserve', t.res]];
-  if (t.buy) defs.push(['buy', 'À acheter', t.buy]);
-  if (t.known < t.total) defs.push(['nocol', 'Sans couleur', t.total - t.known]);
+  const defs = [['all', T('Tous'), t.total], ['out', T('Épuisés'), t.out], ['res', T('En réserve'), t.res]];
+  if (t.buy) defs.push(['buy', T('À acheter'), t.buy]);
+  if (t.known < t.total) defs.push(['nocol', T('Sans couleur'), t.total - t.known]);
   return defs.map(([k, l, n]) => `<button class="chip${L.props.f === k ? ' on' : ''}" data-act="filt" data-f="${k}">${l} <em>${n}</em></button>`).join('') +
-    `<button class="chip ghost${L.props.sort === 'hue' ? ' on' : ''}" data-act="sort">${ic('palette')}Teinte</button>`;
+    `<button class="chip ghost${L.props.sort === 'hue' ? ' on' : ''}" data-act="sort">${ic('palette')}${T('Teinte')}</button>`;
 }
 function productBody(L, set) {
-  if (!set) return `<p class="empty">Ce produit n’a pas encore de coffret.</p><div class="pad"><button class="btn" data-act="addset">Ajouter un coffret</button></div>`;
-  if (!set.list.length) return `<p class="empty">Aucun numéro dans ce coffret.${set.errors.length ? '<br>Non reconnus : ' + esc(set.errors.join(', ')) : ''}</p><div class="pad"><button class="btn" data-act="editset">Définir les numéros</button></div>`;
+  if (!set) return `<p class="empty">${T('Ce produit n’a pas encore de coffret.')}</p><div class="pad"><button class="btn" data-act="addset">${T('Ajouter un coffret')}</button></div>`;
+  if (!set.list.length) return `<p class="empty">${T('Aucun numéro dans ce coffret.')}${set.errors.length ? '<br>' + T('Non reconnus : ') + esc(set.errors.join(', ')) : ''}</p><div class="pad"><button class="btn" data-act="editset">${T('Définir les numéros')}</button></div>`;
   const t = setStats(set);
   let h = '';
   if (t.known < t.total && !L.props.q && L.props.f === 'all') {
-    h += `<div class="note"><div><b>${t.known} / ${t.total} couleurs connues</b><br><span>${t.known ? 'Les autres pastilles sont grises.' : 'Les pastilles sont grises pour l’instant.'}</span></div><button class="btn sm" data-act="qc">Définir</button></div>`;
+    h += `<div class="note"><div><b>${T('{0} / {1} couleurs connues', t.known, t.total)}</b><br><span>${t.known ? T('Les autres pastilles sont grises.') : T('Les pastilles sont grises pour l’instant.')}</span></div><button class="btn sm" data-act="qc">${T('Définir')}</button></div>`;
   }
   const arr = filtered(set, L.props.f, L.props.q, L.props.sort);
-  h += arr.length ? `<div class="grid">${arr.map(dotHTML).join('')}</div>` : '<p class="empty">Aucun feutre ne correspond.</p>';
-  if (set.hidden) h += `<p class="hint">${plural(set.hidden, 'numéro masqué', 'numéros masqués')} (modifiable via ⋯ › Modifier le coffret)</p>`;
+  h += arr.length ? `<div class="grid">${arr.map(dotHTML).join('')}</div>` : `<p class="empty">${T('Aucun feutre ne correspond.')}</p>`;
+  if (set.hidden) h += `<p class="hint">${T('{0} (modifiable via ⋯ › Modifier le coffret)', plural(set.hidden, T('numéro masqué'), T('numéros masqués')))}</p>`;
   return h;
 }
 KINDS.product = {
@@ -941,9 +990,9 @@ KINDS.product = {
     L.sheet.classList.add('tall');
     L.sheet.innerHTML = `<div class="grab"></div><div class="sh-head">
       <div class="sh-title"><div class="tt"><h2 data-r="ptitle"></h2><p data-r="psub"></p></div>
-        <button class="ibtn s" data-act="pmenu" aria-label="Plus d’actions">${ic('more')}</button>${closeBtn}</div>
+        <button class="ibtn s" data-act="pmenu" aria-label="${T('Plus d’actions')}">${ic('more')}</button>${closeBtn}</div>
       <div class="sets" data-r="sets"></div>
-      <label class="search">${ic('search')}<input type="search" data-in="pq" placeholder="Numéro sur le capuchon ou couleur" autocomplete="off" enterkeyhint="search"></label>
+      <label class="search">${ic('search')}<input type="search" data-in="pq" placeholder="${T('Numéro sur le capuchon ou couleur')}" autocomplete="off" enterkeyhint="search"></label>
       <div class="chips" data-r="chips"></div></div>
       <div class="sh-scroll" data-r="body"></div>`;
     $('[data-in="pq"]', L.el).value = L.props.q || '';
@@ -955,8 +1004,8 @@ KINDS.product = {
     const set = curSet(L);
     L.props.sid = set ? set.id : null;
     setR(L.el, 'ptitle', esc(P.name));
-    setR(L.el, 'psub', esc(P.brand) + ' · ' + plural(P.sets.length, 'coffret', 'coffrets'));
-    setR(L.el, 'sets', P.sets.map(s => { const t = setStats(s); return `<button class="setc${set && s.id === set.id ? ' on' : ''}" data-act="setsel" data-sid="${esc(s.id)}"><b>${esc(s.name)}</b>${s.tag ? `<small class="tg">${esc(s.tag)}</small>` : ''}<small>${plural(t.total, 'feutre', 'feutres')}${t.out ? ' · ' + t.out + ' épuisé' + (t.out > 1 ? 's' : '') : ''}${t.res ? ' · ' + t.res + ' en réserve' : ''}</small></button>`; }).join('') || '<div class="hint">Aucun coffret.</div>');
+    setR(L.el, 'psub', esc(P.brand) + ' · ' + plural(P.sets.length, T('coffret'), T('coffrets')));
+    setR(L.el, 'sets', P.sets.map(s => { const t = setStats(s); return `<button class="setc${set && s.id === set.id ? ' on' : ''}" data-act="setsel" data-sid="${esc(s.id)}"><b>${esc(s.name)}</b>${s.tag ? `<small class="tg">${esc(s.tag)}</small>` : ''}<small>${plural(t.total, T('feutre'), T('feutres'))}${t.out ? ' · ' + plural(t.out, T('épuisé'), T('épuisés')) : ''}${t.res ? ' · ' + T('{0} en réserve', t.res) : ''}</small></button>`; }).join('') || `<div class="hint">${T('Aucun coffret.')}</div>`);
     setR(L.el, 'chips', chipsHTML(L, set));
     setR(L.el, 'body', productBody(L, set));
   }
@@ -973,23 +1022,23 @@ KINDS.marker = {
     if (!m) { closeLayer(L); return; }
     const set = m.set, P = set.product, i = set.list.indexOf(m.num), c = m.color, cn = c ? colorName(c) : '';
     const own = isHex(S.c[m.key]);
-    const src = own ? 'Modifiée par toi' : (set.colors[m.num] ? (set.est.has(m.num) ? 'Couleur estimée — à vérifier' : (set.src || 'Couleur relevée à l’écran (approx.)')) : 'Non définie — touche pour choisir');
+    const src = own ? T('Modifiée par toi') : (set.colors[m.num] ? (set.est.has(m.num) ? T('Couleur estimée — à vérifier') : (set.src || T('Couleur relevée à l’écran (approx.)'))) : T('Non définie — touche pour choisir'));
     setHTML(L.sheet, `<div class="grab"></div>
     <div class="mk-top">
       <span class="dot${c ? '' : ' unk'}${m.o ? ' out' : ''}"${c ? ` style="--c:#${c};--t:${textOn(c)}"` : ''}>${numHTML(m.num)}</span>
-      <div class="mkt"><h3>${esc(P.brand)} ${esc(m.num)}</h3><p>Dans le coffret ${esc(setShort(set))}</p>
-        <p class="sm">${m.o ? '<span class="tag">Épuisé</span>' : ''}n° ${i + 1} sur ${set.list.length}${cn ? ' · ' + esc(cn) : ''}</p></div>
+      <div class="mkt"><h3>${esc(P.brand)} ${esc(m.num)}</h3><p>${T('Dans le coffret {0}', esc(setShort(set)))}</p>
+        <p class="sm">${m.o ? `<span class="tag">${T('Épuisé')}</span>` : ''}${T('n° {0} sur {1}', i + 1, set.list.length)}${cn ? ' · ' + esc(cn) : ''}</p></div>
       ${closeBtn}
     </div>
     <div class="cardbox">
-      <div class="rowx"><span class="ico res">${ic('layers')}</span><span class="lbl">En réserve</span>
-        <div class="stepper"><button data-act="adj" data-d="-1" aria-label="Retirer un feutre de la réserve"${m.r < 1 ? ' disabled' : ''}>${ic('minus')}</button><output>${m.r}</output><button data-act="adj" data-d="1" aria-label="Ajouter un feutre à la réserve"${m.r > 98 ? ' disabled' : ''}>${ic('plus')}</button></div></div>
-      <div class="rowx"><span class="ico buy">${ic('bag')}</span><span class="lbl">Acheter plus tard</span>
-        <button class="sw" role="switch" aria-checked="${m.b ? 'true' : 'false'}" aria-label="Acheter plus tard" data-act="buy"></button></div>
-      <button class="rowx" data-act="color"><span class="ico sw8" style="background:${c ? '#' + c : 'var(--soft)'}"></span><span class="lbl">Couleur<small>${esc(src)}</small></span><span class="chev">${ic('next')}</span></button>
+      <div class="rowx"><span class="ico res">${ic('layers')}</span><span class="lbl">${T('En réserve')}</span>
+        <div class="stepper"><button data-act="adj" data-d="-1" aria-label="${T('Retirer un feutre de la réserve')}"${m.r < 1 ? ' disabled' : ''}>${ic('minus')}</button><output>${m.r}</output><button data-act="adj" data-d="1" aria-label="${T('Ajouter un feutre à la réserve')}"${m.r > 98 ? ' disabled' : ''}>${ic('plus')}</button></div></div>
+      <div class="rowx"><span class="ico buy">${ic('bag')}</span><span class="lbl">${T('Acheter plus tard')}</span>
+        <button class="sw" role="switch" aria-checked="${m.b ? 'true' : 'false'}" aria-label="${T('Acheter plus tard')}" data-act="buy"></button></div>
+      <button class="rowx" data-act="color"><span class="ico sw8" style="background:${c ? '#' + c : 'var(--soft)'}"></span><span class="lbl">${T('Couleur')}<small>${esc(src)}</small></span><span class="chev">${ic('next')}</span></button>
     </div>
-    <div class="pad">${m.o ? '<button class="btn teal" data-act="unout">Je l’ai de nouveau</button>' : '<button class="btn" data-act="out">Je ne l’ai plus</button>'}</div>
-    <div class="navrow"><button data-act="mnav" data-d="-1"${i < 1 ? ' disabled' : ''}>${ic('back')}Précédent</button><button data-act="rmnum" class="mid">Retirer du coffret</button><button data-act="mnav" data-d="1"${i >= set.list.length - 1 ? ' disabled' : ''}>Suivant${ic('next')}</button></div>`);
+    <div class="pad">${m.o ? `<button class="btn teal" data-act="unout">${T('Je l’ai de nouveau')}</button>` : `<button class="btn" data-act="out">${T('Je ne l’ai plus')}</button>`}</div>
+    <div class="navrow"><button data-act="mnav" data-d="-1"${i < 1 ? ' disabled' : ''}>${ic('back')}${T('Précédent')}</button><button data-act="rmnum" class="mid">${T('Retirer du coffret')}</button><button data-act="mnav" data-d="1"${i >= set.list.length - 1 ? ' disabled' : ''}>${T('Suivant')}${ic('next')}</button></div>`);
   },
   update(L) { this.draw(L); }
 };
@@ -1047,16 +1096,16 @@ function phLens(root) {
 }
 function phHTML() {
   if (!PH.cv) {
-    return `<div class="ph-empty">${ic('camera')}<p>Prends en photo la planche de couleurs de ton coffret (ou fais une capture d’écran d’un nuancier), puis touche la couleur voulue sur l’image.</p>
-      <label class="btn">Choisir une photo<input type="file" accept="image/*" data-in="phfile" hidden></label>
-      <small>Astuce : lumière du jour, sans flash, appareil bien à plat. La couleur d’une photo reste approximative.</small></div>`;
+    return `<div class="ph-empty">${ic('camera')}<p>${T('Prends en photo la planche de couleurs de ton coffret (ou fais une capture d’écran d’un nuancier), puis touche la couleur voulue sur l’image.')}</p>
+      <label class="btn">${T('Choisir une photo')}<input type="file" accept="image/*" data-in="phfile" hidden></label>
+      <small>${T('Astuce : lumière du jour, sans flash, appareil bien à plat. La couleur d’une photo reste approximative.')}</small></div>`;
   }
   const i = ZOOMS.indexOf(PH.zoom);
   return `<div class="ph-scroll"><div class="ph-in" style="width:${PH.zoom * 100}%"><i class="ph-ret" style="left:${PH.x * 100}%;top:${PH.y * 100}%"></i></div></div>
     <div class="ph-bar"><canvas class="lens" width="72" height="72" aria-hidden="true"></canvas>
-      <div class="zoom"><button class="stp" data-act="phz" data-d="-1" aria-label="Zoom arrière"${i <= 0 ? ' disabled' : ''}>${ic('minus')}</button><b>${PH.zoom}×</b><button class="stp" data-act="phz" data-d="1" aria-label="Zoom avant"${i >= ZOOMS.length - 1 ? ' disabled' : ''}>${ic('plus')}</button></div>
-      <label class="btn ghost sm">Autre photo<input type="file" accept="image/*" data-in="phfile" hidden></label></div>
-    <p class="hint tight">Touche la couleur voulue. Fais glisser pour te déplacer ; zoome pour viser précisément.</p>`;
+      <div class="zoom"><button class="stp" data-act="phz" data-d="-1" aria-label="${T('Zoom arrière')}"${i <= 0 ? ' disabled' : ''}>${ic('minus')}</button><b>${PH.zoom}×</b><button class="stp" data-act="phz" data-d="1" aria-label="${T('Zoom avant')}"${i >= ZOOMS.length - 1 ? ' disabled' : ''}>${ic('plus')}</button></div>
+      <label class="btn ghost sm">${T('Autre photo')}<input type="file" accept="image/*" data-in="phfile" hidden></label></div>
+    <p class="hint tight">${T('Touche la couleur voulue. Fais glisser pour te déplacer ; zoome pour viser précisément.')}</p>`;
 }
 function phRender(L, keepCenter) {
   const box = $('[data-r="ph"]', L.el); if (!box) return;
@@ -1082,32 +1131,32 @@ const HK = { h: 0, s: 1, l: 2 };
 
 function edHTML(L) {
   const tab = L.props.tab, hint = L.kind === 'qc'
-    ? 'Touche une couleur : elle est enregistrée et on passe au numéro suivant.'
-    : 'Touche la couleur la plus proche, puis ajuste-la dans « Réglage fin ».';
+    ? T('Touche une couleur : elle est enregistrée et on passe au numéro suivant.')
+    : T('Touche la couleur la plus proche, puis ajuste-la dans « Réglage fin ».');
   const slider = (k, label, max) => `<div class="sl"><div class="slh"><span>${label}</span><b data-r="val-${k}"></b></div>
-    <div class="slr"><button class="stp" data-hold="${k}:-1" aria-label="${label} : moins">${ic('minus')}</button>
+    <div class="slr"><button class="stp" data-hold="${k}:-1" aria-label="${T('{0} : moins', label)}">${ic('minus')}</button>
     <input type="range" class="grad" min="0" max="${max}" step="1" data-in="sl" data-k="${k}" aria-label="${label}">
-    <button class="stp" data-hold="${k}:1" aria-label="${label} : plus">${ic('plus')}</button></div></div>`;
+    <button class="stp" data-hold="${k}:1" aria-label="${T('{0} : plus', label)}">${ic('plus')}</button></div></div>`;
   return `<div class="edtop"><div class="edprev" data-r="edprev"></div>
-      <div class="edinfo"><label class="hexin"><span>#</span><input type="text" data-in="hex" placeholder="RRGGBB" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code couleur hexadécimal"></label>
+      <div class="edinfo"><label class="hexin"><span>#</span><input type="text" data-in="hex" placeholder="RRGGBB" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="${T('Code couleur hexadécimal')}"></label>
       <div class="edname" data-r="edname"></div></div></div>
-    <div class="tabs" role="tablist">${[['pal', 'Palette'], ['fine', 'Réglage fin'], ['photo', 'Photo']].map(([k, l]) => `<button role="tab" class="tab${tab === k ? ' on' : ''}" data-act="ctab" data-t="${k}" aria-selected="${tab === k}">${l}</button>`).join('')}</div>
+    <div class="tabs" role="tablist">${[['pal', T('Palette')], ['fine', T('Réglage fin')], ['photo', T('Photo')]].map(([k, l]) => `<button role="tab" class="tab${tab === k ? ' on' : ''}" data-act="ctab" data-t="${k}" aria-selected="${tab === k}">${l}</button>`).join('')}</div>
     <div class="tp" data-p="pal"${tab === 'pal' ? '' : ' hidden'}><div class="pal">${palHTML('', L.kind === 'qc' ? 'qpick' : 'cpal')}</div><p class="hint tight">${hint}</p></div>
-    <div class="tp" data-p="fine"${tab === 'fine' ? '' : ' hidden'}>${slider('h', 'Teinte', 359)}${slider('s', 'Intensité', 100)}${slider('l', 'Luminosité', 100)}
-      <p class="hint tight">Glisse le curseur, ou touche − / + (maintiens pour aller plus vite) pour ajuster d’un cran.</p></div>
+    <div class="tp" data-p="fine"${tab === 'fine' ? '' : ' hidden'}>${slider('h', T('Teinte'), 359)}${slider('s', T('Intensité'), 100)}${slider('l', T('Luminosité'), 100)}
+      <p class="hint tight">${T('Glisse le curseur, ou touche − / + (maintiens pour aller plus vite) pour ajuster d’un cran.')}</p></div>
     <div class="tp" data-p="photo"${tab === 'photo' ? '' : ' hidden'}><div class="ph" data-r="ph"></div></div>`;
 }
 function edFoot(L) {
   const ok = isHex(L.props.hex);
   if (L.kind === 'qc') {
-    setR(L.el, 'qfoot', `<div class="qrow"><button class="btn" data-act="qok"${ok ? '' : ' disabled'}>Valider et passer au suivant</button></div>
-      <div class="qrow"><button class="btn ghost" data-act="qskip">Passer</button><button class="btn ghost" data-act="close">Terminer</button></div>`);
+    setR(L.el, 'qfoot', `<div class="qrow"><button class="btn" data-act="qok"${ok ? '' : ' disabled'}>${T('Valider et passer au suivant')}</button></div>
+      <div class="qrow"><button class="btn ghost" data-act="qskip">${T('Passer')}</button><button class="btn ghost" data-act="close">${T('Terminer')}</button></div>`);
     return;
   }
   const m = markerOf(L); if (!m) return;
   const own = isHex(S.c[m.key]);
-  setR(L.el, 'qfoot', `<div class="qrow"><button class="btn" data-act="csave"${ok ? '' : ' disabled'}>Enregistrer cette couleur</button></div>` +
-    (own ? `<div class="qrow"><button class="btn ghost" data-act="creset">${m.set.colors[m.num] ? 'Revenir à la couleur d’origine' : 'Effacer la couleur'}</button></div>` : ''));
+  setR(L.el, 'qfoot', `<div class="qrow"><button class="btn" data-act="csave"${ok ? '' : ' disabled'}>${T('Enregistrer cette couleur')}</button></div>` +
+    (own ? `<div class="qrow"><button class="btn ghost" data-act="creset">${m.set.colors[m.num] ? T('Revenir à la couleur d’origine') : T('Effacer la couleur')}</button></div>` : ''));
 }
 /* repaint everything that depends on the working colour; never re-creates the sliders (a drag in progress must survive) */
 function edPaint(L, o) {
@@ -1116,8 +1165,8 @@ function edPaint(L, o) {
   const hsl = L.props.hsl || (L.props.hsl = [20, 55, 60]);
   setR(root, 'edprev', `<span class="dot${ok ? '' : ' unk'}"${ok ? ` style="--c:#${hex};--t:${textOn(hex)}"` : ''}>${numHTML(edNum(L))}</span>`);
   if (!o.fromHex) { const hi = $('[data-in="hex"]', root); if (hi && document.activeElement !== hi) hi.value = hex; }
-  let nm = ok ? `<b>${esc(colorName(hex))}</b><span>${hex2rgb(hex).map((v, i) => 'RVB'[i] + ' ' + v).join(' · ')}</span>` : '<span>Aucune couleur pour l’instant.</span>';
-  if (L.props.orig && L.props.orig !== hex) nm += `<br><button class="lnk" data-act="crestore">${ic('undo')}Couleur d’avant <i class="mini" style="--c:#${L.props.orig}"></i></button>`;
+  let nm = ok ? `<b>${esc(colorName(hex))}</b><span>${hex2rgb(hex).map((v, i) => (LANG === 'en' ? 'RGB' : 'RVB')[i] + ' ' + v).join(' · ')}</span>` : `<span>${T('Aucune couleur pour l’instant.')}</span>`;
+  if (L.props.orig && L.props.orig !== hex) nm += `<br><button class="lnk" data-act="crestore">${ic('undo')}${T('Couleur d’avant')} <i class="mini" style="--c:#${L.props.orig}"></i></button>`;
   setR(root, 'edname', nm);
   const put = (k, v, unit) => {
     const inp = $('input[data-k="' + k + '"]', root);
@@ -1167,7 +1216,7 @@ KINDS.color = {
     L.props.hex = m.color || '';
     L.props.hsl = m.color ? hexHsl(m.color) : [20, 55, 60];
     L.props.tab = L.props.tab || (m.color ? 'fine' : 'pal');
-    L.sheet.innerHTML = head('Couleur du n° ' + esc(m.num), esc(m.set.product.brand) + ' · ' + esc(setFull(m.set))) +
+    L.sheet.innerHTML = head(T('Couleur du n° {0}', esc(m.num)), esc(m.set.product.brand) + ' · ' + esc(setFull(m.set))) +
       '<div class="sh-scroll">' + edHTML(L) + '<div style="height:16px"></div></div><div class="qfoot" data-r="qfoot"></div>';
     if (L.props.tab === 'photo') phRender(L);
     edPaint(L);
@@ -1186,7 +1235,7 @@ KINDS.qc = {
     L.sheet.classList.add('tall');
     L.props.tab = L.props.tab || 'pal';
     L.props.hsl = L.props.hsl || [20, 55, 60];
-    L.sheet.innerHTML = head('Définir les couleurs', '') + '<div class="bar"><i data-r="qbar"></i></div>' +
+    L.sheet.innerHTML = head(T('Définir les couleurs'), '') + '<div class="bar"><i data-r="qbar"></i></div>' +
       '<div class="sh-scroll"><div data-r="qtop"></div>' + edHTML(L) + '<div style="height:14px"></div></div><div class="qfoot" data-r="qfoot"></div>';
     if (L.props.tab === 'photo') phRender(L);
     this.update(L);
@@ -1198,10 +1247,10 @@ KINDS.qc = {
     const t = setStats(set), num = set.list[L.props.idx], m = mInfo(set, num), c = m.color;
     setR(L.el, 'sub', esc(set.product.brand) + ' · ' + esc(setFull(set)) + ' — ' + t.known + ' / ' + t.total);
     $('[data-r="qbar"]', L.el).style.width = (t.total ? Math.round(100 * t.known / t.total) : 0) + '%';
-    setR(L.el, 'qtop', `<div class="qnav"><button class="ibtn s" data-act="qmove" data-d="-1" aria-label="Numéro précédent">${ic('back')}</button>
-      <div class="qtx"><b>n° ${esc(num)}</b><small>${L.props.idx + 1} sur ${set.list.length}${c ? ' · ' + esc(colorName(c)) : ' · pas de couleur'}</small></div>
-      <button class="ibtn s" data-act="qmove" data-d="1" aria-label="Numéro suivant">${ic('next')}</button>
-      <input type="text" data-in="qgo" placeholder="Aller au n°" autocomplete="off" inputmode="numeric" aria-label="Aller au numéro"></div>`);
+    setR(L.el, 'qtop', `<div class="qnav"><button class="ibtn s" data-act="qmove" data-d="-1" aria-label="${T('Numéro précédent')}">${ic('back')}</button>
+      <div class="qtx"><b>${T('n° {0}', esc(num))}</b><small>${T('{0} sur {1}', L.props.idx + 1, set.list.length)}${c ? ' · ' + esc(colorName(c)) : ' · ' + T('pas de couleur')}</small></div>
+      <button class="ibtn s" data-act="qmove" data-d="1" aria-label="${T('Numéro suivant')}">${ic('next')}</button>
+      <input type="text" data-in="qgo" placeholder="${T('Aller au n°')}" autocomplete="off" inputmode="numeric" aria-label="${T('Aller au numéro')}"></div>`);
     if (L.props.cur !== m.key) {          /* another marker: start from its saved colour (or from the last colour used) */
       L.props.cur = m.key; L.props.orig = c || ''; L.props.hex = c || '';
       if (c) L.props.hsl = hexHsl(c, L.props.hsl);
@@ -1216,14 +1265,14 @@ function qcApply(L, hex) {
   if (m.color !== hex) change({ c: { [m.key]: hex } });
   const j = nextUncolored(M.smap[L.props.sid], L.props.idx);
   if (j >= 0) { L.props.idx = j; KINDS.qc.update(L); }
-  else { toast('Toutes les couleurs sont définies ✓'); KINDS.qc.update(L); }
+  else { toast(T('Toutes les couleurs sont définies ✓')); KINDS.qc.update(L); }
 }
 
 /* ---- lists (épuisés / réserve) ---- */
 KINDS.list = {
   draw(L) {
     L.sheet.classList.add('mid');
-    L.sheet.innerHTML = head(L.props.mode === 'out' ? 'Épuisés' : 'En réserve', '') + '<div class="sh-scroll" data-r="body"></div>';
+    L.sheet.innerHTML = head(L.props.mode === 'out' ? T('Épuisés') : T('En réserve'), '') + '<div class="sh-scroll" data-r="body"></div>';
     this.update(L);
   },
   update(L) {
@@ -1235,8 +1284,8 @@ KINDS.list = {
       n += arr.length; arr.forEach(m => { sum += m.r; });
       h += `<div class="glabel">${esc(P.brand)} <small>${esc(P.name)} · ${esc(setFull(s))} · ${arr.length}</small></div><div class="grid sm">${arr.map(dotHTML).join('')}</div>`;
     }
-    setR(L.el, 'sub', out ? plural(n, 'feutre épuisé', 'feutres épuisés') : plural(n, 'référence', 'références') + ' · ' + plural(sum, 'pièce', 'pièces') + ' de rechange');
-    setR(L.el, 'body', h || `<p class="empty">${out ? 'Aucun feutre épuisé.' : 'Rien en réserve pour l’instant.'}</p>`);
+    setR(L.el, 'sub', out ? plural(n, T('feutre épuisé'), T('feutres épuisés')) : T('{0} · {1} de rechange', plural(n, T('référence'), T('références')), plural(sum, T('pièce'), T('pièces'))));
+    setR(L.el, 'body', h || `<p class="empty">${out ? T('Aucun feutre épuisé.') : T('Rien en réserve pour l’instant.')}</p>`);
   }
 };
 
@@ -1251,26 +1300,26 @@ function cartGroups() {
 }
 function cartText() {
   const gs = cartGroups();
-  if (!gs.length) return 'Rien à racheter.';
-  return ['À racheter :'].concat(gs.map(g => `${g.P.brand} ${g.P.name} (${setShort(g.s)}) : ` + g.arr.map(m => m.num + (m.o ? ' (épuisé)' : '')).join(', '))).join('\n');
+  if (!gs.length) return T('Rien à racheter.');
+  return [T('À racheter :')].concat(gs.map(g => `${g.P.brand} ${g.P.name} (${setShort(g.s)}): ` + g.arr.map(m => m.num + (m.o ? ' (' + T('épuisé') + ')' : '')).join(', '))).join('\n');
 }
 KINDS.cart = {
   draw(L) {
     L.sheet.classList.add('mid');
-    L.sheet.innerHTML = head('À racheter', '') + '<div class="sh-scroll" data-r="body"></div><div class="pad" data-r="foot" style="padding-bottom:14px"></div>';
+    L.sheet.innerHTML = head(T('À racheter'), '') + '<div class="sh-scroll" data-r="body"></div><div class="pad" data-r="foot" style="padding-bottom:14px"></div>';
     this.update(L);
   },
   update(L) {
     const gs = cartGroups();
     const n = gs.reduce((a, g) => a + g.arr.length, 0);
-    setR(L.el, 'sub', n ? plural(n, 'feutre', 'feutres') + ' · épuisés et « acheter plus tard »' : 'Liste vide');
+    setR(L.el, 'sub', n ? T('{0} · épuisés et « acheter plus tard »', plural(n, T('feutre'), T('feutres'))) : T('Liste vide'));
     setR(L.el, 'body', gs.map(g => `<div class="glabel">${esc(g.P.brand)} <small>${esc(g.P.name)} · ${esc(setFull(g.s))}</small></div>` + g.arr.map(m => {
       const c = m.color;
       return `<div class="li"><span class="dot${c ? '' : ' unk'}"${c ? ` style="--c:#${c};--t:${textOn(c)}"` : ''}>${numHTML(m.num)}</span>
-        <div class="tx"><b>${esc(g.P.brand)} ${esc(m.num)}</b><small>${m.o ? '<span class="tg o">Épuisé</span>' : ''}${m.b ? '<span class="tg b">Plus tard</span>' : ''}</small></div>
-        <div class="acts">${m.b ? `<button class="pillbtn" data-act="cunbuy" data-set="${esc(g.s.id)}" data-num="${esc(m.num)}" aria-label="Retirer de la liste">${ic('x')}</button>` : ''}<button class="pillbtn main" data-act="cbought" data-set="${esc(g.s.id)}" data-num="${esc(m.num)}">Acheté</button></div></div>`;
-    }).join('')).join('') || '<p class="empty">Rien à racheter pour l’instant.<br>Les feutres « Je ne l’ai plus » et « Acheter plus tard » apparaissent ici.</p>');
-    setR(L.el, 'foot', n ? `<button class="btn ghost" data-act="ccopy">${'Copier la liste'}</button>` : '');
+        <div class="tx"><b>${esc(g.P.brand)} ${esc(m.num)}</b><small>${m.o ? `<span class="tg o">${T('Épuisé')}</span>` : ''}${m.b ? `<span class="tg b">${T('Plus tard')}</span>` : ''}</small></div>
+        <div class="acts">${m.b ? `<button class="pillbtn" data-act="cunbuy" data-set="${esc(g.s.id)}" data-num="${esc(m.num)}" aria-label="${T('Retirer de la liste')}">${ic('x')}</button>` : ''}<button class="pillbtn main" data-act="cbought" data-set="${esc(g.s.id)}" data-num="${esc(m.num)}">${T('Acheté')}</button></div></div>`;
+    }).join('')).join('') || `<p class="empty">${T('Rien à racheter pour l’instant.<br>Les feutres « Je ne l’ai plus » et « Acheter plus tard » apparaissent ici.')}</p>`);
+    setR(L.el, 'foot', n ? `<button class="btn ghost" data-act="ccopy">${T('Copier la liste')}</button>` : '');
   }
 };
 
@@ -1286,14 +1335,18 @@ function legendHTML() {
   const dot = (c, n, extra, cls) => `<span class="dotb"><span class="dot${cls || ''}"${c ? ` style="--c:#${c};--t:${textOn(c)}"` : ''}>${n}</span>${extra || ''}</span>`;
   const row = (d, txt) => `<div class="lg">${d}<p>${txt}</p></div>`;
   return '<div class="legend">' +
-    row(dot('D4857A', '12'), 'Un feutre : la pastille a sa couleur et son numéro.') +
-    row(dot('6FA3D8', '27', '<i class="br">2</i>'), 'Le rond bleu indique combien d’exemplaires tu as <b>en réserve</b>.') +
-    row(dot('E5B04B', '41', '<i class="bo">×</i>', ' out'), 'Pastille pâle avec une croix : le feutre est <b>épuisé</b>.') +
-    row(dot('', '58', '', ' unk'), 'Pastille grise en pointillés : sa <b>couleur n’est pas encore définie</b>.') +
-    row(dot('8DBB6A', '63', `<i class="bb">${ic('bag')}</i>`), 'Petit sac : à <b>racheter plus tard</b>.') + '</div>';
+    row(dot('D4857A', '12'), T('Un feutre : la pastille a sa couleur et son numéro.')) +
+    row(dot('6FA3D8', '27', '<i class="br">2</i>'), T('Le rond bleu indique combien d’exemplaires tu as <b>en réserve</b>.')) +
+    row(dot('E5B04B', '41', '<i class="bo">×</i>', ' out'), T('Pastille pâle avec une croix : le feutre est <b>épuisé</b>.')) +
+    row(dot('', '58', '', ' unk'), T('Pastille grise en pointillés : sa <b>couleur n’est pas encore définie</b>.')) +
+    row(dot('8DBB6A', '63', `<i class="bb">${ic('bag')}</i>`), T('Petit sac : à <b>racheter plus tard</b>.')) + '</div>';
 }
 function helpSections() {
-  const local = STANDALONE || mode === 'local', a = [];
+  const local = STANDALONE || mode === 'local';
+  return LANG === 'en' ? helpSectionsEN(local) : helpSectionsFR(local);
+}
+function helpSectionsFR(local) {
+  const a = [];
   a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de marqueurs. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>.</p>${legendHTML()}`, true]);
@@ -1338,13 +1391,59 @@ function helpSections() {
     <p class="tip">Fais-le <b>avant</b> de saisir tes données, puis ouvre toujours l’appli depuis son icône : sur iPhone, l’icône et Safari peuvent ne pas partager leurs données. Si tu as déjà saisi des choses dans Safari, fais une sauvegarde puis restaure-la dans l’appli installée.</p>`]);
   return a;
 }
+function helpSectionsEN(local) {
+  const a = [];
+  a.push(['book', 'What is this app for?', `
+    <p><b>My markers</b> is your notebook of markers and pens. Each set (GuangNa, Flysea, Languo, Chen Rui…) is stored with all its numbers, shown as dots in the marker’s color.</p>
+    <p>For each number, you note how many spares you have <b>in stock</b>, whether it is <b>out of stock</b> (you no longer have it) and whether you want to <b>buy it again</b>.</p>${legendHTML()}`, true]);
+  a.push(['search', 'Finding a marker', `
+    <p>On the home screen, tap a set to open it. In the search bar, type a <b>number</b> (e.g. 612) or a <b>color</b> (e.g. “blue”).</p>
+    <ul><li>The <b>All · Out of stock · In stock · Buy later</b> buttons filter the list.</li>
+    <li><b>Hue</b> sorts the dots by color.</li>
+    <li>The three boxes at the top of the home screen show, at a glance, every marker that is out of stock, in stock or to buy, across all your sets.</li></ul>`]);
+  a.push(['layers', 'Keeping track of your stock', `
+    <p>Tap a dot to open its card:</p>
+    <ul><li><b>In stock</b>: the − and + buttons count your spare markers.</li>
+    <li><b>I’ve run out</b>: the marker is marked as out of stock (pale dot with a cross). “I have it again” undoes it.</li>
+    <li><b>Buy later</b>: adds it to your shopping list.</li>
+    <li><b>Previous / Next</b>: jump to the neighboring number without closing the card.</li></ul>`]);
+  a.push(['bag', 'Shopping list', `
+    <p>The bag at the top of the home screen gathers the markers that are out of stock and those marked “buy later”.</p>
+    <ul><li><b>Bought</b>: the marker leaves the list and your stock is updated.</li>
+    <li><b>Copy the list</b>: to send it in a message or take it to the shop.</li></ul>`]);
+  a.push(['palette', 'The colors of the dots', `
+    <p>Many dots already have their color, read from screenshots: it is <b>approximate</b>. The <b>dashed gray</b> dots have no color yet: it is up to you to set them.</p>
+    <ul><li><b>A single marker</b>: tap its dot, then <b>Color</b>.</li>
+    <li><b>Several in a row</b>: open the set and tap <b>Set colors</b> (or ⋯ › Set colors). The app moves on to the next number by itself.</li></ul>
+    <p>The color editor has three tabs:</p>
+    <ul><li><b>Palette</b>: tap the closest color.</li>
+    <li><b>Fine tuning</b>: three sliders (Hue, Saturation, Lightness) and − / + buttons to adjust one step at a time. You can also type a #RRGGBB code.</li>
+    <li><b>Photo</b>: pick a photo of your color chart (or a screenshot of one), then tap the color you want. Zoom in to aim precisely.</li></ul>
+    <p class="tip">For a faithful photo: daylight, no flash, camera held flat.</p>`]);
+  a.push(['plus', 'Adding or editing a set', `
+    <p>The <b>+</b> button (bottom right) adds a set: enter the brand, the product, the set name and the numbers printed on the caps. Write them like this:</p>
+    <ul><li><b>1-120</b>: from 1 to 120</li><li><b>001-010, 013-188</b>: with gaps</li><li><b>5, 8, 12</b>: a specific list</li></ul>
+    <p>Inside a set, ⋯ › <b>Edit this set</b> changes the numbers. On a dot’s card, <b>Remove from set</b> hides a number that doesn’t exist.</p>`]);
+  a.push(['save', 'Backing up your data', local ? `
+    <p>Your data is saved <b>on this phone</b>, in the browser. If you change phones or clear the browser data, it disappears.</p>
+    <p>Make a backup from time to time: ⋯ › <b>Backup and restore</b>, then save the file (or send it to yourself by message or e-mail).</p>
+    <p>To restore, for example on a new phone: open the app, then ⋯ › Backup and restore › <b>Choose a file</b>.</p>` : `
+    <p>Your data is saved in your Claude space: it follows your account, on all your devices.</p>
+    <p>You can also export a copy: ⋯ › <b>Backup and restore</b>.</p>`]);
+  if (STANDALONE) a.push(['share', 'Install it like an app', `
+    <p>To have it on your home screen, like a real app:</p>
+    <ul><li><b>iPhone (Safari)</b>: tap the Share button, then <b>Add to Home Screen</b>.</li>
+    <li><b>Android (Chrome)</b>: tap the ⋮ menu, then <b>Install app</b> (or <b>Add to Home screen</b>).</li></ul>
+    <p class="tip">Do it <b>before</b> entering your data, then always open the app from its icon: on iPhone, the icon and Safari may not share their data. If you have already entered things in Safari, make a backup, then restore it in the installed app.</p>`]);
+  return a;
+}
 KINDS.help = {
   draw(L) {
     L.sheet.classList.add('tall');
-    L.sheet.innerHTML = head('Notice d’utilisation', 'Mes feutres — mode d’emploi') + '<div class="sh-scroll">' +
+    L.sheet.innerHTML = head(T('Notice d’utilisation'), T('Mes feutres — mode d’emploi'), langBtn()) + '<div class="sh-scroll">' +
       helpSections().map(([i, t, b, open]) => `<details class="hp"${open ? ' open' : ''}><summary>${ic(i)}<span>${esc(t)}</span></summary><div class="hp-body">${b}</div></details>`).join('') +
-      `<p class="ver">Mes feutres · version ${APP_VER}</p></div>` +
-      (L.props.first ? '<div class="hfoot"><button class="btn" data-act="close">C’est parti</button></div>' : '');
+      `<p class="ver">${T('Mes feutres · version {0}', APP_VER)}</p></div>` +
+      (L.props.first ? `<div class="hfoot"><button class="btn" data-act="close">${T('C’est parti')}</button></div>` : '');
   },
   update() { },
   close(L) { if (L.props.first && !flag('w')) change({ f: { w: 1 } }); }
@@ -1353,11 +1452,24 @@ KINDS.help = {
 /* ---- menu ---- */
 KINDS.menu = {
   draw(L) {
-    L.sheet.innerHTML = '<div class="grab"></div>' + L.props.items.map((it, i) => `<button class="mi${it.dg ? ' dg' : ''}" data-act="mi" data-i="${i}">${ic(it.i)}<span>${esc(it.t)}</span></button>`).join('') + '<div style="height:10px"></div>';
+    L.sheet.innerHTML = '<div class="grab"></div>' + (L.props.title ? `<div class="mh">${esc(L.props.title)}</div>` : '') + L.props.items.map((it, i) => `<button class="mi${it.dg ? ' dg' : ''}" data-act="mi" data-i="${i}">${ic(it.i)}<span>${esc(it.t)}</span></button>`).join('') + '<div style="height:10px"></div>';
   },
   update() { }
 };
-function openMenu(items) { openLayer('menu', { items }); }
+function openMenu(items, title) { openLayer('menu', { items, title: title || '' }); }
+/* switch the interface language (FR / EN); the choice is remembered on this device */
+function setLang(l) {
+  if ((l !== 'fr' && l !== 'en') || l === LANG) return;
+  LANG = l; lsSet(LANG_KEY, l); applyLang();
+  for (const L of layers.slice()) { if (L.kind === 'help') KINDS.help.draw(L); else closeLayer(L); }
+  const q = ui.hq;
+  $('#app').innerHTML = SKELETON();
+  const hq = $('[data-in="hq"]'); if (hq) hq.value = q;
+  renderAll(); renderStatus();
+}
+function openLangMenu() {
+  openMenu([{ t: 'Français', i: LANG === 'fr' ? 'check' : 'blank', fn: () => setLang('fr') }, { t: 'English', i: LANG === 'en' ? 'check' : 'blank', fn: () => setLang('en') }], 'Langue · Language');
+}
 
 /* ---- forms ---- */
 function fieldHTML(f) {
@@ -1372,30 +1484,30 @@ KINDS.form = {
     const c = L.props;
     L.sheet.innerHTML = `<div class="grab"></div><div class="sh-head"><div class="sh-title f"><div class="tt"><h2>${esc(c.title)}</h2>${c.sub ? `<p>${esc(c.sub)}</p>` : ''}</div>${closeBtn}</div></div>
       <div class="sh-scroll"><div class="formbody">${c.fields.map(fieldHTML).join('')}<div class="prev bad" data-r="ferr" style="margin:-4px 0 10px"></div>
-      <button class="btn" data-act="fsubmit">${esc(c.submit || 'Enregistrer')}</button>${c.extra || ''}</div></div>`;
+      <button class="btn" data-act="fsubmit">${esc(c.submit || T('Enregistrer'))}</button>${c.extra || ''}</div></div>`;
     $$('[data-in="nums"]', L.el).forEach(el => IN.nums(el));
   },
   update() { }
 };
 function openForm(cfg) { return openLayer('form', cfg); }
 function allBrands() { return Array.from(new Set(M.prods.map(p => p.brand).filter(Boolean))); }
-function numsHint() { return 'Exemples : <b>1-120</b> · <b>600-959</b> · <b>001-010, 013-166</b> · <b>5, 8, 12</b> · <b>BG101, BG102</b>'; }
+function numsHint() { return T('Exemples : <b>1-120</b> · <b>600-959</b> · <b>001-010, 013-166</b> · <b>5, 8, 12</b> · <b>BG101, BG102</b>'); }
 function openNewSet(P, after) {
   const fields = [];
   if (!P) {
-    fields.push({ id: 'brand', label: 'Marque', ph: 'Ex. GuangNa', list: allBrands() });
-    fields.push({ id: 'pname', label: 'Produit', ph: 'Ex. Marqueurs acryliques', list: Array.from(new Set(M.prods.map(p => p.name))) });
+    fields.push({ id: 'brand', label: T('Marque'), ph: T('Ex. GuangNa'), list: allBrands() });
+    fields.push({ id: 'pname', label: T('Produit'), ph: T('Ex. Marqueurs acryliques'), list: Array.from(new Set(M.prods.map(p => p.name))) });
   }
-  fields.push({ id: 'name', label: 'Nom du coffret', ph: 'Ex. 120 couleurs' });
-  fields.push({ id: 'nums', label: 'Numéros sur les capuchons', area: true, live: true, ph: '1-120', hint: numsHint() });
+  fields.push({ id: 'name', label: T('Nom du coffret'), ph: T('Ex. 120 couleurs') });
+  fields.push({ id: 'nums', label: T('Numéros sur les capuchons'), area: true, live: true, ph: '1-120', hint: numsHint() });
   openForm({
-    title: P ? 'Ajouter un coffret' : 'Nouveau coffret', sub: P ? P.brand + ' · ' + P.name : 'Une marque, un produit et son coffret.', fields, submit: 'Ajouter',
+    title: P ? T('Ajouter un coffret') : T('Nouveau coffret'), sub: P ? P.brand + ' · ' + P.name : T('Une marque, un produit et son coffret.'), fields, submit: T('Ajouter'),
     onSubmit(v) {
-      if (!P && (!v.brand || !v.pname)) return 'Indique la marque et le produit.';
-      if (!v.name) return 'Donne un nom au coffret.';
+      if (!P && (!v.brand || !v.pname)) return T('Indique la marque et le produit.');
+      if (!v.name) return T('Donne un nom au coffret.');
       const ps = parseSpec(v.nums);
-      if (ps.errors.length) return 'Numéros non reconnus : ' + ps.errors.join(', ');
-      if (!ps.list.length) return 'Indique au moins un numéro (ex. 1-120).';
+      if (ps.errors.length) return T('Numéros non reconnus : ') + ps.errors.join(', ');
+      if (!ps.list.length) return T('Indique au moins un numéro (ex. 1-120).');
       const patch = {}; let pid;
       if (P) pid = P.id;
       else {
@@ -1405,38 +1517,40 @@ function openNewSet(P, after) {
       const sid = rid();
       patch.e = { [sid]: { p: pid, n: v.name, u: v.nums } };
       change(patch);
-      toast('Coffret ajouté');
+      toast(T('Coffret ajouté'));
       if (after) after(pid, sid);
     }
   });
 }
 function openEditSet(set) {
   openForm({
-    title: 'Modifier le coffret', sub: set.product.brand + ' · ' + set.product.name, sid: set.id,
+    title: T('Modifier le coffret'), sub: set.product.brand + ' · ' + set.product.name, sid: set.id,
     fields: [
-      { id: 'name', label: 'Nom du coffret', value: set.name },
-      { id: 'nums', label: 'Numéros sur les capuchons', value: set.nums, area: true, live: true, hint: numsHint() }
+      { id: 'name', label: T('Nom du coffret'), value: set.name },
+      { id: 'nums', label: T('Numéros sur les capuchons'), value: set.nums, area: true, live: true, hint: numsHint() }
     ],
-    extra: (set.hidden ? `<button class="btn ghost" style="margin-top:10px" data-act="unhide">Réafficher ${plural(set.hidden, 'numéro masqué', 'numéros masqués')}</button>` : '') +
-      (set.custom ? '<button class="btn danger" style="margin-top:10px" data-act="delset">Supprimer ce coffret</button>' : ''),
+    extra: (set.hidden ? `<button class="btn ghost" style="margin-top:10px" data-act="unhide">${T('Réafficher {0}', plural(set.hidden, T('numéro masqué'), T('numéros masqués')))}</button>` : '') +
+      (set.custom ? `<button class="btn danger" style="margin-top:10px" data-act="delset">${T('Supprimer ce coffret')}</button>` : ''),
     onSubmit(v) {
-      if (!v.name) return 'Donne un nom au coffret.';
+      if (!v.name) return T('Donne un nom au coffret.');
       const ps = parseSpec(v.nums);
-      if (ps.errors.length) return 'Numéros non reconnus : ' + ps.errors.join(', ');
-      change({ e: { [set.id]: { n: v.name, u: v.nums } } });
-      toast('Coffret enregistré');
+      if (ps.errors.length) return T('Numéros non reconnus : ') + ps.errors.join(', ');
+      const o = { u: v.nums };
+      if (v.name !== set.name) o.n = v.name;                     /* an untouched (translated) catalogue name stays automatic */
+      change({ e: { [set.id]: o } });
+      toast(T('Coffret enregistré'));
     }
   });
 }
 function openRename(P) {
   openForm({
-    title: 'Renommer le produit', fields: [
-      { id: 'brand', label: 'Marque', value: P.brand, list: allBrands() },
-      { id: 'pname', label: 'Produit', value: P.name }],
+    title: T('Renommer le produit'), fields: [
+      { id: 'brand', label: T('Marque'), value: P.brand, list: allBrands() },
+      { id: 'pname', label: T('Produit'), value: P.name }],
     onSubmit(v) {
-      if (!v.pname) return 'Le nom du produit est vide.';
+      if (!v.pname) return T('Le nom du produit est vide.');
       change({ p: { [P.id]: { b: v.brand, n: v.pname } } });
-      toast('Produit renommé');
+      toast(T('Produit renommé'));
     }
   });
 }
@@ -1446,15 +1560,15 @@ KINDS.backup = {
   draw(L) {
     L.sheet.classList.add('tall');
     const t = totals();
-    L.sheet.innerHTML = head('Sauvegarde', '') + `<div class="sh-scroll">
-      <div class="cardbox" style="margin-top:6px"><div class="rowx"><span class="lbl" style="font-size:15px"><span data-r="stat"></span><small>${plural(t.known, 'couleur connue', 'couleurs connues')} sur ${t.all} feutres${mode === 'local' ? ' · ' + lastBackupText() : ''}</small></span></div></div>
-      <h4 class="sec">Exporter</h4>
-      <div class="pad">${(DL || STANDALONE) ? `<button class="btn" data-act="bkdl">${STANDALONE ? 'Enregistrer ou partager la sauvegarde' : 'Télécharger la sauvegarde (.json)'}</button></div><div class="pad">` : ''}<button class="btn ghost" data-act="bkcopy">Copier la sauvegarde</button></div>
-      <details data-r="bkd"><summary>Afficher le texte de la sauvegarde</summary><textarea class="paste" readonly data-r="bktext"></textarea></details>
-      <h4 class="sec">Restaurer</h4>
-      <div class="pad"><label class="btn ghost" style="cursor:pointer">Choisir un fichier .json<input type="file" accept=".json,application/json,text/plain" data-in="bkfile" hidden></label></div>
-      <div class="pad"><textarea class="paste" style="margin:0" data-f="bkpaste" placeholder="…ou colle ici le texte d’une sauvegarde" spellcheck="false"></textarea></div>
-      <div class="pad"><button class="btn ghost" data-act="bkcheck">Vérifier</button></div>
+    L.sheet.innerHTML = head(T('Sauvegarde'), '') + `<div class="sh-scroll">
+      <div class="cardbox" style="margin-top:6px"><div class="rowx"><span class="lbl" style="font-size:15px"><span data-r="stat"></span><small>${T('{0} sur {1} feutres', plural(t.known, T('couleur connue'), T('couleurs connues')), t.all)}${mode === 'local' ? ' · ' + lastBackupText() : ''}</small></span></div></div>
+      <h4 class="sec">${T('Exporter')}</h4>
+      <div class="pad">${(DL || STANDALONE) ? `<button class="btn" data-act="bkdl">${STANDALONE ? T('Enregistrer ou partager la sauvegarde') : T('Télécharger la sauvegarde (.json)')}</button></div><div class="pad">` : ''}<button class="btn ghost" data-act="bkcopy">${T('Copier la sauvegarde')}</button></div>
+      <details data-r="bkd"><summary>${T('Afficher le texte de la sauvegarde')}</summary><textarea class="paste" readonly data-r="bktext"></textarea></details>
+      <h4 class="sec">${T('Restaurer')}</h4>
+      <div class="pad"><label class="btn ghost" style="cursor:pointer">${T('Choisir un fichier .json')}<input type="file" accept=".json,application/json,text/plain" data-in="bkfile" hidden></label></div>
+      <div class="pad"><textarea class="paste" style="margin:0" data-f="bkpaste" placeholder="${T('…ou colle ici le texte d’une sauvegarde')}" spellcheck="false"></textarea></div>
+      <div class="pad"><button class="btn ghost" data-act="bkcheck">${T('Vérifier')}</button></div>
       <div class="pad" data-r="bkprev"></div><div style="height:26px"></div></div>`;
     const ta = $('[data-r="bktext"]', L.el); if (ta) ta.value = backupText();
     renderStatus();
@@ -1463,13 +1577,13 @@ KINDS.backup = {
 };
 function lastBackupText() {
   const l = lastBackup();
-  return l ? 'dernière sauvegarde le ' + new Date(l).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) : 'jamais sauvegardé';
+  return l ? T('dernière sauvegarde le {0}', new Date(l).toLocaleDateString(LANG === 'en' ? 'en-US' : 'fr-FR', { day: 'numeric', month: 'long' })) : T('jamais sauvegardé');
 }
 function backupSummary(st) {
   const n = o => Object.keys(isObj(o) ? o : {}).length;
   let res = 0, out = 0;
   for (const k in (st.s || {})) { const v = st.s[k]; if (Array.isArray(v)) { if (v[0] > 0) res++; if (v[1]) out++; } }
-  return `${res} en réserve · ${out} épuisés · ${n(st.c)} couleurs perso · ${n(st.e)} coffrets modifiés`;
+  return T('{0} en réserve · {1} épuisés · {2} couleurs perso · {3} coffrets modifiés', res, out, n(st.c), n(st.e));
 }
 function parseBackup(txt) {
   let o; try { o = JSON.parse(txt); } catch (e) { return null; }
@@ -1485,7 +1599,7 @@ function armed(L, key, btn, label, fn) {
   setTimeout(() => { L.props[key] = false; if (btn.isConnected) { btn.classList.remove('armed'); btn.textContent = btn.dataset.l0 || btn.textContent; } }, 4000);
 }
 async function copyText(txt, okMsg) {
-  try { await navigator.clipboard.writeText(txt); toast(okMsg || 'Copié'); return true; } catch (e) { return false; }
+  try { await navigator.clipboard.writeText(txt); toast(okMsg || T('Copié')); return true; } catch (e) { return false; }
 }
 const ACT = {
   prod(t) { openProduct(t.dataset.pid, t.dataset.sid, t.dataset.q ? ui.hq.trim() : ''); },
@@ -1496,11 +1610,13 @@ const ACT = {
   tile(t) { const k = t.dataset.k; if (k === 'cart') openLayer('cart'); else openLayer('list', { mode: k }); },
   hmenu() {
     openMenu([
-      { t: 'Notice d’utilisation', i: 'book', fn: () => openLayer('help') },
-      { t: 'Ajouter un coffret ou un produit', i: 'plus', fn: () => openNewSet(null, (pid, sid) => openProduct(pid, sid)) },
-      { t: 'Sauvegarde et restauration', i: 'save', fn: () => openLayer('backup') }
+      { t: T('Notice d’utilisation'), i: 'book', fn: () => openLayer('help') },
+      { t: T('Ajouter un coffret ou un produit'), i: 'plus', fn: () => openNewSet(null, (pid, sid) => openProduct(pid, sid)) },
+      { t: T('Sauvegarde et restauration'), i: 'save', fn: () => openLayer('backup') },
+      { t: 'Langue · Language', i: 'globe', fn: () => openLangMenu() }
     ]);
   },
+  lang() { openLangMenu(); },
   mi(t, L) { const it = L.props.items[+t.dataset.i]; closeLayer(L); if (it) it.fn(); },
   newset() { openNewSet(null, (pid, sid) => openProduct(pid, sid)); },
   /* product sheet */
@@ -1510,10 +1626,10 @@ const ACT = {
   pmenu(t, L) {
     const P = M.pmap[L.props.pid], set = curSet(L); if (!P) return;
     const items = [];
-    if (set) items.push({ t: 'Modifier ce coffret', i: 'edit', fn: () => openEditSet(set) });
-    items.push({ t: 'Ajouter un coffret à ce produit', i: 'plus', fn: () => openNewSet(P, (pid, sid) => { L.props.sid = sid; KINDS.product.update(L); }) });
-    if (set && set.list.length) items.push({ t: 'Définir les couleurs', i: 'palette', fn: () => openLayer('qc', { sid: set.id, idx: Math.max(0, nextUncolored(set, -1)) }) });
-    items.push({ t: 'Renommer le produit', i: 'edit', fn: () => openRename(P) });
+    if (set) items.push({ t: T('Modifier ce coffret'), i: 'edit', fn: () => openEditSet(set) });
+    items.push({ t: T('Ajouter un coffret à ce produit'), i: 'plus', fn: () => openNewSet(P, (pid, sid) => { L.props.sid = sid; KINDS.product.update(L); }) });
+    if (set && set.list.length) items.push({ t: T('Définir les couleurs'), i: 'palette', fn: () => openLayer('qc', { sid: set.id, idx: Math.max(0, nextUncolored(set, -1)) }) });
+    items.push({ t: T('Renommer le produit'), i: 'edit', fn: () => openRename(P) });
     openMenu(items);
   },
   qc(t, L) { const set = curSet(L); if (set) openLayer('qc', { sid: set.id, idx: Math.max(0, nextUncolored(set, -1)) }); },
@@ -1539,7 +1655,7 @@ const ACT = {
     if (!ex.includes(m.num)) ex.push(m.num);
     closeLayer(L);
     change({ e: { [m.set.id]: { x: ex } } });
-    toast('N° ' + m.num + ' retiré du coffret');
+    toast(T('N° {0} retiré du coffret', m.num));
   },
   color(t, L) { openLayer('color', { sid: L.props.sid, num: L.props.num }); },
   /* colour editor */
@@ -1555,11 +1671,11 @@ const ACT = {
   },
   csave(t, L) {
     const m = markerOf(L); if (!m) return;
-    if (!isHex(L.props.hex)) { toast('Choisis d’abord une couleur'); return; }
+    if (!isHex(L.props.hex)) { toast(T('Choisis d’abord une couleur')); return; }
     change({ c: { [m.key]: L.props.hex.toUpperCase() } });
-    closeLayer(L); toast('Couleur enregistrée');
+    closeLayer(L); toast(T('Couleur enregistrée'));
   },
-  creset(t, L) { const m = markerOf(L); if (!m) return; change({ c: { [m.key]: '' } }); closeLayer(L); toast('Couleur réinitialisée'); },
+  creset(t, L) { const m = markerOf(L); if (!m) return; change({ c: { [m.key]: '' } }); closeLayer(L); toast(T('Couleur réinitialisée')); },
   /* quick colour */
   qpick(t, L) { qcApply(L, t.dataset.hex); },
   qmove(t, L) { const set = M.smap[L.props.sid]; if (!set) return; const n = set.list.length; L.props.idx = (L.props.idx + (+t.dataset.d) + n) % n; KINDS.qc.update(L); },
@@ -1570,10 +1686,10 @@ const ACT = {
     const set = M.smap[t.dataset.set]; if (!set) return;
     const m = mInfo(set, t.dataset.num);
     if (m.o) setStock(m.key, m.r, 0, 0); else setStock(m.key, Math.min(99, m.r + 1), 0, 0);
-    toast('Noté comme acheté');
+    toast(T('Noté comme acheté'));
   },
   cunbuy(t) { const set = M.smap[t.dataset.set]; if (!set) return; const m = mInfo(set, t.dataset.num); setStock(m.key, m.r, m.o, 0); },
-  ccopy() { copyText(cartText(), 'Liste copiée').then(ok => { if (!ok) toast('Copie impossible ici'); }); },
+  ccopy() { copyText(cartText(), T('Liste copiée')).then(ok => { if (!ok) toast(T('Copie impossible ici')); }); },
   /* forms */
   fsubmit(t, L) {
     const v = {};
@@ -1582,51 +1698,51 @@ const ACT = {
     if (err) { setR(L.el, 'ferr', esc(err)); return; }
     closeLayer(L);
   },
-  unhide(t, L) { change({ e: { [L.props.sid]: { x: [] } } }); closeLayer(L); toast('Numéros réaffichés'); },
+  unhide(t, L) { change({ e: { [L.props.sid]: { x: [] } } }); closeLayer(L); toast(T('Numéros réaffichés')); },
   delset(t, L) {
     t.dataset.l0 = t.textContent;
-    armed(L, 'del', t, 'Toucher encore pour confirmer', () => {
+    armed(L, 'del', t, T('Toucher encore pour confirmer'), () => {
       const set = M.smap[L.props.sid]; if (!set) return;
       const patch = { e: { [set.id]: { z: 1 } } };
       if (set.product.custom && set.product.sets.length <= 1) patch.p = { [set.product.id]: { z: 1 } };
-      change(patch); closeLayer(L); toast('Coffret supprimé');
+      change(patch); closeLayer(L); toast(T('Coffret supprimé'));
     });
   },
   /* backup */
   bkcopy(t, L) {
-    copyText(backupText(), 'Sauvegarde copiée').then(ok => { if (ok) { markBackup(); renderHome(); } else { const d = $('[data-r="bkd"]', L.el); if (d) d.open = true; toast('Copie impossible — sélectionne le texte'); } });
+    copyText(backupText(), T('Sauvegarde copiée')).then(ok => { if (ok) { markBackup(); renderHome(); } else { const d = $('[data-r="bkd"]', L.el); if (d) d.open = true; toast(T('Copie impossible — sélectionne le texte')); } });
   },
   async bkdl() {
-    const name = 'feutres-sauvegarde-' + new Date().toISOString().slice(0, 10) + '.json', txt = backupText();
+    const name = (LANG === 'en' ? 'markers-backup-' : 'feutres-sauvegarde-') + new Date().toISOString().slice(0, 10) + '.json', txt = backupText();
     if (DL) {
-      try { await DL.save({ filename: name, data: txt }); markBackup(); renderHome(); toast('Fichier enregistré'); }
-      catch (e) { if (!(e && e.code === 'declined')) toast('Téléchargement impossible — utilise « Copier »'); }
+      try { await DL.save({ filename: name, data: txt }); markBackup(); renderHome(); toast(T('Fichier enregistré')); }
+      catch (e) { if (!(e && e.code === 'declined')) toast(T('Téléchargement impossible — utilise « Copier »')); }
       return;
     }
     try {
       const f = new File([txt], name, { type: 'application/json' });
-      if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'Sauvegarde Mes feutres' }); markBackup(); renderHome(); toast('Sauvegarde envoyée ✓'); return; }
+      if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: T('Sauvegarde Mes feutres') }); markBackup(); renderHome(); toast(T('Sauvegarde envoyée ✓')); return; }
     } catch (e) { if (e && e.name === 'AbortError') return; }
     try {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' })); a.download = name;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-      markBackup(); renderHome(); toast('Fichier enregistré'); return;
+      markBackup(); renderHome(); toast(T('Fichier enregistré')); return;
     } catch (e) { /* fall through */ }
-    toast('Téléchargement indisponible ici — utilise « Copier »');
+    toast(T('Téléchargement indisponible ici — utilise « Copier »'));
   },
   bkcheck(t, L) {
     const ta = $('[data-f="bkpaste"]', L.el), st = parseBackup(ta.value.trim());
-    if (!st) { setR(L.el, 'bkprev', '<div class="prev bad">Ce texte n’est pas une sauvegarde valide.</div>'); L.props.bk = null; return; }
+    if (!st) { setR(L.el, 'bkprev', `<div class="prev bad">${T('Ce texte n’est pas une sauvegarde valide.')}</div>`); L.props.bk = null; return; }
     L.props.bk = st;
-    setR(L.el, 'bkprev', `<div class="prev">Sauvegarde reconnue : ${esc(backupSummary(st))}.</div><button class="btn danger" style="margin-top:10px" data-act="bkapply" data-l0="Remplacer mes données">Remplacer mes données</button>`);
+    setR(L.el, 'bkprev', `<div class="prev">${T('Sauvegarde reconnue : {0}.', esc(backupSummary(st)))}</div><button class="btn danger" style="margin-top:10px" data-act="bkapply" data-l0="${T('Remplacer mes données')}">${T('Remplacer mes données')}</button>`);
   },
   bkapply(t, L) {
     if (!L.props.bk) return;
-    armed(L, 'ap', t, 'Toucher encore pour confirmer', async () => {
+    armed(L, 'ap', t, T('Toucher encore pour confirmer'), async () => {
       const ok = await replaceState(L.props.bk);
-      if (ok) { toast('Sauvegarde restaurée'); closeLayer(L); }
+      if (ok) { toast(T('Sauvegarde restaurée')); closeLayer(L); }
     });
   }
 };
@@ -1638,26 +1754,26 @@ const IN = {
   nums(el) {
     const L = layerOf(el); if (!L) return;
     const { list, errors } = parseSpec(el.value), out = $('[data-r="numprev"]', L.el); if (!out) return;
-    if (errors.length) { out.className = 'prev bad'; out.textContent = 'Non reconnu : ' + errors.join(', '); }
-    else { out.className = 'prev'; out.textContent = list.length ? '= ' + plural(list.length, 'feutre', 'feutres') + ' (de ' + list[0] + ' à ' + list[list.length - 1] + ')' : ''; }
+    if (errors.length) { out.className = 'prev bad'; out.textContent = T('Non reconnu : ') + errors.join(', '); }
+    else { out.className = 'prev'; out.textContent = list.length ? T('= {0} (de {1} à {2})', plural(list.length, T('feutre'), T('feutres')), list[0], list[list.length - 1]) : ''; }
   },
   hex(el) { const L = layerOf(el), v = parseHexInput(el.value); if (L && v) edSet(L, v, { fromHex: true }); },
   sl(el) { const L = layerOf(el); if (L) edSlide(L, el.dataset.k, +el.value, el); },
   phfile(el) {
     const L = layerOf(el), f = el.files && el.files[0]; if (!L || !f) return;
-    toast('Chargement de la photo…');
-    phLoad(f, ok => { if (!ok) { toast('Photo illisible : essaie une autre image'); return; } if (L.el.isConnected) { phRender(L); toast('Photo prête : touche une couleur'); } });
+    toast(T('Chargement de la photo…'));
+    phLoad(f, ok => { if (!ok) { toast(T('Photo illisible : essaie une autre image')); return; } if (L.el.isConnected) { phRender(L); toast(T('Photo prête : touche une couleur')); } });
   },
   bkfile(el) {
     const L = layerOf(el), f = el.files && el.files[0]; if (!f || !L) return;
-    f.text().then(txt => { $('[data-f="bkpaste"]', L.el).value = txt; ACT.bkcheck(el, L); }).catch(() => toast('Lecture du fichier impossible'));
+    f.text().then(txt => { $('[data-f="bkpaste"]', L.el).value = txt; ACT.bkcheck(el, L); }).catch(() => toast(T('Lecture du fichier impossible')));
   },
   qgo(el) {
     const L = layerOf(el), set = L && M.smap[L.props.sid]; if (!set) return;
     const v = el.value.trim(); if (!v) return;
     let i = set.list.indexOf(v);
     if (i < 0 && /^\d+$/.test(v)) i = set.list.findIndex(n => n.replace(/^0+/, '') === v.replace(/^0+/, ''));
-    if (i < 0) { toast('Numéro introuvable dans ce coffret'); return; }
+    if (i < 0) { toast(T('Numéro introuvable dans ce coffret')); return; }
     L.props.idx = i; KINDS.qc.update(L);
   }
 };
@@ -1700,7 +1816,7 @@ function registerSW() {
   try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => { }); } catch (e) { /* ignore */ }
 }
 function boot() {
-  $('#app').innerHTML = SKELETON;
+  $('#app').innerHTML = SKELETON();
   renderAll(); renderStatus();
   const c = window.claude;
   if (STANDALONE || !c || typeof c.use !== 'function') { startLocal(); registerSW(); return; }

@@ -1,45 +1,52 @@
 # Mes feutres
 
-Carnet de feutres, marqueurs et stylos de coloriage, pensé pour le téléphone : pour chaque numéro, une pastille de la bonne couleur, la quantité en réserve, les épuisés et la liste de courses.
+**English** · [Français](README.fr.md)
 
-**Ouvrir l’appli : https://lecyberbreton.github.io/mes-feutres/**
+*Mes feutres* (French for “my markers”) is a notebook for coloring markers, felt-tip pens and gel pens, made for the phone: for every number, a dot in the right color, the quantity in stock, what you have run out of, and a shopping list.
 
-## Pour bien démarrer
+**Free · no account · no ads · your personal data stays on your phone.**
 
-Ouvre-le sur ton téléphone, puis ajoute-le à l’écran d’accueil (iPhone, dans Safari : Partager › Sur l’écran d’accueil ; Android, dans Chrome : menu ⋮ › Installer l’application). Fais-le avant de saisir quoi que ce soit, puis ouvre toujours l’appli depuis son icône. La notice s’affiche au premier lancement ; on la retrouve dans le menu ⋯ › Notice d’utilisation. Pense à faire une sauvegarde de temps en temps (menu ⋯ › Sauvegarde et restauration).
+**Open the app: https://lecyberbreton.github.io/mes-feutres/**
 
-## Fonctions
+The app comes in English and French: English by default, French when the browser is set to French, and a 🌐 button at the top right switches language (the choice is remembered on the device).
 
-- Un coffret par page, avec tous ses numéros sous forme de pastilles colorées.
-- Par numéro : quantité en réserve (− / +), « épuisé », « à racheter ».
-- Recherche par numéro ou par couleur, filtres Tous · Épuisés · En réserve · À acheter, tri par teinte.
-- Liste de courses (épuisés + à racheter), copiable en un geste.
-- Éditeur de couleur pour les pastilles manquantes : palette, curseurs précis, code `#RRGGBB`, ou pipette sur une photo.
-- Ajout et modification de ses propres coffrets.
-- Notice d’utilisation intégrée (menu ⋯).
-- Sauvegarde et restauration dans un fichier.
-- Utilisable sans connexion après la première ouverture.
+## Getting started
 
-## Coffrets déjà inclus
+Open it on your phone, then add it to your home screen (iPhone, in Safari: Share › Add to Home Screen; Android, in Chrome: ⋮ menu › Install app). Do it before entering anything, then always open the app from its icon. The user guide appears on first launch; you can find it later under the ⋯ menu › User guide. Remember to make a backup from time to time (⋯ menu › Backup and restore).
 
-| Marque | Produit | Coffret | Numéros | Couleurs |
+## Features
+
+- One set per page, with all its numbers shown as colored dots.
+- Per number: quantity in stock (− / +), “out of stock”, “buy later”.
+- Search by number or by color, filters All · Out of stock · In stock · Buy later, sort by hue.
+- Shopping list (out of stock + to buy), copyable in one tap.
+- Color editor for the missing dots: palette, fine sliders, `#RRGGBB` code, or a color picker on a photo.
+- Add and edit your own sets.
+- Built-in user guide (⋯ menu).
+- Backup and restore through a file.
+- English and French.
+- Works offline after the first visit.
+
+## Sets already included
+
+| Brand | Product | Set | Numbers | Colors |
 |---|---|---|---|---|
-| GuangNa | Marqueurs acryliques | 360 couleurs | 600–959 | toutes |
-| GuangNa | Marqueurs acryliques | 120 couleurs | à saisir | à définir |
-| Flysea | Marqueurs fins 0,7–1 mm (ZX-1805) | 164 couleurs | 001–010, 013–166 | toutes |
-| Languo | Marqueurs | 238 couleurs | 1–238 | à définir |
-| Languo | Stylos gel 1 mm | 144 couleurs · Standard · BG | codes BG… | toutes |
-| Languo | Stylos gel 1 mm | 72 couleurs · Glitter color (pailleté) · SG | codes SG… | toutes |
-| Chen Rui | Feutres à alcool | 80 couleurs | 68 numéros (1–198) et 12 gris : CG, GG, BG, WG | toutes |
+| GuangNa | Acrylic markers | 360 colors | 600–959 | all |
+| GuangNa | Acrylic markers | 120 colors | to be entered | to be set |
+| Flysea | Fine markers 0.7–1 mm (ZX-1805) | 164 colors | 001–010, 013–166 | all |
+| Languo | Markers | 238 colors | 1–238 | to be set |
+| Languo | Gel pens 1 mm | 144 colors · Standard · BG | BG codes… | all |
+| Languo | Gel pens 1 mm | 72 colors · Glitter color · SG | SG codes… | all |
+| Chen Rui | Alcohol markers | 80 colors | 68 numbers (1–198) and 12 grays: CG, GG, BG, WG | all |
 
-Les couleurs renseignées sont approximatives (relevées sur des écrans ou des photos) ; celles qui manquent se définissent dans l’appli.
+The colors provided are approximate (read from screens or photos); the missing ones can be set in the app.
 
-## Confidentialité
+## Privacy
 
-Pas de compte, pas de serveur, pas de statistiques, aucun service tiers. Le stock et les couleurs choisies sont enregistrés uniquement dans le navigateur de l’appareil (stockage local). Ce dépôt ne contient aucune donnée personnelle : chaque personne qui ouvre l’appli démarre avec un carnet vide.
+No account, no server, no analytics, no third-party service. Stock and chosen colors are saved only in the browser of the device (local storage). This repository contains no personal data: everyone who uses the app starts with their own empty notebook.
 
-Conséquence : les données ne passent pas d’un appareil à l’autre. Une sauvegarde (voir « Pour bien démarrer ») permet de les retrouver après un changement de téléphone ou l’effacement des données du navigateur.
+As a consequence, data does not travel from one device to another. A backup (see “Getting started”) lets you recover it after changing phones or clearing the browser data.
 
-## Détails techniques
+## Technical details
 
-Site statique : une seule page (`index.html`, sans dépendance ni appel réseau) avec un manifeste et un service worker pour l’installation et l’usage hors ligne. Hébergé par GitHub Pages.
+Static site: a single page (`index.html`, no dependency, no network call) with a manifest and a service worker for installation and offline use. Hosted on GitHub Pages.
