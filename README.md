@@ -30,9 +30,9 @@ Ouvre-le sur ton téléphone, puis ajoute-le à l’écran d’accueil (iPhone, 
 | Languo | Marqueurs | 238 couleurs | 1–238 | à définir |
 | Languo | Stylos gel 1 mm | 144 couleurs · Standard · BG | codes BG… | toutes |
 | Languo | Stylos gel 1 mm | 72 couleurs · Glitter color (pailleté) · SG | codes SG… | toutes |
-| Chen Rui | Feutres à alcool | 80 couleurs | 1–80 | à définir |
+| Chen Rui | Feutres à alcool | 80 couleurs | 68 numéros (1–198) et 12 gris : CG, GG, BG, WG | toutes |
 
-Les couleurs renseignées sont approximatives (relevées à l’écran) ; celles qui manquent se définissent dans l’appli.
+Les couleurs renseignées sont approximatives (relevées sur des écrans ou des photos) ; celles qui manquent se définissent dans l’appli.
 
 ## Confidentialité
 
