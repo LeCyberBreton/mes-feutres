@@ -251,7 +251,7 @@ summary{cursor:pointer;color:var(--mute);font-size:14px}
 .tg.o{background:var(--out);color:#fff}
 .tg.b{background:var(--accent);color:var(--accent-ink)}
 
-.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#2f2a27;color:#fff;padding:11px 18px;border-radius:999px;font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:999;max-width:90vw;text-align:center}
+.toast{width:max-content;position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#2f2a27;color:#fff;padding:11px 18px;border-radius:999px;font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:999;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -354,6 +354,95 @@ details.hp[open]>summary::after{transform:rotate(90deg)}
 .mh{padding:14px 18px 4px;font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.2px}
 @media (max-width:344px){.title h1{font-size:24px}.title{gap:6px}.top-row .ibtn{width:40px;height:40px}.top-row{gap:2px}}
 
+/* undo button inside the toast */
+.toast.act{pointer-events:auto;display:flex;align-items:center;gap:12px;padding:7px 8px 7px 18px}
+.toast .tundo{padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:14px}
+.toast .tundo:active{background:rgba(255,255,255,.32)}
+
+/* similar colours (marker sheet, shopping needs of a project) */
+.near{padding:16px 0 0}
+.near h4{padding:0 16px 6px;font-size:13px;letter-spacing:.4px;text-transform:uppercase;color:var(--mute);font-weight:700}
+.near.rep h4{color:var(--out)}
+.nrow{display:flex;gap:12px;overflow-x:auto;padding:8px 16px 4px;scrollbar-width:none}
+.nrow::-webkit-scrollbar{display:none}
+.nb{flex:none;width:62px;text-align:center}
+.nb .dot{font-size:14px}
+.nb small{display:block;margin-top:5px;font-size:11.5px;color:var(--mute);line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nb em{display:block;font-style:normal;font-size:11px;font-weight:650;line-height:1.15}
+.mdot{width:24px;height:24px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.17);flex:none}
+.mi span{min-width:0}
+.mi small{display:block;color:var(--mute);font-size:13px;margin-top:1px}
+
+/* projects: home */
+.pj-cta{padding:12px 16px 0}
+.pj-cl{display:flex;align-items:center;gap:13px;padding:13px 14px;background:var(--card);border:1.5px dashed var(--accent);border-radius:18px;cursor:pointer}
+.pj-cl:active{background:var(--soft)}
+.pj-ci{width:46px;height:46px;border-radius:50%;background:rgba(212,133,122,.16);color:var(--accent-d);display:grid;place-items:center;flex:none}
+.pj-ci .ic{width:24px;height:24px}
+.pj-ct{flex:1;min-width:0}
+.pj-ct b{display:block;font-size:15.5px}
+.pj-ct small{display:block;color:var(--mute);font-size:13px;margin-top:2px;line-height:1.3}
+.pj-cl .chev{color:var(--mute);display:grid}
+.pj-strip{padding-top:14px}
+.pj-h{display:flex;align-items:center;justify-content:space-between;padding:0 16px 8px}
+.pj-h h2{font-size:17px;font-weight:700}
+.pj-new{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:var(--soft);font-weight:650;font-size:14px;cursor:pointer}
+.pj-new .ic{width:17px;height:17px}
+.pj-scroll{display:flex;gap:12px;overflow-x:auto;padding:2px 16px 6px;scrollbar-width:none}
+.pj-scroll::-webkit-scrollbar{display:none}
+.pj-card{flex:none;width:96px;text-align:left}
+.pj-th{position:relative;display:grid;place-items:center;width:96px;height:96px;border-radius:18px;background:var(--soft);overflow:hidden;border:1px solid var(--line);color:var(--mute)}
+.pj-th img{width:100%;height:100%;object-fit:cover;display:block}
+.pj-ok{position:absolute;right:5px;bottom:5px;width:22px;height:22px;border-radius:50%;background:var(--reserve);color:#fff;display:grid;place-items:center}
+.pj-ok .ic{width:13px;height:13px;stroke-width:3}
+.pj-card b{display:block;margin-top:6px;font-size:13.5px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pj-card small{display:block;color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* projects: sheet */
+.pj-busy{display:grid;place-items:center;flex:1;min-height:220px}
+.spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--accent);animation:rot .9s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.pj-fix{flex:none;padding:0 16px}
+.pj-fix:empty{display:none}
+.pj-sc{max-height:32vh;max-height:min(32dvh,300px)}
+.pj-tg{flex:none;display:inline-flex;align-items:center;gap:5px;padding:8px 11px;border-radius:999px;background:var(--soft);font-size:13px;font-weight:650}
+.pj-tg .ic{width:16px;height:16px}
+.pj-wrap{position:relative}
+.pj-zc{position:absolute;right:8px;bottom:8px;display:flex;align-items:center;gap:4px;padding:4px;border-radius:16px;background:rgba(255,255,255,.88);box-shadow:0 2px 10px rgba(0,0,0,.2);color:#2A2522}
+.pj-zc b{min-width:32px;text-align:center;font-variant-numeric:tabular-nums;font-size:14px}
+.pj-zc .stp{width:34px;height:34px;border-radius:11px;border:0;background:rgba(0,0,0,.06)}
+.pj-zc .stp .ic{width:16px;height:16px}
+@media (max-width:344px){.pj-zc{right:5px;bottom:5px;gap:2px;padding:3px}.pj-zc .stp{width:30px;height:30px}.pj-zc b{min-width:26px;font-size:13px}}
+.pj-bar{display:flex;justify-content:flex-end;padding:2px 0 4px}
+.pj-ring{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.7),inset 0 0 0 1.5px rgba(0,0,0,.55);pointer-events:none;min-width:12px}
+.pj-ring.on{border-color:#ffd54a;box-shadow:0 0 0 2.5px rgba(0,0,0,.8),0 0 0 5px rgba(255,213,74,.7)}
+.pj-top{display:flex;gap:12px;align-items:center;padding:10px 16px 0}
+.pj-tn:empty{display:none}
+.pj-tn img{width:64px;height:64px;object-fit:cover;border-radius:14px;display:block;border:1px solid var(--line)}
+.pj-nm{flex:1;min-width:0;display:grid;gap:8px}
+.pj-in{width:100%;font:inherit;font-weight:650;font-size:17px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.seg{display:flex;gap:4px;padding:3px;background:var(--soft);border-radius:12px}
+.seg button{flex:1;text-align:center;padding:7px 4px;border-radius:9px;font-weight:650;font-size:13.5px;color:var(--mute)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(60,40,30,.18)}
+.pjr{padding:10px 16px;border-top:1px solid var(--line)}
+.pjr:first-child{border-top:0}
+.pjr.hl{background:rgba(255,213,74,.16)}
+.pj-line{display:flex;align-items:center;gap:8px}
+.pj-src{width:30px;height:30px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.2);flex:none}
+.pj-ar{color:var(--mute);flex:none;display:grid}
+.pj-ar .ic{width:16px;height:16px}
+.pj-dot{width:50px;flex:none}
+.pj-dot .dot{font-size:14px}
+.pj-tx{flex:1;min-width:0}
+.pj-tx b{display:block;font-size:15.5px}
+.pj-tx small{display:block;color:var(--mute);font-size:12.5px;line-height:1.3}
+.pj-miss{display:flex;align-items:center;gap:7px;margin:7px 0 0 38px;font-size:12.5px;color:var(--out)}
+.pj-sp{padding:10px 0 0}
+.pj-cart{margin-top:6px}
+.pj-need{display:flex;gap:12px;overflow-x:auto;padding:4px 14px 10px;scrollbar-width:none}
+.pj-btns{display:flex;gap:8px;padding:2px 14px 14px;flex-wrap:wrap}
+.pj-notes{padding:14px 16px 0;margin:0}
+
 </style>
 </head>
 <body>
@@ -381,7 +470,7 @@ let LANG = 'fr';
   }
   LANG = s;
 })();
-const EN = {"Noir": "Black", "Blanc": "White", "Gris très clair": "Very light gray", "Gris clair": "Light gray", "Gris": "Gray", "Gris foncé": "Dark gray", "Chargement…": "Loading…", "✓ Enregistré dans ton compte": "✓ Saved to your account", "Enregistrement…": "Saving…", "Hors connexion — modifications gardées, nouvel essai…": "Offline — changes kept, retrying…", "Synchronisation lente — tes modifications sont gardées": "Slow sync — your changes are kept", "Non enregistré": "Not saved", "✓ Enregistré sur ce téléphone": "✓ Saved on this phone", "Mode local — gardé sur cet appareil seulement": "Local mode — kept on this device only", "Aperçu — rien n’est conservé après fermeture": "Preview — nothing is kept after closing", "Synchronisation interrompue — recharge la page": "Sync interrupted — reload the page", "Patiente, chargement en cours…": "Please wait, still loading…", "Rouge": "Red", "Rose": "Pink", "Bordeaux": "Burgundy", "Orange": "Orange", "Marron": "Brown", "Pêche": "Peach", "Beige": "Beige", "Jaune": "Yellow", "Olive": "Olive", "Crème": "Cream", "Vert anis": "Lime green", "Vert": "Green", "Turquoise": "Turquoise", "Bleu": "Blue", "Violet": "Purple", "Lilas": "Lilac", "Prune": "Plum", "Magenta": "Magenta", "espace plein": "storage full", "accès refusé": "access denied", "échec": "failed", "Produit": "Product", "Coffret": "Set", "épuisé": "out of stock", "réserve {0}": "{0} in stock", "à acheter": "buy later", "Fermer": "Close", "Mes feutres": "My markers", "Notice d’utilisation": "User guide", "À racheter": "Shopping list", "Menu": "Menu", "Rechercher coffrets et feutres": "Search sets and markers", "Ajouter un coffret": "Add a set", "Aucun coffret": "No sets", "coul.": "colors", "{0} coffrets": "{0} sets", "Autres": "Other", "résultat": "result", "résultats": "results", "Voir les {0} résultats ›": "See all {0} results ›", "Feutres": "Markers", "Aucun résultat.": "No results.", "Épuisés": "Out of stock", "En réserve": "In stock", " · {0} pièces": " · {0} pieces", "Aucun produit. Touche + pour en ajouter.": "No products. Tap + to add one.", "Pense à sauvegarder": "Remember to back up", "Dernière sauvegarde il y a {0}.": "Last backup {0} ago.", "Aucune sauvegarde pour l’instant.": "No backup yet.", "Tes données sont sur ce téléphone seulement.": "Your data is on this phone only.", "Sauvegarder": "Back up", "jour": "day", "jours": "days", "Tous": "All", "À acheter": "Buy later", "Sans couleur": "No color", "Teinte": "Hue", "Ce produit n’a pas encore de coffret.": "This product has no set yet.", "Aucun numéro dans ce coffret.": "No numbers in this set.", "Non reconnus : ": "Not recognized: ", "Définir les numéros": "Set the numbers", "{0} / {1} couleurs connues": "{0} / {1} colors known", "Les autres pastilles sont grises.": "The other dots are gray.", "Les pastilles sont grises pour l’instant.": "The dots are gray for now.", "Définir": "Set colors", "Aucun feutre ne correspond.": "No marker matches.", "{0} (modifiable via ⋯ › Modifier le coffret)": "{0} (change it via ⋯ › Edit this set)", "numéro masqué": "hidden number", "numéros masqués": "hidden numbers", "Plus d’actions": "More actions", "Numéro sur le capuchon ou couleur": "Number on the cap or color", "coffret": "set", "coffrets": "sets", "feutre": "marker", "feutres": "markers", "épuisés": "out of stock", "{0} en réserve": "{0} in stock", "Aucun coffret.": "No sets.", "Modifiée par toi": "Edited by you", "Couleur estimée — à vérifier": "Estimated color — please check", "Couleur relevée à l’écran (approx.)": "Color read from the screen (approx.)", "Non définie — touche pour choisir": "Not set — tap to choose", "Dans le coffret {0}": "In set {0}", "Épuisé": "Out of stock", "n° {0} sur {1}": "#{0} of {1}", "Retirer un feutre de la réserve": "Remove one marker from stock", "Ajouter un feutre à la réserve": "Add one marker to stock", "Acheter plus tard": "Buy later", "Couleur": "Color", "Je l’ai de nouveau": "I have it again", "Je ne l’ai plus": "I’ve run out", "Précédent": "Previous", "Retirer du coffret": "Remove from set", "Suivant": "Next", "Prends en photo la planche de couleurs de ton coffret (ou fais une capture d’écran d’un nuancier), puis touche la couleur voulue sur l’image.": "Take a photo of your set’s color chart (or a screenshot of one), then tap the color you want on the image.", "Choisir une photo": "Choose a photo", "Astuce : lumière du jour, sans flash, appareil bien à plat. La couleur d’une photo reste approximative.": "Tip: daylight, no flash, camera held flat. A photo’s color is only approximate.", "Zoom arrière": "Zoom out", "Zoom avant": "Zoom in", "Autre photo": "Another photo", "Touche la couleur voulue. Fais glisser pour te déplacer ; zoome pour viser précisément.": "Tap the color you want. Drag to move around; zoom in to aim precisely.", "Touche une couleur : elle est enregistrée et on passe au numéro suivant.": "Tap a color: it is saved and we move on to the next number.", "Touche la couleur la plus proche, puis ajuste-la dans « Réglage fin ».": "Tap the closest color, then adjust it in “Fine tuning”.", "{0} : moins": "{0}: less", "{0} : plus": "{0}: more", "Code couleur hexadécimal": "Hexadecimal color code", "Palette": "Palette", "Réglage fin": "Fine tuning", "Photo": "Photo", "Intensité": "Saturation", "Luminosité": "Lightness", "Glisse le curseur, ou touche − / + (maintiens pour aller plus vite) pour ajuster d’un cran.": "Drag the slider, or tap − / + (hold to go faster) to adjust one step at a time.", "Valider et passer au suivant": "Confirm and go to the next", "Passer": "Skip", "Terminer": "Done", "Enregistrer cette couleur": "Save this color", "Revenir à la couleur d’origine": "Back to the original color", "Effacer la couleur": "Clear the color", "Aucune couleur pour l’instant.": "No color yet.", "Couleur d’avant": "Previous color", "Couleur du n° {0}": "Color of #{0}", "Définir les couleurs": "Set colors", "Numéro précédent": "Previous number", "n° {0}": "#{0}", "{0} sur {1}": "{0} of {1}", "pas de couleur": "no color", "Numéro suivant": "Next number", "Aller au n°": "Go to #", "Aller au numéro": "Go to number", "Toutes les couleurs sont définies ✓": "All colors are set ✓", "feutre épuisé": "marker out of stock", "feutres épuisés": "markers out of stock", "{0} · {1} de rechange": "{0} · {1} spare", "Aucun feutre épuisé.": "No marker is out of stock.", "Rien en réserve pour l’instant.": "Nothing in stock yet.", "référence": "number", "références": "numbers", "pièce": "piece", "pièces": "pieces", "Rien à racheter.": "Nothing to buy.", "À racheter :": "Shopping list:", "{0} · épuisés et « acheter plus tard »": "{0} · out of stock and “buy later”", "Liste vide": "Empty list", "Plus tard": "Later", "Retirer de la liste": "Remove from list", "Acheté": "Bought", "Rien à racheter pour l’instant.<br>Les feutres « Je ne l’ai plus » et « Acheter plus tard » apparaissent ici.": "Nothing to buy for now.<br>Markers marked “I’ve run out” or “Buy later” show up here.", "Copier la liste": "Copy the list", "Un feutre : la pastille a sa couleur et son numéro.": "A marker: the dot shows its color and its number.", "Le rond bleu indique combien d’exemplaires tu as <b>en réserve<\/b>.": "The blue circle shows how many copies you have <b>in stock<\/b>.", "Pastille pâle avec une croix : le feutre est <b>épuisé<\/b>.": "Pale dot with a cross: the marker is <b>out of stock<\/b>.", "Pastille grise en pointillés : sa <b>couleur n’est pas encore définie<\/b>.": "Dashed gray dot: its <b>color is not set yet<\/b>.", "Petit sac : à <b>racheter plus tard<\/b>.": "Small bag: <b>buy later<\/b>.", "Mes feutres — mode d’emploi": "My markers — how to use it", "Mes feutres · version {0}": "My markers · version {0}", "C’est parti": "Let’s go", "Enregistrer": "Save", "Exemples : <b>1-120<\/b> · <b>600-959<\/b> · <b>001-010, 013-166<\/b> · <b>5, 8, 12<\/b> · <b>BG101, BG102<\/b>": "Examples: <b>1-120<\/b> · <b>600-959<\/b> · <b>001-010, 013-166<\/b> · <b>5, 8, 12<\/b> · <b>BG101, BG102<\/b>", "Marque": "Brand", "Ex. GuangNa": "E.g. GuangNa", "Ex. Marqueurs acryliques": "E.g. Acrylic markers", "Nom du coffret": "Set name", "Ex. 120 couleurs": "E.g. 120 colors", "Numéros sur les capuchons": "Numbers on the caps", "Nouveau coffret": "New set", "Une marque, un produit et son coffret.": "A brand, a product and its set.", "Ajouter": "Add", "Indique la marque et le produit.": "Enter the brand and the product.", "Donne un nom au coffret.": "Give the set a name.", "Numéros non reconnus : ": "Numbers not recognized: ", "Indique au moins un numéro (ex. 1-120).": "Enter at least one number (e.g. 1-120).", "Coffret ajouté": "Set added", "Modifier le coffret": "Edit set", "Réafficher {0}": "Show {0} again", "Supprimer ce coffret": "Delete this set", "Coffret enregistré": "Set saved", "Renommer le produit": "Rename the product", "Le nom du produit est vide.": "The product name is empty.", "Produit renommé": "Product renamed", "Sauvegarde": "Backup", "{0} sur {1} feutres": "{0} out of {1} markers", "Exporter": "Export", "Enregistrer ou partager la sauvegarde": "Save or share the backup", "Télécharger la sauvegarde (.json)": "Download the backup (.json)", "Copier la sauvegarde": "Copy the backup", "Afficher le texte de la sauvegarde": "Show the backup text", "Restaurer": "Restore", "Choisir un fichier .json": "Choose a .json file", "…ou colle ici le texte d’une sauvegarde": "…or paste the text of a backup here", "Vérifier": "Check", "couleur connue": "color known", "couleurs connues": "colors known", "dernière sauvegarde le {0}": "last backup on {0}", "jamais sauvegardé": "never backed up", "{0} en réserve · {1} épuisés · {2} couleurs perso · {3} coffrets modifiés": "{0} in stock · {1} out of stock · {2} custom colors · {3} edited sets", "Copié": "Copied", "Ajouter un coffret ou un produit": "Add a set or a product", "Sauvegarde et restauration": "Backup and restore", "Modifier ce coffret": "Edit this set", "Ajouter un coffret à ce produit": "Add a set to this product", "N° {0} retiré du coffret": "#{0} removed from the set", "Choisis d’abord une couleur": "Choose a color first", "Couleur enregistrée": "Color saved", "Couleur réinitialisée": "Color reset", "Noté comme acheté": "Marked as bought", "Liste copiée": "List copied", "Copie impossible ici": "Copy not possible here", "Numéros réaffichés": "Numbers shown again", "Toucher encore pour confirmer": "Tap again to confirm", "Coffret supprimé": "Set deleted", "Sauvegarde copiée": "Backup copied", "Copie impossible — sélectionne le texte": "Copy failed — select the text", "Fichier enregistré": "File saved", "Téléchargement impossible — utilise « Copier »": "Download failed — use “Copy”", "Sauvegarde Mes feutres": "My markers backup", "Sauvegarde envoyée ✓": "Backup sent ✓", "Téléchargement indisponible ici — utilise « Copier »": "Download unavailable here — use “Copy”", "Ce texte n’est pas une sauvegarde valide.": "This text is not a valid backup.", "Sauvegarde reconnue : {0}.": "Backup recognized: {0}.", "Remplacer mes données": "Replace my data", "Sauvegarde restaurée": "Backup restored", "Non reconnu : ": "Not recognized: ", "= {0} (de {1} à {2})": "= {0} (from {1} to {2})", "Chargement de la photo…": "Loading the photo…", "Photo illisible : essaie une autre image": "Photo unreadable: try another image", "Photo prête : touche une couleur": "Photo ready: tap a color", "Lecture du fichier impossible": "Could not read the file", "Numéro introuvable dans ce coffret": "Number not found in this set", "Marqueurs acryliques": "Acrylic markers", "Marqueurs fins 0,7–1 mm (ZX-1805)": "Fine markers 0.7–1 mm (ZX-1805)", "Marqueurs 238 couleurs": "238-color markers", "Stylos gel 1 mm": "Gel pens 1 mm", "Feutres à alcool": "Alcohol markers", "360 couleurs": "360 colors", "120 couleurs": "120 colors", "164 couleurs": "164 colors", "238 couleurs": "238 colors", "144 couleurs": "144 colors", "72 couleurs": "72 colors", "80 couleurs": "80 colors", "Glitter color (pailleté) · SG": "Glitter color · SG", "Couleur relevée sur le nuancier (approx.)": "Color read from the swatch chart (approx.)", "Couleur relevée sur la photo (approx.)": "Color read from the photo (approx.)", "Mes feutres — carnet de feutres et de marqueurs de coloriage": "My markers — coloring marker notebook"};
+const EN = {"Noir": "Black", "Blanc": "White", "Gris très clair": "Very light gray", "Gris clair": "Light gray", "Gris": "Gray", "Gris foncé": "Dark gray", "Chargement…": "Loading…", "✓ Enregistré dans ton compte": "✓ Saved to your account", "Enregistrement…": "Saving…", "Hors connexion — modifications gardées, nouvel essai…": "Offline — changes kept, retrying…", "Synchronisation lente — tes modifications sont gardées": "Slow sync — your changes are kept", "Non enregistré": "Not saved", "✓ Enregistré sur ce téléphone": "✓ Saved on this phone", "Mode local — gardé sur cet appareil seulement": "Local mode — kept on this device only", "Aperçu — rien n’est conservé après fermeture": "Preview — nothing is kept after closing", "Synchronisation interrompue — recharge la page": "Sync interrupted — reload the page", "Patiente, chargement en cours…": "Please wait, still loading…", "Rouge": "Red", "Rose": "Pink", "Bordeaux": "Burgundy", "Orange": "Orange", "Marron": "Brown", "Pêche": "Peach", "Beige": "Beige", "Jaune": "Yellow", "Olive": "Olive", "Crème": "Cream", "Vert anis": "Lime green", "Vert": "Green", "Turquoise": "Turquoise", "Bleu": "Blue", "Violet": "Purple", "Lilas": "Lilac", "Prune": "Plum", "Magenta": "Magenta", "espace plein": "storage full", "accès refusé": "access denied", "échec": "failed", "Produit": "Product", "Coffret": "Set", "épuisé": "out of stock", "réserve {0}": "{0} in stock", "à acheter": "buy later", "Fermer": "Close", "Mes feutres": "My markers", "Notice d’utilisation": "User guide", "À racheter": "Shopping list", "Menu": "Menu", "Rechercher coffrets et feutres": "Search sets and markers", "Ajouter un coffret": "Add a set", "Aucun coffret": "No sets", "coul.": "colors", "{0} coffrets": "{0} sets", "Autres": "Other", "résultat": "result", "résultats": "results", "Voir les {0} résultats ›": "See all {0} results ›", "Feutres": "Markers", "Aucun résultat.": "No results.", "Épuisés": "Out of stock", "En réserve": "In stock", " · {0} pièces": " · {0} pieces", "Aucun produit. Touche + pour en ajouter.": "No products. Tap + to add one.", "Pense à sauvegarder": "Remember to back up", "Dernière sauvegarde il y a {0}.": "Last backup {0} ago.", "Aucune sauvegarde pour l’instant.": "No backup yet.", "Tes données sont sur ce téléphone seulement.": "Your data is on this phone only.", "Sauvegarder": "Back up", "jour": "day", "jours": "days", "Tous": "All", "À acheter": "Buy later", "Sans couleur": "No color", "Teinte": "Hue", "Ce produit n’a pas encore de coffret.": "This product has no set yet.", "Aucun numéro dans ce coffret.": "No numbers in this set.", "Non reconnus : ": "Not recognized: ", "Définir les numéros": "Set the numbers", "{0} / {1} couleurs connues": "{0} / {1} colors known", "Les autres pastilles sont grises.": "The other dots are gray.", "Les pastilles sont grises pour l’instant.": "The dots are gray for now.", "Définir": "Set colors", "Aucun feutre ne correspond.": "No marker matches.", "{0} (modifiable via ⋯ › Modifier le coffret)": "{0} (change it via ⋯ › Edit this set)", "numéro masqué": "hidden number", "numéros masqués": "hidden numbers", "Plus d’actions": "More actions", "Numéro sur le capuchon ou couleur": "Number on the cap or color", "coffret": "set", "coffrets": "sets", "feutre": "marker", "feutres": "markers", "épuisés": "out of stock", "{0} en réserve": "{0} in stock", "Aucun coffret.": "No sets.", "Modifiée par toi": "Edited by you", "Couleur estimée — à vérifier": "Estimated color — please check", "Couleur relevée à l’écran (approx.)": "Color read from the screen (approx.)", "Non définie — touche pour choisir": "Not set — tap to choose", "Dans le coffret {0}": "In set {0}", "Épuisé": "Out of stock", "n° {0} sur {1}": "#{0} of {1}", "Retirer un feutre de la réserve": "Remove one marker from stock", "Ajouter un feutre à la réserve": "Add one marker to stock", "Acheter plus tard": "Buy later", "Couleur": "Color", "Je l’ai de nouveau": "I have it again", "Je ne l’ai plus": "I’ve run out", "Précédent": "Previous", "Retirer du coffret": "Remove from set", "Suivant": "Next", "Prends en photo la planche de couleurs de ton coffret (ou fais une capture d’écran d’un nuancier), puis touche la couleur voulue sur l’image.": "Take a photo of your set’s color chart (or a screenshot of one), then tap the color you want on the image.", "Choisir une photo": "Choose a photo", "Astuce : lumière du jour, sans flash, appareil bien à plat. La couleur d’une photo reste approximative.": "Tip: daylight, no flash, camera held flat. A photo’s color is only approximate.", "Zoom arrière": "Zoom out", "Zoom avant": "Zoom in", "Autre photo": "Another photo", "Touche la couleur voulue. Fais glisser pour te déplacer ; zoome pour viser précisément.": "Tap the color you want. Drag to move around; zoom in to aim precisely.", "Touche une couleur : elle est enregistrée et on passe au numéro suivant.": "Tap a color: it is saved and we move on to the next number.", "Touche la couleur la plus proche, puis ajuste-la dans « Réglage fin ».": "Tap the closest color, then adjust it in “Fine tuning”.", "{0} : moins": "{0}: less", "{0} : plus": "{0}: more", "Code couleur hexadécimal": "Hexadecimal color code", "Palette": "Palette", "Réglage fin": "Fine tuning", "Photo": "Photo", "Intensité": "Saturation", "Luminosité": "Lightness", "Glisse le curseur, ou touche − / + (maintiens pour aller plus vite) pour ajuster d’un cran.": "Drag the slider, or tap − / + (hold to go faster) to adjust one step at a time.", "Valider et passer au suivant": "Confirm and go to the next", "Passer": "Skip", "Terminer": "Done", "Enregistrer cette couleur": "Save this color", "Revenir à la couleur d’origine": "Back to the original color", "Effacer la couleur": "Clear the color", "Aucune couleur pour l’instant.": "No color yet.", "Couleur d’avant": "Previous color", "Couleur du n° {0}": "Color of #{0}", "Définir les couleurs": "Set colors", "Numéro précédent": "Previous number", "n° {0}": "#{0}", "{0} sur {1}": "{0} of {1}", "pas de couleur": "no color", "Numéro suivant": "Next number", "Aller au n°": "Go to #", "Aller au numéro": "Go to number", "Toutes les couleurs sont définies ✓": "All colors are set ✓", "feutre épuisé": "marker out of stock", "feutres épuisés": "markers out of stock", "{0} · {1} de rechange": "{0} · {1} spare", "Aucun feutre épuisé.": "No marker is out of stock.", "Rien en réserve pour l’instant.": "Nothing in stock yet.", "référence": "number", "références": "numbers", "pièce": "piece", "pièces": "pieces", "Rien à racheter.": "Nothing to buy.", "À racheter :": "Shopping list:", "{0} · épuisés et « acheter plus tard »": "{0} · out of stock and “buy later”", "Liste vide": "Empty list", "Plus tard": "Later", "Retirer de la liste": "Remove from list", "Acheté": "Bought", "Rien à racheter pour l’instant.<br>Les feutres « Je ne l’ai plus » et « Acheter plus tard » apparaissent ici.": "Nothing to buy for now.<br>Markers marked “I’ve run out” or “Buy later” show up here.", "Copier la liste": "Copy the list", "Un feutre : la pastille a sa couleur et son numéro.": "A marker: the dot shows its color and its number.", "Le rond bleu indique combien d’exemplaires tu as <b>en réserve<\/b>.": "The blue circle shows how many copies you have <b>in stock<\/b>.", "Pastille pâle avec une croix : le feutre est <b>épuisé<\/b>.": "Pale dot with a cross: the marker is <b>out of stock<\/b>.", "Pastille grise en pointillés : sa <b>couleur n’est pas encore définie<\/b>.": "Dashed gray dot: its <b>color is not set yet<\/b>.", "Petit sac : à <b>racheter plus tard<\/b>.": "Small bag: <b>buy later<\/b>.", "Mes feutres — mode d’emploi": "My markers — how to use it", "Mes feutres · version {0}": "My markers · version {0}", "C’est parti": "Let’s go", "Enregistrer": "Save", "Exemples : <b>1-120<\/b> · <b>600-959<\/b> · <b>001-010, 013-166<\/b> · <b>5, 8, 12<\/b> · <b>BG101, BG102<\/b>": "Examples: <b>1-120<\/b> · <b>600-959<\/b> · <b>001-010, 013-166<\/b> · <b>5, 8, 12<\/b> · <b>BG101, BG102<\/b>", "Marque": "Brand", "Ex. GuangNa": "E.g. GuangNa", "Ex. Marqueurs acryliques": "E.g. Acrylic markers", "Nom du coffret": "Set name", "Ex. 120 couleurs": "E.g. 120 colors", "Numéros sur les capuchons": "Numbers on the caps", "Nouveau coffret": "New set", "Une marque, un produit et son coffret.": "A brand, a product and its set.", "Ajouter": "Add", "Indique la marque et le produit.": "Enter the brand and the product.", "Donne un nom au coffret.": "Give the set a name.", "Numéros non reconnus : ": "Numbers not recognized: ", "Indique au moins un numéro (ex. 1-120).": "Enter at least one number (e.g. 1-120).", "Coffret ajouté": "Set added", "Modifier le coffret": "Edit set", "Réafficher {0}": "Show {0} again", "Supprimer ce coffret": "Delete this set", "Coffret enregistré": "Set saved", "Renommer le produit": "Rename the product", "Le nom du produit est vide.": "The product name is empty.", "Produit renommé": "Product renamed", "Sauvegarde": "Backup", "{0} sur {1} feutres": "{0} out of {1} markers", "Exporter": "Export", "Enregistrer ou partager la sauvegarde": "Save or share the backup", "Télécharger la sauvegarde (.json)": "Download the backup (.json)", "Copier la sauvegarde": "Copy the backup", "Afficher le texte de la sauvegarde": "Show the backup text", "Restaurer": "Restore", "Choisir un fichier .json": "Choose a .json file", "…ou colle ici le texte d’une sauvegarde": "…or paste the text of a backup here", "Vérifier": "Check", "couleur connue": "color known", "couleurs connues": "colors known", "dernière sauvegarde le {0}": "last backup on {0}", "jamais sauvegardé": "never backed up", "{0} en réserve · {1} épuisés · {2} couleurs perso · {3} coffrets modifiés": "{0} in stock · {1} out of stock · {2} custom colors · {3} edited sets", "Copié": "Copied", "Ajouter un coffret ou un produit": "Add a set or a product", "Sauvegarde et restauration": "Backup and restore", "Modifier ce coffret": "Edit this set", "Ajouter un coffret à ce produit": "Add a set to this product", "N° {0} retiré du coffret": "#{0} removed from the set", "Choisis d’abord une couleur": "Choose a color first", "Couleur enregistrée": "Color saved", "Couleur réinitialisée": "Color reset", "Noté comme acheté": "Marked as bought", "Liste copiée": "List copied", "Copie impossible ici": "Copy not possible here", "Numéros réaffichés": "Numbers shown again", "Toucher encore pour confirmer": "Tap again to confirm", "Coffret supprimé": "Set deleted", "Sauvegarde copiée": "Backup copied", "Copie impossible — sélectionne le texte": "Copy failed — select the text", "Fichier enregistré": "File saved", "Téléchargement impossible — utilise « Copier »": "Download failed — use “Copy”", "Sauvegarde Mes feutres": "My markers backup", "Sauvegarde envoyée ✓": "Backup sent ✓", "Téléchargement indisponible ici — utilise « Copier »": "Download unavailable here — use “Copy”", "Ce texte n’est pas une sauvegarde valide.": "This text is not a valid backup.", "Sauvegarde reconnue : {0}.": "Backup recognized: {0}.", "Remplacer mes données": "Replace my data", "Sauvegarde restaurée": "Backup restored", "Non reconnu : ": "Not recognized: ", "= {0} (de {1} à {2})": "= {0} (from {1} to {2})", "Chargement de la photo…": "Loading the photo…", "Photo illisible : essaie une autre image": "Photo unreadable: try another image", "Photo prête : touche une couleur": "Photo ready: tap a color", "Lecture du fichier impossible": "Could not read the file", "Numéro introuvable dans ce coffret": "Number not found in this set", "Marqueurs acryliques": "Acrylic markers", "Marqueurs fins 0,7–1 mm (ZX-1805)": "Fine markers 0.7–1 mm (ZX-1805)", "Marqueurs 238 couleurs": "238-color markers", "Stylos gel 1 mm": "Gel pens 1 mm", "Feutres à alcool": "Alcohol markers", "360 couleurs": "360 colors", "120 couleurs": "120 colors", "164 couleurs": "164 colors", "238 couleurs": "238 colors", "144 couleurs": "144 colors", "72 couleurs": "72 colors", "80 couleurs": "80 colors", "Glitter color (pailleté) · SG": "Glitter color · SG", "Couleur relevée sur le nuancier (approx.)": "Color read from the swatch chart (approx.)", "Couleur relevée sur la photo (approx.)": "Color read from the photo (approx.)", "Mes feutres — carnet de feutres et de marqueurs de coloriage": "My markers — coloring marker notebook", "Annuler": "Undo", "Quasi identique": "Almost identical", "Très proche": "Very close", "Proche": "Close", "À peu près": "Roughly", "Différent": "Different", "Épuisé : tes remplaçants": "Out of stock: your replacements", "Aucune couleur proche en stock.": "No similar color in stock.", "Couleurs proches": "Similar colors", "Marqué comme épuisé": "Marked as out of stock", "Noté : tu l’as de nouveau": "Noted: you have it again", "Photo d’un nuancier : trouver les feutres": "Photo of a color chart: find the markers", "projet": "project", "projets": "projects", "Retiré de la liste": "Removed from the list", "Annulé": "Undone", "Projet": "Project", "Trouver les feutres d’un coloriage": "Find the markers for a coloring page", "Prends en photo la palette de couleurs imprimée sur la page : l’appli cherche les feutres les plus proches dans tous tes coffrets.": "Take a photo of the color palette printed on the page: the app finds the closest markers across all your sets.", "couleur": "color", "couleurs": "colors", "Terminé": "Done", "Mes projets": "My projects", "Nouveau": "New", "Projet du {0}": "Project of {0}", "couleur repérée": "color found", "couleurs repérées": "colors found", "Aucune pastille repérée : touche la photo pour en ajouter": "No color dots found: tap the photo to add some", "Aucun feutre assez proche": "No marker close enough", "Rien en stock qui ressemble à cette couleur.": "Nothing in stock looks like this color.", "Le plus proche, le n° {0}, est épuisé.": "The closest one, no. {0}, is out of stock.", "Couleur lue sur la photo": "Color read from the photo", "Choisir un autre feutre": "Pick another marker", "Retirer cette couleur": "Remove this color", "Tout est en stock": "Everything is in stock", "Tu as de quoi colorier cette page.": "You have what you need to color this page.", "À racheter pour ce projet": "To buy for this project", "{0} · déjà dans ta liste de courses": "{0} · already on your shopping list", "Ouvrir ma liste de courses": "Open my shopping list", "Analyse de la photo…": "Analyzing the photo…", "Je repère les pastilles de couleur.": "Looking for the color dots.", "Nom du projet": "Project name", "Feutres proposés": "Suggested markers", "Notes": "Notes", "Pour quel dessin, quelle technique…": "Which drawing, which technique…", "Supprimer ce projet": "Delete this project", "{0} à racheter": "{0} to buy", "En cours": "In progress", "Aucune pastille repérée. Touche la photo, sur une pastille, pour en ajouter.": "No color dots found. Tap a dot on the photo to add it.", "Aucune couleur dans ce projet.": "No colors in this project.", "À racheter pour « {0} » :": "To buy for “{0}”:", "Feutres pour « {0} » :": "Markers for “{0}”:", "Couleur retirée": "Color removed", "Choix automatique": "Automatic choice", "Le plus proche que tu as en stock": "The closest one you have in stock", "Couleur ajoutée": "Color added", "Copier tous les feutres du projet": "Copy all the project’s markers", "Projet supprimé": "Project deleted", "Voir la photo": "Show the photo", "Masquer la photo": "Hide the photo", "Touche la photo pour ajouter une couleur, ✕ pour en retirer.": "Tap the photo to add a color, ✕ to remove one.", "Ici, c’est le papier : touche une pastille de couleur.": "That’s just paper: tap a color dot."};
 function T(k, ...a) {
   const s = LANG === 'en' && Object.prototype.hasOwnProperty.call(EN, k) ? EN[k] : k;
   return a.length ? s.replace(/\{(\d+)\}/g, (m, i) => (a[+i] != null ? a[+i] : m)) : s;
@@ -394,6 +483,250 @@ function applyLang() {
   if (m) m.setAttribute('content', T('Mes feutres'));
 }
 applyLang();
+
+/* ===================== colour science + palette detection (pure functions, no DOM) ===================== */
+/* sRGB <-> linear RGB <-> CIE Lab, the CIEDE2000 distance, and the detector that reads the colour swatches
+   printed on a photographed colouring page. Everything runs on the phone: nothing is uploaded. */
+const SRGB_LIN = (() => { const t = new Float32Array(256); for (let i = 0; i < 256; i++) { const v = i / 255; t[i] = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); } return t; })();
+const lin2srgb = v => { v = v <= 0 ? 0 : v >= 1 ? 1 : v; return v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055; };
+const HX = '0123456789ABCDEF';
+const byteHex = v => HX[v >> 4] + HX[v & 15];
+const linHex = (R, G, B) => byteHex(Math.round(255 * lin2srgb(R))) + byteHex(Math.round(255 * lin2srgb(G))) + byteHex(Math.round(255 * lin2srgb(B)));
+function lin2lab(R, G, B) {                       /* linear sRGB (0..1) -> [L, a, b], D65 */
+  const X = (0.4124564 * R + 0.3575761 * G + 0.1804375 * B) / 0.95047;
+  const Y = 0.2126729 * R + 0.7151522 * G + 0.0721750 * B;
+  const Z = (0.0193339 * R + 0.1191920 * G + 0.9503041 * B) / 1.08883;
+  const fx = X > 0.008856 ? Math.cbrt(X) : 7.787 * X + 16 / 116, fy = Y > 0.008856 ? Math.cbrt(Y) : 7.787 * Y + 16 / 116, fz = Z > 0.008856 ? Math.cbrt(Z) : 7.787 * Z + 16 / 116;
+  return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+}
+const HLAB = new Map();
+function hex2lab(hex) {                           /* "D4857A" -> [L, a, b] (cached) */
+  let v = HLAB.get(hex);
+  if (!v) { v = lin2lab(SRGB_LIN[parseInt(hex.slice(0, 2), 16)], SRGB_LIN[parseInt(hex.slice(2, 4), 16)], SRGB_LIN[parseInt(hex.slice(4, 6), 16)]); HLAB.set(hex, v); }
+  return v;
+}
+/* CIEDE2000 colour difference between two Lab colours (about 1 = barely visible, 2–3 = clearly close, 10+ = clearly different) */
+function dE00(p, q) {
+  const rad = Math.PI / 180, L1 = p[0], a1 = p[1], b1 = p[2], L2 = q[0], a2 = q[1], b2 = q[2];
+  const C1 = Math.sqrt(a1 * a1 + b1 * b1), C2 = Math.sqrt(a2 * a2 + b2 * b2), Cb = (C1 + C2) / 2, Cb7 = Math.pow(Cb, 7);
+  const G = 0.5 * (1 - Math.sqrt(Cb7 / (Cb7 + 6103515625)));
+  const a1p = (1 + G) * a1, a2p = (1 + G) * a2;
+  const C1p = Math.sqrt(a1p * a1p + b1 * b1), C2p = Math.sqrt(a2p * a2p + b2 * b2);
+  let h1p = Math.atan2(b1, a1p) / rad; if (h1p < 0) h1p += 360;
+  let h2p = Math.atan2(b2, a2p) / rad; if (h2p < 0) h2p += 360;
+  const dLp = L2 - L1, dCp = C2p - C1p, cc = C1p * C2p;
+  let dhp = 0, hbp = h1p + h2p;
+  if (cc !== 0) {
+    dhp = h2p - h1p; if (dhp > 180) dhp -= 360; else if (dhp < -180) dhp += 360;
+    if (Math.abs(h1p - h2p) > 180) hbp += hbp < 360 ? 360 : -360;
+    hbp /= 2;
+  }
+  const dHp = 2 * Math.sqrt(cc) * Math.sin(dhp * rad / 2), Lb = (L1 + L2) / 2 - 50, Cbp = (C1p + C2p) / 2, Cbp7 = Math.pow(Cbp, 7);
+  const T = 1 - 0.17 * Math.cos((hbp - 30) * rad) + 0.24 * Math.cos(2 * hbp * rad) + 0.32 * Math.cos((3 * hbp + 6) * rad) - 0.2 * Math.cos((4 * hbp - 63) * rad);
+  const dth = 30 * Math.exp(-Math.pow((hbp - 275) / 25, 2)), Rc = 2 * Math.sqrt(Cbp7 / (Cbp7 + 6103515625));
+  const Sl = 1 + 0.015 * Lb * Lb / Math.sqrt(20 + Lb * Lb), Sc = 1 + 0.045 * Cbp, Sh = 1 + 0.015 * Cbp * T;
+  const Rt = -Math.sin(2 * dth * rad) * Rc, x = dLp / Sl, y = dCp / Sc, z = dHp / Sh;
+  return Math.sqrt(x * x + y * y + z * z + Rt * y * z);
+}
+
+/* --- detection of the colour swatches printed on a photographed page ---
+   img = { data: RGBA bytes, width, height }.  Returns { swatches:[{x,y,r,hex,raw}], paper, W, H, sample(x,y) }
+   with x, y, r relative to the image width/height, hex = colour corrected with the paper as white reference. */
+function detectPalette(img, opt) {
+  opt = opt || {};
+  const data = img.data, w0 = img.width, h0 = img.height;
+  const k = Math.max(1, Math.ceil(Math.max(w0, h0) / (opt.max || 900)));
+  const W = Math.floor(w0 / k), H = Math.floor(h0 / k), N = W * H, k2 = k * k, s = W / 900;
+  if (W < 24 || H < 24) return { swatches: [], paper: '', W, H, sample: () => null, rad: 0 };
+  /* 1. working copy, linear light */
+  const R = new Float32Array(N), G = new Float32Array(N), B = new Float32Array(N);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    let r = 0, g = 0, b = 0;
+    for (let yy = 0; yy < k; yy++) { let o = ((y * k + yy) * w0 + x * k) * 4; for (let xx = 0; xx < k; xx++, o += 4) { r += SRGB_LIN[data[o]]; g += SRGB_LIN[data[o + 1]]; b += SRGB_LIN[data[o + 2]]; } }
+    const i = y * W + x; R[i] = r / k2; G[i] = g / k2; B[i] = b / k2;
+  }
+  /* 2. the paper: global colour first (median of the brightest pixels), then a smooth local estimate made only of paper-like pixels */
+  const med = (arr, sel) => {                                    /* median of arr over the indices in sel via a 2048-bin histogram */
+    const hs = new Uint32Array(2048); let n = 0;
+    for (let j = 0; j < sel.length; j++) { const v = arr[sel[j]]; hs[Math.min(2047, Math.max(0, Math.floor(Math.sqrt(v < 0 ? 0 : v) * 2047.99)))]++; n++; }
+    let c = 0; for (let b = 0; b < 2048; b++) { c += hs[b]; if (c * 2 >= n) { const v = (b + 0.5) / 2048; return v * v; } }
+    return 1;
+  };
+  const Y = new Float32Array(N), yh = new Uint32Array(1024);
+  for (let i = 0; i < N; i++) { const y = 0.2126 * R[i] + 0.7152 * G[i] + 0.0722 * B[i]; Y[i] = y; yh[Math.min(1023, Math.floor(Math.sqrt(y) * 1023.99))]++; }
+  let acc = 0, yb = 0; for (; yb < 1024; yb++) { acc += yh[yb]; if (acc >= N * 0.55) break; }
+  const yt = Math.pow((yb + 1) / 1024, 2), bright = [];
+  for (let i = 0; i < N; i += 3) if (Y[i] >= yt) bright.push(i);
+  if (bright.length < 20) return { swatches: [], paper: '', W, H, sample: () => null, rad: 0 };
+  const p0 = [med(R, bright), med(G, bright), med(B, bright)];
+  const mask = new Uint8Array(N);
+  for (let i = 0; i < N; i++) {
+    const a = R[i] / p0[0], b = G[i] / p0[1], c = B[i] / p0[2], mx = Math.max(a, b, c), mn = Math.min(a, b, c), m = (a + b + c) / 3;
+    mask[i] = (m > 0.45 && m < 1.7 && mx < mn * 1.15 + 0.02) ? 1 : 0;
+  }
+  const cs = Math.max(4, Math.round(W / 110)), gw = Math.ceil(W / cs), gh = Math.ceil(H / cs), gn = gw * gh;
+  const gR = new Float32Array(gn), gG = new Float32Array(gn), gB = new Float32Array(gn), gC = new Float32Array(gn);
+  const iw = gw + 1, ih = gh + 1, iR = new Float64Array(iw * ih), iG = new Float64Array(iw * ih), iB = new Float64Array(iw * ih), iC = new Float64Array(iw * ih);
+  const bgR = new Float32Array(gn), bgG = new Float32Array(gn), bgB = new Float32Array(gn);
+  const rc0 = Math.max(3, Math.round(0.11 * W / cs));
+  function localBg() {
+    gR.fill(0); gG.fill(0); gB.fill(0); gC.fill(0);
+    for (let y = 0; y < H; y++) { const gy = Math.floor(y / cs) * gw; for (let x = 0; x < W; x++) { const i = y * W + x; if (mask[i]) { const g = gy + Math.floor(x / cs); gR[g] += R[i]; gG[g] += G[i]; gB[g] += B[i]; gC[g]++; } } }
+    for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) {
+      const g = y * gw + x, j = (y + 1) * iw + x + 1;
+      iR[j] = gR[g] + iR[j - 1] + iR[j - iw] - iR[j - iw - 1]; iG[j] = gG[g] + iG[j - 1] + iG[j - iw] - iG[j - iw - 1];
+      iB[j] = gB[g] + iB[j - 1] + iB[j - iw] - iB[j - iw - 1]; iC[j] = gC[g] + iC[j - 1] + iC[j - iw] - iC[j - iw - 1];
+    }
+    for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) {
+      let rc = rc0, done = false;
+      for (let t = 0; t < 4 && !done; t++, rc *= 2) {
+        const x0 = Math.max(0, x - rc), x1 = Math.min(gw, x + rc + 1), y0 = Math.max(0, y - rc), y1 = Math.min(gh, y + rc + 1);
+        const a = y1 * iw + x1, b = y0 * iw + x1, c = y1 * iw + x0, d = y0 * iw + x0, n = iC[a] - iC[b] - iC[c] + iC[d];
+        if (n >= 60) { const g = y * gw + x; bgR[g] = (iR[a] - iR[b] - iR[c] + iR[d]) / n; bgG[g] = (iG[a] - iG[b] - iG[c] + iG[d]) / n; bgB[g] = (iB[a] - iB[b] - iB[c] + iB[d]) / n; done = true; }
+      }
+      if (!done) { const g = y * gw + x; bgR[g] = p0[0]; bgG[g] = p0[1]; bgB[g] = p0[2]; }
+    }
+  }
+  const nR = new Float32Array(N), nG = new Float32Array(N), nB = new Float32Array(N);
+  function normalise() {                            /* divide every pixel by the (bilinearly interpolated) local paper colour */
+    for (let y = 0; y < H; y++) {
+      const fy = (y + 0.5) / cs - 0.5, y0 = Math.max(0, Math.min(gh - 1, Math.floor(fy))), y1 = Math.min(gh - 1, y0 + 1), ty = Math.max(0, Math.min(1, fy - y0));
+      for (let x = 0; x < W; x++) {
+        const fx = (x + 0.5) / cs - 0.5, x0 = Math.max(0, Math.min(gw - 1, Math.floor(fx))), x1 = Math.min(gw - 1, x0 + 1), tx = Math.max(0, Math.min(1, fx - x0));
+        const a = y0 * gw + x0, b = y0 * gw + x1, c = y1 * gw + x0, d = y1 * gw + x1;
+        const w00 = (1 - tx) * (1 - ty), w10 = tx * (1 - ty), w01 = (1 - tx) * ty, w11 = tx * ty, i = y * W + x;
+        nR[i] = R[i] / Math.max(1e-4, bgR[a] * w00 + bgR[b] * w10 + bgR[c] * w01 + bgR[d] * w11);
+        nG[i] = G[i] / Math.max(1e-4, bgG[a] * w00 + bgG[b] * w10 + bgG[c] * w01 + bgG[d] * w11);
+        nB[i] = B[i] / Math.max(1e-4, bgB[a] * w00 + bgB[b] * w10 + bgB[c] * w01 + bgB[d] * w11);
+      }
+    }
+  }
+  const lab0 = lin2lab(1, 1, 1);
+  for (let it = 0; it < 3; it++) {
+    localBg();
+    normalise();
+    if (it < 2) for (let i = 0; i < N; i++) {          /* paper-like = close to white once the lighting is removed */
+      const l = lin2lab(Math.min(1.4, nR[i]), Math.min(1.4, nG[i]), Math.min(1.4, nB[i])), dl = l[0] - lab0[0], da = l[1], db = l[2];
+      mask[i] = (dl * dl + da * da + db * db) < 64 ? 1 : 0;
+    }
+  }
+  /* 3. Lab of the corrected image, lightly blurred; ink = clearly different from white, edges between different colours are cut */
+  const Lq = new Float32Array(N), Aq = new Float32Array(N), Bq = new Float32Array(N);
+  for (let i = 0; i < N; i++) { const l = lin2lab(Math.min(1.4, nR[i]), Math.min(1.4, nG[i]), Math.min(1.4, nB[i])); Lq[i] = Math.min(100, l[0]); Aq[i] = l[1]; Bq[i] = l[2]; }
+  const blur = a => {
+    const t = new Float32Array(N), o = new Float32Array(N);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; t[i] = (a[x > 0 ? i - 1 : i] + a[i] + a[x < W - 1 ? i + 1 : i]) / 3; }
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; o[i] = (t[y > 0 ? i - W : i] + t[i] + t[y < H - 1 ? i + W : i]) / 3; }
+    return o;
+  };
+  const bL = blur(Lq), bA = blur(Aq), bB = blur(Bq);
+  const Te2 = (opt.te || 3) * (opt.te || 3), Ti2 = (opt.ti || 7) * (opt.ti || 7), ink = new Uint8Array(N);
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+    const i = y * W + x, dl = 100 - bL[i], di = dl * dl + bA[i] * bA[i] + bB[i] * bB[i];
+    if (di < Ti2) continue;
+    let dx = bL[i + 1] - bL[i - 1], da = bA[i + 1] - bA[i - 1], db = bB[i + 1] - bB[i - 1];
+    if (dx * dx + da * da + db * db > Te2) continue;
+    dx = bL[i + W] - bL[i - W]; da = bA[i + W] - bA[i - W]; db = bB[i + W] - bB[i - W];
+    if (dx * dx + da * da + db * db > Te2) continue;
+    ink[i] = 1;
+  }
+  /* 4. erode (square element, two passes) so that thin printed lines disappear and only filled shapes remain */
+  const re = Math.max(1, Math.round(2 * s));
+  const erode = src => {
+    const t = new Uint8Array(N), o = new Uint8Array(N);
+    for (let y = 0; y < H; y++) { let run = 0; const row = y * W; for (let x = 0; x < W; x++) { run = src[row + x] ? run + 1 : 0; if (run > 2 * re) t[row + x - re] = 1; } }
+    for (let x = 0; x < W; x++) { let run = 0; for (let y = 0; y < H; y++) { run = t[y * W + x] ? run + 1 : 0; if (run > 2 * re) o[(y - re) * W + x] = 1; } }
+    return o;
+  };
+  const er = erode(ink);
+  /* 5. connected components */
+  const lab = new Int32Array(N), stack = new Int32Array(N), comps = [];
+  for (let i0 = 0; i0 < N; i0++) {
+    if (!er[i0] || lab[i0]) continue;
+    const id = comps.length + 1; let sp = 0; stack[sp++] = i0; lab[i0] = id;
+    let area = 0, x0 = W, x1 = 0, y0 = H, y1 = 0, sx = 0, sy = 0;
+    while (sp) {
+      const i = stack[--sp], y = (i / W) | 0, x = i - y * W;
+      area++; sx += x; sy += y; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+      if (x > 0 && er[i - 1] && !lab[i - 1]) { lab[i - 1] = id; stack[sp++] = i - 1; }
+      if (x < W - 1 && er[i + 1] && !lab[i + 1]) { lab[i + 1] = id; stack[sp++] = i + 1; }
+      if (y > 0 && er[i - W] && !lab[i - W]) { lab[i - W] = id; stack[sp++] = i - W; }
+      if (y < H - 1 && er[i + W] && !lab[i + W]) { lab[i + W] = id; stack[sp++] = i + W; }
+    }
+    comps.push({ id, area, x0, x1, y0, y1, cx: sx / area, cy: sy / area, bw: x1 - x0 + 1, bh: y1 - y0 + 1 });
+  }
+  /* 6. keep compact filled shapes of a similar size (the printed swatches) */
+  const minD = Math.max(4, Math.round(5 * s)), maxD = 0.4 * W;
+  let cand = comps.filter(c => c.area >= 20 && c.bw >= minD && c.bh >= minD && c.bw <= maxD && c.bh <= maxD && c.area / (c.bw * c.bh) >= 0.58 && c.bw / c.bh >= 0.34 && c.bw / c.bh <= 3);
+  let kept = [];
+  if (cand.length >= 3) {
+    cand.forEach(c => { c.sz = Math.sqrt(c.area); });
+    cand.sort((a, b) => a.sz - b.sz);
+    let best = 0, bi = 0;
+    for (let i = 0; i < cand.length; i++) {                      /* densest group of sizes: all within ×1.6 of the smallest of the group */
+      let j = i; while (j < cand.length && cand[j].sz <= cand[i].sz * 1.6) j++;
+      if (j - i > best || (j - i === best && cand[i].sz > cand[bi].sz)) { best = j - i; bi = i; }
+    }
+    let j = bi; while (j < cand.length && cand[j].sz <= cand[bi].sz * 1.6) j++;
+    const grp = cand.slice(bi, j), msz = grp[grp.length >> 1].sz;
+    kept = cand.filter(c => c.sz >= msz * 0.6 && c.sz <= msz * 1.7);
+    /* drop shapes sitting inside / on top of another kept shape */
+    kept.sort((a, b) => b.area - a.area);
+    const out = [];
+    for (const c of kept) if (!out.some(o => Math.abs(o.cx - c.cx) < 0.45 * Math.max(o.bw, c.bw) && Math.abs(o.cy - c.cy) < 0.45 * Math.max(o.bh, c.bh))) out.push(c);
+    kept = out;
+  }
+  if (kept.length < 3) kept = [];
+  /* 7. colour of each swatch = median of its (eroded) interior, in the corrected image */
+  const med3 = arr => { arr.sort((a, b) => a - b); return arr[arr.length >> 1]; };
+  const byId = new Map(kept.map(c => [c.id, { R: [], G: [], B: [], r: [], g: [], b: [] }]));
+  if (kept.length) for (let i = 0; i < N; i++) {
+    const l = lab[i]; if (!l) continue;
+    const o = byId.get(l); if (!o) continue;
+    o.R.push(nR[i]); o.G.push(nG[i]); o.B.push(nB[i]); o.r.push(R[i]); o.g.push(G[i]); o.b.push(B[i]);
+  }
+  const sw = kept.map(c => {
+    const o = byId.get(c.id);
+    return { cx: c.cx, cy: c.cy, rr: (Math.max(c.bw, c.bh) / 2) + re, hex: linHex(med3(o.R), med3(o.G), med3(o.B)), raw: linHex(med3(o.r), med3(o.g), med3(o.b)) };
+  });
+  /* 8. reading order: estimate the tilt of the rows, then group by row and sort left to right */
+  if (sw.length > 1) {
+    const ang = [], msz = sw.map(a => a.rr).sort((a, b) => a - b)[sw.length >> 1];
+    for (const a of sw) {
+      let nn = null, nd = 1e9;
+      for (const b of sw) { const dx = b.cx - a.cx, dy = b.cy - a.cy; if (dx > msz * 0.8 && Math.abs(dy) < dx * 0.5 && dx < msz * 6 && dx < nd) { nd = dx; nn = b; } }
+      if (nn) ang.push(Math.atan2(nn.cy - a.cy, nn.cx - a.cx));
+    }
+    let th = ang.length ? ang.sort((a, b) => a - b)[ang.length >> 1] : 0;
+    if (Math.abs(th) > 0.35) th = 0;
+    const co = Math.cos(th), si = Math.sin(th);
+    sw.forEach(a => { a.u = a.cx * co + a.cy * si; a.v = -a.cx * si + a.cy * co; });
+    sw.sort((a, b) => a.v - b.v);
+    const rows = []; let cur = [sw[0]], mv = sw[0].v;
+    for (let i = 1; i < sw.length; i++) {
+      if (sw[i].v - mv < msz * 1.1) { cur.push(sw[i]); mv = (mv * (cur.length - 1) + sw[i].v) / cur.length; } else { rows.push(cur); cur = [sw[i]]; mv = sw[i].v; }
+    }
+    rows.push(cur);
+    sw.length = 0; rows.forEach(r => { r.sort((a, b) => a.u - b.u); r.forEach(a => sw.push(a)); });
+  }
+  /* manual sampling (user taps on the photo): median colour of a small disc, same corrections */
+  const rad = sw.length ? sw.map(a => a.rr).sort((a, b) => a - b)[sw.length >> 1] : 0.014 * W;
+  const sample = (xn, yn, rn) => {
+    const cx = Math.round(xn * (W - 1)), cy = Math.round(yn * (H - 1)), rr = Math.max(2, Math.round(rn != null ? rn * W : rad * 0.5));
+    const a = [], b = [], c = [], r0 = [], g0 = [], b0 = [];
+    for (let y = Math.max(0, cy - rr); y <= Math.min(H - 1, cy + rr); y++) for (let x = Math.max(0, cx - rr); x <= Math.min(W - 1, cx + rr); x++) {
+      if ((x - cx) * (x - cx) + (y - cy) * (y - cy) > rr * rr) continue;
+      const i = y * W + x; a.push(nR[i]); b.push(nG[i]); c.push(nB[i]); r0.push(R[i]); g0.push(G[i]); b0.push(B[i]);
+    }
+    if (!a.length) return null;
+    return { hex: linHex(med3(a), med3(b), med3(c)), raw: linHex(med3(r0), med3(g0), med3(b0)) };
+  };
+  return {
+    W, H, rad, sample,
+    paper: linHex(p0[0], p0[1], p0[2]),
+    swatches: sw.map(a => ({ x: (a.cx + 0.5) / W, y: (a.cy + 0.5) / H, r: a.rr / W, hex: a.hex, raw: a.raw }))
+  };
+}
 
 /* ===================== helpers ===================== */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -432,6 +765,7 @@ const ICON = {
   undo: '<path d="M9.5 6 4.5 11l5 5"/><path d="M5 11h9.5a4.5 4.5 0 0 1 0 9H11"/>',
   share: '<path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M5 12v7.5h14V12"/>',
   globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.3 2.4 3.5 5.3 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.3-3.5-8.5s1.2-6.1 3.5-8.5z"/>',
+  swap: '<path d="M4.5 8.5h13.5l-3.5-3.5"/><path d="M19.5 15.5H6l3.5 3.5"/>',
   blank: ''
 };
 const ic = (n, cls) => `<svg class="ic${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n] || ''}</svg>`;
@@ -555,19 +889,20 @@ function parseSpec(str) {
 }
 
 /* ===================== state ===================== */
-/* S = { v, s:{ "set:num":[reserve,out,buyLater] }, c:{ "set:num":"RRGGBB" }, e:{ setId:{n,u,x,p,z} }, p:{ productId:{b,n,z} }, f:{ w:1 } } */
+/* S = { v, s:{ "set:num":[reserve,out,buyLater] }, c:{ "set:num":"RRGGBB" }, e:{ setId:{n,u,x,p,z} }, p:{ productId:{b,n,z} }, f:{ w:1 },
+        j:{ projectId:{ n:name, no:notes, st:0|1 (in progress / done), at:created, t:thumbnail (jpeg data URL), p:[[hex,"set:num" or "",x,y],…], z:1 deleted } } } */
 const LS = 'feutres-v1';
 const DOC = 'inv/state';
 const STANDALONE = /*STANDALONE*/true;
 const SEED = /*SEED*/null;
-const APP_VER = '2.2';
+const APP_VER = '2.3';
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } };
 const markBackup = () => lsSet('feutres-bk', String(Date.now()));
 function norm(o) {
   o = isObj(o) ? o : {};
   o.v = 1;
-  for (const k of ['s', 'c', 'e', 'p', 'f']) if (!isObj(o[k])) o[k] = {};
+  for (const k of ['s', 'c', 'e', 'p', 'f', 'j']) if (!isObj(o[k])) o[k] = {};
   return o;
 }
 function applyPatch(t, p) {
@@ -599,6 +934,24 @@ function change(patch) {
   schedule(450);
   if (stat.code !== 'load' && stat.code !== 'slow') setStatus(mode === 'local' ? (storageOK ? 'local' : 'mem') : 'saving');
   renderAll();
+}
+/* the patch that puts back what `p` is about to overwrite (read from the current state): lets any change be undone */
+function inversePatch(p, cur) {
+  const out = {};
+  for (const k in p) {
+    const v = p[k]; if (v === undefined) continue;
+    const o = isObj(cur) ? cur[k] : undefined;
+    if (isObj(v)) out[k] = inversePatch(v, o);
+    else if (o !== undefined) out[k] = clone(o);
+    else out[k] = Array.isArray(v) ? (v.length && v.every(x => typeof x === 'number') ? v.map(() => 0) : []) : typeof v === 'string' ? '' : 0;
+  }
+  return out;
+}
+/* change + a message with an "Annuler" button */
+function changeU(patch, msg) {
+  const inv = inversePatch(patch, S);
+  change(patch);
+  toast(msg, () => { change(inv); toast(T('Annulé')); });
 }
 function schedule(ms) { clearTimeout(timer); timer = setTimeout(flush, ms); }
 
@@ -768,7 +1121,29 @@ function markerOf(L) {
   const set = M.smap[L.props.sid];
   return set && set.list.indexOf(L.props.num) >= 0 ? mInfo(set, L.props.num) : null;
 }
-function setStock(key, r, o, b) { change({ s: { [key]: [r | 0, o ? 1 : 0, b ? 1 : 0] } }); }
+function setStock(key, r, o, b, msg) { const p = { s: { [key]: [r | 0, o ? 1 : 0, b ? 1 : 0] } }; if (msg) changeU(p, msg); else change(p); }
+
+/* ---- nearest colours across every set (perceptual distance, CIEDE2000) ---- */
+function colIndex() {
+  if (M.idx) return M.idx;
+  const a = [];
+  for (const P of M.prods) for (const s of P.sets) for (const n of s.list) { const m = mInfo(s, n); if (m.color) a.push({ m, lab: hex2lab(m.color) }); }
+  return (M.idx = a);
+}
+/* the n markers closest to `hex` (o.skip: a key to leave out, o.stock: only markers you still have, o.max: largest distance), nearest first */
+function nearest(hex, o) {
+  o = o || {};
+  const lab = hex2lab(hex), out = [];
+  for (const e of colIndex()) {
+    if ((o.skip && e.m.key === o.skip) || (o.stock && e.m.o)) continue;
+    const d = dE00(lab, e.lab);
+    if (o.max != null && d > o.max) continue;
+    out.push({ m: e.m, d });
+  }
+  out.sort((a, b) => a.d - b.d);
+  return out.slice(0, o.n || 5);
+}
+const closeWord = d => d <= 3 ? T('Quasi identique') : d <= 6 ? T('Très proche') : d <= 10 ? T('Proche') : d <= 16 ? T('À peu près') : T('Différent');
 
 function filtered(set, f, q, sort) {
   const qn = fold(String(q || '').trim()), qs = qn.replace(/\s+/g, ''), hy = qn.indexOf('-') >= 0;
@@ -798,10 +1173,10 @@ function numHTML(n) {
   if (m) return `<span class="pf"><small>${esc(m[1])}</small>${esc(m[2])}</span>`;
   return n.length > 5 ? `<span class="lg">${esc(n)}</span>` : esc(n);
 }
-function dotHTML(m) {
+function dotHTML(m, act) {
   const c = m.color, set = m.set;
   const lab = `${set.product.brand} ${m.num}${m.o ? ', ' + T('épuisé') : ''}${m.r ? ', ' + T('réserve {0}', m.r) : ''}${m.b ? ', ' + T('à acheter') : ''}`;
-  return `<button class="dotb" data-act="mk" data-set="${esc(set.id)}" data-num="${esc(m.num)}" aria-label="${esc(lab)}"><span class="dot${c ? '' : ' unk'}${m.o ? ' out' : ''}"${c ? ` style="--c:#${c};--t:${textOn(c)}"` : ''}>${numHTML(m.num)}</span>${m.o ? '<i class="bo">×</i>' : (m.r > 0 ? `<i class="br">${m.r}</i>` : '')}${m.b ? `<i class="bb">${ic('bag')}</i>` : ''}</button>`;
+  return `<button class="dotb" data-act="${typeof act === 'string' ? act : 'mk'}" data-set="${esc(set.id)}" data-num="${esc(m.num)}" aria-label="${esc(lab)}"><span class="dot${c ? '' : ' unk'}${m.o ? ' out' : ''}"${c ? ` style="--c:#${c};--t:${textOn(c)}"` : ''}>${numHTML(m.num)}</span>${m.o ? '<i class="bo">×</i>' : (m.r > 0 ? `<i class="br">${m.r}</i>` : '')}${m.b ? `<i class="bb">${ic('bag')}</i>` : ''}</button>`;
 }
 
 /* ===================== layers ===================== */
@@ -849,9 +1224,16 @@ function closeLayer(L, fromPop) {
   if (!fromPop) histSync(false);
 }
 let toastTimer = null;
-function toast(msg) {
-  const el = $('#toast'); el.textContent = msg; el.classList.add('on');
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), 1900);
+function toast(msg, undo) {
+  const el = $('#toast'); el.textContent = '';
+  const sp = document.createElement('span'); sp.textContent = msg; el.appendChild(sp);
+  if (undo) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'tundo'; b.textContent = T('Annuler');
+    b.addEventListener('click', () => { clearTimeout(toastTimer); el.classList.remove('on', 'act'); undo(); });
+    el.appendChild(b);
+  }
+  el.classList.toggle('act', !!undo); el.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on', 'act'), undo ? 6500 : 1900);
 }
 function renderStatus() {
   const t = statusText(), bad = ['error', 'dead', 'wait'].includes(stat.code);
@@ -873,6 +1255,7 @@ const SKELETON = () => `
 </header>
 <div class="homesearch"><label class="search">${ic('search')}<input type="search" data-in="hq" placeholder="${T('Rechercher coffrets et feutres')}" autocomplete="off" enterkeyhint="search"></label></div>
 <div class="tiles" data-r="tiles"></div>
+<div data-r="proj"></div>
 <div data-r="bk"></div>
 <main data-r="home"></main>
 <button class="fab" data-act="newset" aria-label="${T('Ajouter un coffret')}">${ic('plus')}</button>`;
@@ -944,6 +1327,7 @@ function renderHome() {
   setR(document, 'cnt', String(M.prods.length));
   setR(document, 'cartn', t.cart ? String(t.cart) : '');
   setR(document, 'tiles', tilesHTML(t));
+  setR(document, 'proj', projHomeHTML());
   setR(document, 'bk', bkBannerHTML());
   renderHomeBody();
 }
@@ -1016,14 +1400,28 @@ function openProduct(pid, sid, q) {
 }
 
 /* ---- marker ---- */
+/* similar colours in all your sets; for an épuisé marker: the ones you still have */
+function nearHTML(m) {
+  if (!m.color) return '';
+  const cell = x => `<div class="nb">${dotHTML(x.m, 'mgo')}<small>${esc(x.m.set.product.brand)}</small><em>${esc(closeWord(x.d))}</em></div>`;
+  if (m.o) {
+    const rep = nearest(m.color, { skip: m.key, stock: true, n: 6, max: 16 });
+    return `<div class="near rep"><h4>${T('Épuisé : tes remplaçants')}</h4>` + (rep.length ? `<div class="nrow">${rep.map(cell).join('')}</div>` : `<p class="hint tight">${T('Aucune couleur proche en stock.')}</p>`) + '</div>';
+  }
+  const near = nearest(m.color, { skip: m.key, n: 8, max: 16 });
+  if (!near.length) return '';
+  return `<div class="near"><h4>${T('Couleurs proches')}</h4><div class="nrow">${near.map(cell).join('')}</div></div>`;
+}
 KINDS.marker = {
   draw(L) {
     const m = markerOf(L);
     if (!m) { closeLayer(L); return; }
+    const sc0 = $('.sh-scroll', L.sheet), top0 = sc0 && L.props.shown === m.key ? sc0.scrollTop : 0;
+    L.props.shown = m.key;
     const set = m.set, P = set.product, i = set.list.indexOf(m.num), c = m.color, cn = c ? colorName(c) : '';
     const own = isHex(S.c[m.key]);
     const src = own ? T('Modifiée par toi') : (set.colors[m.num] ? (set.est.has(m.num) ? T('Couleur estimée — à vérifier') : (set.src || T('Couleur relevée à l’écran (approx.)'))) : T('Non définie — touche pour choisir'));
-    setHTML(L.sheet, `<div class="grab"></div>
+    setHTML(L.sheet, `<div class="grab"></div><div class="sh-scroll">
     <div class="mk-top">
       <span class="dot${c ? '' : ' unk'}${m.o ? ' out' : ''}"${c ? ` style="--c:#${c};--t:${textOn(c)}"` : ''}>${numHTML(m.num)}</span>
       <div class="mkt"><h3>${esc(P.brand)} ${esc(m.num)}</h3><p>${T('Dans le coffret {0}', esc(setShort(set)))}</p>
@@ -1038,7 +1436,9 @@ KINDS.marker = {
       <button class="rowx" data-act="color"><span class="ico sw8" style="background:${c ? '#' + c : 'var(--soft)'}"></span><span class="lbl">${T('Couleur')}<small>${esc(src)}</small></span><span class="chev">${ic('next')}</span></button>
     </div>
     <div class="pad">${m.o ? `<button class="btn teal" data-act="unout">${T('Je l’ai de nouveau')}</button>` : `<button class="btn" data-act="out">${T('Je ne l’ai plus')}</button>`}</div>
-    <div class="navrow"><button data-act="mnav" data-d="-1"${i < 1 ? ' disabled' : ''}>${ic('back')}${T('Précédent')}</button><button data-act="rmnum" class="mid">${T('Retirer du coffret')}</button><button data-act="mnav" data-d="1"${i >= set.list.length - 1 ? ' disabled' : ''}>${T('Suivant')}${ic('next')}</button></div>`);
+    ${nearHTML(m)}
+    <div class="navrow"><button data-act="mnav" data-d="-1"${i < 1 ? ' disabled' : ''}>${ic('back')}${T('Précédent')}</button><button data-act="rmnum" class="mid">${T('Retirer du coffret')}</button><button data-act="mnav" data-d="1"${i >= set.list.length - 1 ? ' disabled' : ''}>${T('Suivant')}${ic('next')}</button></div></div>`);
+    if (top0) { const sc1 = $('.sh-scroll', L.sheet); if (sc1) sc1.scrollTop = top0; }
   },
   update(L) { this.draw(L); }
 };
@@ -1374,6 +1774,14 @@ function helpSectionsFR(local) {
     <li><b>Réglage fin</b> : trois curseurs (Teinte, Intensité, Luminosité) et des boutons − / + pour ajuster d’un cran. Tu peux aussi taper un code #RRGGBB.</li>
     <li><b>Photo</b> : choisis une photo de ta planche de couleurs (ou une capture d’écran) puis touche la couleur voulue. Zoome pour viser juste.</li></ul>
     <p class="tip">Pour une photo fidèle : lumière du jour, sans flash, appareil bien à plat.</p>`]);
+  a.push(['camera', 'Trouver les feutres d’un coloriage', `
+    <p>Beaucoup de coloriages ont une <b>palette de pastilles de couleur</b> imprimée au-dessus du dessin. Photographie-la : l’appli lit les couleurs et cherche, dans <b>tous tes coffrets</b>, les feutres qui s’en approchent le plus.</p>
+    <ul><li>Sur l’accueil, touche <b>Trouver les feutres d’un coloriage</b> (ou ⋯ › Photo d’un nuancier), puis prends ou choisis une photo.</li>
+    <li>Chaque pastille repérée reçoit un feutre proposé, avec son degré de ressemblance. Si le plus proche est <b>épuisé</b>, l’appli propose celui que tu as encore.</li>
+    <li><b>⇄</b> choisit un autre feutre, <b>✕</b> retire une couleur, et toucher la photo ajoute une pastille oubliée.</li>
+    <li>Le projet est gardé avec son nom, ses notes et son état (en cours, terminé). Les feutres épuisés sont déjà dans ta liste de courses.</li></ul>
+    <p>Sur la fiche d’un feutre, <b>Couleurs proches</b> montre les voisins de sa couleur dans tous tes coffrets.</p>
+    <p class="tip">Pour une lecture fidèle : lumière du jour, sans flash, page à plat. La photo est analysée sur ton téléphone, elle n’est envoyée nulle part.</p>`]);
   a.push(['plus', 'Ajouter ou modifier un coffret', `
     <p>Le bouton <b>+</b> (en bas à droite) ajoute un coffret : indique la marque, le produit, le nom du coffret et les numéros qui figurent sur les capuchons. Écris-les ainsi :</p>
     <ul><li><b>1-120</b> : de 1 à 120</li><li><b>001-010, 013-188</b> : avec des trous</li><li><b>5, 8, 12</b> : une liste précise</li></ul>
@@ -1420,6 +1828,14 @@ function helpSectionsEN(local) {
     <li><b>Fine tuning</b>: three sliders (Hue, Saturation, Lightness) and − / + buttons to adjust one step at a time. You can also type a #RRGGBB code.</li>
     <li><b>Photo</b>: pick a photo of your color chart (or a screenshot of one), then tap the color you want. Zoom in to aim precisely.</li></ul>
     <p class="tip">For a faithful photo: daylight, no flash, camera held flat.</p>`]);
+  a.push(['camera', 'Finding the markers for a coloring page', `
+    <p>Many coloring pages have a <b>palette of color dots</b> printed above the drawing. Take a photo of it: the app reads the colors and looks, across <b>all your sets</b>, for the markers that come closest.</p>
+    <ul><li>On the home screen, tap <b>Find the markers for a coloring page</b> (or ⋯ › Photo of a color chart), then take or pick a photo.</li>
+    <li>Each dot that is found gets a suggested marker, with how close it is. If the closest one is <b>out of stock</b>, the app suggests the one you still have.</li>
+    <li><b>⇄</b> picks another marker, <b>✕</b> removes a color, and tapping the photo adds a dot that was missed.</li>
+    <li>The project is kept with its name, notes and status (in progress, done). Markers that are out of stock are already on your shopping list.</li></ul>
+    <p>On a marker’s card, <b>Similar colors</b> shows its neighbors in all your sets.</p>
+    <p class="tip">For a faithful reading: daylight, no flash, page held flat. The photo is analyzed on your phone and is not sent anywhere.</p>`]);
   a.push(['plus', 'Adding or editing a set', `
     <p>The <b>+</b> button (bottom right) adds a set: enter the brand, the product, the set name and the numbers printed on the caps. Write them like this:</p>
     <ul><li><b>1-120</b>: from 1 to 120</li><li><b>001-010, 013-188</b>: with gaps</li><li><b>5, 8, 12</b>: a specific list</li></ul>
@@ -1452,7 +1868,7 @@ KINDS.help = {
 /* ---- menu ---- */
 KINDS.menu = {
   draw(L) {
-    L.sheet.innerHTML = '<div class="grab"></div>' + (L.props.title ? `<div class="mh">${esc(L.props.title)}</div>` : '') + L.props.items.map((it, i) => `<button class="mi${it.dg ? ' dg' : ''}" data-act="mi" data-i="${i}">${ic(it.i)}<span>${esc(it.t)}</span></button>`).join('') + '<div style="height:10px"></div>';
+    L.sheet.innerHTML = '<div class="grab"></div>' + (L.props.title ? `<div class="mh">${esc(L.props.title)}</div>` : '') + L.props.items.map((it, i) => `<button class="mi${it.dg ? ' dg' : ''}" data-act="mi" data-i="${i}">${it.c ? `<i class="mdot" style="--c:#${it.c}"></i>` : ic(it.i)}<span>${esc(it.t)}${it.s ? `<small>${esc(it.s)}</small>` : ''}</span></button>`).join('') + '<div style="height:10px"></div>';
   },
   update() { }
 };
@@ -1583,12 +1999,13 @@ function backupSummary(st) {
   const n = o => Object.keys(isObj(o) ? o : {}).length;
   let res = 0, out = 0;
   for (const k in (st.s || {})) { const v = st.s[k]; if (Array.isArray(v)) { if (v[0] > 0) res++; if (v[1]) out++; } }
-  return T('{0} en réserve · {1} épuisés · {2} couleurs perso · {3} coffrets modifiés', res, out, n(st.c), n(st.e));
+  const nj = Object.keys(isObj(st.j) ? st.j : {}).filter(k => isObj(st.j[k]) && !st.j[k].z).length;
+  return T('{0} en réserve · {1} épuisés · {2} couleurs perso · {3} coffrets modifiés', res, out, n(st.c), n(st.e)) + (nj ? ' · ' + plural(nj, T('projet'), T('projets')) : '');
 }
 function parseBackup(txt) {
   let o; try { o = JSON.parse(txt); } catch (e) { return null; }
   if (isObj(o) && isObj(o.state)) o = o.state;
-  if (!isObj(o) || !(isObj(o.s) || isObj(o.c) || isObj(o.e) || isObj(o.p))) return null;
+  if (!isObj(o) || !(isObj(o.s) || isObj(o.c) || isObj(o.e) || isObj(o.p) || isObj(o.j))) return null;
   return o;
 }
 
@@ -1611,6 +2028,7 @@ const ACT = {
   hmenu() {
     openMenu([
       { t: T('Notice d’utilisation'), i: 'book', fn: () => openLayer('help') },
+      { t: T('Photo d’un nuancier : trouver les feutres'), i: 'camera', fn: () => pjPick() },
       { t: T('Ajouter un coffret ou un produit'), i: 'plus', fn: () => openNewSet(null, (pid, sid) => openProduct(pid, sid)) },
       { t: T('Sauvegarde et restauration'), i: 'save', fn: () => openLayer('backup') },
       { t: 'Langue · Language', i: 'globe', fn: () => openLangMenu() }
@@ -1642,8 +2060,9 @@ const ACT = {
     setStock(m.key, r, d > 0 ? 0 : m.o, m.b);
   },
   buy(t, L) { const m = markerOf(L); if (m) setStock(m.key, m.r, m.o, m.b ? 0 : 1); },
-  out(t, L) { const m = markerOf(L); if (m) setStock(m.key, 0, 1, m.b); },
-  unout(t, L) { const m = markerOf(L); if (m) setStock(m.key, m.r, 0, m.b); },
+  out(t, L) { const m = markerOf(L); if (m) setStock(m.key, 0, 1, m.b, T('Marqué comme épuisé')); },
+  unout(t, L) { const m = markerOf(L); if (m) setStock(m.key, m.r, 0, m.b, T('Noté : tu l’as de nouveau')); },
+  mgo(t, L) { L.props.sid = t.dataset.set; L.props.num = t.dataset.num; KINDS.marker.draw(L); const s = $('.sh-scroll', L.sheet); if (s) s.scrollTop = 0; },
   mnav(t, L) {
     const m = markerOf(L); if (!m) return;
     const i = m.set.list.indexOf(m.num) + (+t.dataset.d), n = m.set.list[i];
@@ -1654,8 +2073,7 @@ const ACT = {
     const ex = Array.isArray((S.e[m.set.id] || {}).x) ? S.e[m.set.id].x.slice() : [];
     if (!ex.includes(m.num)) ex.push(m.num);
     closeLayer(L);
-    change({ e: { [m.set.id]: { x: ex } } });
-    toast(T('N° {0} retiré du coffret', m.num));
+    changeU({ e: { [m.set.id]: { x: ex } } }, T('N° {0} retiré du coffret', m.num));
   },
   color(t, L) { openLayer('color', { sid: L.props.sid, num: L.props.num }); },
   /* colour editor */
@@ -1672,10 +2090,9 @@ const ACT = {
   csave(t, L) {
     const m = markerOf(L); if (!m) return;
     if (!isHex(L.props.hex)) { toast(T('Choisis d’abord une couleur')); return; }
-    change({ c: { [m.key]: L.props.hex.toUpperCase() } });
-    closeLayer(L); toast(T('Couleur enregistrée'));
+    closeLayer(L); changeU({ c: { [m.key]: L.props.hex.toUpperCase() } }, T('Couleur enregistrée'));
   },
-  creset(t, L) { const m = markerOf(L); if (!m) return; change({ c: { [m.key]: '' } }); closeLayer(L); toast(T('Couleur réinitialisée')); },
+  creset(t, L) { const m = markerOf(L); if (!m) return; closeLayer(L); changeU({ c: { [m.key]: '' } }, T('Couleur réinitialisée')); },
   /* quick colour */
   qpick(t, L) { qcApply(L, t.dataset.hex); },
   qmove(t, L) { const set = M.smap[L.props.sid]; if (!set) return; const n = set.list.length; L.props.idx = (L.props.idx + (+t.dataset.d) + n) % n; KINDS.qc.update(L); },
@@ -1685,10 +2102,9 @@ const ACT = {
   cbought(t) {
     const set = M.smap[t.dataset.set]; if (!set) return;
     const m = mInfo(set, t.dataset.num);
-    if (m.o) setStock(m.key, m.r, 0, 0); else setStock(m.key, Math.min(99, m.r + 1), 0, 0);
-    toast(T('Noté comme acheté'));
+    if (m.o) setStock(m.key, m.r, 0, 0, T('Noté comme acheté')); else setStock(m.key, Math.min(99, m.r + 1), 0, 0, T('Noté comme acheté'));
   },
-  cunbuy(t) { const set = M.smap[t.dataset.set]; if (!set) return; const m = mInfo(set, t.dataset.num); setStock(m.key, m.r, m.o, 0); },
+  cunbuy(t) { const set = M.smap[t.dataset.set]; if (!set) return; const m = mInfo(set, t.dataset.num); setStock(m.key, m.r, m.o, 0, T('Retiré de la liste')); },
   ccopy() { copyText(cartText(), T('Liste copiée')).then(ok => { if (!ok) toast(T('Copie impossible ici')); }); },
   /* forms */
   fsubmit(t, L) {
@@ -1705,7 +2121,7 @@ const ACT = {
       const set = M.smap[L.props.sid]; if (!set) return;
       const patch = { e: { [set.id]: { z: 1 } } };
       if (set.product.custom && set.product.sets.length <= 1) patch.p = { [set.product.id]: { z: 1 } };
-      change(patch); closeLayer(L); toast(T('Coffret supprimé'));
+      closeLayer(L); changeU(patch, T('Coffret supprimé'));
     });
   },
   /* backup */
@@ -1809,6 +2225,263 @@ document.addEventListener('click', e => { const t = e.target.closest && e.target
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && layers.length) closeLayer(layers[layers.length - 1]);
   if (e.key === 'Enter' && e.target.matches && e.target.matches('[data-in="hex"]')) { const L = layerOf(e.target); if (L) { e.preventDefault(); e.target.blur(); (L.kind === 'qc' ? ACT.qok : ACT.csave)(e.target, L); } }
+});
+
+/* ===================== projects: a photo of a printed colour chart -> the closest markers you own ===================== */
+/* A project keeps: its name, notes and status, a tiny thumbnail of the photo and the list of colours read on the page
+   (each with the marker you chose, if you changed the automatic proposal). The photo itself is analysed on the phone
+   and is only kept in memory while the project is open. */
+const PJ = { id: '', cv: null, det: null, zoom: 1, focus: null };
+const PJ_ZOOMS = [1, 1.5, 2, 3, 4, 6];
+const pjAll = () => { const o = []; for (const id in S.j) { const p = S.j[id]; if (isObj(p) && !p.z) o.push(Object.assign({ id }, p)); } return o.sort((a, b) => (b.at || 0) - (a.at || 0)); };
+const pjGet = id => { const p = S.j && S.j[id]; return isObj(p) && !p.z ? Object.assign({ id }, p) : null; };
+const pjList = p => (Array.isArray(p.p) ? p.p : []);
+const pjName = p => (p.n && String(p.n).trim()) || T('Projet');
+function markerByKey(key) {
+  const i = String(key).indexOf(':'); if (i < 1) return null;
+  const set = M.smap[key.slice(0, i)], num = key.slice(i + 1);
+  return set && set.list.indexOf(num) >= 0 ? mInfo(set, num) : null;
+}
+
+const photoWord = d => d <= 5 ? T('Très proche') : d <= 9 ? T('Proche') : d <= 14 ? T('À peu près') : T('Différent');   /* a printed, photographed colour is never exact */
+/* one row per colour read on the page: what to use from your boxes, and the ideal marker when you have run out of it */
+function pjRows(p) {
+  const rows = [], taken = new Set();
+  pjList(p).forEach((e, i) => {
+    if (!Array.isArray(e) || !isHex(e[0])) return;
+    const hex = e[0].toUpperCase(), lab = hex2lab(hex), cands = nearest(hex, { n: 14 }), best = cands[0] || null;
+    let use = null, pick = false;
+    const mk = typeof e[1] === 'string' && e[1] ? markerByKey(e[1]) : null;
+    if (mk && mk.color) { use = { m: mk, d: dE00(lab, hex2lab(mk.color)) }; pick = true; }
+    else {
+      const ok = cands.filter(c => !c.m.o);                          /* the markers you still have */
+      if (ok.length) use = ok.find(c => !taken.has(c.m.key) && c.d <= ok[0].d + 2.5) || ok[0];   /* two colours of the page should not claim the same marker */
+      if (use && use.d > 16 && best && best.m.o && best.d <= 10) use = null;      /* only a poor match in stock, while the ideal one is épuisé */
+    }
+    if (use) taken.add(use.m.key);
+    const miss = !pick && best && best.m.o && best.d <= 16 && !(use && use.m.key === best.m.key) ? best : null;
+    rows.push({ i, hex, x: e[2], y: e[3], use, best, miss, pick, cands });
+  });
+  return rows;
+}
+/* everything to buy for this project: chosen or ideal markers that are épuisé or already on the shopping list */
+function pjNeeds(rows) {
+  const seen = new Map();
+  for (const r of rows) for (const x of [r.use, r.miss]) if (x && (x.m.o || x.m.b) && !seen.has(x.m.key)) seen.set(x.m.key, x.m);
+  return Array.from(seen.values());
+}
+const mLabel = m => `${m.set.product.brand} ${m.num}${m.o ? ' (' + T('épuisé') + ')' : ''}`;
+
+/* ---------- home: call to action, then the strip of projects ---------- */
+function projHomeHTML() {
+  if (ui.hq.trim()) return '';
+  const list = pjAll();
+  const file = '<input type="file" accept="image/*" data-in="pjfile" hidden>';
+  if (!list.length) {
+    return `<div class="pj-cta"><label class="pj-cl"><span class="pj-ci">${ic('camera')}</span><span class="pj-ct"><b>${T('Trouver les feutres d’un coloriage')}</b><small>${T('Prends en photo la palette de couleurs imprimée sur la page : l’appli cherche les feutres les plus proches dans tous tes coffrets.')}</small></span><span class="chev">${ic('next')}</span>${file}</label></div>`;
+  }
+  const card = p => {
+    const n = pjList(p).length, done = p.st === 1;
+    return `<button class="pj-card" data-act="pj" data-id="${esc(p.id)}"><span class="pj-th">${p.t ? `<img src="${esc(p.t)}" alt="">` : ic('palette')}${done ? `<i class="pj-ok">${ic('check')}</i>` : ''}</span><b>${esc(pjName(p))}</b><small>${plural(n, T('couleur'), T('couleurs'))}</small></button>`;
+  };
+  return `<section class="pj-strip"><div class="pj-h"><h2>${T('Mes projets')}</h2><label class="pj-new">${ic('camera')}${T('Nouveau')}${file}</label></div><div class="pj-scroll">${list.map(card).join('')}</div></section>`;
+}
+
+/* ---------- reading a photo ---------- */
+function pjLoad(file) {
+  return new Promise(resolve => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      setTimeout(() => {                                   /* let the "analysing" screen paint first */
+        try {
+          const k = Math.min(1, 1000 / Math.max(img.naturalWidth, img.naturalHeight));
+          const w = Math.max(1, Math.round(img.naturalWidth * k)), h = Math.max(1, Math.round(img.naturalHeight * k));
+          const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+          const ctx = cv.getContext('2d', { willReadFrequently: true });
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(img, 0, 0, w, h);
+          const det = detectPalette(ctx.getImageData(0, 0, w, h), { max: 1000 });
+          const tk = 150 / Math.max(w, h), tc = document.createElement('canvas');
+          tc.width = Math.max(1, Math.round(w * tk)); tc.height = Math.max(1, Math.round(h * tk));
+          tc.getContext('2d').drawImage(cv, 0, 0, tc.width, tc.height);
+          cv.className = 'ph-cv'; cv.dataset.act = 'pjtap';
+          resolve({ cv, det, thumb: tc.toDataURL('image/jpeg', 0.55) });
+        } catch (e) { resolve(null); }
+      }, 40);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
+    img.src = url;
+  });
+}
+function pjStart(file) {
+  const L = openLayer('proj', { id: '', busy: true });
+  pjLoad(file).then(res => {
+    if (!L.el.isConnected) return;
+    if (!res) { closeLayer(L); toast(T('Photo illisible : essaie une autre image')); return; }
+    const id = rid(), sw = res.det.swatches;
+    Object.assign(PJ, { id, cv: res.cv, det: res.det, zoom: 1, focus: null });
+    if (sw.length) {                                       /* open on the palette: zoom so that the detected dots fill the width */
+      const xs = sw.map(a => a.x), ys = sw.map(a => a.y), r = sw.reduce((a, b) => a + b.r, 0) / sw.length;
+      const fw = Math.max(...xs) - Math.min(...xs) + 2 * r, z = PJ_ZOOMS.filter(v => v <= 0.96 / Math.max(0.05, fw)).pop() || 1;
+      PJ.zoom = z; PJ.focus = [(Math.max(...xs) + Math.min(...xs)) / 2, (Math.max(...ys) + Math.min(...ys)) / 2];
+    }
+    const room = JSON.stringify(S).length + res.thumb.length < 800000;        /* the stored data must stay small */
+    const when = new Date().toLocaleDateString(LANG === 'en' ? 'en-US' : 'fr-FR', { day: 'numeric', month: 'long' });
+    change({ j: { [id]: { n: T('Projet du {0}', when), no: '', st: 0, at: Date.now(), t: room ? res.thumb : '', p: sw.map(s => [s.hex, '', Math.round(s.x * 1000), Math.round(s.y * 1000)]) } } });
+    L.props.id = id; L.props.busy = false; L.props.hl = -1;
+    KINDS.proj.draw(L);
+    toast(sw.length ? plural(sw.length, T('couleur repérée'), T('couleurs repérées')) : T('Aucune pastille repérée : touche la photo pour en ajouter'));
+  });
+}
+/* opens the photo chooser from a menu (a file input must be clicked during the tap that asked for it) */
+function pjPick() {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.hidden = true;
+  document.body.appendChild(inp);
+  inp.addEventListener('change', () => { const f = inp.files && inp.files[0]; inp.remove(); if (f) pjStart(f); });
+  inp.click();
+  setTimeout(() => { if (inp.isConnected && !(inp.files && inp.files.length)) inp.remove(); }, 120000);
+}
+
+/* ---------- the project sheet ---------- */
+function pjRowHTML(r, hl) {
+  const u = r.use, m = u && u.m;
+  const dot = m ? dotHTML(m) : `<span class="dot unk">–</span>`;
+  const l1 = m ? `${esc(m.set.product.brand)} ${esc(m.num)}` : T('Aucun feutre assez proche');
+  const l2 = m ? `${m.o ? `<span class="tg o">${T('Épuisé')}</span>` : ''}${esc(photoWord(u.d))} · ${esc(T('coffret'))} ${esc(setShort(m.set))}` : T('Rien en stock qui ressemble à cette couleur.');
+  const miss = r.miss ? `<div class="pj-miss"><i class="mini" style="--c:#${r.miss.m.color}"></i><span>${T('Le plus proche, le n° {0}, est épuisé.', esc(r.miss.m.num))}</span></div>` : '';
+  return `<div class="pjr${hl ? ' hl' : ''}" data-i="${r.i}"><div class="pj-line"><span class="pj-src" style="--c:#${r.hex}" title="${esc(T('Couleur lue sur la photo'))}"></span><span class="pj-ar">${ic('next')}</span><div class="pj-dot">${dot}</div>
+    <div class="pj-tx"><b>${l1}</b><small>${l2}</small></div>
+    <button class="ibtn s" data-act="pjalt" data-i="${r.i}" aria-label="${esc(T('Choisir un autre feutre'))}">${ic('swap')}</button><button class="ibtn s" data-act="pjrm" data-i="${r.i}" aria-label="${esc(T('Retirer cette couleur'))}">${ic('x')}</button></div>${miss}</div>`;
+}
+function pjCartHTML(rows) {
+  if (!rows.length) return '';
+  const need = pjNeeds(rows);
+  if (!need.length) return `<div class="cardbox pj-cart"><div class="rowx"><span class="ico res">${ic('check')}</span><span class="lbl">${T('Tout est en stock')}<small>${T('Tu as de quoi colorier cette page.')}</small></span></div></div>`;
+  return `<div class="cardbox pj-cart"><div class="rowx"><span class="ico buy">${ic('bag')}</span><span class="lbl">${T('À racheter pour ce projet')}<small>${T('{0} · déjà dans ta liste de courses', plural(need.length, T('feutre'), T('feutres')))}</small></span></div>
+    <div class="pj-need">${need.map(m => `<div class="nb">${dotHTML(m)}<small>${esc(m.set.product.brand)}</small></div>`).join('')}</div>
+    <div class="pj-btns"><button class="pillbtn main" data-act="pjcopy">${T('Copier la liste')}</button><button class="pillbtn" data-act="pjlist">${T('Ouvrir ma liste de courses')}</button></div></div>`;
+}
+/* the photo, kept above the list while you scroll; rings show the colours that were read */
+function pjPhoto(L, rows) {
+  const box = $('[data-r="pphoto"]', L.el); if (!box) return;
+  const has = PJ.id === L.props.id && PJ.cv && PJ.det;
+  if (!has) { if (box.__h) { box.innerHTML = ''; box.__h = ''; } return; }
+  const rw = Math.max(2.2, 200 * (PJ.det.rad || 8) / PJ.det.W), zi = PJ_ZOOMS.indexOf(PJ.zoom), hide = !!L.props.phHide;
+  const rings = rows.filter(r => r.x != null && r.y != null).map(r => `<i class="pj-ring${L.props.hl === r.i ? ' on' : ''}" style="left:${r.x / 10}%;top:${r.y / 10}%;width:${rw}%;--c:#${r.hex}"></i>`).join('');
+  const ctl = `<div class="pj-zc"><button class="stp" data-act="pjz" data-d="-1" aria-label="${esc(T('Zoom arrière'))}"${zi <= 0 ? ' disabled' : ''}>${ic('minus')}</button><b>${PJ.zoom}×</b><button class="stp" data-act="pjz" data-d="1" aria-label="${esc(T('Zoom avant'))}"${zi >= PJ_ZOOMS.length - 1 ? ' disabled' : ''}>${ic('plus')}</button><button class="stp" data-act="pjph" aria-label="${esc(T('Masquer la photo'))}">${ic('x')}</button></div>`;
+  const html = hide ? `<div class="pj-bar"><button class="pj-tg" data-act="pjph">${ic('image')}${T('Voir la photo')}</button></div>`
+    : `<div class="pj-wrap"><div class="ph-scroll pj-sc"><div class="ph-in" style="width:${PJ.zoom * 100}%">${rings}</div></div>${ctl}</div>`;
+  if (box.__h === html) return;
+  let fx = 0.5, fy = 0.5;
+  const old = $('.pj-sc', box);
+  if (old && old.scrollWidth && old.scrollHeight) { fx = (old.scrollLeft + old.clientWidth / 2) / old.scrollWidth; fy = (old.scrollTop + old.clientHeight / 2) / old.scrollHeight; }
+  if (PJ.focus) { fx = PJ.focus[0]; fy = PJ.focus[1]; PJ.focus = null; }
+  box.innerHTML = html; box.__h = html;
+  const inner = $('.ph-in', box), sc = $('.pj-sc', box);
+  if (!inner || !sc) return;
+  inner.insertBefore(PJ.cv, inner.firstChild);
+  sc.scrollLeft = fx * sc.scrollWidth - sc.clientWidth / 2; sc.scrollTop = fy * sc.scrollHeight - sc.clientHeight / 2;
+}
+KINDS.proj = {
+  draw(L) {
+    L.sheet.classList.add('tall');
+    if (L.props.busy) {
+      L.sheet.innerHTML = `<div class="grab"></div><div class="sh-head"><div class="sh-title"><div class="tt"><h2>${T('Analyse de la photo…')}</h2><p>${T('Je repère les pastilles de couleur.')}</p></div>${closeBtn}</div></div><div class="pj-busy"><i class="spin"></i></div>`;
+      return;
+    }
+    const p = pjGet(L.props.id); if (!p) { closeLayer(L); return; }
+    L.sheet.innerHTML = `<div class="grab"></div><div class="sh-head"><div class="sh-title"><div class="tt"><h2 data-r="ptitle"></h2><p data-r="sub"></p></div>
+      <button class="ibtn s" data-act="pjmenu" aria-label="${esc(T('Plus d’actions'))}">${ic('more')}</button>${closeBtn}</div></div>
+      <div class="pj-fix" data-r="pphoto"></div>
+      <div class="sh-scroll"><div class="pj-top"><span class="pj-tn" data-r="pthumb"></span><div class="pj-nm"><input type="text" class="pj-in" data-in="pjname" maxlength="80" autocomplete="off" aria-label="${esc(T('Nom du projet'))}" placeholder="${esc(T('Nom du projet'))}"><div class="seg" data-r="pst"></div></div></div>
+        <h4 class="sec">${T('Feutres proposés')}</h4><p class="hint tight" data-r="phint"></p><div data-r="prows"></div>
+        <div class="pj-sp" data-r="pcart"></div>
+        <label class="field pj-notes"><span>${T('Notes')}</span><textarea data-in="pjnotes" rows="2" maxlength="2000" placeholder="${esc(T('Pour quel dessin, quelle technique…'))}"></textarea></label>
+        <div class="pad"><button class="btn danger" data-act="pjdel">${T('Supprimer ce projet')}</button></div><div style="height:26px"></div></div>`;
+    $('[data-in="pjname"]', L.el).value = p.n || '';
+    $('[data-in="pjnotes"]', L.el).value = p.no || '';
+    this.update(L);
+  },
+  update(L) {
+    if (L.props.busy) return;
+    const p = pjGet(L.props.id); if (!p) { closeLayer(L); return; }
+    const rows = pjRows(p), needs = pjNeeds(rows), hasPhoto = PJ.id === p.id && PJ.cv;
+    setR(L.el, 'ptitle', esc(pjName(p)));
+    setR(L.el, 'sub', plural(rows.length, T('couleur'), T('couleurs')) + (needs.length ? ' · ' + T('{0} à racheter', needs.length) : ''));
+    setR(L.el, 'pthumb', hasPhoto || !p.t ? '' : `<img src="${esc(p.t)}" alt="">`);
+    setR(L.el, 'pst', [[0, T('En cours')], [1, T('Terminé')]].map(([v, l]) => `<button class="${(p.st | 0) === v ? 'on' : ''}" data-act="pjst" data-v="${v}">${l}</button>`).join(''));
+    setR(L.el, 'phint', hasPhoto && !L.props.phHide ? esc(T('Touche la photo pour ajouter une couleur, ✕ pour en retirer.')) : '');
+    setR(L.el, 'prows', rows.length ? rows.map(r => pjRowHTML(r, L.props.hl === r.i)).join('') : `<p class="empty">${hasPhoto ? T('Aucune pastille repérée. Touche la photo, sur une pastille, pour en ajouter.') : T('Aucune couleur dans ce projet.')}</p>`);
+    setR(L.el, 'pcart', pjCartHTML(rows));
+    pjPhoto(L, rows);
+    const nm = $('[data-in="pjname"]', L.el); if (nm && document.activeElement !== nm && nm.value !== (p.n || '')) nm.value = p.n || '';
+  },
+  close(L) {                                              /* keep what was typed even if the field never lost focus */
+    const p = pjGet(L.props.id); if (!p) return;
+    const n = $('[data-in="pjname"]', L.el), o = $('[data-in="pjnotes"]', L.el), patch = {};
+    if (n && n.value.trim() !== (p.n || '')) patch.n = n.value.trim().slice(0, 80);
+    if (o && o.value !== (p.no || '')) patch.no = o.value.slice(0, 2000);
+    if (Object.keys(patch).length) change({ j: { [p.id]: patch } });
+  }
+};
+function pjSet(L, patch, msg) { const p = pjGet(L.props.id); if (!p) return; const x = { j: { [p.id]: patch } }; if (msg) changeU(x, msg); else change(x); }
+function pjText(p, rows, only) {
+  const lines = (only ? pjNeeds(rows) : rows.map(r => r.use && r.use.m).filter(Boolean)).map(mLabel);
+  const seen = new Set(), uniq = lines.filter(l => !seen.has(l) && seen.add(l));
+  return (only ? T('À racheter pour « {0} » :', pjName(p)) : T('Feutres pour « {0} » :', pjName(p))) + '\n' + (uniq.length ? uniq.join('\n') : '–');
+}
+
+Object.assign(ACT, {
+  pj(t) { openLayer('proj', { id: t.dataset.id, hl: -1 }); },
+  pjst(t, L) { pjSet(L, { st: +t.dataset.v }); },
+  pjz(t, L) { const i = PJ_ZOOMS.indexOf(PJ.zoom) + (+t.dataset.d); if (i < 0 || i >= PJ_ZOOMS.length) return; PJ.zoom = PJ_ZOOMS[i]; KINDS.proj.update(L); },
+  pjrm(t, L) { const p = pjGet(L.props.id); if (!p) return; const a = pjList(p).slice(), i = +t.dataset.i; if (!(i >= 0 && i < a.length)) return; a.splice(i, 1); L.props.hl = -1; pjSet(L, { p: a }, T('Couleur retirée')); },
+  pjalt(t, L) {
+    const p = pjGet(L.props.id); if (!p) return;
+    const r = pjRows(p).find(x => x.i === +t.dataset.i); if (!r) return;
+    const apply = key => { const a = pjList(p).map(e => e.slice()); if (a[r.i]) { a[r.i][1] = key; pjSet(L, { p: a }); } };
+    const items = [{ t: T('Choix automatique'), s: T('Le plus proche que tu as en stock'), i: 'check', fn: () => apply('') }];
+    r.cands.slice(0, 8).forEach(c => items.push({ t: mLabel(c.m), s: photoWord(c.d) + ' · ' + T('coffret') + ' ' + setShort(c.m.set), c: c.m.color, fn: () => apply(c.m.key) }));
+    openMenu(items, T('Choisir un autre feutre'));
+  },
+  pjtap(t, L, e) {
+    const p = pjGet(L.props.id); if (!p || !PJ.det || PJ.id !== p.id) return;
+    const b = t.getBoundingClientRect(), xn = Math.min(1, Math.max(0, (e.clientX - b.left) / b.width)), yn = Math.min(1, Math.max(0, (e.clientY - b.top) / b.height));
+    const W = PJ.det.W, H = PJ.det.H, rad = Math.max(PJ.det.rad || 8, 9);
+    let hit = -1, hd = 1e9;
+    pjList(p).forEach((s, i) => { if (!Array.isArray(s) || s[2] == null) return; const d = Math.hypot((xn - s[2] / 1000) * W, (yn - s[3] / 1000) * H); if (d < rad * 1.3 && d < hd) { hd = d; hit = i; } });
+    let idx = hit;
+    if (hit < 0) {                                         /* empty spot: read the colour there and add it */
+      const sm = PJ.det.sample(xn, yn); if (!sm) return;
+      if (dE00(hex2lab(sm.hex), hex2lab('FFFFFF')) < 5) { toast(T('Ici, c’est le papier : touche une pastille de couleur.')); return; }
+      const a = pjList(p).concat([[sm.hex, '', Math.round(xn * 1000), Math.round(yn * 1000)]]);
+      idx = a.length - 1; L.props.hl = idx;
+      pjSet(L, { p: a }, T('Couleur ajoutée'));
+    } else { L.props.hl = idx; KINDS.proj.update(L); }
+    const row = $('.pjr[data-i="' + idx + '"]', L.el); if (row) row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  },
+  pjmenu(t, L) {
+    const p = pjGet(L.props.id); if (!p) return;
+    openMenu([
+      { t: T('Copier tous les feutres du projet'), i: 'copy', fn: () => copyText(pjText(p, pjRows(pjGet(p.id) || p), false), T('Liste copiée')).then(ok => { if (!ok) toast(T('Copie impossible ici')); }) },
+      { t: T('Supprimer ce projet'), i: 'trash', dg: 1, fn: () => ACT.pjdel(null, L) }
+    ]);
+  },
+  pjcopy(t, L) { const p = pjGet(L.props.id); if (!p) return; copyText(pjText(p, pjRows(p), true), T('Liste copiée')).then(ok => { if (!ok) toast(T('Copie impossible ici')); }); },
+  pjlist() { openLayer('cart'); },
+  pjph(t, L) { L.props.phHide = !L.props.phHide; KINDS.proj.update(L); },
+  pjdel(t, L) {
+    const p = pjGet(L.props.id); if (!p) return;
+    if (PJ.id === p.id) Object.assign(PJ, { id: '', cv: null, det: null });
+    closeLayer(L);
+    changeU({ j: { [p.id]: { z: 1, t: '', p: [], no: '', n: '' } } }, T('Projet supprimé'));
+  }
+});
+Object.assign(IN, {
+  pjfile(el) { const f = el.files && el.files[0]; el.value = ''; if (f) pjStart(f); },
+  pjname(el) { const L = layerOf(el), p = L && pjGet(L.props.id); if (!p) return; const v = el.value.trim().slice(0, 80); if (v !== (p.n || '')) change({ j: { [p.id]: { n: v } } }); },
+  pjnotes(el) { const L = layerOf(el), p = L && pjGet(L.props.id); if (!p) return; const v = el.value.slice(0, 2000); if (v !== (p.no || '')) change({ j: { [p.id]: { no: v } } }); }
 });
 
 /* ===================== boot ===================== */
