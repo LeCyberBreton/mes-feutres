@@ -1,0 +1,5 @@
+# built output and private files: never published
+dist/
+seed_stock.json
+__pycache__/
+*.pyc

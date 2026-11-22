@@ -1,61 +1,77 @@
 <!DOCTYPE html>
+<!--
+  Mes feutres 2.6 — carnet de feutres de coloriage · coloring-marker notebook
+  Copyright (C) 2026 LeCyberBreton
+  Free software under the GNU Affero General Public License v3 (AGPL-3.0-only), without any warranty.
+  Source code and license text: https://github.com/LeCyberBreton/mes-feutres
+-->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>Mes feutres — carnet de feutres et de marqueurs de coloriage</title>
-<meta name="description" content="Carnet de feutres de coloriage : numéros, couleurs, réserve, liste de courses. Gratuit, sans compte. — Coloring-marker notebook: numbers, colors, stock, shopping list. Free, no account.">
+<meta name="color-scheme" content="dark light">
+<title>Mes feutres — carnet gratuit de feutres de coloriage</title>
+<meta name="description" content="Carnet gratuit de feutres de coloriage : réserve, épuisés, courses, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.">
+<meta name="keywords" content="feutres, marqueurs, coloriage, coloriage mystère, coloriage par numéros, stock, liste de courses, nuancier, GuangNa, Flysea, Languo, Chen Rui, markers, coloring, color matching, inventory, shopping list">
+<meta name="author" content="LeCyberBreton">
+<meta name="application-name" content="Mes feutres">
 <link rel="canonical" href="https://lecyberbreton.github.io/mes-feutres/">
+<link rel="license" href="https://www.gnu.org/licenses/agpl-3.0.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mes feutres">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://lecyberbreton.github.io/mes-feutres/">
-<meta property="og:title" content="Mes feutres — le carnet de tes feutres de coloriage · Your coloring-marker notebook">
-<meta property="og:description" content="Carnet de feutres de coloriage : numéros, couleurs, réserve, liste de courses. Gratuit, sans compte. — Coloring-marker notebook: numbers, colors, stock, shopping list. Free, no account.">
+<meta property="og:title" content="Mes feutres — le carnet gratuit de tes feutres de coloriage · Your free coloring-marker notebook">
+<meta property="og:description" content="Carnet gratuit de feutres de coloriage : réserve, épuisés, courses, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.">
 <meta property="og:image" content="https://lecyberbreton.github.io/mes-feutres/preview.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mes feutres — My markers : une grille de pastilles de couleur numérotées / a grid of numbered color dots.">
+<meta property="og:image:alt" content="Mes feutres — My markers : une grille de pastilles de couleur numérotées, néon sur fond noir / a grid of numbered neon color dots on black.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mes feutres — le carnet de tes feutres de coloriage · Your coloring-marker notebook">
-<meta name="twitter:description" content="Carnet de feutres de coloriage : numéros, couleurs, réserve, liste de courses. Gratuit, sans compte. — Coloring-marker notebook: numbers, colors, stock, shopping list. Free, no account.">
+<meta name="twitter:title" content="Mes feutres — le carnet gratuit de tes feutres de coloriage · Your free coloring-marker notebook">
+<meta name="twitter:description" content="Carnet gratuit de feutres de coloriage : réserve, épuisés, courses, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.">
 <meta name="twitter:image" content="https://lecyberbreton.github.io/mes-feutres/preview.png">
-<meta name="twitter:image:alt" content="Mes feutres — My markers : une grille de pastilles de couleur numérotées / a grid of numbered color dots.">
-<meta name="theme-color" content="#FBF6F1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1C1917" media="(prefers-color-scheme: dark)">
+<meta name="twitter:image:alt" content="Mes feutres — My markers : une grille de pastilles de couleur numérotées, néon sur fond noir / a grid of numbered neon color dots on black.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mes feutres", "alternateName": "My markers", "softwareVersion": "2.6", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser, installable)", "description": "Carnet gratuit de feutres de coloriage : réserve, épuisés, courses, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.", "url": "https://lecyberbreton.github.io/mes-feutres/", "image": "https://lecyberbreton.github.io/mes-feutres/preview.png", "inLanguage": ["fr", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/agpl-3.0.html", "sameAs": "https://github.com/LeCyberBreton/mes-feutres", "author": {"@type": "Person", "name": "LeCyberBreton", "url": "https://github.com/LeCyberBreton"}, "featureList": ["Stock, out-of-stock and shopping list per marker", "Photo of a coloring page palette to closest markers (CIEDE2000)", "Find markers by color", "Notes and favorites", "PDF color chart and CSV export", "Backup and merge", "Works offline", "Neon and light themes", "French and English"]}</script>
+<meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mes feutres">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<script>try{var t=localStorage.getItem('feutres-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var t=localStorage.getItem('feutres-theme'),m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',t==='light'||(t==='auto'&&!m)?'light':'neon')}catch(e){document.documentElement.setAttribute('data-theme','neon')}</script>
 <style>
+/* Thème « Néon » (par défaut) : papier noir, une couleur fluo par fonction.
+   rose = acheter, action principale · cyan = en réserve · orange = épuisé · jaune = favori · violet = trouver une couleur, photo
+   Le thème « Clair » reprend les anciennes couleurs ; les halos (--gl-*) y sont transparents. */
 :root{
-  color-scheme:light dark;
+  color-scheme:dark;
+  --bg:#000;--card:#0C0C10;--ink:#F5F5F9;--mute:#9D9DAD;--line:#2B2B36;--soft:#17171E;--dash:#4D4D5C;
+  --accent:#FF2E93;--accent-d:#FF5BAA;--accent-ink:#07070A;
+  --reserve:#19E3FF;--reserve-ink:#03151A;--out:#FF6B3D;--out-ink:#1C0A03;
+  --fav:#FFE23B;--fav-d:#FFE23B;--fav-ink:#171300;--find:#B77DFF;
+  --accent-tint:rgba(255,46,147,.16);--res-tint:rgba(25,227,255,.14);--fav-tint:rgba(255,226,59,.14);--find-tint:rgba(183,125,255,.16);--hl:rgba(255,226,59,.14);
+  --ring:rgba(255,255,255,.18);--scrim:rgba(0,0,0,.78);--toast-bg:#17171F;--toast-ink:#F5F5F9;--pill-bg:rgba(18,18,24,.92);
+  --gl-accent:rgba(255,46,147,.5);--gl-res:rgba(25,227,255,.45);--gl-out:rgba(255,107,61,.45);--gl-fav:rgba(255,226,59,.4);--gl-find:rgba(183,125,255,.45);
+  --shadow:0 0 0 1px rgba(255,255,255,.03),0 14px 30px rgba(0,0,0,.65);
+  --fab-sh:0 0 28px -2px var(--gl-accent),0 8px 18px rgba(0,0,0,.6);
+  --lift:0 0 0 1px var(--dash);--sheet-edge:rgba(255,255,255,.11);
+}
+:root[data-theme="light"]{
+  color-scheme:light;
   --bg:#FBF6F1;--card:#FFFFFF;--ink:#2A2522;--mute:#8A817B;--line:#EADFD6;--soft:#F1E8E0;--dash:#C9BDB3;
   --accent:#D4857A;--accent-d:#BF695D;--accent-ink:#FFFFFF;
-  --reserve:#5E93A1;--out:#C0574A;
+  --reserve:#5E93A1;--reserve-ink:#fff;--out:#C0574A;--out-ink:#fff;
+  --fav:#E9B949;--fav-d:#C58F0E;--fav-ink:#fff;--find:#D4857A;
+  --accent-tint:rgba(212,133,122,.18);--res-tint:rgba(94,147,161,.16);--fav-tint:rgba(233,185,73,.2);--find-tint:rgba(212,133,122,.16);--hl:rgba(255,213,74,.16);
+  --ring:rgba(0,0,0,.15);--scrim:rgba(24,14,8,.46);--toast-bg:#2f2a27;--toast-ink:#fff;--pill-bg:rgba(66,60,56,.88);
+  --gl-accent:transparent;--gl-res:transparent;--gl-out:transparent;--gl-fav:transparent;--gl-find:transparent;
   --shadow:0 1px 2px rgba(70,45,30,.06),0 8px 22px rgba(70,45,30,.08);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#1C1917;--card:#27231F;--ink:#F4EEE9;--mute:#A39A93;--line:#3B3531;--soft:#2F2A26;--dash:#5B524C;
-    --accent:#E39A8F;--accent-d:#E8A89E;--accent-ink:#2A1512;
-    --reserve:#7DB0BD;--out:#EE8173;
-    --shadow:0 1px 2px rgba(0,0,0,.45),0 10px 26px rgba(0,0,0,.35);
-  }
-}
-:root[data-theme="light"]{color-scheme:light}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --bg:#1C1917;--card:#27231F;--ink:#F4EEE9;--mute:#A39A93;--line:#3B3531;--soft:#2F2A26;--dash:#5B524C;
-  --accent:#E39A8F;--accent-d:#E8A89E;--accent-ink:#2A1512;
-  --reserve:#7DB0BD;--out:#EE8173;
-  --shadow:0 1px 2px rgba(0,0,0,.45),0 10px 26px rgba(0,0,0,.35);
+  --fab-sh:0 8px 22px rgba(190,100,90,.4);
+  --lift:0 1px 3px rgba(60,40,30,.18);--sheet-edge:transparent;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.38 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
@@ -80,7 +96,7 @@ h1,h2,h3,h4,p{margin:0}
 .ibtn.s{width:40px;height:40px;background:var(--soft)}
 .ibtn .ic{width:24px;height:24px}
 .ibtn.s .ic{width:20px;height:20px}
-.nbadge{position:absolute;top:1px;right:0;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--out);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;border:2px solid var(--bg)}
+.nbadge{position:absolute;top:1px;right:0;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--out);color:var(--out-ink);font-size:12px;font-weight:700;display:grid;place-items:center;border:2px solid var(--bg)}
 .nbadge:empty{display:none}
 .stat{font-size:12.5px;color:var(--mute);min-height:18px;margin-top:-2px}
 .stat.err{color:var(--out)}
@@ -109,9 +125,9 @@ h1,h2,h3,h4,p{margin:0}
 .pcard:active{transform:scale(.985)}
 .pimg{position:relative;aspect-ratio:16/11;display:grid;place-items:center;background:linear-gradient(180deg,var(--soft),var(--card));border-radius:19px 19px 0 0;padding:26px 8px 6px}
 .mosaic{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:82%}
-.mosaic i{aspect-ratio:1;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.mosaic i{aspect-ratio:1;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px var(--ring)}
 .mosaic i.u{background:transparent;box-shadow:none;border:1.5px dashed var(--dash)}
-.pill{position:absolute;top:8px;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:650;background:rgba(66,60,56,.88);color:#fff;white-space:nowrap}
+.pill{position:absolute;top:8px;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:650;background:var(--pill-bg);color:#fff;white-space:nowrap}
 .pill.l{left:8px}.pill.r{right:8px;gap:7px}
 .pill .ic{width:13px;height:13px}
 .pill span{display:inline-flex;align-items:center;gap:3px}
@@ -119,7 +135,7 @@ h1,h2,h3,h4,p{margin:0}
 .ptxt b{display:block;font-size:15px;line-height:1.25;font-weight:650}
 .ptxt small{display:block;color:var(--mute);margin-top:4px;font-size:13px}
 
-.fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:6;width:58px;height:58px;border-radius:20px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;box-shadow:0 8px 22px rgba(190,100,90,.4)}
+.fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:6;width:58px;height:58px;border-radius:20px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;box-shadow:var(--fab-sh)}
 .fab .ic{width:28px;height:28px;stroke-width:2.2}
 .fab:active{transform:scale(.95)}
 
@@ -128,12 +144,12 @@ h1,h2,h3,h4,p{margin:0}
 .grid.sm{padding:6px 16px 14px}
 .dotb{position:relative;display:block;width:100%;border-radius:50%}
 .dotb:active .dot{transform:scale(.93)}
-.dot{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:var(--c);color:var(--t);font-weight:700;font-size:clamp(11px,3.7vw,16px);font-variant-numeric:tabular-nums;letter-spacing:-.2px;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.17);transition:transform .08s}
+.dot{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:var(--c);color:var(--t);font-weight:700;font-size:clamp(11px,3.7vw,16px);font-variant-numeric:tabular-nums;letter-spacing:-.2px;box-shadow:inset 0 0 0 1.5px var(--ring);transition:transform .08s}
 .dot.unk{background:var(--soft);color:var(--mute);box-shadow:none;border:2px dashed var(--dash)}
 .dot.out{opacity:.36;filter:grayscale(.5)}
 .dotb i{position:absolute;display:grid;place-items:center;border-radius:999px;font-style:normal;font-weight:700;line-height:1;border:2px solid var(--bg);pointer-events:none}
-.dotb .br{top:-6px;right:-6px;min-width:23px;height:23px;padding:0 5px;font-size:12px;background:var(--reserve);color:#fff}
-.dotb .bo{top:-6px;right:-6px;width:23px;height:23px;font-size:15px;background:var(--out);color:#fff}
+.dotb .br{top:-6px;right:-6px;min-width:23px;height:23px;padding:0 5px;font-size:12px;background:var(--reserve);color:var(--reserve-ink)}
+.dotb .bo{top:-6px;right:-6px;width:23px;height:23px;font-size:15px;background:var(--out);color:var(--out-ink)}
 .dotb .bb{bottom:-5px;right:-5px;width:23px;height:23px;background:var(--accent);color:var(--accent-ink)}
 .dotb .bb .ic{width:12px;height:12px;stroke-width:2.4}
 .glabel{display:flex;align-items:baseline;gap:8px;padding:16px 16px 0;font-weight:650;font-size:16px}
@@ -141,8 +157,8 @@ h1,h2,h3,h4,p{margin:0}
 .more{margin:0 16px 8px;color:var(--accent-d);font-weight:650;font-size:14px}
 
 /* sheets */
-.scrim{position:fixed;inset:0;background:rgba(24,14,8,.46);display:flex;align-items:flex-end;justify-content:center;animation:fade .18s ease-out}
-.sheet{width:100%;max-width:640px;background:var(--bg);border-radius:26px 26px 0 0;max-height:94vh;max-height:94dvh;display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:up .22s cubic-bezier(.2,.8,.3,1);padding-bottom:env(safe-area-inset-bottom)}
+.scrim{position:fixed;inset:0;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center;animation:fade .18s ease-out}
+.sheet{width:100%;max-width:640px;background:var(--bg);border-radius:26px 26px 0 0;max-height:94vh;max-height:94dvh;display:flex;flex-direction:column;border:1px solid var(--sheet-edge);border-bottom:0;box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:up .22s cubic-bezier(.2,.8,.3,1);padding-bottom:env(safe-area-inset-bottom)}
 .sheet.tall{height:94vh;height:94dvh}
 @keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -177,15 +193,15 @@ h1,h2,h3,h4,p{margin:0}
 .mk-top h3{font-size:23px;font-weight:700;letter-spacing:-.2px}
 .mk-top p{color:var(--mute);font-size:15px;margin-top:1px}
 .mk-top p.sm{font-size:13.5px}
-.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--out);color:#fff;margin-right:6px;vertical-align:1px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--out);color:var(--out-ink);margin-right:6px;vertical-align:1px}
 .cardbox{margin:14px 16px 0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .rowx{display:flex;align-items:center;gap:14px;padding:13px 14px;width:100%}
 .rowx+.rowx{border-top:1px solid var(--line)}
 .rowx .ico{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none}
-.rowx .ico.res{background:rgba(94,147,161,.16);color:var(--reserve)}
-.rowx .ico.buy{background:rgba(212,133,122,.18);color:var(--accent-d)}
+.rowx .ico.res{background:var(--res-tint);color:var(--reserve)}
+.rowx .ico.buy{background:var(--accent-tint);color:var(--accent-d)}
 .rowx .ico .ic{width:22px;height:22px}
-.rowx .ico.sw8{box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.15)}
+.rowx .ico.sw8{box-shadow:inset 0 0 0 1.5px var(--ring)}
 .rowx .lbl{flex:1;font-size:17px;min-width:0}
 .rowx .lbl small{display:block;color:var(--mute);font-size:13px;margin-top:1px}
 .rowx .chev{color:var(--mute)}
@@ -203,9 +219,9 @@ h1,h2,h3,h4,p{margin:0}
 .btn{display:block;width:100%;padding:16px 18px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:17px;text-align:center}
 .btn:active{filter:brightness(.94)}
 .btn.ghost{background:var(--soft);color:var(--ink)}
-.btn.teal{background:var(--reserve);color:#fff}
+.btn.teal{background:var(--reserve);color:var(--reserve-ink)}
 .btn.danger{background:transparent;color:var(--out);border:1.5px solid var(--out)}
-.btn.danger.armed{background:var(--out);color:#fff}
+.btn.danger.armed{background:var(--out);color:var(--out-ink)}
 .btn.sm{width:auto;padding:10px 18px;font-size:15px;flex:none}
 .btn:disabled{opacity:.45}
 .navrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 10px 14px;color:var(--mute);font-size:14.5px}
@@ -223,7 +239,7 @@ h1,h2,h3,h4,p{margin:0}
 .prev.bad{color:var(--out)}
 .formbody{padding:4px 16px 16px}
 .sh-title.f{padding-bottom:4px}
-h4.sec{font-size:13px;letter-spacing:.4px;text-transform:uppercase;color:var(--mute);padding:20px 16px 0;font-weight:700}
+h4.sec{font-size:14px;letter-spacing:.1px;color:var(--mute);padding:20px 16px 0;font-weight:700}
 .mi{display:flex;align-items:center;gap:14px;width:100%;padding:15px 18px;font-size:17px}
 .mi+.mi{border-top:1px solid var(--line)}
 .mi .ic{color:var(--mute)}
@@ -234,7 +250,7 @@ summary{cursor:pointer;color:var(--mute);font-size:14px}
 
 /* palette & quick colour */
 .pal{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:7px;padding:8px 16px}
-.pal button{aspect-ratio:1;border-radius:11px;background:var(--c);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.15)}
+.pal button{aspect-ratio:1;border-radius:11px;background:var(--c);box-shadow:inset 0 0 0 1.5px var(--ring)}
 .pal button:active{transform:scale(.92)}
 .pal button.on{outline:3px solid var(--accent);outline-offset:2px}
 .cprev{display:flex;align-items:center;justify-content:center;gap:18px;padding:6px 16px}
@@ -260,10 +276,10 @@ summary{cursor:pointer;color:var(--mute);font-size:14px}
 .pillbtn{padding:9px 14px;border-radius:999px;background:var(--soft);font-weight:650;font-size:14px}
 .pillbtn.main{background:var(--accent);color:var(--accent-ink)}
 .tg{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;margin-right:5px;background:var(--soft);color:var(--ink)}
-.tg.o{background:var(--out);color:#fff}
+.tg.o{background:var(--out);color:var(--out-ink)}
 .tg.b{background:var(--accent);color:var(--accent-ink)}
 
-.toast{width:max-content;position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#2f2a27;color:#fff;padding:11px 18px;border-radius:999px;font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:999;max-width:90vw;text-align:center}
+.toast{width:max-content;position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--toast-bg);color:var(--toast-ink);border:1px solid var(--sheet-edge);padding:11px 18px;border-radius:999px;font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:999;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -297,10 +313,10 @@ summary{cursor:pointer;color:var(--mute);font-size:14px}
 .edname b{color:var(--ink);font-size:15px;margin-right:8px}
 .lnk{display:inline-flex;align-items:center;gap:5px;margin-top:3px;color:var(--accent-d);font-weight:650;font-size:13.5px}
 .lnk .ic{width:15px;height:15px}
-.mini{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.mini{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px var(--ring)}
 .tabs{display:flex;gap:4px;margin:12px 16px 6px;padding:4px;background:var(--soft);border-radius:14px}
 .tab{flex:1;text-align:center;padding:9px 4px;border-radius:11px;font-weight:650;font-size:14.5px;color:var(--mute)}
-.tab.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(60,40,30,.18)}
+.tab.on{background:var(--card);color:var(--ink);box-shadow:var(--lift)}
 .hint.tight{padding:6px 16px 0;font-size:13px}
 .sl{padding:6px 16px 8px}
 .slh{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--mute);margin-bottom:5px;font-weight:600}
@@ -348,7 +364,8 @@ details.hp[open]>summary::after{transform:rotate(90deg)}
 .lg .dot{font-size:14px}
 .lg p{margin:0;font-size:14.5px}
 .hfoot{flex:none;padding:10px 16px 14px;border-top:1px solid var(--line);background:var(--bg)}
-.ver{text-align:center;color:var(--mute);font-size:12.5px;padding:16px 0 20px}
+.ver{display:block;width:100%;text-align:center;color:var(--mute);font-size:12.5px;padding:16px 0 20px}
+.ver:active{color:var(--ink)}
 
 /* v2.1 : labels with a letter prefix (BG 902) */
 .dot .pf{display:flex;flex-direction:column;align-items:center;line-height:1.02;letter-spacing:-.3px}
@@ -373,7 +390,7 @@ details.hp[open]>summary::after{transform:rotate(90deg)}
 
 /* similar colours (marker sheet, shopping needs of a project) */
 .near{padding:16px 0 0}
-.near h4{padding:0 16px 6px;font-size:13px;letter-spacing:.4px;text-transform:uppercase;color:var(--mute);font-weight:700}
+.near h4{padding:0 16px 6px;font-size:14px;letter-spacing:.1px;color:var(--mute);font-weight:700}
 .near.rep h4{color:var(--out)}
 .nrow{display:flex;gap:12px;overflow-x:auto;padding:8px 16px 4px;scrollbar-width:none}
 .nrow::-webkit-scrollbar{display:none}
@@ -381,15 +398,15 @@ details.hp[open]>summary::after{transform:rotate(90deg)}
 .nb .dot{font-size:14px}
 .nb small{display:block;margin-top:5px;font-size:11.5px;color:var(--mute);line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nb em{display:block;font-style:normal;font-size:11px;font-weight:650;line-height:1.15}
-.mdot{width:24px;height:24px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.17);flex:none}
+.mdot{width:24px;height:24px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1.5px var(--ring);flex:none}
 .mi span{min-width:0}
 .mi small{display:block;color:var(--mute);font-size:13px;margin-top:1px}
 
 /* projects: home */
 .pj-cta{padding:12px 16px 0}
-.pj-cl{display:flex;align-items:center;gap:13px;padding:13px 14px;background:var(--card);border:1.5px dashed var(--accent);border-radius:18px;cursor:pointer}
+.pj-cl{display:flex;align-items:center;gap:13px;padding:13px 14px;background:var(--card);border:1.5px dashed var(--find);border-radius:18px;cursor:pointer}
 .pj-cl:active{background:var(--soft)}
-.pj-ci{width:46px;height:46px;border-radius:50%;background:rgba(212,133,122,.16);color:var(--accent-d);display:grid;place-items:center;flex:none}
+.pj-ci{width:46px;height:46px;border-radius:50%;background:var(--find-tint);color:var(--find);display:grid;place-items:center;flex:none}
 .pj-ci .ic{width:24px;height:24px}
 .pj-ct{flex:1;min-width:0}
 .pj-ct b{display:block;font-size:15.5px}
@@ -405,7 +422,7 @@ details.hp[open]>summary::after{transform:rotate(90deg)}
 .pj-card{flex:none;width:96px;text-align:left}
 .pj-th{position:relative;display:grid;place-items:center;width:96px;height:96px;border-radius:18px;background:var(--soft);overflow:hidden;border:1px solid var(--line);color:var(--mute)}
 .pj-th img{width:100%;height:100%;object-fit:cover;display:block}
-.pj-ok{position:absolute;right:5px;bottom:5px;width:22px;height:22px;border-radius:50%;background:var(--reserve);color:#fff;display:grid;place-items:center}
+.pj-ok{position:absolute;right:5px;bottom:5px;width:22px;height:22px;border-radius:50%;background:var(--reserve);color:var(--reserve-ink);display:grid;place-items:center}
 .pj-ok .ic{width:13px;height:13px;stroke-width:3}
 .pj-card b{display:block;margin-top:6px;font-size:13.5px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pj-card small{display:block;color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -435,12 +452,12 @@ details.hp[open]>summary::after{transform:rotate(90deg)}
 .pj-in{width:100%;font:inherit;font-weight:650;font-size:17px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
 .seg{display:flex;gap:4px;padding:3px;background:var(--soft);border-radius:12px}
 .seg button{flex:1;text-align:center;padding:7px 4px;border-radius:9px;font-weight:650;font-size:13.5px;color:var(--mute)}
-.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(60,40,30,.18)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--lift)}
 .pjr{padding:10px 16px;border-top:1px solid var(--line)}
 .pjr:first-child{border-top:0}
-.pjr.hl{background:rgba(255,213,74,.16)}
+.pjr.hl{background:var(--hl)}
 .pj-line{display:flex;align-items:center;gap:8px}
-.pj-src{width:30px;height:30px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.2);flex:none}
+.pj-src{width:30px;height:30px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1.5px var(--ring);flex:none}
 .pj-ar{color:var(--mute);flex:none;display:grid}
 .pj-ar .ic{width:16px;height:16px}
 .pj-dot{width:50px;flex:none}
@@ -490,11 +507,11 @@ body:has(.cfoot:not(:empty)) .toast{bottom:calc(150px + env(safe-area-inset-bott
 /* ---- step 3: favourites, notes, colour families ---- */
 .ic.fill{fill:currentColor}
 .dotb{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-.dotb .bf{top:-6px;left:-6px;width:21px;height:21px;background:#E9B949;color:#fff}
+.dotb .bf{top:-6px;left:-6px;width:21px;height:21px;background:var(--fav);color:var(--fav-ink)}
 .dotb .bf .ic{width:11px;height:11px;stroke-width:1.5}
-.rowx .ico.fav{background:rgba(233,185,73,.2);color:#C58F0E}
+.rowx .ico.fav{background:var(--fav-tint);color:var(--fav-d)}
 .notebox{margin:14px 16px 0}
-.notebox label{display:block;padding:0 2px 6px;font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--mute)}
+.notebox label{display:block;padding:0 2px 6px;font-size:14px;font-weight:700;letter-spacing:.1px;color:var(--mute)}
 .notebox textarea{display:block;width:100%;min-height:78px;resize:vertical;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;line-height:1.35}
 .notebox textarea:focus{outline:none;border-color:var(--accent)}
 .mdot.s{width:14px;height:14px}
@@ -508,7 +525,7 @@ body:has(.cfoot:not(:empty)) .toast{bottom:calc(150px + env(safe-area-inset-bott
 .ntext span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--mute);font-size:14.5px;line-height:1.3;overflow-wrap:anywhere}
 .near .more{display:block;margin:8px 16px 0}
 .fhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 0}
-.fhead h4{font-size:13px;letter-spacing:.4px;text-transform:uppercase;color:var(--mute);font-weight:700}
+.fhead h4{font-size:14px;letter-spacing:.1px;color:var(--mute);font-weight:700}
 .chip.sm{padding:6px 12px;font-size:13.5px}
 .chip.sm .ic{width:14px;height:14px}
 .fstick{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line);padding-bottom:4px}
@@ -516,6 +533,79 @@ body:has(.cfoot:not(:empty)) .toast{bottom:calc(150px + env(safe-area-inset-bott
 .nmore{display:flex;flex-direction:column;align-items:center;gap:5px}
 .nmore span{width:62px;height:62px;border-radius:50%;border:2px dashed var(--dash);display:grid;place-items:center;color:var(--mute)}
 .nmore small{margin-top:0}
+
+/* ===== v2.6 : thème néon ===== */
+::selection{background:var(--accent);color:var(--accent-ink)}
+input,textarea{caret-color:var(--accent)}
+.title h1{font-weight:800;letter-spacing:-.6px}
+.homesearch .ibtn{color:var(--find)}
+.btn{box-shadow:0 0 26px -8px var(--gl-accent)}
+.btn.ghost,.btn.danger{box-shadow:none}
+.btn.teal{box-shadow:0 0 26px -8px var(--gl-res)}
+.chip.on{box-shadow:0 0 18px -5px var(--gl-accent)}
+.setc.on{box-shadow:0 0 0 1px var(--accent),0 0 20px -6px var(--gl-accent)}
+.sw[aria-checked=true]{box-shadow:0 0 14px -3px var(--gl-accent)}
+.pj-cl{box-shadow:0 0 24px -12px var(--gl-find)}
+.tile b{text-shadow:0 0 16px color-mix(in srgb,currentColor 45%,transparent)}
+:root:not([data-theme="light"]) .tile.out{border-color:color-mix(in srgb,var(--out) 50%,var(--line))}
+:root:not([data-theme="light"]) .tile.res{border-color:color-mix(in srgb,var(--reserve) 50%,var(--line))}
+:root:not([data-theme="light"]) .tile.buy{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+:root:not([data-theme="light"]) .dot:not(.unk):not(.out){box-shadow:inset 0 0 0 1.5px var(--ring),0 0 9px -3px color-mix(in srgb,var(--c) 70%,transparent)}
+:root:not([data-theme="light"]) :is(.mk-top,.cprev,.edprev,.nb,.pj-dot,.li,.nline) .dot:not(.unk):not(.out){box-shadow:inset 0 0 0 1.5px var(--ring),0 0 18px -3px color-mix(in srgb,var(--c) 80%,transparent)}
+:root:not([data-theme="light"]) .mosaic i:not(.u){box-shadow:inset 0 0 0 1px var(--ring),0 0 10px -2px color-mix(in srgb,var(--c) 70%,transparent)}
+:root:not([data-theme="light"]) .sheet{box-shadow:0 -14px 56px -22px var(--gl-accent),0 -10px 40px rgba(0,0,0,.5)}
+.btn.out{background:var(--out);color:var(--out-ink);box-shadow:0 0 26px -8px var(--gl-out)}
+.mi.k-find .ic{color:var(--find)}.mi.k-fav .ic{color:var(--fav-d)}.mi.k-buy .ic{color:var(--accent-d)}.mi.k-res .ic{color:var(--reserve)}.mi.k-out .ic{color:var(--out)}
+
+/* ---- v2.6 : visite guidée ---- */
+.tour{position:fixed;inset:0;z-index:900;touch-action:none;overscroll-behavior:contain}
+.tour.c,.tour.wait{background:rgba(0,0,0,.74)}
+.tour-hole{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;border-radius:16px;outline:2px solid var(--accent);box-shadow:0 0 24px 3px var(--gl-accent),0 0 0 200vmax rgba(0,0,0,.74);transition:left .25s ease,top .25s ease,width .25s ease,height .25s ease,border-radius .25s ease}
+.tour.c .tour-hole,.tour.wait .tour-hole{opacity:0}
+.tour.wait .tour-card{visibility:hidden}
+.tour-card{position:fixed;display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:15px 16px 12px;outline:0;box-shadow:0 0 0 1px var(--accent),0 0 36px -8px var(--gl-accent),0 18px 44px rgba(0,0,0,.55)}
+.tour-card.in{animation:tourin .2s ease-out}
+@keyframes tourin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tour-card::before{content:"";display:none;position:absolute;left:var(--cx,50%);width:14px;height:14px;margin-left:-7px;background:var(--card);transform:rotate(45deg)}
+.tour-card.dn::before{display:block;top:-8px;border-top:1px solid var(--accent);border-left:1px solid var(--accent)}
+.tour-card.up::before{display:block;bottom:-8px;border-bottom:1px solid var(--accent);border-right:1px solid var(--accent)}
+.tour-meta{display:flex;align-items:center;gap:10px;margin-bottom:9px;flex:none}
+.tour-n{font-size:12.5px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
+.tour-bar{flex:1;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.tour-bar i{display:block;height:100%;border-radius:3px;background:var(--accent);box-shadow:0 0 10px var(--gl-accent);transition:width .25s ease}
+.tour-txt{overflow:auto;min-height:0;flex:1 1 auto;-webkit-overflow-scrolling:touch}
+.tour-card h3{font-size:18px;line-height:1.25;font-weight:750;margin:0 0 5px}
+.tour-card p{font-size:15px;line-height:1.45;margin:0}
+.tour-btns{display:flex;align-items:center;gap:8px;margin-top:12px;flex:none}
+.tour-btns .sp{flex:1}
+.tour-btns [hidden]{display:none!important}
+.tour-skip{padding:10px 6px;font-size:14.5px;font-weight:650;color:var(--mute)}
+.tour-skip:active{color:var(--ink)}
+.tour-btns .ibtn.s{background:var(--soft)}
+@media (max-width:360px){.tour-card{padding:13px 13px 10px}.tour-card h3{font-size:17px}.tour-card p{font-size:14.5px}}
+/* invitation for returning users */
+.tinv{margin:10px 16px 0;padding:13px 14px;background:var(--card);border:1.5px solid var(--accent);border-radius:18px;box-shadow:0 0 28px -12px var(--gl-accent)}
+.tinv-h{display:flex;align-items:center;gap:12px}
+.tinv-i{width:42px;height:42px;border-radius:50%;background:var(--accent-tint);color:var(--accent-d);display:grid;place-items:center;flex:none}
+.tinv-i .ic{width:24px;height:24px}
+.tinv-t{flex:1;min-width:0}.tinv-t b{display:block;font-size:15.5px}.tinv-t small{display:block;color:var(--mute);font-size:13px;margin-top:1px;line-height:1.3}
+.tinv-b{display:flex;justify-content:flex-end;gap:8px;margin-top:11px}
+/* the button at the top of the notice */
+.hptour{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:12px 16px 0;padding:13px 14px;background:var(--accent-tint);border:1.5px solid var(--accent);border-radius:16px;text-align:left}
+.hptour>.ic:first-child{color:var(--accent-d);width:24px;height:24px}
+.hptour span{flex:1;min-width:0}.hptour b{display:block;font-size:15.5px}.hptour small{display:block;color:var(--mute);font-size:13px;line-height:1.3;margin-top:1px}
+.hptour>.ic:last-child{color:var(--mute);width:20px;height:20px}
+/* about + licence */
+.about{padding:6px 16px 22px}
+.about p{margin:12px 0;font-size:15px;line-height:1.5}
+.about .fine{color:var(--mute);font-size:13px}
+.abtn{display:flex;align-items:center;gap:12px;margin:10px 0;padding:13px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;color:var(--ink);text-decoration:none}
+.abtn:active{background:var(--soft)}
+.abtn>.ic:first-child{color:var(--find);width:24px;height:24px}
+.abtn>.ic:last-child{color:var(--mute);width:20px;height:20px}
+.abtn span{flex:1;min-width:0}.abtn b{display:block;font-size:15.5px}.abtn small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+.about .btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px}
+.about .btn .ic{width:22px;height:22px}
 
 </style>
 </head>
@@ -544,7 +634,7 @@ let LANG = 'fr';
   }
   LANG = s;
 })();
-const EN = {"Noir": "Black", "Blanc": "White", "Gris très clair": "Very light gray", "Gris clair": "Light gray", "Gris": "Gray", "Gris foncé": "Dark gray", "Chargement…": "Loading…", "✓ Enregistré dans ton compte": "✓ Saved to your account", "Enregistrement…": "Saving…", "Hors connexion — modifications gardées, nouvel essai…": "Offline — changes kept, retrying…", "Synchronisation lente — tes modifications sont gardées": "Slow sync — your changes are kept", "Non enregistré": "Not saved", "✓ Enregistré sur ce téléphone": "✓ Saved on this phone", "Mode local — gardé sur cet appareil seulement": "Local mode — kept on this device only", "Aperçu — rien n’est conservé après fermeture": "Preview — nothing is kept after closing", "Synchronisation interrompue — recharge la page": "Sync interrupted — reload the page", "Patiente, chargement en cours…": "Please wait, still loading…", "Rouge": "Red", "Rose": "Pink", "Bordeaux": "Burgundy", "Orange": "Orange", "Marron": "Brown", "Pêche": "Peach", "Beige": "Beige", "Jaune": "Yellow", "Olive": "Olive", "Crème": "Cream", "Vert anis": "Lime green", "Vert": "Green", "Turquoise": "Turquoise", "Bleu": "Blue", "Violet": "Purple", "Lilas": "Lilac", "Prune": "Plum", "Magenta": "Magenta", "espace plein": "storage full", "accès refusé": "access denied", "échec": "failed", "Produit": "Product", "Coffret": "Set", "épuisé": "out of stock", "réserve {0}": "{0} in stock", "à acheter": "buy later", "Fermer": "Close", "Mes feutres": "My markers", "Notice d’utilisation": "User guide", "À racheter": "Shopping list", "Menu": "Menu", "Rechercher coffrets et feutres": "Search sets and markers", "Ajouter un coffret": "Add a set", "Aucun coffret": "No sets", "coul.": "colors", "{0} coffrets": "{0} sets", "Autres": "Other", "résultat": "result", "résultats": "results", "Voir les {0} résultats ›": "See all {0} results ›", "Feutres": "Markers", "Aucun résultat.": "No results.", "Épuisés": "Out of stock", "En réserve": "In stock", " · {0} pièces": " · {0} pieces", "Aucun produit. Touche + pour en ajouter.": "No products. Tap + to add one.", "Pense à sauvegarder": "Remember to back up", "Dernière sauvegarde il y a {0}.": "Last backup {0} ago.", "Aucune sauvegarde pour l’instant.": "No backup yet.", "Tes données sont sur ce téléphone seulement.": "Your data is on this phone only.", "Sauvegarder": "Back up", "jour": "day", "jours": "days", "Tous": "All", "À acheter": "Buy later", "Sans couleur": "No color", "Teinte": "Hue", "Ce produit n’a pas encore de coffret.": "This product has no set yet.", "Aucun numéro dans ce coffret.": "No numbers in this set.", "Non reconnus : ": "Not recognized: ", "Définir les numéros": "Set the numbers", "{0} / {1} couleurs connues": "{0} / {1} colors known", "Les autres pastilles sont grises.": "The other dots are gray.", "Les pastilles sont grises pour l’instant.": "The dots are gray for now.", "Définir": "Set colors", "Aucun feutre ne correspond.": "No marker matches.", "{0} (modifiable via ⋯ › Modifier le coffret)": "{0} (change it via ⋯ › Edit this set)", "numéro masqué": "hidden number", "numéros masqués": "hidden numbers", "Plus d’actions": "More actions", "Numéro sur le capuchon ou couleur": "Number on the cap or color", "coffret": "set", "coffrets": "sets", "feutre": "marker", "feutres": "markers", "épuisés": "out of stock", "{0} en réserve": "{0} in stock", "Aucun coffret.": "No sets.", "Modifiée par toi": "Edited by you", "Couleur estimée — à vérifier": "Estimated color — please check", "Couleur relevée à l’écran (approx.)": "Color read from the screen (approx.)", "Non définie — touche pour choisir": "Not set — tap to choose", "Dans le coffret {0}": "In set {0}", "Épuisé": "Out of stock", "n° {0} sur {1}": "#{0} of {1}", "Retirer un feutre de la réserve": "Remove one marker from stock", "Ajouter un feutre à la réserve": "Add one marker to stock", "Acheter plus tard": "Buy later", "Couleur": "Color", "Je l’ai de nouveau": "I have it again", "Je ne l’ai plus": "I’ve run out", "Précédent": "Previous", "Retirer du coffret": "Remove from set", "Suivant": "Next", "Prends en photo la planche de couleurs de ton coffret (ou fais une capture d’écran d’un nuancier), puis touche la couleur voulue sur l’image.": "Take a photo of your set’s color chart (or a screenshot of one), then tap the color you want on the image.", "Choisir une photo": "Choose a photo", "Astuce : lumière du jour, sans flash, appareil bien à plat. La couleur d’une photo reste approximative.": "Tip: daylight, no flash, camera held flat. A photo’s color is only approximate.", "Zoom arrière": "Zoom out", "Zoom avant": "Zoom in", "Autre photo": "Another photo", "Touche la couleur voulue. Fais glisser pour te déplacer ; zoome pour viser précisément.": "Tap the color you want. Drag to move around; zoom in to aim precisely.", "Touche une couleur : elle est enregistrée et on passe au numéro suivant.": "Tap a color: it is saved and we move on to the next number.", "Touche la couleur la plus proche, puis ajuste-la dans « Réglage fin ».": "Tap the closest color, then adjust it in “Fine tuning”.", "{0} : moins": "{0}: less", "{0} : plus": "{0}: more", "Code couleur hexadécimal": "Hexadecimal color code", "Palette": "Palette", "Réglage fin": "Fine tuning", "Photo": "Photo", "Intensité": "Saturation", "Luminosité": "Lightness", "Glisse le curseur, ou touche − / + (maintiens pour aller plus vite) pour ajuster d’un cran.": "Drag the slider, or tap − / + (hold to go faster) to adjust one step at a time.", "Valider et passer au suivant": "Confirm and go to the next", "Passer": "Skip", "Terminer": "Done", "Enregistrer cette couleur": "Save this color", "Revenir à la couleur d’origine": "Back to the original color", "Effacer la couleur": "Clear the color", "Aucune couleur pour l’instant.": "No color yet.", "Couleur d’avant": "Previous color", "Couleur du n° {0}": "Color of #{0}", "Définir les couleurs": "Set colors", "Numéro précédent": "Previous number", "n° {0}": "#{0}", "{0} sur {1}": "{0} of {1}", "pas de couleur": "no color", "Numéro suivant": "Next number", "Aller au n°": "Go to #", "Aller au numéro": "Go to number", "Toutes les couleurs sont définies ✓": "All colors are set ✓", "feutre épuisé": "marker out of stock", "feutres épuisés": "markers out of stock", "{0} · {1} de rechange": "{0} · {1} spare", "Aucun feutre épuisé.": "No marker is out of stock.", "Rien en réserve pour l’instant.": "Nothing in stock yet.", "référence": "number", "références": "numbers", "pièce": "piece", "pièces": "pieces", "Rien à racheter.": "Nothing to buy.", "À racheter :": "Shopping list:", "Liste vide": "Empty list", "Plus tard": "Later", "Retirer de la liste": "Remove from list", "Acheté": "Bought", "Rien à racheter pour l’instant.<br>Les feutres « Je ne l’ai plus » et « Acheter plus tard » apparaissent ici.": "Nothing to buy for now.<br>Markers marked “I’ve run out” or “Buy later” show up here.", "Copier la liste": "Copy the list", "Un feutre : la pastille a sa couleur et son numéro.": "A marker: the dot shows its color and its number.", "Le rond bleu indique combien d’exemplaires tu as <b>en réserve<\/b>.": "The blue circle shows how many copies you have <b>in stock<\/b>.", "Pastille pâle avec une croix : le feutre est <b>épuisé<\/b>.": "Pale dot with a cross: the marker is <b>out of stock<\/b>.", "Pastille grise en pointillés : sa <b>couleur n’est pas encore définie<\/b>.": "Dashed gray dot: its <b>color is not set yet<\/b>.", "Petit sac : à <b>racheter plus tard<\/b>.": "Small bag: <b>buy later<\/b>.", "Mes feutres — mode d’emploi": "My markers — how to use it", "Mes feutres · version {0}": "My markers · version {0}", "C’est parti": "Let’s go", "Enregistrer": "Save", "Exemples : <b>1-120<\/b> · <b>600-959<\/b> · <b>001-010, 013-166<\/b> · <b>5, 8, 12<\/b> · <b>BG101, BG102<\/b>": "Examples: <b>1-120<\/b> · <b>600-959<\/b> · <b>001-010, 013-166<\/b> · <b>5, 8, 12<\/b> · <b>BG101, BG102<\/b>", "Marque": "Brand", "Ex. GuangNa": "E.g. GuangNa", "Ex. Marqueurs acryliques": "E.g. Acrylic markers", "Nom du coffret": "Set name", "Ex. 120 couleurs": "E.g. 120 colors", "Numéros sur les capuchons": "Numbers on the caps", "Nouveau coffret": "New set", "Une marque, un produit et son coffret.": "A brand, a product and its set.", "Ajouter": "Add", "Indique la marque et le produit.": "Enter the brand and the product.", "Donne un nom au coffret.": "Give the set a name.", "Numéros non reconnus : ": "Numbers not recognized: ", "Indique au moins un numéro (ex. 1-120).": "Enter at least one number (e.g. 1-120).", "Coffret ajouté": "Set added", "Modifier le coffret": "Edit set", "Réafficher {0}": "Show {0} again", "Supprimer ce coffret": "Delete this set", "Coffret enregistré": "Set saved", "Renommer le produit": "Rename the product", "Le nom du produit est vide.": "The product name is empty.", "Produit renommé": "Product renamed", "Sauvegarde": "Backup", "{0} sur {1} feutres": "{0} out of {1} markers", "Exporter": "Export", "Enregistrer ou partager la sauvegarde": "Save or share the backup", "Télécharger la sauvegarde (.json)": "Download the backup (.json)", "Copier la sauvegarde": "Copy the backup", "Afficher le texte de la sauvegarde": "Show the backup text", "Restaurer": "Restore", "Choisir un fichier .json": "Choose a .json file", "…ou colle ici le texte d’une sauvegarde": "…or paste the text of a backup here", "Vérifier": "Check", "couleur connue": "color known", "couleurs connues": "colors known", "dernière sauvegarde le {0}": "last backup on {0}", "jamais sauvegardé": "never backed up", "Copié": "Copied", "Ajouter un coffret ou un produit": "Add a set or a product", "Sauvegarde et restauration": "Backup and restore", "Modifier ce coffret": "Edit this set", "Ajouter un coffret à ce produit": "Add a set to this product", "N° {0} retiré du coffret": "#{0} removed from the set", "Choisis d’abord une couleur": "Choose a color first", "Couleur enregistrée": "Color saved", "Couleur réinitialisée": "Color reset", "Noté comme acheté": "Marked as bought", "Liste copiée": "List copied", "Copie impossible ici": "Copy not possible here", "Numéros réaffichés": "Numbers shown again", "Toucher encore pour confirmer": "Tap again to confirm", "Coffret supprimé": "Set deleted", "Sauvegarde copiée": "Backup copied", "Copie impossible — sélectionne le texte": "Copy failed — select the text", "Fichier enregistré": "File saved", "Téléchargement impossible — utilise « Copier »": "Download failed — use “Copy”", "Sauvegarde Mes feutres": "My markers backup", "Sauvegarde envoyée ✓": "Backup sent ✓", "Téléchargement indisponible ici — utilise « Copier »": "Download unavailable here — use “Copy”", "Ce texte n’est pas une sauvegarde valide.": "This text is not a valid backup.", "Sauvegarde reconnue : {0}.": "Backup recognized: {0}.", "Remplacer mes données": "Replace my data", "Sauvegarde restaurée": "Backup restored", "Non reconnu : ": "Not recognized: ", "= {0} (de {1} à {2})": "= {0} (from {1} to {2})", "Chargement de la photo…": "Loading the photo…", "Photo illisible : essaie une autre image": "Photo unreadable: try another image", "Photo prête : touche une couleur": "Photo ready: tap a color", "Lecture du fichier impossible": "Could not read the file", "Numéro introuvable dans ce coffret": "Number not found in this set", "Marqueurs acryliques": "Acrylic markers", "Marqueurs fins 0,7–1 mm (ZX-1805)": "Fine markers 0.7–1 mm (ZX-1805)", "Marqueurs 238 couleurs": "238-color markers", "Stylos gel 1 mm": "Gel pens 1 mm", "Feutres à alcool": "Alcohol markers", "360 couleurs": "360 colors", "120 couleurs": "120 colors", "164 couleurs": "164 colors", "238 couleurs": "238 colors", "144 couleurs": "144 colors", "72 couleurs": "72 colors", "80 couleurs": "80 colors", "Glitter color (pailleté) · SG": "Glitter color · SG", "Couleur relevée sur le nuancier (approx.)": "Color read from the swatch chart (approx.)", "Couleur relevée sur la photo (approx.)": "Color read from the photo (approx.)", "Mes feutres — carnet de feutres et de marqueurs de coloriage": "My markers — coloring marker notebook", "Annuler": "Undo", "Quasi identique": "Almost identical", "Très proche": "Very close", "Proche": "Close", "À peu près": "Roughly", "Différent": "Different", "Épuisé : tes remplaçants": "Out of stock: your replacements", "Aucune couleur proche en stock.": "No similar color in stock.", "Couleurs proches": "Similar colors", "Marqué comme épuisé": "Marked as out of stock", "Noté : tu l’as de nouveau": "Noted: you have it again", "Photo d’un nuancier : trouver les feutres": "Photo of a color chart: find the markers", "projet": "project", "projets": "projects", "Retiré de la liste": "Removed from the list", "Annulé": "Undone", "Projet": "Project", "Trouver les feutres d’un coloriage": "Find the markers for a coloring page", "Prends en photo la palette de couleurs imprimée sur la page : l’appli cherche les feutres les plus proches dans tous tes coffrets.": "Take a photo of the color palette printed on the page: the app finds the closest markers across all your sets.", "couleur": "color", "couleurs": "colors", "Terminé": "Done", "Mes projets": "My projects", "Nouveau": "New", "Projet du {0}": "Project of {0}", "couleur repérée": "color found", "couleurs repérées": "colors found", "Aucune pastille repérée : touche la photo pour en ajouter": "No color dots found: tap the photo to add some", "Aucun feutre assez proche": "No marker close enough", "Rien en stock qui ressemble à cette couleur.": "Nothing in stock looks like this color.", "Le plus proche, le n° {0}, est épuisé.": "The closest one, no. {0}, is out of stock.", "Couleur lue sur la photo": "Color read from the photo", "Choisir un autre feutre": "Pick another marker", "Retirer cette couleur": "Remove this color", "Tout est en stock": "Everything is in stock", "Tu as de quoi colorier cette page.": "You have what you need to color this page.", "À racheter pour ce projet": "To buy for this project", "{0} · déjà dans ta liste de courses": "{0} · already on your shopping list", "Ouvrir ma liste de courses": "Open my shopping list", "Analyse de la photo…": "Analyzing the photo…", "Je repère les pastilles de couleur.": "Looking for the color dots.", "Nom du projet": "Project name", "Feutres proposés": "Suggested markers", "Notes": "Notes", "Pour quel dessin, quelle technique…": "Which drawing, which technique…", "Supprimer ce projet": "Delete this project", "{0} à racheter": "{0} to buy", "En cours": "In progress", "Aucune pastille repérée. Touche la photo, sur une pastille, pour en ajouter.": "No color dots found. Tap a dot on the photo to add it.", "Aucune couleur dans ce projet.": "No colors in this project.", "À racheter pour « {0} » :": "To buy for “{0}”:", "Feutres pour « {0} » :": "Markers for “{0}”:", "Couleur retirée": "Color removed", "Choix automatique": "Automatic choice", "Le plus proche que tu as en stock": "The closest one you have in stock", "Couleur ajoutée": "Color added", "Copier tous les feutres du projet": "Copy all the project’s markers", "Projet supprimé": "Project deleted", "Voir la photo": "Show the photo", "Masquer la photo": "Hide the photo", "Touche la photo pour ajouter une couleur, ✕ pour en retirer.": "Tap the photo to add a color, ✕ to remove one.", "Ici, c’est le papier : touche une pastille de couleur.": "That’s just paper: tap a color dot.", "Acheter un de moins": "Buy one less", "Acheter un de plus": "Buy one more", "{0} le feutre": "{0} each", "Prix et lien": "Price and link", "Tout acheté": "All bought", "Total estimé": "Estimated total", "hors {0} sans prix": "excluding {0} without a price", "Partager": "Share", "Copier": "Copy", "Achats notés : {0}": "Marked as bought: {0}", "Prix d’un feutre": "Price of one marker", "Sert à calculer le total de la liste. Laisse vide pour ne rien calculer.": "Used to work out the total of the list. Leave empty to skip it.", "Devise": "Currency", "La même pour tous les coffrets.": "The same for all sets.", "Lien d’achat": "Shop link", "L’adresse de la page où tu rachètes ce coffret.": "The address of the page where you buy this set.", "Ouvrir le lien": "Open the link", "Effacer le prix et le lien": "Clear price and link", "Prix non reconnu (ex. {0})": "Price not recognized (e.g. {0})", "Lien non reconnu : il doit ressembler à https://…": "Link not recognized: it should look like https://…", "Prix et lien enregistrés": "Price and link saved", "Prix et lien effacés": "Price and link cleared", "Liste de courses": "Shopping list", "réglage de courses": "shopping setting", "réglages de courses": "shopping settings", "à racheter": "to buy", "rien": "nothing", "et {0} autres…": "and {0} more…", "ici : {0}": "here: {0}", "sauvegarde : {0}": "backup: {0}", "Rien de nouveau : tout est déjà dans tes données.": "Nothing new: everything is already in your data.", "Nouveautés": "New items", "Valeurs différentes": "Different values", "Ajouter ce qui manque": "Add what is missing", "Tes données ne changent pas : seules les nouveautés sont ajoutées.": "Your data stays as it is: only the new items are added.", "Fusionner : la sauvegarde l’emporte": "Merge: the backup wins", "Ajoute les nouveautés et remplace les valeurs différentes par celles de la sauvegarde.": "Adds the new items and replaces the different values with the backup’s.", "Voir les différences": "See the differences", "Tout est remplacé : ce qui n’est pas dans la sauvegarde disparaît.": "Everything is replaced: whatever is not in the backup disappears.", "Rien à fusionner": "Nothing to merge", "Sauvegarde ajoutée à tes données": "Backup added to your data", "Sauvegarde fusionnée": "Backup merged", "couleur perso": "custom color", "couleurs perso": "custom colors", "coffret modifié": "edited set", "coffrets modifiés": "edited sets", "Beige · pêche": "Beige · peach", "favori": "favorite", "avec une note": "with a note", "Favoris": "Favorites", "Avec note": "With note", "Note": "Note", "Ex. : parfait pour les ciels, à racheter chez…": "E.g. perfect for skies, buy again at…", "Favori": "Favorite", "Feutres avec une note": "Markers with a note", "feutre favori": "favorite marker", "feutres favoris": "favorite markers", "feutre avec une note": "marker with a note", "feutres avec une note": "markers with a note", "Aucun favori pour l’instant. Touche « Favori » sur la fiche d’un feutre.": "No favorites yet. Turn on “Favorite” on a marker’s card.", "Aucune note pour l’instant. Tu peux en écrire une sur la fiche d’un feutre.": "No notes yet. You can write one on a marker’s card.", "Toutes les couleurs": "All colors", "Filtrer par couleur": "Filter by color", "favoris": "favorites", "note": "note", "notes": "notes", "favori ou note": "favorite or note", "favoris ou notes": "favorites or notes", "Trouver par couleur": "Find by color", "Touche une couleur, ajuste-la ou prends une photo : les feutres les plus proches s’affichent plus haut.": "Tap a color, fine-tune it or use a photo: the closest markers show up above.", "Choisis une couleur plus bas (palette, réglage fin ou photo) : les feutres les plus proches s’afficheront ici.": "Pick a color below (palette, fine tuning or photo): the closest markers will show up here.", "Les plus proches": "Closest matches", "Seulement ceux que j’ai": "Only the ones I have", "Aucun feutre à proposer.": "No marker to suggest.", "Voir plus de feutres ›": "Show more markers ›", "Les feutres de ta collection les plus proches d’une couleur": "The markers in your collection closest to a color", "Chercher plus large ›": "Search wider ›", "Automatique (comme le téléphone)": "Automatic (like the phone)", "Clair": "Light", "Sombre": "Dark", "Thème": "Theme", "Mes favoris": "My favorites", "Exporter le nuancier (PDF, CSV)": "Export the color chart (PDF, CSV)", "Thème : clair ou sombre": "Theme: light or dark", "Exporter ce coffret (PDF, CSV)": "Export this set (PDF, CSV)", "Ajouter 1 en réserve": "Add 1 to stock", "En réserve : {0}": "In stock: {0}", "Réserve : {0}": "In stock: {0}", "Retirer 1 de la réserve": "Take 1 out of stock", "Retirer de la liste de courses": "Remove from the shopping list", "Ajouté à la liste de courses": "Added to the shopping list", "Retirer des favoris": "Remove from favorites", "Ajouter aux favoris": "Add to favorites", "Ouvrir la fiche": "Open the card", "oui": "yes", "non": "no", "Numéro": "Number", "Couleur (code)": "Color (code)", "Nom de la couleur": "Color name", "Mon nuancier": "My color chart", "= feutre épuisé": "= out of stock", "suite": "continued", "Téléchargement impossible ici": "Download not possible here", "Fichier envoyé ✓": "File sent ✓", "Téléchargement indisponible ici": "Download unavailable here", "Exporter le nuancier": "Export the color chart", "Ce coffret": "This set", "Tous les coffrets": "All sets", "Barrer les feutres épuisés": "Cross out the markers out of stock", "Sur le PDF": "On the PDF", "Créer le PDF à imprimer": "Create the PDF to print", "Créer le fichier CSV (tableur)": "Create the CSV file (spreadsheet)", "Le PDF montre chaque coffret en pastilles de couleur numérotées. Le CSV liste chaque feutre avec sa couleur, sa réserve, son état, son favori et sa note.": "The PDF shows each set as numbered color dots. The CSV lists every marker with its color, stock, status, favorite and note.", "Plus": "More"};
+const EN = {"Noir": "Black", "Blanc": "White", "Gris très clair": "Very light gray", "Gris clair": "Light gray", "Gris": "Gray", "Gris foncé": "Dark gray", "Chargement…": "Loading…", "✓ Enregistré dans ton compte": "✓ Saved to your account", "Enregistrement…": "Saving…", "Hors connexion — modifications gardées, nouvel essai…": "Offline — changes kept, retrying…", "Synchronisation lente — tes modifications sont gardées": "Slow sync — your changes are kept", "Non enregistré": "Not saved", "✓ Enregistré sur ce téléphone": "✓ Saved on this phone", "Mode local — gardé sur cet appareil seulement": "Local mode — kept on this device only", "Aperçu — rien n’est conservé après fermeture": "Preview — nothing is kept after closing", "Synchronisation interrompue — recharge la page": "Sync interrupted — reload the page", "Patiente, chargement en cours…": "Please wait, still loading…", "Rouge": "Red", "Rose": "Pink", "Bordeaux": "Burgundy", "Orange": "Orange", "Marron": "Brown", "Pêche": "Peach", "Beige": "Beige", "Jaune": "Yellow", "Olive": "Olive", "Crème": "Cream", "Vert anis": "Lime green", "Vert": "Green", "Turquoise": "Turquoise", "Bleu": "Blue", "Violet": "Purple", "Lilas": "Lilac", "Prune": "Plum", "Magenta": "Magenta", "espace plein": "storage full", "accès refusé": "access denied", "échec": "failed", "Produit": "Product", "Coffret": "Set", "épuisé": "out of stock", "réserve {0}": "{0} in stock", "à acheter": "buy later", "Fermer": "Close", "Mes feutres": "My markers", "Notice d’utilisation": "User guide", "À racheter": "Shopping list", "Menu": "Menu", "Rechercher coffrets et feutres": "Search sets and markers", "Ajouter un coffret": "Add a set", "Aucun coffret": "No sets", "coul.": "colors", "{0} coffrets": "{0} sets", "Autres": "Other", "résultat": "result", "résultats": "results", "Voir les {0} résultats ›": "See all {0} results ›", "Feutres": "Markers", "Aucun résultat.": "No results.", "Épuisés": "Out of stock", "En réserve": "In stock", " · {0} pièces": " · {0} pieces", "Aucun produit. Touche + pour en ajouter.": "No products. Tap + to add one.", "Pense à sauvegarder": "Remember to back up", "Dernière sauvegarde il y a {0}.": "Last backup {0} ago.", "Aucune sauvegarde pour l’instant.": "No backup yet.", "Tes données sont sur ce téléphone seulement.": "Your data is on this phone only.", "Sauvegarder": "Back up", "jour": "day", "jours": "days", "Tous": "All", "À acheter": "Buy later", "Sans couleur": "No color", "Teinte": "Hue", "Ce produit n’a pas encore de coffret.": "This product has no set yet.", "Aucun numéro dans ce coffret.": "No numbers in this set.", "Non reconnus : ": "Not recognized: ", "Définir les numéros": "Set the numbers", "{0} / {1} couleurs connues": "{0} / {1} colors known", "Les autres pastilles sont grises.": "The other dots are gray.", "Les pastilles sont grises pour l’instant.": "The dots are gray for now.", "Définir": "Set colors", "Aucun feutre ne correspond.": "No marker matches.", "{0} (modifiable via ⋯ › Modifier le coffret)": "{0} (change it via ⋯ › Edit this set)", "numéro masqué": "hidden number", "numéros masqués": "hidden numbers", "Plus d’actions": "More actions", "Numéro sur le capuchon ou couleur": "Number on the cap or color", "coffret": "set", "coffrets": "sets", "feutre": "marker", "feutres": "markers", "épuisés": "out of stock", "{0} en réserve": "{0} in stock", "Aucun coffret.": "No sets.", "Modifiée par toi": "Edited by you", "Couleur estimée — à vérifier": "Estimated color — please check", "Non définie — touche pour choisir": "Not set — tap to choose", "Dans le coffret {0}": "In set {0}", "Épuisé": "Out of stock", "n° {0} sur {1}": "#{0} of {1}", "Retirer un feutre de la réserve": "Remove one marker from stock", "Ajouter un feutre à la réserve": "Add one marker to stock", "Acheter plus tard": "Buy later", "Couleur": "Color", "Je l’ai de nouveau": "I have it again", "Je ne l’ai plus": "I’ve run out", "Précédent": "Previous", "Retirer du coffret": "Remove from set", "Suivant": "Next", "Choisir une photo": "Choose a photo", "Astuce : lumière du jour, sans flash, appareil bien à plat. La couleur d’une photo reste approximative.": "Tip: daylight, no flash, camera held flat. A photo’s color is only approximate.", "Zoom arrière": "Zoom out", "Zoom avant": "Zoom in", "Autre photo": "Another photo", "Touche la couleur voulue. Fais glisser pour te déplacer ; zoome pour viser précisément.": "Tap the color you want. Drag to move around; zoom in to aim precisely.", "Touche une couleur : elle est enregistrée et on passe au numéro suivant.": "Tap a color: it is saved and we move on to the next number.", "Touche la couleur la plus proche, puis ajuste-la dans « Réglage fin ».": "Tap the closest color, then adjust it in “Fine tuning”.", "{0} : moins": "{0}: less", "{0} : plus": "{0}: more", "Code couleur hexadécimal": "Hexadecimal color code", "Palette": "Palette", "Réglage fin": "Fine tuning", "Photo": "Photo", "Intensité": "Saturation", "Luminosité": "Lightness", "Glisse le curseur, ou touche − / + (maintiens pour aller plus vite) pour ajuster d’un cran.": "Drag the slider, or tap − / + (hold to go faster) to adjust one step at a time.", "Valider et passer au suivant": "Confirm and go to the next", "Passer": "Skip", "Terminer": "Done", "Enregistrer cette couleur": "Save this color", "Revenir à la couleur d’origine": "Back to the original color", "Effacer la couleur": "Clear the color", "Aucune couleur pour l’instant.": "No color yet.", "Couleur d’avant": "Previous color", "Couleur du n° {0}": "Color of #{0}", "Définir les couleurs": "Set colors", "Numéro précédent": "Previous number", "n° {0}": "#{0}", "{0} sur {1}": "{0} of {1}", "pas de couleur": "no color", "Numéro suivant": "Next number", "Aller au n°": "Go to #", "Aller au numéro": "Go to number", "Toutes les couleurs sont définies ✓": "All colors are set ✓", "feutre épuisé": "marker out of stock", "feutres épuisés": "markers out of stock", "{0} · {1} de rechange": "{0} · {1} spare", "Aucun feutre épuisé.": "No marker is out of stock.", "Rien en réserve pour l’instant.": "Nothing in stock yet.", "référence": "number", "références": "numbers", "pièce": "piece", "pièces": "pieces", "Rien à racheter.": "Nothing to buy.", "À racheter :": "Shopping list:", "Liste vide": "Empty list", "Plus tard": "Later", "Retirer de la liste": "Remove from list", "Acheté": "Bought", "Rien à racheter pour l’instant.<br>Les feutres « Je ne l’ai plus » et « Acheter plus tard » apparaissent ici.": "Nothing to buy for now.<br>Markers marked “I’ve run out” or “Buy later” show up here.", "Copier la liste": "Copy the list", "Un feutre : la pastille a sa couleur et son numéro.": "A marker: the dot shows its color and its number.", "Le rond bleu indique combien d’exemplaires tu as <b>en réserve<\/b>.": "The blue circle shows how many copies you have <b>in stock<\/b>.", "Pastille pâle avec une croix : le feutre est <b>épuisé<\/b>.": "Pale dot with a cross: the marker is <b>out of stock<\/b>.", "Pastille grise en pointillés : sa <b>couleur n’est pas encore définie<\/b>.": "Dashed gray dot: its <b>color is not set yet<\/b>.", "Petit sac : à <b>racheter plus tard<\/b>.": "Small bag: <b>buy later<\/b>.", "Mes feutres — mode d’emploi": "My markers — how to use it", "Mes feutres · version {0}": "My markers · version {0}", "Enregistrer": "Save", "Exemples : <b>1-120<\/b> · <b>600-959<\/b> · <b>001-010, 013-166<\/b> · <b>5, 8, 12<\/b> · <b>BG101, BG102<\/b>": "Examples: <b>1-120<\/b> · <b>600-959<\/b> · <b>001-010, 013-166<\/b> · <b>5, 8, 12<\/b> · <b>BG101, BG102<\/b>", "Marque": "Brand", "Ex. GuangNa": "E.g. GuangNa", "Ex. Marqueurs acryliques": "E.g. Acrylic markers", "Nom du coffret": "Set name", "Ex. 120 couleurs": "E.g. 120 colors", "Numéros sur les capuchons": "Numbers on the caps", "Nouveau coffret": "New set", "Une marque, un produit et son coffret.": "A brand, a product and its set.", "Ajouter": "Add", "Indique la marque et le produit.": "Enter the brand and the product.", "Donne un nom au coffret.": "Give the set a name.", "Numéros non reconnus : ": "Numbers not recognized: ", "Indique au moins un numéro (ex. 1-120).": "Enter at least one number (e.g. 1-120).", "Coffret ajouté": "Set added", "Modifier le coffret": "Edit set", "Réafficher {0}": "Show {0} again", "Supprimer ce coffret": "Delete this set", "Coffret enregistré": "Set saved", "Renommer le produit": "Rename the product", "Le nom du produit est vide.": "The product name is empty.", "Produit renommé": "Product renamed", "Sauvegarde": "Backup", "{0} sur {1} feutres": "{0} out of {1} markers", "Exporter": "Export", "Enregistrer ou partager la sauvegarde": "Save or share the backup", "Télécharger la sauvegarde (.json)": "Download the backup (.json)", "Copier la sauvegarde": "Copy the backup", "Afficher le texte de la sauvegarde": "Show the backup text", "Restaurer": "Restore", "Choisir un fichier .json": "Choose a .json file", "…ou colle ici le texte d’une sauvegarde": "…or paste the text of a backup here", "Vérifier": "Check", "couleur connue": "color known", "couleurs connues": "colors known", "dernière sauvegarde le {0}": "last backup on {0}", "jamais sauvegardé": "never backed up", "Copié": "Copied", "Ajouter un coffret ou un produit": "Add a set or a product", "Sauvegarde et restauration": "Backup and restore", "Modifier ce coffret": "Edit this set", "Ajouter un coffret à ce produit": "Add a set to this product", "N° {0} retiré du coffret": "#{0} removed from the set", "Choisis d’abord une couleur": "Choose a color first", "Couleur enregistrée": "Color saved", "Couleur réinitialisée": "Color reset", "Noté comme acheté": "Marked as bought", "Liste copiée": "List copied", "Copie impossible ici": "Copy not possible here", "Numéros réaffichés": "Numbers shown again", "Toucher encore pour confirmer": "Tap again to confirm", "Coffret supprimé": "Set deleted", "Sauvegarde copiée": "Backup copied", "Copie impossible — sélectionne le texte": "Copy failed — select the text", "Fichier enregistré": "File saved", "Téléchargement impossible — utilise « Copier »": "Download failed — use “Copy”", "Sauvegarde Mes feutres": "My markers backup", "Sauvegarde envoyée ✓": "Backup sent ✓", "Téléchargement indisponible ici — utilise « Copier »": "Download unavailable here — use “Copy”", "Ce texte n’est pas une sauvegarde valide.": "This text is not a valid backup.", "Sauvegarde reconnue : {0}.": "Backup recognized: {0}.", "Remplacer mes données": "Replace my data", "Sauvegarde restaurée": "Backup restored", "Non reconnu : ": "Not recognized: ", "= {0} (de {1} à {2})": "= {0} (from {1} to {2})", "Chargement de la photo…": "Loading the photo…", "Photo illisible : essaie une autre image": "Photo unreadable: try another image", "Photo prête : touche une couleur": "Photo ready: tap a color", "Lecture du fichier impossible": "Could not read the file", "Numéro introuvable dans ce coffret": "Number not found in this set", "Marqueurs acryliques": "Acrylic markers", "Marqueurs fins 0,7–1 mm (ZX-1805)": "Fine markers 0.7–1 mm (ZX-1805)", "Marqueurs 238 couleurs": "238-color markers", "Stylos gel 1 mm": "Gel pens 1 mm", "Feutres à alcool": "Alcohol markers", "360 couleurs": "360 colors", "120 couleurs": "120 colors", "164 couleurs": "164 colors", "238 couleurs": "238 colors", "144 couleurs": "144 colors", "72 couleurs": "72 colors", "80 couleurs": "80 colors", "Glitter color (pailleté) · SG": "Glitter color · SG", "Couleur relevée sur le nuancier (approx.)": "Color read from the swatch chart (approx.)", "Couleur relevée sur la photo (approx.)": "Color read from the photo (approx.)", "Mes feutres — carnet gratuit de feutres de coloriage": "My markers — free coloring marker notebook", "Annuler": "Undo", "Quasi identique": "Almost identical", "Très proche": "Very close", "Proche": "Close", "À peu près": "Roughly", "Différent": "Different", "Épuisé : tes remplaçants": "Out of stock: your replacements", "Aucune couleur proche en stock.": "No similar color in stock.", "Couleurs proches": "Similar colors", "Marqué comme épuisé": "Marked as out of stock", "Noté : tu l’as de nouveau": "Noted: you have it again", "Photo d’un nuancier : trouver les feutres": "Photo of a color chart: find the markers", "projet": "project", "projets": "projects", "Retiré de la liste": "Removed from the list", "Annulé": "Undone", "Projet": "Project", "Trouver les feutres d’un coloriage": "Find the markers for a coloring page", "Prends en photo la palette de couleurs imprimée sur la page : l’appli cherche les feutres les plus proches dans tous tes coffrets.": "Take a photo of the color palette printed on the page: the app finds the closest markers across all your sets.", "couleur": "color", "couleurs": "colors", "Terminé": "Done", "Mes projets": "My projects", "Nouveau": "New", "Projet du {0}": "Project of {0}", "couleur repérée": "color found", "couleurs repérées": "colors found", "Aucune pastille repérée : touche la photo pour en ajouter": "No color dots found: tap the photo to add some", "Aucun feutre assez proche": "No marker close enough", "Rien en stock qui ressemble à cette couleur.": "Nothing in stock looks like this color.", "Le plus proche, le n° {0}, est épuisé.": "The closest one, no. {0}, is out of stock.", "Couleur lue sur la photo": "Color read from the photo", "Choisir un autre feutre": "Pick another marker", "Retirer cette couleur": "Remove this color", "Tout est en stock": "Everything is in stock", "Tu as de quoi colorier cette page.": "You have what you need to color this page.", "À racheter pour ce projet": "To buy for this project", "{0} · déjà dans ta liste de courses": "{0} · already on your shopping list", "Ouvrir ma liste de courses": "Open my shopping list", "Analyse de la photo…": "Analyzing the photo…", "Je repère les pastilles de couleur.": "Looking for the color dots.", "Nom du projet": "Project name", "Feutres proposés": "Suggested markers", "Notes": "Notes", "Pour quel dessin, quelle technique…": "Which drawing, which technique…", "Supprimer ce projet": "Delete this project", "{0} à racheter": "{0} to buy", "En cours": "In progress", "Aucune pastille repérée. Touche la photo, sur une pastille, pour en ajouter.": "No color dots found. Tap a dot on the photo to add it.", "Aucune couleur dans ce projet.": "No colors in this project.", "À racheter pour « {0} » :": "To buy for “{0}”:", "Feutres pour « {0} » :": "Markers for “{0}”:", "Couleur retirée": "Color removed", "Choix automatique": "Automatic choice", "Le plus proche que tu as en stock": "The closest one you have in stock", "Couleur ajoutée": "Color added", "Copier tous les feutres du projet": "Copy all the project’s markers", "Projet supprimé": "Project deleted", "Voir la photo": "Show the photo", "Masquer la photo": "Hide the photo", "Touche la photo pour ajouter une couleur, ✕ pour en retirer.": "Tap the photo to add a color, ✕ to remove one.", "Ici, c’est le papier : touche une pastille de couleur.": "That’s just paper: tap a color dot.", "Acheter un de moins": "Buy one less", "Acheter un de plus": "Buy one more", "{0} le feutre": "{0} each", "Prix et lien": "Price and link", "Tout acheté": "All bought", "Total estimé": "Estimated total", "hors {0} sans prix": "excluding {0} without a price", "Partager": "Share", "Copier": "Copy", "Achats notés : {0}": "Marked as bought: {0}", "Prix d’un feutre": "Price of one marker", "Sert à calculer le total de la liste. Laisse vide pour ne rien calculer.": "Used to work out the total of the list. Leave empty to skip it.", "Devise": "Currency", "La même pour tous les coffrets.": "The same for all sets.", "Lien d’achat": "Shop link", "L’adresse de la page où tu rachètes ce coffret.": "The address of the page where you buy this set.", "Ouvrir le lien": "Open the link", "Effacer le prix et le lien": "Clear price and link", "Prix non reconnu (ex. {0})": "Price not recognized (e.g. {0})", "Lien non reconnu : il doit ressembler à https://…": "Link not recognized: it should look like https://…", "Prix et lien enregistrés": "Price and link saved", "Prix et lien effacés": "Price and link cleared", "Liste de courses": "Shopping list", "réglage de courses": "shopping setting", "réglages de courses": "shopping settings", "à racheter": "to buy", "rien": "nothing", "et {0} autres…": "and {0} more…", "ici : {0}": "here: {0}", "sauvegarde : {0}": "backup: {0}", "Rien de nouveau : tout est déjà dans tes données.": "Nothing new: everything is already in your data.", "Nouveautés": "New items", "Valeurs différentes": "Different values", "Ajouter ce qui manque": "Add what is missing", "Tes données ne changent pas : seules les nouveautés sont ajoutées.": "Your data stays as it is: only the new items are added.", "Fusionner : la sauvegarde l’emporte": "Merge: the backup wins", "Ajoute les nouveautés et remplace les valeurs différentes par celles de la sauvegarde.": "Adds the new items and replaces the different values with the backup’s.", "Voir les différences": "See the differences", "Tout est remplacé : ce qui n’est pas dans la sauvegarde disparaît.": "Everything is replaced: whatever is not in the backup disappears.", "Rien à fusionner": "Nothing to merge", "Sauvegarde ajoutée à tes données": "Backup added to your data", "Sauvegarde fusionnée": "Backup merged", "couleur perso": "custom color", "couleurs perso": "custom colors", "coffret modifié": "edited set", "coffrets modifiés": "edited sets", "Beige · pêche": "Beige · peach", "favori": "favorite", "avec une note": "with a note", "Favoris": "Favorites", "Avec note": "With note", "Note": "Note", "Ex. : parfait pour les ciels, à racheter chez…": "E.g. perfect for skies, buy again at…", "Favori": "Favorite", "Feutres avec une note": "Markers with a note", "feutre favori": "favorite marker", "feutres favoris": "favorite markers", "feutre avec une note": "marker with a note", "feutres avec une note": "markers with a note", "Aucun favori pour l’instant. Touche « Favori » sur la fiche d’un feutre.": "No favorites yet. Turn on “Favorite” on a marker’s card.", "Aucune note pour l’instant. Tu peux en écrire une sur la fiche d’un feutre.": "No notes yet. You can write one on a marker’s card.", "Toutes les couleurs": "All colors", "Filtrer par couleur": "Filter by color", "favoris": "favorites", "note": "note", "notes": "notes", "favori ou note": "favorite or note", "favoris ou notes": "favorites or notes", "Trouver par couleur": "Find by color", "Touche une couleur, ajuste-la ou prends une photo : les feutres les plus proches s’affichent plus haut.": "Tap a color, fine-tune it or use a photo: the closest markers show up above.", "Choisis une couleur plus bas (palette, réglage fin ou photo) : les feutres les plus proches s’afficheront ici.": "Pick a color below (palette, fine tuning or photo): the closest markers will show up here.", "Les plus proches": "Closest matches", "Seulement ceux que j’ai": "Only the ones I have", "Aucun feutre à proposer.": "No marker to suggest.", "Voir plus de feutres ›": "Show more markers ›", "Les feutres de ta collection les plus proches d’une couleur": "The markers in your collection closest to a color", "Chercher plus large ›": "Search wider ›", "Automatique (comme le téléphone)": "Automatic (like the phone)", "Clair": "Light", "Thème": "Theme", "Mes favoris": "My favorites", "Exporter le nuancier (PDF, CSV)": "Export the color chart (PDF, CSV)", "Exporter ce coffret (PDF, CSV)": "Export this set (PDF, CSV)", "Ajouter 1 en réserve": "Add 1 to stock", "En réserve : {0}": "In stock: {0}", "Réserve : {0}": "In stock: {0}", "Retirer 1 de la réserve": "Take 1 out of stock", "Retirer de la liste de courses": "Remove from the shopping list", "Ajouté à la liste de courses": "Added to the shopping list", "Retirer des favoris": "Remove from favorites", "Ajouter aux favoris": "Add to favorites", "Ouvrir la fiche": "Open the card", "oui": "yes", "non": "no", "Numéro": "Number", "Couleur (code)": "Color (code)", "Nom de la couleur": "Color name", "Mon nuancier": "My color chart", "= feutre épuisé": "= out of stock", "suite": "continued", "Téléchargement impossible ici": "Download not possible here", "Fichier envoyé ✓": "File sent ✓", "Téléchargement indisponible ici": "Download unavailable here", "Exporter le nuancier": "Export the color chart", "Ce coffret": "This set", "Tous les coffrets": "All sets", "Barrer les feutres épuisés": "Cross out the markers out of stock", "Sur le PDF": "On the PDF", "Créer le PDF à imprimer": "Create the PDF to print", "Créer le fichier CSV (tableur)": "Create the CSV file (spreadsheet)", "Le PDF montre chaque coffret en pastilles de couleur numérotées. Le CSV liste chaque feutre avec sa couleur, sa réserve, son état, son favori et sa note.": "The PDF shows each set as numbered color dots. The CSV lists every marker with its color, stock, status, favorite and note.", "Plus": "More", "Néon : noir et couleurs fluo": "Neon: black and glowing colors", "Thème : néon ou clair": "Theme: neon or light", "Commencer": "Start", "Bienvenue dans Mes feutres": "Welcome to My markers", "Retrouve un feutre": "Find a marker", "Ton stock d’un coup d’œil": "Your stock at a glance", "Un produit, ses coffrets": "A product, its sets", "Touche une carte pour voir toutes les pastilles de ses coffrets. La visite en ouvre une pour toi.": "Tap a card to see all the dots of its sets. The tour opens one for you.", "Une pastille, un feutre": "One dot, one marker", "Elle porte la couleur et le numéro du capuchon. Le rond chiffré compte tes exemplaires en réserve, la croix signale un feutre épuisé, le sac un achat prévu et l’étoile un favori.": "It shows the cap’s color and number. The numbered circle counts your spares, the cross flags a marker that is out of stock, the bag a planned purchase and the star a favorite.", "Note ton stock": "Keep track of your stock", "Une note par feutre": "A note for each marker", "Ta liste de courses": "Your shopping list", "Le reste se trouve dans ⋯": "The rest is in ⋯", "Passer la visite": "Skip the tour", "Une minute pour découvrir les fonctions de l’appli, pas à pas.": "A minute to discover the app’s features, step by step.", "Non merci": "No thanks", "Lancer la visite": "Start the tour", "Visite guidée": "Guided tour", "Une minute pour découvrir l’appli": "A minute to discover the app", "Découvre l’appli pas à pas, en une minute.": "Discover the app step by step, in a minute.", "Ton carnet de feutres de coloriage : numéros, couleurs, réserve et courses. Cette visite dure une minute et ne modifie rien.": "Your notebook for coloring markers: numbers, colors, stock and shopping. This tour takes a minute and changes nothing.", "Tape un numéro, une couleur (« bleu ») ou un mot de tes notes : la recherche parcourt tous tes coffrets. La palette, à droite, classe tes feutres selon une couleur choisie ou photographiée.": "Type a number, a color (“blue”) or a word from your notes: the search covers all your sets. The palette on the right ranks your markers by closeness to a color you pick or photograph.", "Épuisés, en réserve, à racheter : ces trois cases comptent tous tes coffrets. Touches-en une pour voir la liste.": "Out of stock, in stock, to buy: these three boxes count across all your sets. Tap one to see the list.", "Quels feutres pour ce coloriage ?": "Which markers for this page?", "Photographie la palette de pastilles imprimée sur la page : l’appli cherche les feutres les plus proches dans tous tes coffrets et garde le projet pour plus tard.": "Photograph the dot palette printed on the page: the app looks for the closest markers in all your sets and keeps the project for later.", "Avec − et +, compte tes exemplaires en réserve. « Acheter plus tard » l’ajoute à tes courses, « Favori » lui met une étoile, « Couleur » corrige sa teinte.": "With − and +, count how many you keep in stock. “Buy later” adds it to your shopping list, “Favorite” gives it a star, “Color” corrects its shade.", "Plus un seul feutre ?": "Run out of one?", "« Je ne l’ai plus » le marque épuisé et l’ajoute à ta liste de courses. L’appli propose aussitôt des remplaçants proches que tu as encore.": "“I’ve run out” marks it as out of stock and adds it to your shopping list. The app immediately suggests close replacements you still have.", "Écris ce que tu veux : elle s’enregistre toute seule et la recherche la retrouve. Dessous, « Couleurs proches » montre ses voisins dans tous tes coffrets.": "Write anything: it saves by itself and the search finds it. Below, “Similar colors” shows its neighbors in all your sets.", "Les feutres épuisés et ceux à racheter s’y retrouvent, avec quantité, prix et lien. « Acheté » remet ta réserve à jour, et tu peux partager la liste.": "Markers that are out of stock or to buy end up here, with quantity, price and link. “Bought” updates your stock, and you can share the list.", "Exporter ton nuancier en PDF ou CSV, sauvegarder tes données, changer de thème ou de langue, relancer cette visite. Le bouton ? ouvre la notice complète.": "Export your color chart as PDF or CSV, back up your data, change the theme or language, replay this tour. The ? button opens the full guide.", "Sans compte : tes données restent sur ton appareil.": "No account: your data stays on your device.", "Visite guidée : relance-la depuis le menu ⋯": "Guided tour: replay it from the ⋯ menu", "Nouveau : la visite guidée": "New: the guided tour", "Couleur relevée à l’écran (approx.)": "Color read from the screen (approx.)", "Prends en photo la planche de couleurs de ton coffret (ou fais une capture d’écran d’un nuancier), puis touche la couleur voulue sur l’image.": "Take a photo of your set’s color chart (or a screenshot of one), then tap the color you want on the image.", "À propos et licence": "About and license", "À propos": "About", "Mes feutres est un logiciel libre et gratuit : tu peux l’utiliser, l’étudier, le modifier et le partager, selon les termes de la licence GNU AGPL v3. Il est fourni sans aucune garantie.": "My markers is free software: you can use, study, modify and share it under the terms of the GNU AGPL v3 license. It comes with no warranty at all.", "Code source": "Source code", "Texte de la licence": "License text", "Pas de compte, pas de suivi, aucun service tiers : tes données restent sur cet appareil.": "No account, no tracking, no third-party service: your data stays on this device.", "Tes données sont enregistrées dans ton espace Claude.": "Your data is saved in your Claude space.", "Les marques citées (GuangNa, Flysea, Languo, Chen Rui…) appartiennent à leurs propriétaires. Ce projet est indépendant : il n’a aucun lien avec elles.": "The brands mentioned (GuangNa, Flysea, Languo, Chen Rui…) belong to their owners. This project is independent and has no connection with them."};
 function T(k, ...a) {
   const s = LANG === 'en' && Object.prototype.hasOwnProperty.call(EN, k) ? EN[k] : k;
   return a.length ? s.replace(/\{(\d+)\}/g, (m, i) => (a[+i] != null ? a[+i] : m)) : s;
@@ -845,6 +935,9 @@ const ICON = {
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   star: '<path d="m12 3.6 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/>',
   moon: '<path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4z"/>',
+  info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2"/><circle cx="12" cy="7.9" r=".7" fill="currentColor"/>',
+  spark: '<path d="m12 3.5 1.9 5.2 5.2 1.9-5.2 1.9L12 17.7l-1.9-5.2-5.2-1.9 5.2-1.9z"/><path d="m18.5 16.5.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/>',
+  compass: '<circle cx="12" cy="12" r="8.5"/><path d="m15.4 8.6-1.8 5-5 1.8 1.8-5z"/>',
   caret: '<path d="m6.5 9.5 5.5 5.5 5.5-5.5"/>',
   blank: ''
 };
@@ -994,7 +1087,7 @@ const LS = 'feutres-v1';
 const DOC = 'inv/state';
 const STANDALONE = /*STANDALONE*/true;
 const SEED = /*SEED*/null;
-const APP_VER = '2.5';
+const APP_VER = '2.6';
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } };
 const markBackup = () => lsSet('feutres-bk', String(Date.now()));
@@ -1147,7 +1240,7 @@ function backupText() {
 async function replaceState(st) {
   if (mode === 'load' || (mode === 'db' && !ready)) { toast(T('Patiente, chargement en cours…')); return false; }
   st = norm(clone(st));
-  if (S.f && S.f.w) st.f = Object.assign({}, st.f, { w: 1 });
+  if (S.f && (S.f.w || S.f.t)) st.f = Object.assign({}, st.f, S.f.w ? { w: 1 } : {}, S.f.t ? { t: 1 } : {});        /* "welcome seen" and "tour seen" belong to this device, not to a backup */
   for (let i = 0; i < 60 && flushing; i++) await sleep(50);
   pending = {}; inflight = null; flushing = true; setStatus('saving');
   try {
@@ -1372,6 +1465,7 @@ function histSync(now) {
 window.addEventListener('popstate', () => {
   if (skipPop > 0) { skipPop--; return; }
   hist = 0;
+  if (TOUR.on) { tourStop(true); histSync(true); return; }          /* "back" ends the guided tour */
   if (layers.length) closeLayer(layers[layers.length - 1], true);
   histSync(true);
 });
@@ -1429,6 +1523,7 @@ const SKELETON = () => `
   <div class="statrow"><div class="stat" data-r="stat"></div>${langBtn()}</div>
 </header>
 <div class="homesearch"><label class="search">${ic('search')}<input type="search" data-in="hq" placeholder="${T('Rechercher coffrets et feutres')}" autocomplete="off" enterkeyhint="search"></label><button class="ibtn" data-act="find" aria-label="${T('Trouver par couleur')}">${ic('palette')}</button></div>
+<div data-r="tour"></div>
 <div class="tiles" data-r="tiles"></div>
 <div data-r="proj"></div>
 <div data-r="bk"></div>
@@ -1501,6 +1596,7 @@ function renderHome() {
   const t = totals();
   setR(document, 'cnt', String(M.prods.length));
   setR(document, 'cartn', t.cart ? String(t.cart) : '');
+  setR(document, 'tour', tourInviteHTML());
   setR(document, 'tiles', tilesHTML(t));
   setR(document, 'proj', projHomeHTML());
   setR(document, 'bk', bkBannerHTML());
@@ -1631,7 +1727,7 @@ KINDS.marker = {
         <button class="sw" role="switch" aria-checked="${m.fav ? 'true' : 'false'}" aria-label="${T('Favori')}" data-act="fav"></button></div>
       <button class="rowx" data-act="color"><span class="ico sw8" style="background:${c ? '#' + c : 'var(--soft)'}"></span><span class="lbl">${T('Couleur')}<small>${esc(src)}</small></span><span class="chev">${ic('next')}</span></button>
     </div>
-    <div class="pad">${m.o ? `<button class="btn teal" data-act="unout">${T('Je l’ai de nouveau')}</button>` : `<button class="btn" data-act="out">${T('Je ne l’ai plus')}</button>`}</div>`);
+    <div class="pad">${m.o ? `<button class="btn teal" data-act="unout">${T('Je l’ai de nouveau')}</button>` : `<button class="btn out" data-act="out">${T('Je ne l’ai plus')}</button>`}</div>`);
     if (moved || !$('[data-in="note"]', L.sheet)) setR(L.sheet, 'mkn', noteHTML(m));
     else { const ta = $('[data-in="note"]', L.sheet); if (ta && document.activeElement !== ta && ta.value !== m.note) ta.value = m.note; }
     setR(L.sheet, 'mkb', `${nearHTML(m)}
@@ -2022,9 +2118,9 @@ function boughtPatch(ms) {
 let welcomed = false;
 const flag = k => !!(S.f && S.f[k]);
 function maybeWelcome() {
-  if (welcomed || flag('w') || layers.length) return;
+  if (welcomed || flag('w') || flag('t') || layers.length) return;
   welcomed = true;
-  openLayer('help', { first: true });
+  tourStart(true);                                   /* first visit: the guided tour (it can be replayed from ⋯ and from the notice) */
 }
 function legendHTML() {
   const dot = (c, n, extra, cls) => `<span class="dotb"><span class="dot${cls || ''}"${c ? ` style="--c:#${c};--t:${textOn(c)}"` : ''}>${n}</span>${extra || ''}</span>`;
@@ -2043,8 +2139,12 @@ function helpSections() {
 function helpSectionsFR(local) {
   const a = [];
   a.push(['book', 'À quoi sert cette appli ?', `
-    <p><b>Mes feutres</b> est ton carnet de marqueurs. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
-    <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>.</p>${legendHTML()}`, true]);
+    <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
+    <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
+  a.push(['spark', 'Nouveautés de la version 2.6', `
+    <ul><li><b>Thème néon</b> : fond noir et couleurs fluo, comme un feutre sur du papier noir. Tu peux garder le thème clair ou suivre le téléphone : ⋯ › Thème.</li>
+    <li><b>Visite guidée</b> : une minute pour découvrir les fonctions, pas à pas. Elle se lance à la première visite, puis quand tu veux avec le bouton en haut de cette notice ou ⋯ › Visite guidée.</li>
+    <li><b>Logiciel libre</b> : licence GNU AGPL v3, code source ouvert. Détails dans ⋯ › À propos et licence.</li></ul>`]);
   a.push(['search', 'Retrouver un feutre', `
     <p>Sur l’accueil, touche un coffret pour l’ouvrir. Dans la barre de recherche, tape un <b>numéro</b> (ex. 612), une <b>couleur</b> (ex. « bleu ») ou un mot de tes <b>notes</b>.</p>
     <ul><li>Les boutons <b>Tous · Épuisés · En réserve · À acheter</b> (et <b>Favoris</b>, <b>Avec note</b> quand il y en a) filtrent la liste.</li>
@@ -2095,7 +2195,7 @@ function helpSectionsFR(local) {
     <li>un fichier <b>CSV</b> pour un tableur : couleur, réserve, épuisé, à acheter, favori et note de chaque feutre.</li></ul>`]);
   a.push(['moon', 'Gestes, thème et raccourcis', `
     <ul><li><b>Appui long</b> sur une pastille (ou clic droit sur un ordinateur) : réserve +1 / −1, épuisé, courses, favori, sans ouvrir la fiche.</li>
-    <li>⋯ › <b>Thème</b> : clair, sombre ou automatique (comme le téléphone). Ce réglage ne concerne que cet appareil.</li>
+    <li>⋯ › <b>Thème</b> : néon (noir, couleurs fluo), clair ou automatique (comme le téléphone). Ce réglage ne concerne que cet appareil.</li>
     <li>Sur un ordinateur : la touche <b>/</b> place le curseur dans la recherche, et les flèches ← → passent d’un feutre à l’autre.</li>${STANDALONE ? '\n    <li>Une fois l’appli installée sur Android, un appui long sur son icône propose des raccourcis : À racheter, Épuisés, Couleur, Recherche.</li>' : ''}</ul>`]);
   a.push(['plus', 'Ajouter ou modifier un coffret', `
     <p>Le bouton <b>+</b> (en bas à droite) ajoute un coffret : indique la marque, le produit, le nom du coffret et les numéros qui figurent sur les capuchons. Écris-les ainsi :</p>
@@ -2119,8 +2219,12 @@ function helpSectionsFR(local) {
 function helpSectionsEN(local) {
   const a = [];
   a.push(['book', 'What is this app for?', `
-    <p><b>My markers</b> is your notebook of markers and pens. Each set (GuangNa, Flysea, Languo, Chen Rui…) is stored with all its numbers, shown as dots in the marker’s color.</p>
-    <p>For each number, you note how many spares you have <b>in stock</b>, whether it is <b>out of stock</b> (you no longer have it) and whether you want to <b>buy it again</b>.</p>${legendHTML()}`, true]);
+    <p><b>My markers</b> is your notebook for coloring markers: free, no account, no ads. Each set (GuangNa, Flysea, Languo, Chen Rui…) is stored with all its numbers, shown as dots in the marker’s color.</p>
+    <p>For each number, you note how many spares you have <b>in stock</b>, whether it is <b>out of stock</b> (you no longer have it) and whether you want to <b>buy it again</b>. A photo of a coloring page tells you which markers in your collection come closest.</p>${local ? '\n    <p>Your data stays <b>on this device</b>: nothing is sent, nothing is tracked.</p>' : ''}${legendHTML()}`, true]);
+  a.push(['spark', 'What’s new in version 2.6', `
+    <ul><li><b>Neon theme</b>: black background and bright colors, like a marker on black paper. You can keep the light theme or follow the phone: ⋯ › Theme.</li>
+    <li><b>Guided tour</b>: a minute to discover the features, step by step. It starts on your first visit, then any time with the button at the top of this guide or ⋯ › Guided tour.</li>
+    <li><b>Free software</b>: GNU AGPL v3 license, open source code. Details in ⋯ › About and license.</li></ul>`]);
   a.push(['search', 'Finding a marker', `
     <p>On the home screen, tap a set to open it. In the search bar, type a <b>number</b> (e.g. 612), a <b>color</b> (e.g. “blue”) or a word from your <b>notes</b>.</p>
     <ul><li>The <b>All · Out of stock · In stock · Buy later</b> buttons (and <b>Favorites</b>, <b>With note</b> when there are some) filter the list.</li>
@@ -2171,7 +2275,7 @@ function helpSectionsEN(local) {
     <li>a <b>CSV</b> file for a spreadsheet: color, stock, out of stock, to buy, favorite and note for every marker.</li></ul>`]);
   a.push(['moon', 'Gestures, theme and shortcuts', `
     <ul><li><b>Long press</b> on a dot (or right click on a computer): stock +1 / −1, out of stock, shopping list, favorite, without opening the card.</li>
-    <li>⋯ › <b>Theme</b>: light, dark or automatic (like the phone). This setting only applies to this device.</li>
+    <li>⋯ › <b>Theme</b>: neon (black, bright colors), light or automatic (like the phone). This setting only applies to this device.</li>
     <li>On a computer: the <b>/</b> key puts the cursor in the search bar, and the ← → arrows move from one marker to the next.</li>${STANDALONE ? '\n    <li>Once the app is installed on Android, a long press on its icon offers shortcuts: To buy, Out of stock, Color, Search.</li>' : ''}</ul>`]);
   a.push(['plus', 'Adding or editing a set', `
     <p>The <b>+</b> button (bottom right) adds a set: enter the brand, the product, the set name and the numbers printed on the caps. Write them like this:</p>
@@ -2196,18 +2300,36 @@ KINDS.help = {
   draw(L) {
     L.sheet.classList.add('tall');
     L.sheet.innerHTML = head(T('Notice d’utilisation'), T('Mes feutres — mode d’emploi'), langBtn()) + '<div class="sh-scroll">' +
+      `<button class="hptour" data-act="tour">${ic('compass')}<span><b>${T('Visite guidée')}</b><small>${T('Découvre l’appli pas à pas, en une minute.')}</small></span>${ic('next')}</button>` +
       helpSections().map(([i, t, b, open]) => `<details class="hp"${open ? ' open' : ''}><summary>${ic(i)}<span>${esc(t)}</span></summary><div class="hp-body">${b}</div></details>`).join('') +
-      `<p class="ver">${T('Mes feutres · version {0}', APP_VER)}</p></div>` +
-      (L.props.first ? `<div class="hfoot"><button class="btn" data-act="close">${T('C’est parti')}</button></div>` : '');
+      `<button class="ver" data-act="about">${T('Mes feutres · version {0}', APP_VER)} · ${T('À propos et licence')}</button></div>`;
   },
-  update() { },
-  close(L) { if (L.props.first && !flag('w')) change({ f: { w: 1 } }); }
+  update() { }
+};
+
+/* ---- about, licence and source ---- */
+const REPO_URL = 'https://github.com/LeCyberBreton/mes-feutres';
+const LICENSE_URL = 'https://www.gnu.org/licenses/agpl-3.0.html';
+KINDS.about = {
+  draw(L) {
+    const local = STANDALONE || mode === 'local';
+    const link = (href, ic_, b, s) => `<a class="abtn" href="${href}" target="_blank" rel="noopener noreferrer">${ic(ic_)}<span><b>${b}</b><small>${s}</small></span>${ic('next')}</a>`;
+    L.sheet.innerHTML = head(T('À propos'), T('Mes feutres · version {0}', APP_VER)) + '<div class="sh-scroll"><div class="about">' +
+      `<p>${T('Mes feutres est un logiciel libre et gratuit : tu peux l’utiliser, l’étudier, le modifier et le partager, selon les termes de la licence GNU AGPL v3. Il est fourni sans aucune garantie.')}</p>` +
+      link(REPO_URL, 'link', T('Code source'), 'github.com/LeCyberBreton/mes-feutres') +
+      link(LICENSE_URL, 'book', T('Texte de la licence'), 'GNU Affero General Public License v3') +
+      `<p>${local ? T('Pas de compte, pas de suivi, aucun service tiers : tes données restent sur cet appareil.') : T('Tes données sont enregistrées dans ton espace Claude.')}</p>` +
+      `<p class="fine">${T('Les marques citées (GuangNa, Flysea, Languo, Chen Rui…) appartiennent à leurs propriétaires. Ce projet est indépendant : il n’a aucun lien avec elles.')}</p>` +
+      `<button class="btn ghost" data-act="tour">${ic('compass')} ${T('Visite guidée')}</button>` +
+      '</div></div>';
+  },
+  update() { }
 };
 
 /* ---- menu ---- */
 KINDS.menu = {
   draw(L) {
-    L.sheet.innerHTML = '<div class="grab"></div>' + (L.props.title ? `<div class="mh">${esc(L.props.title)}</div>` : '') + '<div class="sh-scroll">' + L.props.items.map((it, i) => `<button class="mi${it.dg ? ' dg' : ''}" data-act="mi" data-i="${i}">${it.c ? `<i class="mdot" style="--c:#${it.c}"></i>` : ic(it.i)}<span>${esc(it.t)}${it.s ? `<small>${esc(it.s)}</small>` : ''}</span></button>`).join('') + '<div style="height:10px"></div></div>';
+    L.sheet.innerHTML = '<div class="grab"></div>' + (L.props.title ? `<div class="mh">${esc(L.props.title)}</div>` : '') + '<div class="sh-scroll">' + L.props.items.map((it, i) => `<button class="mi${it.dg ? ' dg' : ''}${it.k ? ' k-' + it.k : ''}" data-act="mi" data-i="${i}">${it.c ? `<i class="mdot" style="--c:#${it.c}"></i>` : ic(it.i)}<span>${esc(it.t)}${it.s ? `<small>${esc(it.s)}</small>` : ''}</span></button>`).join('') + '<div style="height:10px"></div></div>';
   },
   update() { }
 };
@@ -2226,24 +2348,23 @@ function openLangMenu() {
   openMenu([{ t: 'Français', i: LANG === 'fr' ? 'check' : 'blank', fn: () => setLang('fr') }, { t: 'English', i: LANG === 'en' ? 'check' : 'blank', fn: () => setLang('en') }], 'Langue · Language');
 }
 
-/* ---- theme: automatic (like the phone), light or dark; a choice for this device only ---- */
+/* ---- theme: Néon (black, the default), Clair, or automatic (like the phone); a choice for this device only ---- */
 const THEME_KEY = 'feutres-theme';
-const getTheme = () => { const t = lsGet(THEME_KEY); return t === 'light' || t === 'dark' ? t : 'auto'; };
+const getTheme = () => { const t = lsGet(THEME_KEY); return t === 'light' || t === 'auto' ? t : 'neon'; };      /* an older "dark" choice becomes néon */
+const sysDark = () => !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+const THEME_BG = { neon: '#000000', light: '#FBF6F1' };
 function applyTheme() {
-  const t = getTheme(), h = document.documentElement;
-  if (t === 'auto') h.removeAttribute('data-theme'); else h.setAttribute('data-theme', t);
-  document.querySelectorAll('meta[name="theme-color"]').forEach((m, i) => m.setAttribute('content', t === 'light' ? '#FBF6F1' : t === 'dark' ? '#1C1917' : (i ? '#1C1917' : '#FBF6F1')));
+  const t = getTheme(), k = t === 'auto' ? (sysDark() ? 'neon' : 'light') : t;
+  document.documentElement.setAttribute('data-theme', k);
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.removeAttribute('media'); m.setAttribute('content', THEME_BG[k]); });
 }
-function setTheme(t) {
-  if (t === 'auto') { try { localStorage.removeItem(THEME_KEY); } catch (e) { /* ignore */ } } else lsSet(THEME_KEY, t);
-  applyTheme();
-}
+function setTheme(t) { lsSet(THEME_KEY, t); applyTheme(); }
 function openThemeMenu() {
   const t = getTheme(), mark = k => (t === k ? 'check' : 'blank');
   openMenu([
-    { t: T('Automatique (comme le téléphone)'), i: mark('auto'), fn: () => setTheme('auto') },
+    { t: T('Néon : noir et couleurs fluo'), i: mark('neon'), fn: () => setTheme('neon') },
     { t: T('Clair'), i: mark('light'), fn: () => setTheme('light') },
-    { t: T('Sombre'), i: mark('dark'), fn: () => setTheme('dark') }
+    { t: T('Automatique (comme le téléphone)'), i: mark('auto'), fn: () => setTheme('auto') }
   ], T('Thème'));
 }
 
@@ -2577,20 +2698,25 @@ const ACT = {
   close(t, L) { if (L) closeLayer(L); },
   mk(t) { openLayer('marker', { sid: t.dataset.set, num: t.dataset.num }); },
   help() { openLayer('help'); },
+  tour() { tourStart(false); },
+  about() { openLayer('about'); },
+  tourno() { change({ f: { t: 1, w: 1 } }); },
   bkopen() { openLayer('backup'); },
   tile(t) { const k = t.dataset.k; if (k === 'cart') openLayer('cart'); else openLayer('list', { mode: k }); },
   hmenu() {
     const t = totals(), it = [];
     it.push({ t: T('Notice d’utilisation'), i: 'book', fn: () => openLayer('help') });
-    it.push({ t: T('Photo d’un nuancier : trouver les feutres'), i: 'camera', fn: () => pjPick() });
-    it.push({ t: T('Trouver par couleur'), i: 'palette', fn: () => openLayer('find', {}) });
-    if (t.fav) it.push({ t: T('Mes favoris'), s: plural(t.fav, T('feutre'), T('feutres')), i: 'star', fn: () => openLayer('list', { mode: 'fav' }) });
+    it.push({ t: T('Visite guidée'), s: T('Une minute pour découvrir l’appli'), k: 'buy', i: 'compass', fn: () => tourStart(false) });
+    it.push({ t: T('Photo d’un nuancier : trouver les feutres'), k: 'find', i: 'camera', fn: () => pjPick() });
+    it.push({ t: T('Trouver par couleur'), k: 'find', i: 'palette', fn: () => openLayer('find', {}) });
+    if (t.fav) it.push({ t: T('Mes favoris'), s: plural(t.fav, T('feutre'), T('feutres')), k: 'fav', i: 'star', fn: () => openLayer('list', { mode: 'fav' }) });
     if (t.note) it.push({ t: T('Feutres avec une note'), s: plural(t.note, T('note'), T('notes')), i: 'edit', fn: () => openLayer('list', { mode: 'note' }) });
     it.push({ t: T('Ajouter un coffret ou un produit'), i: 'plus', fn: () => openNewSet(null, (pid, sid) => openProduct(pid, sid)) });
     it.push({ t: T('Exporter le nuancier (PDF, CSV)'), i: 'down', fn: () => openLayer('export', {}) });
     it.push({ t: T('Sauvegarde et restauration'), i: 'save', fn: () => openLayer('backup') });
-    it.push({ t: T('Thème : clair ou sombre'), i: 'moon', fn: () => openThemeMenu() });
+    it.push({ t: T('Thème : néon ou clair'), i: 'moon', fn: () => openThemeMenu() });
     it.push({ t: 'Langue · Language', i: 'globe', fn: () => openLangMenu() });
+    it.push({ t: T('À propos et licence'), i: 'info', fn: () => openLayer('about') });
     openMenu(it);
   },
   find() { openLayer('find', {}); },
@@ -2844,11 +2970,11 @@ const LP = { t: 0, x: 0, y: 0, at: 0, cm: 0 };          /* t: press timer · at:
 function quickMenu(t) {
   const set = M.smap[t.dataset.set]; if (!set) return;
   const m = mInfo(set, t.dataset.num), items = [], up = Math.min(99, m.r + 1);
-  if (m.r < 99) items.push({ t: T('Ajouter 1 en réserve'), s: m.r ? T('En réserve : {0}', m.r) : '', i: 'plus', fn: () => { setStock(m.key, up, 0, m.b); toast(T('Réserve : {0}', up)); } });
-  if (m.r > 0) items.push({ t: T('Retirer 1 de la réserve'), i: 'minus', fn: () => { setStock(m.key, m.r - 1, m.o, m.b); toast(T('Réserve : {0}', m.r - 1)); } });
-  items.push(m.o ? { t: T('Je l’ai de nouveau'), i: 'check', fn: () => setStock(m.key, m.r, 0, m.b, T('Noté : tu l’as de nouveau')) } : { t: T('Je ne l’ai plus'), i: 'noway', fn: () => setStock(m.key, 0, 1, m.b, T('Marqué comme épuisé')) });
-  items.push(m.b ? { t: T('Retirer de la liste de courses'), i: 'bag', fn: () => setStock(m.key, m.r, m.o, 0, T('Retiré de la liste')) } : { t: T('Acheter plus tard'), i: 'bag', fn: () => { setStock(m.key, m.r, m.o, 1); toast(T('Ajouté à la liste de courses')); } });
-  items.push({ t: m.fav ? T('Retirer des favoris') : T('Ajouter aux favoris'), i: 'star', fn: () => setFav(m.key, !m.fav) });
+  if (m.r < 99) items.push({ t: T('Ajouter 1 en réserve'), s: m.r ? T('En réserve : {0}', m.r) : '', k: 'res', i: 'plus', fn: () => { setStock(m.key, up, 0, m.b); toast(T('Réserve : {0}', up)); } });
+  if (m.r > 0) items.push({ t: T('Retirer 1 de la réserve'), k: 'res', i: 'minus', fn: () => { setStock(m.key, m.r - 1, m.o, m.b); toast(T('Réserve : {0}', m.r - 1)); } });
+  items.push(m.o ? { t: T('Je l’ai de nouveau'), k: 'res', i: 'check', fn: () => setStock(m.key, m.r, 0, m.b, T('Noté : tu l’as de nouveau')) } : { t: T('Je ne l’ai plus'), k: 'out', i: 'noway', fn: () => setStock(m.key, 0, 1, m.b, T('Marqué comme épuisé')) });
+  items.push(m.b ? { t: T('Retirer de la liste de courses'), k: 'buy', i: 'bag', fn: () => setStock(m.key, m.r, m.o, 0, T('Retiré de la liste')) } : { t: T('Acheter plus tard'), k: 'buy', i: 'bag', fn: () => { setStock(m.key, m.r, m.o, 1); toast(T('Ajouté à la liste de courses')); } });
+  items.push({ t: m.fav ? T('Retirer des favoris') : T('Ajouter aux favoris'), k: 'fav', i: 'star', fn: () => setFav(m.key, !m.fav) });
   items.push({ t: T('Ouvrir la fiche'), i: 'next', fn: () => openLayer('marker', { sid: set.id, num: m.num }) });
   openMenu(items, set.product.brand + ' ' + m.num);
 }
@@ -3151,23 +3277,260 @@ Object.assign(IN, {
   pjnotes(el) { const L = layerOf(el), p = L && pjGet(L.props.id); if (!p) return; const v = el.value.slice(0, 2000); if (v !== (p.no || '')) change({ j: { [p.id]: { no: v } } }); }
 });
 
+/* ===================== visite guidée ===================== */
+/* A short tour that never changes your data: it dims the screen, outlines one real control at a time and says what it is for.
+   To show them it opens a product and a marker card by itself, then closes everything again.
+   First visit: it starts by itself (instead of the old welcome sheet). Later: ⋯ › Visite guidée, the button of the notice, or ?go=tour.
+   The only thing it writes is the flag f.t ("tour seen"), when it ends or is skipped. */
+const TOUR = { on: false, i: 0, steps: [], root: null, card: null, hole: null, timers: [], tok: 0, y: 0, back: null, auto: false, pid: '', hv: false };
+const tourLater = (fn, ms) => { TOUR.timers.push(setTimeout(fn, ms)); };
+const tourQ = (sel, root) => $(sel, root || document);
+const tourTop = () => (layers.length ? layers[layers.length - 1].el : document);
+const tourSeen = () => flag('t');
+
+/* the dot the tour talks about: one with a small sign on it (stock, shopping, favourite) if there is one, and never an épuisé one */
+function tourDot() {
+  const L = layers[0], root = L && L.kind === 'product' ? L.el : document;
+  const all = $$('.dotb[data-act="mk"]', root), ok = all.filter(b => !$('.dot.out', b));
+  return ok.find(b => $('.br', b)) || ok[0] || all[0] || null;
+}
+/* each step: the state the app has to be in (scene), the real control to outline (el), what to say */
+function tourSteps() {
+  const local = STANDALONE || mode === 'local';
+  const card = tourQ('.pcard'), P = card && M.pmap[card.dataset.pid];
+  const hasDot = !!(P && P.sets[0] && P.sets[0].list.length);
+  const A = [];
+  A.push({ scene: 'home', ok: T('Commencer'),
+    title: T('Bienvenue dans Mes feutres'),
+    text: T('Ton carnet de feutres de coloriage : numéros, couleurs, réserve et courses. Cette visite dure une minute et ne modifie rien.') });
+  A.push({ scene: 'home', el: () => tourQ('.homesearch'),
+    title: T('Retrouve un feutre'),
+    text: T('Tape un numéro, une couleur (« bleu ») ou un mot de tes notes : la recherche parcourt tous tes coffrets. La palette, à droite, classe tes feutres selon une couleur choisie ou photographiée.') });
+  A.push({ scene: 'home', el: () => tourQ('[data-r="tiles"]'),
+    title: T('Ton stock d’un coup d’œil'),
+    text: T('Épuisés, en réserve, à racheter : ces trois cases comptent tous tes coffrets. Touches-en une pour voir la liste.') });
+  if (tourQ('.pj-cl, .pj-new')) A.push({ scene: 'home', el: () => tourQ('.pj-cl, .pj-new'),
+    title: T('Quels feutres pour ce coloriage ?'),
+    text: T('Photographie la palette de pastilles imprimée sur la page : l’appli cherche les feutres les plus proches dans tous tes coffrets et garde le projet pour plus tard.') });
+  if (card) A.push({ scene: 'home', el: () => tourQ('.pcard'),
+    title: T('Un produit, ses coffrets'),
+    text: T('Touche une carte pour voir toutes les pastilles de ses coffrets. La visite en ouvre une pour toi.') });
+  if (hasDot) {
+    A.push({ scene: 'product', el: tourDot,
+      title: T('Une pastille, un feutre'),
+      text: T('Elle porte la couleur et le numéro du capuchon. Le rond chiffré compte tes exemplaires en réserve, la croix signale un feutre épuisé, le sac un achat prévu et l’étoile un favori.') });
+    A.push({ scene: 'marker', el: () => tourQ('.cardbox', tourTop()),
+      title: T('Note ton stock'),
+      text: T('Avec − et +, compte tes exemplaires en réserve. « Acheter plus tard » l’ajoute à tes courses, « Favori » lui met une étoile, « Couleur » corrige sa teinte.') });
+    A.push({ scene: 'marker', el: () => tourQ('.pad .btn', tourTop()),
+      title: T('Plus un seul feutre ?'),
+      text: T('« Je ne l’ai plus » le marque épuisé et l’ajoute à ta liste de courses. L’appli propose aussitôt des remplaçants proches que tu as encore.') });
+    A.push({ scene: 'marker', el: () => tourQ('.notebox', tourTop()),
+      title: T('Une note par feutre'),
+      text: T('Écris ce que tu veux : elle s’enregistre toute seule et la recherche la retrouve. Dessous, « Couleurs proches » montre ses voisins dans tous tes coffrets.') });
+  }
+  A.push({ scene: 'home', el: () => tourQ('[data-act="tile"][data-k="cart"]'),
+    title: T('Ta liste de courses'),
+    text: T('Les feutres épuisés et ceux à racheter s’y retrouvent, avec quantité, prix et lien. « Acheté » remet ta réserve à jour, et tu peux partager la liste.') });
+  A.push({ scene: 'home', el: () => tourQ('[data-act="hmenu"]'), ok: T('Terminer'),
+    title: T('Le reste se trouve dans ⋯'),
+    text: T('Exporter ton nuancier en PDF ou CSV, sauvegarder tes données, changer de thème ou de langue, relancer cette visite. Le bouton ? ouvre la notice complète.') + (local ? ' ' + T('Sans compte : tes données restent sur ton appareil.') : '') });
+  return A;
+}
+
+/* puts the app in the state a step needs; returns true when a sheet was opened or closed (the step then waits for the animation) */
+function tourCloseAll() { for (const L of layers.slice().reverse()) closeLayer(L); }
+function tourScene(sc) {
+  const n = layers.length, k = n ? layers[n - 1].kind : '';
+  if (sc === 'home') { if (!n) return false; tourCloseAll(); return true; }
+  if (sc === 'product') {
+    if (n === 1 && k === 'product') return false;
+    if (n === 2 && layers[0].kind === 'product') { closeLayer(layers[1]); return true; }
+    tourCloseAll(); openProduct(TOUR.pid); return true;
+  }
+  if (sc === 'marker') {
+    if (k === 'marker') return false;
+    if (!(n && layers[0].kind === 'product')) { tourCloseAll(); openProduct(TOUR.pid); }
+    const d = tourDot();
+    if (d) openLayer('marker', { sid: d.dataset.set, num: d.dataset.num });
+    return true;
+  }
+  return false;
+}
+const tourVisible = el => !!(el && el.isConnected && el.getBoundingClientRect().width > 0);
+
+function tourShow(i, dir) {
+  const tok = ++TOUR.tok, st = TOUR.steps[i];
+  TOUR.i = i;
+  const changed = tourScene(st.scene);
+  const go = () => {
+    if (tok !== TOUR.tok || !TOUR.on) return;
+    if (st.el && !tourVisible(st.el())) {                       /* the control is not there (nothing to show): move on in the same direction */
+      const j = i + (dir || 1);
+      if (j >= 0 && j < TOUR.steps.length) { tourShow(j, dir); return; }
+    }
+    tourRender(i);
+    [120, 360, 700].forEach(ms => tourLater(() => { if (tok === TOUR.tok) tourPlace(); }, ms));      /* late layout changes (fonts, sheets settling) */
+  };
+  if (changed) { TOUR.root.classList.add('wait'); tourLater(go, 300); } else go();
+}
+function tourRender(i) {
+  const st = TOUR.steps[i], n = TOUR.steps.length, c = TOUR.card, last = i === n - 1;
+  TOUR.root.classList.remove('wait');
+  $('.tour-n', c).textContent = (i + 1) + ' / ' + n;
+  $('.tour-bar i', c).style.width = Math.round((i + 1) / n * 100) + '%';
+  $('#tour-t', c).textContent = st.title;
+  $('#tour-d', c).textContent = st.text;
+  $('[data-t="prev"]', c).hidden = i === 0;
+  $('[data-t="skip"]', c).hidden = last;
+  $('[data-t="next"]', c).textContent = st.ok || T('Suivant');
+  c.classList.remove('in'); void c.offsetWidth; c.classList.add('in');
+  const el = st.el ? st.el() : null;
+  if (el) tourReveal(el);
+  tourPlace();
+  try { $('[data-t="next"]', c).focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+}
+/* brings the control into view; when neither side of it has room for the card, puts it as high as it can go
+   (just under the sticky header on the home screen, at the top of the list inside a sheet) */
+function tourReveal(el) {
+  try { el.scrollIntoView({ block: 'center', inline: 'nearest' }); } catch (e) { /* ignore */ }
+  const need = TOUR.card.offsetHeight + 30, r = el.getBoundingClientRect();
+  if (window.innerHeight - r.bottom >= need || r.top >= need) return;
+  if (el.closest('.sh-scroll')) { try { el.scrollIntoView({ block: 'start' }); } catch (e) { /* ignore */ } return; }
+  const hd = $('.top'), safe = hd ? hd.getBoundingClientRect().bottom + 8 : 8;
+  window.scrollBy(0, r.top - safe);
+}
+function tourPlace() {
+  if (!TOUR.on || !TOUR.card) return;
+  const st = TOUR.steps[TOUR.i], el = st && st.el ? st.el() : null, c = TOUR.card, hole = TOUR.hole;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight, cw = Math.min(360, vw - 24);
+  c.style.width = cw + 'px'; c.style.maxHeight = (vh - 24) + 'px';
+  if (!tourVisible(el)) {                                       /* no control: a card in the middle of a dimmed screen */
+    TOUR.root.classList.add('c'); TOUR.hv = false;
+    c.className = 'tour-card in';
+    c.style.left = Math.round((vw - cw) / 2) + 'px'; c.style.top = Math.max(12, Math.round((vh - c.offsetHeight) / 2)) + 'px';
+    return;
+  }
+  TOUR.root.classList.remove('c');
+  const r = el.getBoundingClientRect(), pad = 6;
+  const x = Math.max(4, r.left - pad), y = Math.max(4, r.top - pad);
+  const w = Math.min(vw - 4, r.right + pad) - x, h = Math.min(vh - 4, r.bottom + pad) - y;
+  const cs = getComputedStyle(el).borderTopLeftRadius;
+  if (!TOUR.hv) hole.style.transition = 'none';
+  hole.style.left = x + 'px'; hole.style.top = y + 'px'; hole.style.width = w + 'px'; hole.style.height = h + 'px';
+  hole.style.borderRadius = /%$/.test(cs) ? cs : Math.min(28, (parseFloat(cs) || 8) + pad) + 'px';
+  if (!TOUR.hv) { void hole.offsetWidth; hole.style.transition = ''; TOUR.hv = true; }
+  const gap = 14, room = { dn: vh - (y + h) - gap - 8, up: y - gap - 8 };
+  c.style.maxHeight = (vh - 24) + 'px';
+  let ch = c.offsetHeight, dir = '', top;
+  if (room.dn >= ch) { dir = 'dn'; top = y + h + gap; }
+  else if (room.up >= ch) { dir = 'up'; top = y - gap - ch; }
+  else {                                                        /* not enough room on either side: the larger one, the text scrolls */
+    dir = room.dn >= room.up ? 'dn' : 'up';
+    const rm = Math.max(150, Math.min(ch, Math.max(room.dn, room.up)));
+    c.style.maxHeight = rm + 'px'; ch = c.offsetHeight;
+    top = dir === 'dn' ? y + h + gap : y - gap - ch;
+  }
+  c.style.top = Math.round(Math.max(8, Math.min(top, vh - ch - 8))) + 'px';
+  const left = Math.max(12, Math.min(r.left + r.width / 2 - cw / 2, vw - cw - 12));
+  c.style.left = Math.round(left) + 'px';
+  c.style.setProperty('--cx', Math.round(Math.max(26, Math.min(r.left + r.width / 2 - left, cw - 26))) + 'px');
+  c.className = 'tour-card in ' + dir;
+}
+
+function tourClick(e) {
+  e.stopPropagation();
+  const b = e.target.closest && e.target.closest('[data-t]');
+  if (!b || !TOUR.on) return;
+  const a = b.dataset.t;
+  if (a === 'next') tourNext();
+  else if (a === 'prev') tourPrev();
+  else if (a === 'skip') tourStop();
+}
+const tourNext = () => { if (TOUR.i >= TOUR.steps.length - 1) tourStop(); else tourShow(TOUR.i + 1, 1); };
+const tourPrev = () => { if (TOUR.i > 0) tourShow(TOUR.i - 1, -1); };
+/* while the tour is open the keyboard belongs to it: Escape skips, ← → move, Tab stays inside the card; the app's own shortcuts are muted */
+function tourKey(e) {
+  if (!TOUR.on) return;
+  e.stopImmediatePropagation();
+  if (e.key === 'Escape') { e.preventDefault(); tourStop(); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); tourNext(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); tourPrev(); }
+  else if (e.key === 'Tab') {
+    const f = $$('button', TOUR.card).filter(b => !b.hidden), i = f.indexOf(document.activeElement);
+    if (!f.length) { e.preventDefault(); return; }
+    e.preventDefault();
+    f[e.shiftKey ? (i <= 0 ? f.length - 1 : i - 1) : (i < 0 || i >= f.length - 1 ? 0 : i + 1)].focus();
+  }
+}
+function tourStart(auto) {
+  if (TOUR.on) return;
+  tourCloseAll();
+  if (ui.hq) { ui.hq = ''; const q = $('[data-in="hq"]'); if (q) q.value = ''; }
+  TOUR.on = true; TOUR.auto = !!auto; TOUR.y = window.scrollY || 0; TOUR.back = document.activeElement; TOUR.hv = false;
+  renderHome();                                                  /* the home as it normally is (no search, no invitation) */
+  window.scrollTo(0, 0);
+  const pc = tourQ('.pcard'); TOUR.pid = pc ? pc.dataset.pid : '';
+  TOUR.steps = tourSteps();
+  const root = document.createElement('div');
+  root.id = 'tour'; root.className = 'tour wait c';
+  root.innerHTML = `<div class="tour-hole"></div><div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-t" aria-describedby="tour-d" tabindex="-1">
+    <div class="tour-meta"><span class="tour-n"></span><span class="tour-bar" aria-hidden="true"><i></i></span></div>
+    <div class="tour-txt" aria-live="polite"><h3 id="tour-t"></h3><p id="tour-d"></p></div>
+    <div class="tour-btns"><button type="button" class="tour-skip" data-t="skip" aria-label="${T('Passer la visite')}">${T('Passer')}</button><span class="sp"></span>
+      <button type="button" class="ibtn s" data-t="prev" aria-label="${T('Précédent')}">${ic('back')}</button><button type="button" class="btn sm" data-t="next"></button></div></div>`;
+  document.body.appendChild(root);
+  TOUR.root = root; TOUR.card = $('.tour-card', root); TOUR.hole = $('.tour-hole', root);
+  root.addEventListener('click', tourClick);
+  root.addEventListener('wheel', e => e.preventDefault(), { passive: false });
+  root.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+  document.addEventListener('keydown', tourKey, true);
+  window.addEventListener('resize', tourPlace);
+  for (const id of ['app', 'layers']) { const e = document.getElementById(id); if (e) e.inert = true; }
+  tourShow(0, 1);
+}
+function tourStop(fromPop) {
+  if (!TOUR.on) return;
+  TOUR.on = false; TOUR.tok++;
+  TOUR.timers.forEach(clearTimeout); TOUR.timers = [];
+  document.removeEventListener('keydown', tourKey, true);
+  window.removeEventListener('resize', tourPlace);
+  if (TOUR.root) TOUR.root.remove();
+  TOUR.root = TOUR.card = TOUR.hole = null;
+  for (const id of ['app', 'layers']) { const e = document.getElementById(id); if (e) e.inert = false; }
+  for (const L of layers.slice().reverse()) closeLayer(L, fromPop === true);
+  window.scrollTo(0, TOUR.y);
+  if (!flag('t') || !flag('w')) change({ f: { t: 1, w: 1 } }); else renderHome();
+  if (TOUR.auto) toast(T('Visite guidée : relance-la depuis le menu ⋯'));
+  const b = TOUR.back; TOUR.back = null;
+  try { if (b && b.isConnected && b.focus) b.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+}
+/* returning users who have not seen the tour yet get a card at the top of the home, not a forced tour */
+function tourInviteHTML() {
+  if (!ready || TOUR.on || tourSeen() || ui.hq.trim()) return '';
+  return `<div class="tinv"><div class="tinv-h"><span class="tinv-i">${ic('compass')}</span><span class="tinv-t"><b>${T('Nouveau : la visite guidée')}</b><small>${T('Une minute pour découvrir les fonctions de l’appli, pas à pas.')}</small></span></div><div class="tinv-b"><button class="btn sm ghost" data-act="tourno">${T('Non merci')}</button><button class="btn sm" data-act="tour">${T('Lancer la visite')}</button></div></div>`;
+}
+
 /* ===================== boot ===================== */
 function registerSW() {
   try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => { }); } catch (e) { /* ignore */ }
 }
-/* the shortcuts of the installed app (long press on its icon) open a page of the app: ?go=cart | out | res | fav | find | search */
+/* the shortcuts of the installed app (long press on its icon) open a page of the app: ?go=cart | out | res | fav | find | search | tour */
 function deepLink() {
   let g = '';
   try { g = new URLSearchParams(location.search).get('go') || ''; } catch (e) { g = ''; }
   if (!g) return;
   try { history.replaceState(history.state, '', location.pathname + location.hash); } catch (e) { /* ignore */ }
+  if (TOUR.on) return;
   if (g === 'cart') openLayer('cart');
   else if (g === 'out' || g === 'res' || g === 'fav') openLayer('list', { mode: g });
   else if (g === 'find') openLayer('find', {});
   else if (g === 'search') { const q = $('[data-in="hq"]'); if (q) q.focus(); }
+  else if (g === 'tour') tourStart(false);
 }
 function boot() {
   applyTheme();
+  try { const mq = matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', () => { if (getTheme() === 'auto') applyTheme(); }); } catch (e) { /* old browser */ }
   $('#app').innerHTML = SKELETON();
   renderAll(); renderStatus();
   const c = window.claude;

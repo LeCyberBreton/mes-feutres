@@ -1,6 +1,7 @@
 /* Mes feutres : fonctionne aussi sans connexion après la première ouverture.
-   Réseau d'abord (toujours la dernière version quand on est en ligne), cache en secours. */
-const CACHE = 'feutres-v2-6';
+   Réseau d'abord (toujours la dernière version quand on est en ligne), cache en secours.
+   SPDX-License-Identifier: AGPL-3.0-only */
+const CACHE = 'feutres-a20e2fc9';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
