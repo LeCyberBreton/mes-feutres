@@ -15,7 +15,7 @@ Sans compte · Sans publicité · Sans suivi · Fonctionne hors connexion · Fra
 
 <table>
 <tr>
-<td align="center"><img src="docs/img/fr/home.png" width="170" alt="Accueil : compteurs d’épuisés, de réserve et d’achats, projets, une carte par produit"><br><sub>Ta collection d’un coup d’œil</sub></td>
+<td align="center"><img src="docs/img/fr/home.png" width="170" alt="Accueil : le sélecteur Collection et Projets, trois compteurs en pastilles, une carte par produit"><br><sub>Ta collection d’un coup d’œil</sub></td>
 <td align="center"><img src="docs/img/fr/set.png" width="170" alt="Un coffret de 360 feutres en pastilles numérotées de la couleur de chaque feutre"><br><sub>Chaque numéro, une pastille de sa couleur</sub></td>
 <td align="center"><img src="docs/img/fr/marker.png" width="170" alt="Fiche d’un feutre : réserve, acheter plus tard, favori et note"><br><sub>Réserve, favori, note</sub></td>
 </tr>
@@ -32,7 +32,7 @@ Sans compte · Sans publicité · Sans suivi · Fonctionne hors connexion · Fra
 <tr>
 <td align="center"><img src="docs/img/fr/cart.png" width="170" alt="Liste de courses avec quantités, prix et total estimé"><br><sub>Liste de courses avec total</sub></td>
 <td align="center"><img src="docs/img/fr/tour.png" width="170" alt="La visite guidée montre une pastille"><br><sub>Visite guidée d’une minute</sub></td>
-<td align="center"><img src="docs/img/fr/light.png" width="170" alt="Le thème clair"><br><sub>Thème néon ou clair</sub></td>
+<td align="center"><img src="docs/img/fr/light.png" width="170" alt="L’accueil en thème clair, avec un fond de feuillages"><br><sub>Thème clair ou néon</sub></td>
 </tr>
 </table>
 

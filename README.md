@@ -15,7 +15,7 @@ No account · No ads · No tracking · Works offline · French and English
 
 <table>
 <tr>
-<td align="center"><img src="docs/img/en/home.png" width="170" alt="Home screen: counters for out of stock, in stock and to buy, projects, and one card per product"><br><sub>Your collection at a glance</sub></td>
+<td align="center"><img src="docs/img/en/home.png" width="170" alt="Home screen: the Collection and Projects switch, three counters as pills, and one card per product"><br><sub>Your collection at a glance</sub></td>
 <td align="center"><img src="docs/img/en/set.png" width="170" alt="A set of 360 markers shown as numbered dots in the color of each marker"><br><sub>Every number, as a dot in its color</sub></td>
 <td align="center"><img src="docs/img/en/marker.png" width="170" alt="Marker card with stock, buy later, favorite and a note"><br><sub>Stock, favorite, note</sub></td>
 </tr>
@@ -32,7 +32,7 @@ No account · No ads · No tracking · Works offline · French and English
 <tr>
 <td align="center"><img src="docs/img/en/cart.png" width="170" alt="Shopping list with quantities, prices and an estimated total"><br><sub>Shopping list with total</sub></td>
 <td align="center"><img src="docs/img/en/tour.png" width="170" alt="The guided tour pointing at a dot"><br><sub>One-minute guided tour</sub></td>
-<td align="center"><img src="docs/img/en/light.png" width="170" alt="The light theme"><br><sub>Neon or light theme</sub></td>
+<td align="center"><img src="docs/img/en/light.png" width="170" alt="The home screen in the light theme, with a botanical backdrop"><br><sub>Light or neon theme</sub></td>
 </tr>
 </table>
 
