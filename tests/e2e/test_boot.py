@@ -25,10 +25,14 @@ class Boot(helpers.AppCase):
         """The language follows the browser."""
         self.assertEqual(self.labels(self.open_page(locale='en-US')), ['Collection', 'Scan', 'Shopping', 'Menu'])
 
+    def test_the_light_theme_is_the_default_when_nothing_was_chosen(self):
+        """Since 2.10 a device with no choice starts in the light theme."""
+        self.assertEqual(self.open_page().evaluate("document.documentElement.dataset.theme"), 'light')
+
     def test_the_light_theme_is_light_and_the_neon_one_is_black(self):
         """The theme chosen on this device colours the page."""
-        dark = self.open_page().evaluate("getComputedStyle(document.body).backgroundColor")
-        light = self.open_page(theme='light').evaluate("getComputedStyle(document.body).backgroundColor")
+        dark = self.open_page(theme='neon').evaluate("getComputedStyle(document.documentElement).backgroundColor")
+        light = self.open_page(theme='light').evaluate("getComputedStyle(document.documentElement).backgroundColor")
         self.assertEqual(dark, 'rgb(0, 0, 0)')
         self.assertGreater(int(re.findall(r'\d+', light)[0]), 200)
 

@@ -2,6 +2,23 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.10 — 2026-11-22
+
+### New
+- **A lighter home page.** A **Collection | Projects** switch sits under the title: your sets on one side, your coloring projects on the other (as a grid of thumbnails). Searching always shows the collection; the *+* button only appears there.
+- **A new title.** The mark of the app icon, “Mes” in a light weight and “feutres” in a bold, rounded one with a marker stroke under it, in the colors of the theme.
+- **Counters as pills.** Out of stock, in reserve and to buy are three small pills instead of three big tiles; they still open the same lists.
+- **An adult coloring-book backdrop**: a mandala (Neon theme) and botanical foliage (Light theme), drawn in fine lines with a few areas “colored in”. The pictures are drawn by code (`python3 tools/make_backdrop.py`) and live in the style sheet: nothing is downloaded.
+
+### Changed
+- **The Light theme is now the starting one** (nothing chosen yet). Menu › Theme still offers Neon and Automatic; a choice already made is kept.
+- The header is slightly see-through, so that the backdrop shows behind it.
+
+### Under the hood
+- New: `ui/home/brand.js` (mark, title, switch), `css/header/brand.css`, `css/theme/backdrop.css` (generated), `tools/artwork/backdrop.py`. `ui.tab` holds the section (`col` or `pro`); the action `tab` changes it; `body[data-tab]` hides the add button on the projects side.
+- The home search now refreshes the whole home (`renderHome`), so that a search from the projects side shows the collection.
+- Tests: the switch and the title; the end-to-end tests that open a project first go to the Projects side.
+
 ## 2.9 — 2026-11-22
 
 ### New

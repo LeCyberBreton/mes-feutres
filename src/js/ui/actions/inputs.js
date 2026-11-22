@@ -12,7 +12,7 @@ Object.assign(IN, {
     else noteSave(el.dataset.key, el.value);
   },
   /** Home search field. */
-  hq(el) { ui.hq = el.value; renderHomeBody(); },
+  hq(el) { ui.hq = el.value; renderHome(); },
   /** Product search field. */
   pq(el) { const L = layerOf(el); if (L) { L.props.q = el.value; KINDS.product.update(L); } },
   /** Live preview under a numbers field (« = 120 feutres »). */

@@ -1,6 +1,7 @@
 {
-  "about": "The home screen: header, search, tiles, product cards, backup reminder.",
+  "about": "The home screen: header and title, section switch, search, counters, product cards, backup reminder.",
   "order": [
+    "brand.js",
     "skeleton.js",
     "bottombar.js",
     "mosaic.js",

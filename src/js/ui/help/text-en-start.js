@@ -14,18 +14,17 @@ function helpStartEN(local) {
   a.push(['book', 'What is this app for?', `
     <p><b>My markers</b> is your notebook for coloring markers: free, no account, no ads. Each set (GuangNa, Flysea, Languo, Chen Rui…) is stored with all its numbers, shown as dots in the marker’s color.</p>
     <p>For each number, you note how many spares you have <b>in stock</b>, whether it is <b>out of stock</b> (you no longer have it) and whether you want to <b>buy it again</b>. A photo of a coloring page tells you which markers in your collection come closest.</p>${local ? '\n    <p>Your data stays <b>on this device</b>: nothing is sent, nothing is tracked.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'What’s new in version 2.9', `
-    <ul><li><b>What to buy?</b>: in a project, the app looks for the sets of the catalogue (three at most) that would cover the colors your markers do not cover, and lets you add them to your shopping list.</li>
-    <li><b>By range</b>: in “Find by color”, the closest marker of every range, to find the equivalent of a color from one brand to the next.</li>
-    <li><b>Measure my range</b> (⋯ menu): the real color of the ink of your markers, read from a photo of small swatches.</li>
-    <li><b>Delete a set</b>, with a double confirmation; ⋯ › Deleted sets puts it back.</li>
-    <li>Photos are read more robustly: a page lying on a table, a photo taken in dim light.</li></ul>`]);
+  a.push(['spark', 'What’s new in version 2.10', `
+    <ul><li><b>A lighter home page</b>: a <b>Collection | Projects</b> switch under the title keeps your sets and your coloring projects apart.</li>
+    <li><b>A title that matches the icon</b>, and the counters (out of stock, in reserve, to buy) cut down to three small pills.</li>
+    <li><b>An adult coloring-book backdrop</b>: a mandala in the Neon theme, foliage in the Light theme.</li>
+    <li>The <b>Light</b> theme is now the starting one; Menu › Theme brings Neon back.</li></ul>`]);
   a.push(['search', 'Finding a marker', `
     <p>On the home screen, tap a set to open it. In the search bar, type a <b>number</b> (e.g. 612), a <b>color</b> (e.g. “blue”) or a word from your <b>notes</b>.</p>
     <ul><li>The <b>All · Out of stock · In stock · Buy later</b> buttons (and <b>Favorites</b>, <b>With note</b> when there are some) filter the list.</li>
     <li><b>Color</b> keeps a single family: red, blue, beige…</li>
     <li><b>Hue</b> sorts the dots by color.</li>
-    <li>The three boxes at the top of the home screen show, at a glance, every marker that is out of stock, in stock or to buy, across all your sets.</li></ul>`]);
+    <li>The three small pills under the title show, at a glance, every marker that is out of stock, in stock or to buy, across all your sets.</li></ul>`]);
   a.push(['layers', 'Keeping track of your stock', `
     <p>Tap a dot to open its card:</p>
     <ul><li><b>In stock</b>: the − and + buttons count your spare markers.</li>

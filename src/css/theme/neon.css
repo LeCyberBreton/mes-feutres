@@ -5,7 +5,9 @@
  */
 ::selection{background:var(--accent);color:var(--accent-ink)}
 input,textarea{caret-color:var(--accent)}
-.title h1{font-weight:800;letter-spacing:-.6px}
+.wm .w2{filter:drop-shadow(0 0 10px var(--gl-find))}
+.stroke{box-shadow:0 0 12px var(--gl-accent)}
+.bm{filter:drop-shadow(0 0 6px var(--gl-find))}
 .homesearch .ibtn{color:var(--find)}
 .btn{box-shadow:0 0 26px -8px var(--gl-accent)}
 .btn.ghost,.btn.danger{box-shadow:none}
@@ -16,10 +18,7 @@ input,textarea{caret-color:var(--accent)}
 .pj-cl{box-shadow:0 0 24px -12px var(--gl-find)}
 .bb.scan{box-shadow:0 0 26px -6px var(--gl-find)}
 :root:not([data-theme="light"]) .bbar{box-shadow:0 -12px 32px -20px var(--gl-find)}
-.tile b{text-shadow:0 0 16px color-mix(in srgb,currentColor 45%,transparent)}
-:root:not([data-theme="light"]) .tile.out{border-color:color-mix(in srgb,var(--out) 50%,var(--line))}
-:root:not([data-theme="light"]) .tile.res{border-color:color-mix(in srgb,var(--reserve) 50%,var(--line))}
-:root:not([data-theme="light"]) .tile.buy{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.tile::before{box-shadow:0 0 8px var(--k)}
 :root:not([data-theme="light"]) .dot:not(.unk):not(.out){
   box-shadow:inset 0 0 0 1.5px var(--ring),0 0 9px -3px color-mix(in srgb,var(--c) 70%,transparent)
 }

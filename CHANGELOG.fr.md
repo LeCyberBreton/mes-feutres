@@ -2,6 +2,23 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.10 — 2026-11-22
+
+### Nouveau
+- **Une page d’accueil plus légère.** Un sélecteur **Collection | Projets** sous le titre : tes coffrets d’un côté, tes projets de coloriage de l’autre (en grille de miniatures). La recherche montre toujours la collection ; le bouton *+* n’apparaît que là.
+- **Un nouveau titre.** La marque de l’icône, « Mes » en graisse fine et « feutres » en gras arrondi avec un trait de feutre dessous, aux couleurs du thème.
+- **Compteurs en pastilles.** Épuisés, en réserve et à racheter sont trois petites pastilles au lieu de trois grosses cases ; elles ouvrent les mêmes listes.
+- **Un fond « coloriage pour adultes »** : un mandala (thème Néon) et des feuillages (thème Clair), dessinés au trait fin avec quelques zones « coloriées ». Les images sont dessinées par code (`python3 tools/make_backdrop.py`) et vivent dans la feuille de style : rien n’est téléchargé.
+
+### Modifié
+- **Le thème Clair est maintenant celui de départ** (quand rien n’a été choisi). Menu › Thème propose toujours Néon et Automatique ; un choix déjà fait est conservé.
+- L’en-tête est légèrement transparent, pour laisser voir le fond.
+
+### Sous le capot
+- Nouveau : `ui/home/brand.js` (marque, titre, sélecteur), `css/header/brand.css`, `css/theme/backdrop.css` (généré), `tools/artwork/backdrop.py`. `ui.tab` garde la section (`col` ou `pro`) ; l’action `tab` la change ; `body[data-tab]` cache le bouton d’ajout côté projets.
+- La recherche de l’accueil rafraîchit désormais tout l’accueil (`renderHome`) : une recherche faite côté projets montre la collection.
+- Tests : le sélecteur et le titre ; les tests de bout en bout qui ouvrent un projet passent d’abord côté Projets.
+
 ## 2.9 — 2026-11-22
 
 ### Nouveautés

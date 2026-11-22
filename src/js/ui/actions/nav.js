@@ -28,9 +28,12 @@ Object.assign(ACT, {
   /** Bottom bar « Collection »: clears the search and goes back to the top of the home screen. */
   bhome() {
     const q = $('[data-in="hq"]');
-    if (q && q.value) { q.value = ''; ui.hq = ''; renderHome(); }
+    if (q && q.value) { q.value = ''; ui.hq = ''; }
+    ui.tab = 'col'; renderHome();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   },
+  /** The switch under the title: shows the collection or the projects (data-k: col or pro) and goes back to the top. */
+  tab(t) { ui.tab = t.dataset.k === 'pro' ? 'pro' : 'col'; renderHome(); window.scrollTo({ top: 0 }); },
   /** Bottom bar « Scanner »: opens the photo chooser, then the project made from the photo. */
   scan() { pjPick(); },
   /** Opens the language menu. */

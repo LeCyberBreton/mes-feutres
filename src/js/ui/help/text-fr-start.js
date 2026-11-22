@@ -14,18 +14,17 @@ function helpStartFR(local) {
   a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'Nouveautés de la version 2.9', `
-    <ul><li><b>Quoi acheter ?</b> : dans un projet, l’appli cherche les coffrets du catalogue (trois au plus) qui couvriraient les couleurs que tes feutres ne couvrent pas, et te laisse les ajouter à ta liste de courses.</li>
-    <li><b>Par gamme</b> : dans « Trouver par couleur », le feutre le plus proche de chaque gamme, pour trouver l’équivalent d’une couleur d’une marque à l’autre.</li>
-    <li><b>Mesurer ma gamme</b> (menu ⋯) : la vraie couleur de l’encre de tes feutres, lue sur une photo de petits aplats.</li>
-    <li><b>Supprimer un coffret</b>, avec une double confirmation ; ⋯ › Coffrets supprimés le remet.</li>
-    <li>La lecture des photos tient mieux le coup : page posée sur une table, photo prise dans la pénombre.</li></ul>`]);
+  a.push(['spark', 'Nouveautés de la version 2.10', `
+    <ul><li><b>Une page d’accueil plus légère</b> : un sélecteur <b>Collection | Projets</b> sous le titre sépare tes coffrets de tes projets de coloriage.</li>
+    <li><b>Un titre assorti à l’icône</b>, et des compteurs (épuisés, en réserve, à racheter) réduits à trois pastilles.</li>
+    <li><b>Un fond « coloriage pour adultes »</b> : un mandala en thème Néon, des feuillages en thème Clair.</li>
+    <li>Le thème <b>Clair</b> est maintenant celui de départ ; Menu › Thème permet de revenir au Néon.</li></ul>`]);
   a.push(['search', 'Retrouver un feutre', `
     <p>Sur l’accueil, touche un coffret pour l’ouvrir. Dans la barre de recherche, tape un <b>numéro</b> (ex. 612), une <b>couleur</b> (ex. « bleu ») ou un mot de tes <b>notes</b>.</p>
     <ul><li>Les boutons <b>Tous · Épuisés · En réserve · À acheter</b> (et <b>Favoris</b>, <b>Avec note</b> quand il y en a) filtrent la liste.</li>
     <li><b>Couleur</b> ne garde qu’une famille : rouge, bleu, beige…</li>
     <li><b>Teinte</b> range les pastilles par couleur.</li>
-    <li>Les trois cases en haut de l’accueil montrent d’un coup tous les feutres épuisés, en réserve ou à racheter, tous coffrets confondus.</li></ul>`]);
+    <li>Les trois pastilles sous le titre montrent d’un coup tous les feutres épuisés, en réserve ou à racheter, tous coffrets confondus.</li></ul>`]);
   a.push(['layers', 'Noter son stock', `
     <p>Touche une pastille pour ouvrir sa fiche :</p>
     <ul><li><b>En réserve</b> : les boutons − et + comptent tes exemplaires de rechange.</li>

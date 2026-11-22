@@ -4,6 +4,7 @@
 
 ### `test_collection.py` (continued)
 
+- Number of sets, épuisés and réserve stay side by side from the narrowest phone to a tablet; the full label comes when there is room.
 - Typing a number in the search box lists the sets that hold it.
 
 ### `test_backup.py`

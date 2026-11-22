@@ -11,9 +11,10 @@
 const SKELETON = () => `
 <header class="top">
   <div class="top-row">
-    <div class="title"><h1>${T('Mes feutres')}</h1><span class="cnt" data-r="cnt"></span></div>
+    ${brandTitle()}
     <button class="ibtn" data-act="help" aria-label="${T('Notice d’utilisation')}">${ic('help')}</button>
   </div>
+  <div data-r="seg"></div>
   <div class="statrow"><div class="stat" data-r="stat"></div>${langBtn()}</div>
 </header>
 <div class="homesearch"><label class="search">${ic('search')}<input type="search" data-in="hq" placeholder="${T('Rechercher coffrets et feutres')}" autocomplete="off" enterkeyhint="search"></label><button class="ibtn" data-act="find" aria-label="${T('Trouver par couleur')}">${ic('palette')}</button></div>

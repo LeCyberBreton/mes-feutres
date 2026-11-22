@@ -14,10 +14,12 @@ A new rule goes in the folder of the part of the app it styles. A new folder mus
 
 Colours, shadows and glows are CSS custom properties, defined in two files of `base/`:
 
-- `tokens-neon.css` — the default theme « Néon »: black paper and one fluorescent colour per function. `--accent` pink = buy, `--reserve` cyan = in reserve, `--out` orange = out of stock, `--fav` yellow = favourite, `--find` violet = find a colour or read a photo.
-- `tokens-light.css` — the light theme, selected by `:root[data-theme="light"]`.
+- `tokens-neon.css` — the theme « Néon » (no longer the default since 2.10): black paper and one fluorescent colour per function. `--accent` pink = buy, `--reserve` cyan = in reserve, `--out` orange = out of stock, `--fav` yellow = favourite, `--find` violet = find a colour or read a photo.
+- `tokens-light.css` — the light theme, **the default since 2.10** (nothing chosen yet), selected by `:root[data-theme="light"]`.
 
 Rules use the tokens (`var(--accent)`) for the colours of the interface, so one file is enough to restyle a theme. A literal colour is kept for what must not follow the theme: white or black outlines drawn over a photo or a colour, and translucent shadows. What exists only in the dark theme (glows, outlines) lives in `theme/neon.css`, selected by `:root:not([data-theme="light"])`. The app icons use the same colours; a test compares them.
+
+**Backdrops.** `theme/backdrop.css` is **generated** (`python3 tools/make_backdrop.py`, code in `tools/artwork/backdrop.py`): a fixed `body::before` carries a line-art picture of the adult colouring-book kind, a mandala in Néon and botanical foliage in Clair, as an SVG data URL, so nothing is downloaded. Do not edit the file by hand: change the generator and run it. Cards and sheets are opaque, the header is slightly translucent.
 
 `ui/menu/theme.js` sets `data-theme` on `<html>`; « auto » follows `prefers-color-scheme` and `boot()` listens for its changes. `base/motion.css` respects « reduce motion ».
 

@@ -136,6 +136,7 @@ python3 tests/run.py all      # ajoute les tests de bout en bout (Playwright et 
 python3 tests/run.py bench    # le lecteur de photos sur des nuanciers photographiés simulés, une demi-minute
 python3 tools/make_docs.py    # réécrit Documentation/reference/ après une modification
 python3 tools/make_icons.py   # redessine les icônes (Playwright, Chromium et Pillow)
+python3 tools/make_backdrop.py   # redessine les fonds au trait des thèmes (src/css/theme/backdrop.css)
 ```
 
 Chaque fichier fait 100 lignes au plus et commence par un commentaire qui dit à quoi il sert, il n’y a pas de CSS en ligne et chaque fonction est documentée. Les tests vérifient ces règles, écrites dans les [règles de développement](Documentation/guidelines/index.md). Commence par la [documentation](Documentation/index.md) pour t’y retrouver.

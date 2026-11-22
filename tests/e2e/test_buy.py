@@ -18,6 +18,7 @@ class Buy(helpers.AppCase):
     def open_sheet(self, colours, **parts):
         """Opens the project and the sheet « Quoi acheter ? »; returns the page."""
         page = self.open_page(nb=helpers.notebook(j={'old': project(colours)}, **parts))
+        page.click('[data-act="tab"][data-k="pro"]')
         page.click('.pj-card')
         page.wait_for_selector('.pjr')
         page.click('[data-act="pjbuy"]')
@@ -55,6 +56,7 @@ class Buy(helpers.AppCase):
         self.assertIn('Rien à racheter', page.inner_text('#layers > .scrim:last-child'))
         page.keyboard.press('Escape')
         page.wait_for_selector('.sheet', state='detached')
+        page.click('[data-act="tab"][data-k="col"]')
         page.wait_for_selector('.pcard[data-pid="flysea-zx1805"]')
 
     def test_the_shop_link_of_a_set_to_buy_is_kept(self):
@@ -77,6 +79,7 @@ class Buy(helpers.AppCase):
     def test_the_card_is_not_there_when_every_colour_has_a_marker(self):
         """A colour you own exactly: nothing to buy, no card."""
         page = self.open_page(nb=helpers.notebook(j={'old': project(FAR)}))
+        page.click('[data-act="tab"][data-k="pro"]')
         page.click('.pj-card')
         page.wait_for_selector('.pjr')
         self.assertEqual(page.locator('[data-act="pjbuy"]').count(), 0)

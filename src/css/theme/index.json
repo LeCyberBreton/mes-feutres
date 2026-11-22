@@ -1,6 +1,7 @@
 {
   "about": "Looks that depend on the selected theme.",
   "order": [
+    "backdrop.css",
     "neon.css"
   ]
 }

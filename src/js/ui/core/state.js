@@ -4,8 +4,8 @@
  * @file Screen state: the search text, the open layers and the layer counter.
  */
 
-/** Screen state: ui.hq is the text typed in the home search. */
-const ui = { hq: '' };
+/** Screen state: ui.hq is the text typed in the home search, ui.tab the home section (« col » or « pro »). */
+const ui = { hq: '', tab: 'col' };
 
 /** The open sheets, bottom to top. */
 const layers = [];

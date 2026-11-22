@@ -54,7 +54,7 @@ Handlers are registered as `ACT.name = function …` and `IN.name = …`, groupe
 
 ## Home screen
 
-`home/skeleton.js` writes the fixed structure once; `renderHome()` (`home/render.js`) fills its regions: header and counters, search results, the three tiles (épuisés, en réserve, à racheter), the strip of projects, the backup reminder and the product cards grouped by brand. The bottom bar (`bottombar.js`: Collection · Scanner · Courses · Menu) belongs to the skeleton.
+`home/skeleton.js` writes the fixed structure once; `renderHome()` (`home/render.js`) fills its regions: the title (`home/brand.js`: mark, word-mark), the switch **Collection | Projets** (`ui.tab`, `col` or `pro`; a search always shows the collection, see `homeTab()`), the three counters drawn as pills (épuisés, en réserve, à racheter), then, for the section that is shown, either the tour invitation, the backup reminder and the product cards grouped by brand (collection) or the call to action and the grid of projects (projects). `body[data-tab]` mirrors the section so that the style sheet can hide the add button on the projects side. The bottom bar (`bottombar.js`: Collection · Scanner · Courses · Menu) belongs to the skeleton.
 
 ## Other screen services
 

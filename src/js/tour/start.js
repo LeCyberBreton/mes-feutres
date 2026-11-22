@@ -12,6 +12,7 @@ function tourStart(auto) {
   if (TOUR.on) return;
   tourCloseAll();
   if (ui.hq) { ui.hq = ''; const q = $('[data-in="hq"]'); if (q) q.value = ''; }
+  ui.tab = 'col';
   TOUR.on = true; TOUR.auto = !!auto; TOUR.y = window.scrollY || 0; TOUR.back = document.activeElement; TOUR.hv = false;
   renderHome();                                                  /* the home as it normally is (no search, no invitation) */
   window.scrollTo(0, 0);

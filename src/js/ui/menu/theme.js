@@ -8,10 +8,10 @@
 const THEME_KEY = 'feutres-theme';
 
 /**
- * The chosen theme: "neon" (default), "light" or "auto".
+ * The chosen theme: "light" (default), "neon" or "auto".
  * @returns {string}
  */
-const getTheme = () => { const t = lsGet(THEME_KEY); return t === 'light' || t === 'auto' ? t : 'neon'; };      /* an older "dark" choice becomes néon */
+const getTheme = () => { const t = lsGet(THEME_KEY); return t === 'neon' || t === 'auto' ? t : 'light'; };      /* nothing chosen yet: Clair */
 
 /**
  * True when the phone is set to a dark appearance.

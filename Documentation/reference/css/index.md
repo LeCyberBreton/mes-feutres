@@ -7,7 +7,7 @@ Style sheet of the application, split by theme; the order below is the cascade o
 ## Sub-folders
 
 - [`base/`](base/index.md) — Tokens (colours, shadows) of both themes, the reset and respect for « reduce motion ». *(4 files, 0 items)*
-- [`header/`](header/index.md) — The sticky header of the home screen and the counters below it. *(4 files, 0 items)*
+- [`header/`](header/index.md) — The sticky header of the home screen and the counters below it. *(5 files, 0 items)*
 - [`home/`](home/index.md) — Product cards and the floating add button of the home screen. *(3 files, 0 items)*
 - [`dots/`](dots/index.md) — The marker dot and everything built from it. *(4 files, 0 items)*
 - [`sheets/`](sheets/index.md) — The bottom sheets: frame, chips, menu rows and the toast. *(5 files, 0 items)*
@@ -20,7 +20,7 @@ Style sheet of the application, split by theme; the order below is the cascade o
 - [`lists/`](lists/index.md) — Rows of a list. *(2 files, 0 items)*
 - [`cart/`](cart/index.md) — Styles of the shopping list: groups, rows, quantities, prices and totals. *(1 files, 0 items)*
 - [`projects/`](projects/index.md) — Projects built from a photo, and the calibration of your own markers (« Mesurer ma gamme »). *(7 files, 0 items)*
-- [`theme/`](theme/index.md) — Looks that depend on the selected theme. *(1 files, 0 items)*
+- [`theme/`](theme/index.md) — Looks that depend on the selected theme. *(2 files, 0 items)*
 - [`tour/`](tour/index.md) — Styles of the guided tour: the dimmed screen, the outline around a control and the explanation card. *(1 files, 0 items)*
 - [`utility/`](utility/index.md) — Single-purpose classes used by the markup instead of style attributes, and states switched by the code. *(2 files, 0 items)*
 

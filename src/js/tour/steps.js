@@ -33,7 +33,7 @@ function tourSteps() {
     text: T('Tape un numéro, une couleur (« bleu ») ou un mot de tes notes : la recherche parcourt tous tes coffrets. La palette, à droite, classe tes feutres selon une couleur choisie ou photographiée.') });
   A.push({ scene: 'home', el: () => tourQ('[data-r="tiles"]'),
     title: T('Ton stock d’un coup d’œil'),
-    text: T('Épuisés, en réserve, à racheter : ces trois cases comptent tous tes coffrets. Touches-en une pour voir la liste.') });
+    text: T('Épuisés, en réserve, à racheter : ces trois pastilles comptent tous tes coffrets. Touches-en une pour voir la liste.') });
   A.push({ scene: 'home', el: () => tourQ('.bbar .scan'),
     title: T('Scanner un coloriage'),
     text: T('Photographie la palette imprimée sur ta page, ou choisis une capture d’écran ou un PDF. L’appli corrige la lumière toute seule, lit les couleurs et cherche les feutres les plus proches dans tous tes coffrets.') });

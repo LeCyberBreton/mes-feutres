@@ -3,7 +3,7 @@
 /**
  * @file Status row with the language button, the title of a menu sheet and the narrow-phone adjustments.
  */
-.statrow{display:flex;align-items:center;gap:10px;margin-top:-2px}
+.statrow{display:flex;align-items:center;gap:10px;margin-top:8px}
 .statrow .stat{flex:1;min-width:0;margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .langbtn{
   flex:none;display:inline-flex;align-items:center;gap:5px;height:26px;margin:-4px 0;padding:0 11px 0 8px;border-radius:13px;background:var(--soft);

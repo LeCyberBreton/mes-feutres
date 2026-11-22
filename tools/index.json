@@ -8,6 +8,7 @@
     "check_i18n.py",
     "prune_en.py",
     "make_icons.py",
+    "make_backdrop.py",
     "make_preview.py",
     "make_docs.py"
   ]

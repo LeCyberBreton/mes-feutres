@@ -61,6 +61,7 @@ class Kinds(helpers.AppCase):
         page.wait_for_timeout(400)                          # closing the last sheet goes back in the history: let it end before reloading
         page.reload()
         page.wait_for_selector('.bbar')
+        page.click('[data-act="tab"][data-k="pro"]')
         page.click('.pj-card')
         page.wait_for_selector('.pjr')
         self.assertEqual(self.kind_on(page), 'Alcool')
@@ -73,6 +74,7 @@ class Kinds(helpers.AppCase):
         """No kind in the project: the proposals are acrylic, and the switch is there."""
         project = {'n': 'Ancien projet', 'st': 0, 'at': 1, 'p': [['E8352B', '', 100, 100], ['2E9E4F', '', 300, 100]]}
         page = self.open_page(nb=helpers.notebook(j={'old': project}))
+        page.click('[data-act="tab"][data-k="pro"]')
         page.click('.pj-card')
         page.wait_for_selector('.pjr')
         self.assertEqual((self.kind_on(page), set(self.brands(page)) <= set(ACRYLIC)), ('Acryliques', True))

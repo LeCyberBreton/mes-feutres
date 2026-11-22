@@ -10,5 +10,6 @@
   --find-tint:rgba(183,125,255,.16);--hl:rgba(255,226,59,.14);--ring:rgba(255,255,255,.18);--scrim:rgba(0,0,0,.78);--toast-bg:#17171F;
   --toast-ink:#F5F5F9;--pill-bg:rgba(18,18,24,.92);--gl-accent:rgba(255,46,147,.5);--gl-res:rgba(25,227,255,.45);--gl-out:rgba(255,107,61,.45);
   --gl-fav:rgba(255,226,59,.4);--gl-find:rgba(183,125,255,.45);--shadow:0 0 0 1px rgba(255,255,255,.03),0 14px 30px rgba(0,0,0,.65);
+  --ink-2:#C9C9D6;--t1:#FF5BAA;--t2:#B77DFF;--t3:#19E3FF;
   --fab-sh:0 0 28px -2px var(--gl-accent),0 8px 18px rgba(0,0,0,.6);--lift:0 0 0 1px var(--dash);--sheet-edge:rgba(255,255,255,.11);
 }

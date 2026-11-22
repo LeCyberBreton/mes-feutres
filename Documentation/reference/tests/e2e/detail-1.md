@@ -56,6 +56,7 @@ Rule: the app starts without a single error in the console, in both languages an
 
 - Collection, Scanner, Courses, Menu; and not one element carries a style attribute.
 - The language follows the browser.
+- Since 2.10 a device with no choice starts in the light theme.
 - The theme chosen on this device colours the page.
 - The manifest, its icons and the service worker answer, and the icons are the ones of the manifest.
 - The banner « Nouvelle version » depends on it.
@@ -93,6 +94,5 @@ Rule: counting markers, running out of one and finding it on the shopping list w
 
 - + adds a spare in reserve; « Je ne l’ai plus » moves it to épuisé and to the shopping list; a reload keeps it all.
 - Courses and the tile « À racheter » open the same list.
-- Number of sets, épuisés and réserve stay side by side from the narrowest phone to a tablet; the full label comes when there is room.
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

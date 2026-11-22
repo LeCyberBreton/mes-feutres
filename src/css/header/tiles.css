@@ -1,13 +1,14 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file The three counters under the header (out of stock, in reserve, to buy).
+ * @file The three counters under the header (out of stock, in reserve, to buy), drawn as small pills.
  */
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:10px 16px 0}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px 9px;display:block;width:100%}
-.tile b{display:block;font-size:26px;line-height:1.1;font-weight:700}
-.tile small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px;line-height:1.25}
-.tile.out b{color:var(--out)}
-.tile.res b{color:var(--reserve)}
-.tile.buy b{color:var(--accent-d)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px 0}
+.tile{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink)}
+.tile::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--k)}
+.tile b{font-size:13px;font-weight:700;order:1}
+.tile small{order:2;font-size:12.5px;color:var(--mute);margin:0}
+.tile.out{--k:var(--out)}
+.tile.res{--k:var(--reserve)}
+.tile.buy{--k:var(--accent)}
 .tile:active{background:var(--soft)}

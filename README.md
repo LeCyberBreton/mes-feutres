@@ -136,6 +136,7 @@ python3 tests/run.py all      # adds the end-to-end tests (needs Playwright and 
 python3 tests/run.py bench    # the photo reader on simulated photographed charts, half a minute
 python3 tools/make_docs.py    # rewrites Documentation/reference/ after a change
 python3 tools/make_icons.py   # redraws the icons (needs Playwright, Chromium and Pillow)
+python3 tools/make_backdrop.py   # redraws the line-art backdrops of the themes (src/css/theme/backdrop.css)
 ```
 
 Every file has at most 100 lines and starts with a comment that says what it is for, there is no inline CSS, and every function is documented. The tests check these rules, which are written down in the [guidelines](Documentation/guidelines/index.md). Start with the [documentation](Documentation/index.md) to find your way.

@@ -40,6 +40,7 @@
     "projects-mode.test.js",
     "projects-rows.test.js",
     "ui-bottombar.test.js",
+    "ui-home-tabs.test.js",
     "ui-update.test.js",
     "util.test.js"
   ]

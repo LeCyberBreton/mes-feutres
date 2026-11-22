@@ -45,7 +45,8 @@ Unit tests (node:test): the application files are loaded in Node and single func
 - [`projects-mode.test.js`](detail-5.md) — Reading modes of a project (automatic, none, white by hand, exact): which colour each one keeps, and reading again.
 - [`projects-rows.test.js`](detail-5.md) — The rows of a project: the marker to use for each colour, the one it replaces, and how sure the choice is.
 - [`ui-bottombar.test.js`](detail-5.md) — The bottom bar of the home screen: its four buttons and the handlers behind them.
+- [`ui-home-tabs.test.js`](detail-5.md) — The title of the home screen and the switch between the collection and the projects.
 - [`ui-update.test.js`](detail-5.md) — The « new version available » banner: when it is offered, only once, and what its two buttons do.
-- [`util.test.js`](detail-5.md) — Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, ids, URLs and dates.
+- [`util.test.js`](detail-6.md) — Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, ids, URLs and dates.
 
 [detail-1.md →](detail-1.md)

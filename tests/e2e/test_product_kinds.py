@@ -23,6 +23,7 @@ class ProductKinds(helpers.AppCase):
         self.assertIn('Acryliques', page.inner_text('[data-r="psub"]'))
         page.keyboard.press('Escape')
         page.wait_for_selector('.sheet', state='detached')
+        page.click('[data-act="tab"][data-k="pro"]')
         page.click('.pj-card')
         page.wait_for_selector('.pjr')
         self.assertEqual(page.locator('.pj-fam .seg button').all_inner_texts(), ['Acryliques', 'Alcool'])

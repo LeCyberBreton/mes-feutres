@@ -23,7 +23,7 @@ Switching the interface language.
 Theme: neon, light or automatic.
 
 - **`THEME_KEY`** — localStorage key of the theme.
-- **`getTheme()`** → `string` — The chosen theme: "neon" (default), "light" or "auto".
+- **`getTheme()`** → `string` — The chosen theme: "light" (default), "neon" or "auto".
 - **`sysDark()`** → `boolean` — True when the phone is set to a dark appearance.
 - **`THEME_BG`** — Browser bar colour of each theme.
 - **`applyTheme()`** — Applies the chosen theme to the page (data-theme and the browser bar colour).

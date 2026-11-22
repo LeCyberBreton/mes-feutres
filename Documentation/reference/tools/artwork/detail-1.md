@@ -25,6 +25,18 @@ From the SVG to the PNG files of the icons (rendered with Chromium, reduced with
 - **`render(svg_text, px)`** — Rasterises the SVG with Chromium and returns a Pillow image.
 - **`write_icons()`** — Writes assets/icon.svg, icon-512.png, icon-192.png, icon-180.png and icon-512-maskable.png.
 
+### `backdrop.py`
+
+The line-art backdrops of the home screen (adult colouring-book look): a mandala for Néon, botanical fronds for Clair.
+
+- **`n(x)`** — A short number for a path.
+- **`mandala(cx, cy, r, t, seed)`** — One mandala: rings, twelve petals, twenty-four leaves and a ring of dots; some petals are coloured in.
+- **`leaf(px, py, ang, size, side, fill, t)`** — A leaf at a point of a stem, with its midrib, optionally coloured in.
+- **`frond(p, count, size, t, seed)`** — A curved stem p = (x0, y0, cx, cy, x1, y1) with leaves in pairs that get smaller towards the tip.
+- **`svg(kind, t)`** — The picture of a backdrop as an SVG string (single quotes only, so it fits a CSS url()).
+- **`url(s)`** — A CSS data URL of an SVG (only the characters that break a url() are escaped).
+- **`write()`** — Writes src/css/theme/backdrop.css.
+
 ### `preview_colours.py`
 
 Preview image: the rows of colour dots, picked from the app's own catalogue (vivid colours only: dark ones vanish on black).

@@ -41,6 +41,7 @@ class Thumbnail(helpers.AppCase):
         page.wait_for_timeout(400)                          # closing the last sheet goes back in the history: let it end before reloading
         page.reload()
         page.wait_for_selector('.bbar')
+        page.click('[data-act="tab"][data-k="pro"]')
         page.click('.pj-card')
         page.wait_for_selector('.pjr')
 
@@ -73,6 +74,7 @@ class Thumbnail(helpers.AppCase):
         """A 150-pixel thumbnail still opens (it is only less sharp)."""
         project = {'n': 'Ancien projet', 'st': 0, 'at': 1, 't': old_thumbnail(), 'p': [['E8352B', '', 100, 100]]}
         page = self.open_page(nb=helpers.notebook(j={'old': project}))
+        page.click('[data-act="tab"][data-k="pro"]')
         page.click('.pj-card')
         page.click('.pj-tb')
         page.wait_for_selector('.pj-big img')
