@@ -31,12 +31,16 @@ function pjStart(file) {
 
 /**
  * Opens the photo chooser from a menu (a file input must be clicked during the touch that asked for
- * it).
+ * it) and gives the chosen file to a function.
+ * @param {function(File): void} fn - called with the photo
  */
-function pjPick() {
+function pickImage(fn) {
   const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.hidden = true;
   document.body.appendChild(inp);
-  inp.addEventListener('change', () => { const f = inp.files && inp.files[0]; inp.remove(); if (f) pjStart(f); });
+  inp.addEventListener('change', () => { const f = inp.files && inp.files[0]; inp.remove(); if (f) fn(f); });
   inp.click();
   setTimeout(() => { if (inp.isConnected && !(inp.files && inp.files.length)) inp.remove(); }, 120000);
 }
+
+/** Opens the photo chooser to start a project. */
+function pjPick() { pickImage(pjStart); }

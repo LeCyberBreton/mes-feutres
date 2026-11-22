@@ -2,13 +2,14 @@
 
 [Reference](../index.md) › [tools](index.md)
 
-Maintenance tools: the build modules, the icon and image generators, the documentation generator and the translation checks.
+Maintenance tools: the build modules, the icon and image generators, the documentation generator, the bench of the photo reader and the translation checks.
 
 ## Sub-folders
 
 - [`buildlib/`](buildlib/index.md) — The build of Mes feutres: reads the sources (src/), assembles the single-file page and writes dist/ (artifact, standalone, public). *(18 files, 33 items)*
 - [`artwork/`](artwork/index.md) — Generators of the artwork: the app icons (SVG, then PNG sizes) and the link-preview image (1200x630). Run them through tools/make_icons.py and tools/make_preview.py. *(7 files, 21 items)*
 - [`docgen/`](docgen/index.md) — The documentation generator: reads the sources and writes the reference pages of the Documentation folder. *(12 files, 41 items)*
+- [`bench/`](bench/index.md) — The bench: the photo reader tried on charts photographed in many conditions (simulated), with the right answer known, to measure how well it reads and to catch regressions. *(10 files, 29 items)*
 
 ## Files
 

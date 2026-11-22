@@ -9,14 +9,20 @@ End-to-end tests: the public site is built, served on a local port and driven in
 - [`build_site.py`](detail-1.md) — The site under test: the public build, made once per run into a temporary folder, and the notebook the app starts with.
 - [`server.py`](detail-1.md) — A small web server for the end-to-end tests: serves a folder on a free local port, in a thread.
 - [`helpers.py`](detail-1.md) — Shared by the end-to-end tests: a test case that drives the app in Chromium (Playwright); the site is built by build_site.py, served by server.py.
+- [`calibrate_case.py`](detail-1.md) — Shared by the tests of « Mesurer ma gamme »: a set of your own, the photo of strokes and the colours the notebook holds.
 - [`fixtures.py`](detail-1.md) — Pictures drawn for the tests: a screenshot of a palette and its photograph (warm light, shadow, noise). Nothing here comes from a real person.
 - [`test_boot.py`](detail-1.md) — Rule: the app starts without a single error in the console, in both languages and both themes, and serves what it needs to be installed.
+- [`test_buy.py`](detail-1.md) — Rule: « Quoi acheter » proposes only the sets you do not own; a set goes on the shopping list and comes home with « Acheté ».
+- [`test_calibrate.py`](detail-1.md) — Rule: « Mesurer ma gamme » reads strokes on white paper, shows what it understood and saves nothing before the person says so.
+- [`test_calibrate_fix.py`](detail-1.md) — Rule: what « Mesurer ma gamme » got wrong can be fixed row by row before anything is saved.
 - [`test_collection.py`](detail-1.md) — Rule: counting markers, running out of one and finding it on the shopping list works, and survives a reload.
-- [`test_backup.py`](detail-1.md) — Rule: a backup saved from one notebook restores the same stock into another one.
-- [`test_kinds.py`](detail-1.md) — Rule: a project proposes one kind of markers (acrylic, alcohol, gel) and never a mix; the kind of a product can be changed.
-- [`test_product_kinds.py`](detail-1.md) — Rule: the kind of a product (acrylic, alcohol, gel) can be changed, and a new product takes it from its name.
-- [`test_projects.py`](detail-1.md) — Rule: a page scanned from the bottom bar is read the right way (exact for a screenshot, white balance for a photo), and the reading can be changed and undone.
-- [`test_thumbnail.py`](detail-1.md) — Rule: the thumbnail of a project opens enlarged when it is touched, and one tap brings the project back.
+- [`test_backup.py`](detail-2.md) — Rule: a backup saved from one notebook restores the same stock into another one.
+- [`test_delete_set.py`](detail-2.md) — Rule: a set leaves the collection only after two deliberate steps, and comes back from the list of deleted sets.
+- [`test_kinds.py`](detail-2.md) — Rule: a project proposes one kind of markers (acrylic, alcohol, gel) and never a mix; the kind of a product can be changed.
+- [`test_product_kinds.py`](detail-2.md) — Rule: the kind of a product (acrylic, alcohol, gel) can be changed, and a new product takes it from its name.
+- [`test_range.py`](detail-2.md) — Rule: « Par gamme » shows the closest marker of every range, whether you own it or could buy it.
+- [`test_projects.py`](detail-2.md) — Rule: a page scanned from the bottom bar is read the right way (exact for a screenshot, white balance for a photo), and the reading can be changed and undone.
+- [`test_thumbnail.py`](detail-2.md) — Rule: the thumbnail of a project opens enlarged when it is touched, and one tap brings the project back.
 - [`test_update.py`](detail-2.md) — Rule: when a new version of the app is published, the page that is open says so once, and offers to reload.
 
 [detail-1.md →](detail-1.md)

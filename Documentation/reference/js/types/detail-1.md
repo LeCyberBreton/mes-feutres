@@ -14,7 +14,7 @@ Shape of the saved state S and of the patches that change it.
   - `p` `Object<string, {b?: string, n?: string, k?: string, z?: number}>` — products: brand, name, kind of marker (acrylic, alcohol, gel, other), deleted
   - `f` `{w?: number, t?: number}` — flags of this device: welcome seen, tour seen
   - `j` `Object<string, Project>` — projects, keyed by project id
-  - `k` `{cu?: string, q?: Object<string, number>, g?: Object<string, {pr?: number, ln?: string}>}` — shopping list: currency, quantities, price and link per set
+  - `k` `{cu?: string, q?: Object<string, number>, g?: Object<string, {pr?: number, ln?: string}>, w?: Object<string, number>}` — shopping list: currency, quantities, price and link per set, sets to buy (set id: 1)
   - `m` `Object<string, {f?: number, n?: string}>` — favourites (f) and notes (n)
 - **`Project`** *(type)* — A project: a photo of a printed colour chart.
   - `n` `string` — name

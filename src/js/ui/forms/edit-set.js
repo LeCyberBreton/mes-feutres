@@ -16,7 +16,7 @@ function openEditSet(set) {
       { id: 'nums', label: T('Numéros sur les capuchons'), value: set.nums, area: true, live: true, hint: numsHint() }
     ],
     extra: (set.hidden ? `<button class="btn ghost mt10" data-act="unhide">${T('Réafficher {0}', plural(set.hidden, T('numéro masqué'), T('numéros masqués')))}</button>` : '') +
-      (set.custom ? `<button class="btn danger mt10" data-act="delset">${T('Supprimer ce coffret')}</button>` : ''),
+      `<button class="btn danger mt10" data-act="delset">${T('Supprimer ce coffret')}</button>`,
     onSubmit(v) {
       if (!v.name) return T('Donne un nom au coffret.');
       const ps = parseSpec(v.nums);

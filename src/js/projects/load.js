@@ -25,12 +25,11 @@ function pjThumb(cv) {
 }
 
 /**
- * Reads a photo file: canvas, colour detection (as a photograph, or exactly when the picture is a screenshot
- * or a PDF page) and a JPEG thumbnail.
+ * Draws a photo file on a canvas (1000 pixels on the longest side at most), once the browser has decoded it.
  * @param {File} file - the image
- * @returns {Promise<?{cv: HTMLCanvasElement, det: Detection, exact: boolean, thumb: string}>}
+ * @returns {Promise<?HTMLCanvasElement>} null when the file is not a picture that can be read
  */
-function pjLoad(file) {
+function pjCanvas(file) {
   return new Promise(resolve => {
     const url = URL.createObjectURL(file), img = new Image();
     img.onload = () => {
@@ -43,13 +42,28 @@ function pjLoad(file) {
           const ctx = cv.getContext('2d', { willReadFrequently: true });
           ctx.imageSmoothingQuality = 'high';
           ctx.drawImage(img, 0, 0, w, h);
-          const first = pjFirstRead(cv);
-          cv.className = 'ph-cv'; cv.dataset.act = 'pjtap';
-          resolve({ cv, det: first.det, exact: first.exact, thumb: pjThumb(cv) });
+          resolve(cv);
         } catch (e) { resolve(null); }
       }, 40);
     };
     img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
     img.src = url;
+  });
+}
+
+/**
+ * Reads a photo file: canvas, colour detection (as a photograph, or exactly when the picture is a screenshot
+ * or a PDF page) and a JPEG thumbnail.
+ * @param {File} file - the image
+ * @returns {Promise<?{cv: HTMLCanvasElement, det: Detection, exact: boolean, thumb: string}>}
+ */
+function pjLoad(file) {
+  return pjCanvas(file).then(cv => {
+    if (!cv) return null;
+    try {
+      const first = pjFirstRead(cv);
+      cv.className = 'ph-cv'; cv.dataset.act = 'pjtap';
+      return { cv, det: first.det, exact: first.exact, thumb: pjThumb(cv) };
+    } catch (e) { return null; }
   });
 }

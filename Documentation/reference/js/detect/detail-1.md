@@ -18,5 +18,13 @@ The reader for digital sources (screenshot, PDF page): same steps, but nothing t
   - `img` `{data: Uint8ClampedArray, width: number, height: number}` — RGBA pixels
   - `opt` `{max?: number, te?: number, ti?: number}` — size and sensitivity tuning (ti is 2.5 here: no noise to ignore)
 
+### `strokes.js`
+
+detectStrokes(): the reader for strokes of felt-tip on white paper, used to measure the real ink of your own markers.
+
+- **`detectStrokes(img, opt)`** → `Detection` — Finds the strokes (or small patches) of felt-tip on a photographed sheet of white paper and reads the colour of each one, with the paper as white, like detectPalette(): same working copy, paper, lighting and ink steps; then the shapes kept are the strokes (long and thin allowed) and the order is the reading order (rows from top to bottom, left to right), the rows being as thick as a stroke.
+  - `img` `{data: Uint8ClampedArray, width: number, height: number}` — RGBA pixels
+  - `opt` `{max?: number, te?: number, ti?: number, expect?: number}` — size and sensitivity tuning (ti is 5: pale inks count; te is 12: the streaks of a stroke are not edges); expect: how many strokes there should be
+
 
 [← index.md](index.md)

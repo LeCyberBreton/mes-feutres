@@ -18,7 +18,8 @@ function helpMoreEN(local) {
   a.push(['plus', 'Adding or editing a set', `
     <p>The <b>+</b> button (bottom right) adds a set: enter the brand, the product, the set name and the numbers printed on the caps. Write them like this:</p>
     <ul><li><b>1-120</b>: from 1 to 120</li><li><b>001-010, 013-188</b>: with gaps</li><li><b>5, 8, 12</b>: a specific list</li></ul>
-    <p>Inside a set, ⋯ › <b>Edit this set</b> changes the numbers. On a dot’s card, <b>Remove from set</b> hides a number that doesn’t exist.</p>`]);
+    <p>Inside a set, ⋯ › <b>Edit this set</b> changes the numbers. On a dot’s card, <b>Remove from set</b> hides a number that doesn’t exist.</p>
+    <p><b>Delete a set</b>: ⋯ › Delete this set, then tick the confirmation box before confirming. Nothing is lost: ⋯ › <b>Deleted sets</b> puts it back, with its stock, favorites and notes. A deleted set is no longer proposed for your projects, and “What to buy?” may suggest it.</p>`]);
   a.push(['save', 'Backing up your data', local ? `
     <p>Your data is saved <b>on this phone</b>, in the browser. If you change phones or clear the browser data, it disappears.</p>
     <p>Make a backup from time to time: ⋯ › <b>Backup and restore</b>, then save the file (or send it to yourself by message or e-mail).</p>

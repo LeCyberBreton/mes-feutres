@@ -2,8 +2,29 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
-### `actions.js` (continued)
+### `kind.js`
 
+Layer kind « proj » and the writers of the project.
+
+- **`pjPatch(id, patch, msg)`** — Changes a project, with an undo message when one is given.
+  - `id` `string` — project id
+  - `patch` `Object` — fields of the project
+  - `msg` `string` — message (none: no undo)
+- **`pjSet(L, patch, msg)`** — Changes the open project.
+  - `L` `Layer` — the sheet of the project
+  - `patch` `Object` — fields of the project
+  - `msg` `string` — message (none: no undo)
+- **`pjText(p, rows, only)`** → `string` — The project as text to copy.
+  - `p` `Object` — the project
+  - `rows` `Array` — rows from pjRows()
+  - `only` `boolean` — only what has to be bought
+
+### `actions.js`
+
+Handlers of the project sheet.
+
+- **`ACT.pj(t)`** — Opens a project (data-id).
+- **`ACT.pjst(t, L)`** — Sets the status of the project: in progress or done (data-v).
 - **`ACT.pjz(t, L)`** — Zooms the project photo in or out (data-d).
 - **`ACT.pjrm(t, L)`** — Removes a colour from the project (with undo).
 - **`ACT.pjalt(t, L)`** — Lets the person choose another marker for a colour of the project.
@@ -47,13 +68,31 @@ The picture of a project enlarged: the sheet that opens when its thumbnail is to
 
 - **`ACT.pjimg(t, L)`** — Opens the thumbnail of the open project, enlarged.
 
+### `buy-html.js`
+
+Markup of « Quoi acheter » : the card of the project, the sets to buy and the colours nothing covers.
+
+- **`pjGapHTML(rows)`** → `string` — The card of the project sheet that leads to « Quoi acheter » when some colours have no good marker.
+  - `rows` `Array<Object>` — rows from pjRows()
+- **`pjHitHTML(h)`** → `string` — One colour covered by a set to buy: the colour read, then the marker of that set and how close it is.
+  - `h` `{r: Object, m: Marker, d: number}` — a hit of pjBuyPlan()
+- **`pjPickHTML(pk, total)`** → `string` — A set to buy: what it is, how many open colours it covers with which markers, and the buttons (on the list, or already mine).
+  - `pk` `{set: MarkerSet, hits: Array}` — a pick of pjBuyPlan()
+  - `total` `number` — how many colours are open
+- **`pjBuyHTML(plan, kind)`** → `string` — The whole sheet « Quoi acheter » : the sets to buy, one card each, then the colours that no set of the catalogue covers.
+  - `plan` `Object` — from pjBuyPlan()
+  - `kind` `string` — the kind of marker of the project
+
+### `buy.js`
+
+Layer kind « pjbuy » : the sets of the catalogue to buy to cover a project.
+
+- **`ACT.pjbuy(t, L)`** — Opens « Quoi acheter » for the open project.
+- **`ACT.bpwish(t)`** — Puts a set to buy on the shopping list, or takes it off (data-set), with undo.
+
 ### `inputs.js`
 
 Input handlers of the project sheet.
 
-- **`IN.pjfile(el)`** — A photo chosen to start a project.
-- **`IN.pjname(el)`** — Project name field.
-- **`IN.pjnotes(el)`** — Project notes field.
 
-
-[← detail-2.md](detail-2.md)
+[← detail-2.md](detail-2.md) · [detail-4.md →](detail-4.md)

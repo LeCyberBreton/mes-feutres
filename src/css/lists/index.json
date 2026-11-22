@@ -1,6 +1,7 @@
 {
   "about": "Rows of a list.",
   "order": [
-    "items.css"
+    "items.css",
+    "sets.css"
   ]
 }

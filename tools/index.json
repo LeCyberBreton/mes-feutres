@@ -1,9 +1,10 @@
 {
-  "about": "Maintenance tools: the build modules, the icon and image generators, the documentation generator and the translation checks.",
+  "about": "Maintenance tools: the build modules, the icon and image generators, the documentation generator, the bench of the photo reader and the translation checks.",
   "order": [
     "buildlib/",
     "artwork/",
     "docgen/",
+    "bench/",
     "check_i18n.py",
     "prune_en.py",
     "make_icons.py",

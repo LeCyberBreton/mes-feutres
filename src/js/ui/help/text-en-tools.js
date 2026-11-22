@@ -13,7 +13,8 @@ function helpToolsEN() {
   a.push(['palette', 'The colors of the dots', `
     <p>Many dots already have their color, read from screenshots: it is <b>approximate</b>. The <b>dashed gray</b> dots have no color yet: it is up to you to set them.</p>
     <ul><li><b>A single marker</b>: tap its dot, then <b>Color</b>.</li>
-    <li><b>Several in a row</b>: open the set and tap <b>Set colors</b> (or ⋯ › Set colors). The app moves on to the next number by itself.</li></ul>
+    <li><b>Several in a row</b>: open the set and tap <b>Set colors</b> (or ⋯ › Set colors). The app moves on to the next number by itself.</li>
+    <li><b>From a photo of your ink</b>: ⋯ › <b>Measure my range</b>. Color a small swatch with each marker on white paper, in the order of the numbers, in a column from top to bottom, then photograph the sheet from above in full light. The app reads the ink color; you check the flagged rows, then save (“Undo” fixes a mistake).</li></ul>
     <p>The color editor has three tabs:</p>
     <ul><li><b>Palette</b>: tap the closest color.</li>
     <li><b>Fine tuning</b>: three sliders (Hue, Saturation, Lightness) and − / + buttons to adjust one step at a time. You can also type a #RRGGBB code.</li>
@@ -25,6 +26,7 @@ function helpToolsEN() {
     <li>Each dot that is found gets a suggested marker, with how close it is. If the closest one is <b>out of stock</b>, the app suggests the one you still have.</li>
     <li><b>⇄</b> picks another marker, <b>✕</b> removes a color, and tapping the photo adds a dot that was missed.</li>
     <li><b>Color reading</b>, under the project name: <b>Auto</b> takes the paper as white and corrects the lamp and the shadows, <b>Manual</b> lets you tap something white on the photo, <b>None</b> keeps the camera’s colors. For a screenshot or a PDF, choose <b>Screenshot</b>: the colors are exact. These settings only work while the photo is open.</li>
+    <li><b>What to buy?</b>: when some colors have no marker close enough in your collection, a card says so and suggests the sets of the catalogue that would cover them (three at most, of the project’s type). <b>Add to the shopping list</b> to remember it, <b>I have it</b> if you already do.</li>
     <li>When two markers are almost equally close, a <b>Hesitation</b> line appears: <b>Compare</b> shows them side by side, large, with their gap.</li>
     <li><b>Marker type</b>, above the list: acrylic, alcohol or gel, never mixed. The app starts with the type you own the most of. A product’s type is set on its sheet (⋯ › Edit the product).</li>
     <li>The project is kept with its name, notes, status (in progress, done) and a thumbnail of the photo: tap it to enlarge. Markers that are out of stock are already on your shopping list.</li></ul>
@@ -38,7 +40,8 @@ function helpToolsEN() {
     <p>On the home screen, tap the <b>palette</b> next to the search bar (or ⋯ › Find by color).</p>
     <ul><li>Pick a color: from the <b>palette</b>, with <b>fine tuning</b>, by typing a #RRGGBB code, or on a <b>photo</b> (a flower, a fabric, a picture…).</li>
     <li>The markers of <b>all your sets</b> are listed from the closest to the farthest, with how close they are.</li>
-    <li><b>Only the ones I have</b> leaves out the markers that are out of stock.</li></ul>`]);
+    <li><b>Only the ones I have</b> leaves out the markers that are out of stock.</li>
+    <li><b>By range</b> shows the closest marker of every range (GuangNa, Flysea…): the equivalent of the color from one brand to the next. Buttons set how close it must be, what you have or not, and the marker type.</li></ul>`]);
   a.push(['down', 'Exporting your color chart', `
     <p>⋯ › <b>Export the color chart</b> (or ⋯ › Export this set, inside a set) creates:</p>
     <ul><li>a <b>PDF to print</b>: each set as numbered color dots, the markers out of stock crossed out;</li>

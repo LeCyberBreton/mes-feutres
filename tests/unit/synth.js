@@ -88,4 +88,4 @@ function digital(o) {
   return { data, width: w, height: h };
 }
 
-module.exports = { photo, flat, grid, digital, rgbOf, srgbToLin };
+module.exports = { photo, flat, grid, digital, rgbOf, srgbToLin, linToSrgb, rng };

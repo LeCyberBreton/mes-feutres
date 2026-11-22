@@ -1,0 +1,10 @@
+{
+  "about": "Taking a set out of the collection (a sheet that asks twice), bringing it back, and what to do with a set you do not have.",
+  "order": [
+    "strip.js",
+    "delete.js",
+    "gone.js",
+    "buy.js",
+    "actions.js"
+  ]
+}

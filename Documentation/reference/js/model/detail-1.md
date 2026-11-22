@@ -9,6 +9,17 @@ buildModel(): catalogue + user changes -> products, sets and their numbers.
 - **`M`** — The model: every product with its sets (see types/model.js) and lookup maps by id.
 - **`buildModel()`** → `{prods: Product[], pmap: Object, smap: Object}` — Builds the model from the catalogue and the changes of the person (renamed products, their kind of marker, added, hidden or removed sets and numbers).
 
+### `set.js`
+
+makeSet(): one set of the model, from its catalogue entry and the changes the person made to it.
+
+- **`makeSet(ev, id, name, nums, o)`** → `MarkerSet` — Builds a set of the model: its name, its numbers (the typed list without the hidden ones) and its colours.
+  - `ev` `Object` — the changes of the person to this set (entry of S.e, possibly empty): name n, numbers u, hidden numbers x
+  - `id` `string` — set id
+  - `name` `string` — the name the set has in the catalogue (or when it was added)
+  - `nums` `string` — the numbers as typed in the catalogue (or when it was added)
+  - `o` `{product: Product, colors?: Object, est?: string[], tag?: string, src?: string, custom?: boolean}` — its product and what the catalogue says about it
+
 ### `kinds.js`
 
 The kinds of marker (acrylic, alcohol, gel, other): a project proposes only one kind, never a mix.
@@ -49,7 +60,7 @@ Counters of a set and of the whole collection.
 
 - **`setStats(set)`** → `Object` — Counters of a set (épuisés, reserve, pieces, to buy, colours known, favourites, notes), cached on the set until the next rebuild.
   - `set` `MarkerSet` — the set
-- **`totals()`** → `Object` — Counters of the whole collection.
+- **`totals()`** → `Object` — Counters of the whole collection (the shopping list counts the markers to buy and the sets to buy).
 
 ### `names.js`
 
@@ -61,6 +72,8 @@ Display names of a set.
   - `s` `MarkerSet`
 - **`setShort(s)`** → `string` — Short set label: "72 · Glitter color (pailleté) · SG".
   - `s` `MarkerSet`
+- **`setBrand(s)`** → `string` — A set with its brand, for the messages: "Flysea 164".
+  - `s` `MarkerSet` — a set with its product
 
 ### `stock.js`
 
@@ -78,21 +91,5 @@ Stock patches: reserve, épuisé, buy later.
   - `b` `boolean` — buy later
   - `msg` `string` — message (none: no undo)
 
-### `notes.js`
-
-Favourites and notes (S.m) and the note being typed.
-
-- **`NOTE_MAX`** — Longest note kept, in characters.
-- **`mkNote(v)`** → `string` — A note limited to NOTE_MAX characters ("" for anything that is not text).
-  - `v` `*` — the value
-- **`setFav(key, on, msg)`** — Sets or clears the favourite star of a marker.
-  - `key` `string` — "setId:number"
-  - `on` `boolean` — the new state
-  - `msg` `string` — message (none: no undo)
-- **`NOTE`** — The note being typed: marker key, text and save timer.
-- **`noteSave(key, text)`** — Saves a note (trimmed) when it differs from the stored one.
-  - `key` `string` — "setId:number"
-  - `text` `string` — the note
-- **`noteFlush()`** — Saves the note being typed at once (field left, card closed) and writes to storage.
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

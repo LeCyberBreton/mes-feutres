@@ -49,3 +49,8 @@ test('every swatch with a hole is filled, each by the shape around it', () => {
   const ink = mask([[3, 3, 22, 22, 1], [10, 10, 14, 14, 0], [30, 3, 49, 22, 1], [37, 10, 41, 14, 0]]);
   assert.equal(count(A.detFillHoles(ink, d)), 800);
 });
+
+test('a hole bigger than 2 % of the picture stays empty: a page lying on a table is not a hole of the table', () => {
+  const ink = mask([[2, 2, 57, 37, 1], [10, 8, 49, 29, 0]]);
+  assert.equal(count(A.detFillHoles(ink, d)), count(ink));
+});

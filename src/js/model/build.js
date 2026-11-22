@@ -23,18 +23,13 @@ function buildModel() {
   };
   for (const p of CAT.products) mkProd(p.id, p.brand, T(p.name), false, p.kind);
   for (const id in pov) if (!pmap[id] && !pov[id].z) mkProd(id, pov[id].b || '', pov[id].n || T('Produit'), true, kindGuess((pov[id].b || '') + ' ' + (pov[id].n || '')));
-  const addSet = (id, pid, name, nums, colors, custom, est, tag, src) => {
-    const ev = eov[id] || {};
-    if (ev.z) return;
-    const P = pmap[pid]; if (!P) return;
-    const u = typeof ev.u === 'string' ? ev.u : nums;
-    const ps = parseSpec(u);
-    const exs = new Set(Array.isArray(ev.x) ? ev.x : []);
-    const list = exs.size ? ps.list.filter(k => !exs.has(k)) : ps.list;
-    const s = { id, pid, name: ev.n != null ? ev.n : name, nums: u, list, errors: ps.errors, hidden: ps.list.length - list.length, colors: colors || {}, est: new Set(est || []), tag: tag || '', src: src || '', custom, product: P };
+  const addSet = (id, pid, name, nums, o) => {
+    const ev = eov[id] || {}, P = pmap[pid];
+    if (ev.z || !P) return;
+    const s = makeSet(ev, id, name, nums, Object.assign(o, { product: P }));
     P.sets.push(s); smap[id] = s;
   };
-  for (const p of CAT.products) for (const s of p.sets) addSet(s.id, p.id, T(s.name), s.nums, s.colors, false, s.est, s.tag && T(s.tag), s.src && T(s.src));
-  for (const id in eov) if (!smap[id] && eov[id].p && !eov[id].z) addSet(id, eov[id].p, eov[id].n || T('Coffret'), eov[id].u || '', {}, true);
+  for (const p of CAT.products) for (const s of p.sets) addSet(s.id, p.id, T(s.name), s.nums, { colors: s.colors, est: s.est, tag: s.tag && T(s.tag), src: s.src && T(s.src) });
+  for (const id in eov) if (!smap[id] && eov[id].p && !eov[id].z) addSet(id, eov[id].p, eov[id].n || T('Coffret'), eov[id].u || '', { custom: true });
   return { prods, pmap, smap };
 }

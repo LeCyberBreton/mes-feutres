@@ -1,10 +1,11 @@
 {
-  "about": "Steps 3 to 6 of the photo reader: ink mask, filling of holes, erosion, connected shapes and the choice of the shapes that are swatches.",
+  "about": "Steps 3 to 6 of the photo reader: ink mask, filling of holes, erosion, connected shapes and the choice of the shapes that are swatches (or strokes of felt-tip, for the calibration).",
   "order": [
     "ink.js",
     "holes.js",
     "erode.js",
     "components.js",
-    "filter.js"
+    "filter.js",
+    "strokes.js"
   ]
 }

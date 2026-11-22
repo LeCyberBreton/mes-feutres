@@ -14,5 +14,14 @@ Markup of the shopping list: one item, one group, the footer with the total.
 - **`cartFootHTML(t)`** → `string` — Footer of the shopping list: estimated total and the share / copy buttons.
   - `t` `Object` — cartTotals()
 
+### `wish.js`
+
+The sets to buy in the shopping list: one line per set, with its link and the « Acheté » button.
+
+- **`cartWishRowHTML(s)`** → `string` — One set to buy: its colours, its name, the shop link (if any) and the buttons.
+  - `s` `MarkerSet` — a set from wishSets()
+- **`cartWishHTML(ws)`** → `string` — The group « Coffrets à acheter » of the shopping list.
+  - `ws` `MarkerSet[]` — the sets to buy (wishSets())
+
 
 [← index.md](index.md)

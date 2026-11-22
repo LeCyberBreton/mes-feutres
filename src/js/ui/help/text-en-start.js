@@ -14,10 +14,12 @@ function helpStartEN(local) {
   a.push(['book', 'What is this app for?', `
     <p><b>My markers</b> is your notebook for coloring markers: free, no account, no ads. Each set (GuangNa, Flysea, Languo, Chen Rui…) is stored with all its numbers, shown as dots in the marker’s color.</p>
     <p>For each number, you note how many spares you have <b>in stock</b>, whether it is <b>out of stock</b> (you no longer have it) and whether you want to <b>buy it again</b>. A photo of a coloring page tells you which markers in your collection come closest.</p>${local ? '\n    <p>Your data stays <b>on this device</b>: nothing is sent, nothing is tracked.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'What’s new in version 2.8', `
-    <ul><li><b>One marker type per coloring page</b>: acrylic, alcohol and gel are no longer mixed. Pick the type above the list; each product’s type is set on its sheet (⋯ › Edit the product).</li>
-    <li><b>Enlarged thumbnail</b>: in a project, tap the thumbnail to see the picture large.</li>
-    <li><b>New icon</b>: a grid of neon dots and a drawing marker, on black.</li></ul>`]);
+  a.push(['spark', 'What’s new in version 2.9', `
+    <ul><li><b>What to buy?</b>: in a project, the app looks for the sets of the catalogue (three at most) that would cover the colors your markers do not cover, and lets you add them to your shopping list.</li>
+    <li><b>By range</b>: in “Find by color”, the closest marker of every range, to find the equivalent of a color from one brand to the next.</li>
+    <li><b>Measure my range</b> (⋯ menu): the real color of the ink of your markers, read from a photo of small swatches.</li>
+    <li><b>Delete a set</b>, with a double confirmation; ⋯ › Deleted sets puts it back.</li>
+    <li>Photos are read more robustly: a page lying on a table, a photo taken in dim light.</li></ul>`]);
   a.push(['search', 'Finding a marker', `
     <p>On the home screen, tap a set to open it. In the search bar, type a <b>number</b> (e.g. 612), a <b>color</b> (e.g. “blue”) or a word from your <b>notes</b>.</p>
     <ul><li>The <b>All · Out of stock · In stock · Buy later</b> buttons (and <b>Favorites</b>, <b>With note</b> when there are some) filter the list.</li>
@@ -33,6 +35,7 @@ function helpStartEN(local) {
   a.push(['bag', 'Shopping list', `
     <p><b>Shopping</b>, in the bottom bar, gathers the markers that are out of stock and those marked “buy later”.</p>
     <ul><li><b>− / +</b>: how many of each marker to buy.</li>
+    <li><b>Sets to buy</b>: the ones you add from “What to buy?” or from a marker suggestion are on the list too, and in the shared list.</li>
     <li><b>Bought</b>: the marker leaves the list and your stock goes up by the quantity bought. <b>All bought</b> does the same for a whole set. “Undo” fixes a mistake.</li>
     <li><b>Price and link</b>, under the set name: enter the price of one marker and the address of the page where you buy it. The total of the list adds itself up, and the link opens with one tap.</li>
     <li><b>Share</b> or <b>Copy</b>: the full list (quantities, prices, links) to send in a message or take to the shop.</li></ul>`]);

@@ -64,6 +64,10 @@ A poor match in stock is dropped when the ideal marker is only épuisé. The wor
 
 `pjNeeds(rows)` lists what to buy: the chosen or ideal markers that are épuisé or already on the shopping list. It feeds the « à racheter » card.
 
+## What to buy
+
+`pjGaps(rows)` lists the colours your markers do not cover: no marker in stock closer than `pjOkDist` (9 for a photograph, 6 for an exact reading), a marker picked by hand always counting as covering. `pjBuyPlan(project, rows)` (`buy-plan.js`) then picks, among the sets you do not have **of the project's kind** (`pjCoverage`, `nearest(…, { pool: 'gone' })`), the one that covers most of the open colours (the closest markers in a tie), again for what is left, **three sets at most**. It returns the gaps, the sets with what each covers, and the colours no set covers. The sheet `pjbuy` (`buy.js`) shows it; a set can be put on the shopping list (`S.k.w[setId] = 1`) or marked as already owned. A set you removed counts as a set you do not have, so deleting a catalogue set you never owned is how to tell the planner what you lack.
+
 ## Files by job
 
 | Job | Files |
@@ -73,6 +77,7 @@ A poor match in stock is dropped when the ideal marker is only épuisé. The wor
 | markup | `html.js`, `read-html.js`, `photo.js`, `home.js` |
 | sheet kind and handlers | `kind.js`, `actions.js`, `actions-read.js`, `actions-cmp.js`, `viewer.js`, `inputs.js` |
 | start | `load.js`, `start.js` |
+| what to buy | `buy-plan.js`, `buy-html.js`, `buy.js` |
 
 ## Rules for changes
 

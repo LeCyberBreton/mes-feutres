@@ -24,11 +24,18 @@ function pjRowHTML(r, hl) {
 }
 
 /**
+ * The « à racheter pour ce projet » card (or « tout est en stock »), and under it the way to « Quoi acheter ».
+ * @param {Array} rows - rows from pjRows()
+ * @returns {string}
+ */
+const pjCartHTML = rows => pjStockHTML(rows) + pjGapHTML(rows);
+
+/**
  * The « à racheter pour ce projet » card (or « tout est en stock »).
  * @param {Array} rows - rows from pjRows()
  * @returns {string}
  */
-function pjCartHTML(rows) {
+function pjStockHTML(rows) {
   if (!rows.length) return '';
   const need = pjNeeds(rows);
   if (!need.length) return `<div class="cardbox pj-cart"><div class="rowx"><span class="ico res">${ic('check')}</span><span class="lbl">${T('Tout est en stock')}<small>${T('Tu as de quoi colorier cette page.')}</small></span></div></div>`;

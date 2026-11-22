@@ -2,92 +2,97 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `model-spec.test.js` (continued)
+### `i18n.test.js` (continued)
 
+- a French browser gets French, any other gets English
+- T returns the French sentence as is, and fills {0} {1} placeholders
+- T translates to English when the page is in English, and falls back to the French text
+- a hostile key does not reach the object prototype
+- every English entry keeps the placeholders of its French key
+- applyLang sets the page language and title
 
-### `projects-confidence.test.js`
+### `model-build.test.js`
 
-How sure a proposal is: second choice, hesitation between two markers that differ, and the words for the distance.
+The model built from the catalogue and the state: products, sets, markers, statistics.
 
-- the second choice is the next marker you still have; with nothing else the proposal is sure
-- two markers that differ and are nearly as close to the colour are a hesitation
-- a second marker clearly farther away is not a hesitation
-- two markers that nobody tells apart are interchangeable: no need to choose
-- an exact colour is held to a finer scale than a photographed one
-- the same marker is never its own second choice, and a nearer one is not a second choice
-- the words for a distance: generous for a photo, the usual scale for an exact colour
+- the catalogue gives five products and seven sets
+- a marker carries its stock, colour, favourite and note from the state
+- markerByKey finds a marker, and refuses unknown keys
+- a custom product and set are added; a deleted one (z) disappears; excluded numbers are hidden
+- setStats and totals add up reserve, out of stock, purchases, favourites and notes
+- set names: short form drops the word "couleurs", full form adds the tag
 
-### `projects-group.test.js`
+### `model-cart.test.js`
 
-The kind of markers of a project: which one it starts with, and that its proposals never mix two kinds.
+The shopping list: prices, links, quantities, groups, totals, the text to share and the purchase patch.
 
-- a new project starts with the kind of the latest project, else with the kind of which you have the most
-- a project keeps its kind while you have markers of it; otherwise its first hand pick, then the biggest kind
-- without any marker that has a colour there is no kind, and nothing restricts the proposals
-- the proposals of a project are all of its kind: the colour of an alcohol marker gets an acrylic one in an acrylic project
-- the exact marker of another kind is not proposed, but is when the project is on that kind
-- a marker picked by hand in another kind is left out while the project is on a kind, and comes back with it
-- what is épuisé in the kind shows as the missing ideal one, never a marker of another kind
+- parsePrice accepts "1,20", "1.2", "12" and refuses the rest
+- parseLink adds https://, and refuses scripts, other schemes, spaces and bare words
+- quantity, price, link and currency read the settings safely
+- the list groups the out-of-stock and to-buy markers by set, with totals
+- cartText writes the list to share, and says when there is nothing to buy
+- boughtPatch puts the bought quantity back in reserve and clears the flags and the quantity
 
-### `projects-mode.test.js`
+### `model-gone.test.js`
 
-Reading modes of a project (automatic, none, white by hand, exact): which colour each one keeps, and reading again.
+Sets taken out of the collection: the patches that remove and restore them, and the list of removed sets.
 
-- a project without a mode was read with the automatic white balance; bad values count as automatic
-- each mode keeps its own colour: corrected, as photographed, white by hand, exact
-- the picture can be read again only while it is in memory and belongs to the project
-- the first reading of a screenshot is exact, of a photograph is not, of a blank page finds nothing
-- reading again keeps the places and changes the colours with the mode; hand-picked markers keep their key
-- without the picture, reading again returns the colours as they are
-- the paper is told from a colour: by the corrected white in a photo, by the page colour on a screenshot
+- deleting a set only flags it; deleting the last set of a product flags the product too
+- a deleted catalogue set leaves the collection; its product stays while it has another set
+- removed sets are listed with their product, their numbers and their catalogue colours, and marked gone
+- a set the person had added and then deleted can be put back with its name and numbers
+- putting a set back also puts back its product, and keeps the stock that was recorded
+- a patch is undone by its inverse (the « Annuler » of the message)
 
-### `projects-rows.test.js`
+### `model-gone-search.test.js`
 
-The rows of a project: the marker to use for each colour, the one it replaces, and how sure the choice is.
+What you do not have: the search among the markers of removed sets, the stock rule, and the projects that picked them.
 
-- each colour gets the nearest marker you still have, with its second choice
-- two markers that differ and are almost as close are a hesitation, except for an exact colour read with a finer scale
-- when the ideal marker is épuisé the next one is used and the ideal one is shown as missing
-- a marker chosen by hand is kept and never questioned
-- two colours of the page do not claim the same marker when a close one is free
-- nothing in stock gives a row without a marker; a bad colour is skipped
+- the markers of the sets you do not have are searched on their own: they are what you could buy
+- a removed set that is épuisé in the stock data still counts as something to buy, but never as stock
+- the projects that picked a marker of a set by hand are counted
 
-### `ui-bottombar.test.js`
+### `model-kinds.test.js`
 
-The bottom bar of the home screen: its four buttons and the handlers behind them.
+The kinds of marker: the kind of each product, the guess from a name, and the search restricted to one kind.
 
-- the bar has Collection, Scanner, Courses and Menu, in that order
-- Scanner is the large button, and Courses opens the shopping list
-- every button of the bar has a handler
-- the bar is a labelled navigation, and the page it shows is the current one
-- in English the bar speaks English
+- the catalogue says what each product is made of
+- the person can change the kind of a product; an unknown value and a product without one give « other »
+- a product the person added takes its kind from its name until a kind is chosen
+- a name that says « alcool », « acrylique » or « gel » tells the kind; other names tell nothing
+- the kinds have names and make the choices of a form
+- only the kinds that have markers with a colour are counted, with how many you still have
+- nearest() can be restricted to one kind: the nearest marker of that kind, never a marker of another
+- a product that changes kind moves its markers with it
 
-### `ui-update.test.js`
+### `model-search.test.js`
 
-The « new version available » banner: when it is offered, only once, and what its two buttons do.
+Searching the collection: list filters, text search, sorting by hue, and the closest marker to a colour.
 
-- the page knows the build it was made with, and says nothing when it has none
-- a service worker of another build makes the banner appear, with its two buttons
-- the same build, an empty message or a page without a build do not bother anyone
-- the banner is shown once per visit, even if the worker speaks again
-- « Plus tard » takes the banner off, « Recharger » reloads the page
-- the app looks for a new version each time it comes back to the screen, never while hidden
-- a failing update check is ignored
+- each filter keeps only the matching markers
+- "nocol" lists the markers whose colour is not known yet
+- a number is found whole or without its leading zeros; text is found without accents or case
+- a colour name finds the markers of that colour
+- a family filter keeps only that family; sorting by hue orders the markers
+- nearest finds the marker with the same colour first, at distance 0
+- nearest can skip a marker, ignore out-of-stock ones and cap the distance
+- closeWord turns a distance into a word
 
-### `util.test.js`
+### `model-spec.test.js`
 
-Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, ids, URLs and dates.
+Number lists of a set ("1-10, 12, A3"): ranges, padding, duplicates, errors and limits.
 
-- esc escapes the five HTML characters and tolerates null
-- clone makes an independent deep copy
-- isObj is true for plain objects only
-- unsafeKey blocks the names that reach the prototype
-- fold removes accents and case, for searching
-- plural follows French (0 and 1 are singular) and English (only 1) rules
-- r2 rounds to two decimals; fmtNum formats with the language of the page
-- rid gives distinct ids starting with u
-- hostOf returns the host without www, or the text itself when it is not a URL
-- stamp is today as YYYY-MM-DD, where the person is
+- a list of numbers and ranges becomes the numbers, in order, without duplicates
+- leading zeros are kept across a range
+- names with letters are accepted as they are
+- an empty or missing text gives an empty list
+- bad ranges and symbols are reported, the rest is still read
+- a huge list is cut with an ellipsis instead of freezing the page
 
+### `model-wish.test.js`
 
-[← detail-3.md](detail-3.md)
+Sets to buy: the shopping list takes whole sets, its badge and its text, and how a set leaves the list.
+
+- a set on the shopping list counts as something to buy; coming back to the collection takes it off the list
+
+[← detail-3.md](detail-3.md) · [detail-5.md →](detail-5.md)

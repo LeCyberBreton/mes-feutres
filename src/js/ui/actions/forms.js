@@ -15,14 +15,6 @@ Object.assign(ACT, {
   },
   /** Shows again the hidden numbers of a set. */
   unhide(t, L) { change({ e: { [L.props.sid]: { x: [] } } }); closeLayer(L); toast(T('Numéros réaffichés')); },
-  /** Deletes a set (touch twice to confirm; with undo). */
-  delset(t, L) {
-    t.dataset.l0 = t.textContent;
-    armed(L, 'del', t, T('Toucher encore pour confirmer'), () => {
-      const set = M.smap[L.props.sid]; if (!set) return;
-      const patch = { e: { [set.id]: { z: 1 } } };
-      if (set.product.custom && set.product.sets.length <= 1) patch.p = { [set.product.id]: { z: 1 } };
-      closeLayer(L); changeU(patch, T('Coffret supprimé'));
-    });
-  }
+  /** Closes the « edit set » form and opens the sheet that asks twice before the set is deleted. */
+  delset(t, L) { const sid = L.props.sid; closeLayer(L); if (M.smap[sid]) openLayer('delset', { sid }); }
 });

@@ -25,8 +25,9 @@ function detHoleOwners(gl, il, ic, n, d) {
 
 /**
  * Fills the holes of a mask, but only the small ones: a hole is filled when it is no bigger than the solid
- * ink shape around it. A swatch with a digit in it becomes a whole shape again; the inside of a table cell,
- * of a frame or of a printed letter (a thin line around a large hole) stays empty.
+ * ink shape around it, and covers at most 2 % of the picture. A swatch with a digit in it becomes a whole shape
+ * again; the inside of a table cell, of a frame or of a printed letter (a thin line around a large hole) stays
+ * empty, and so does the page itself when it lies on a table that is bigger than the page.
  * @param {Uint8Array} ink - the ink mask (not modified)
  * @param {Scan} d - the scan (W, H, N)
  * @returns {Uint8Array} the mask with its small holes filled
@@ -38,7 +39,7 @@ function detFillHoles(ink, d) {
   const fill = new Uint8Array(G.comps.length + 1);
   for (const c of G.comps) {
     const edge = c.x0 === 0 || c.y0 === 0 || c.x1 === W - 1 || c.y1 === H - 1, o = owner[c.id];
-    if (!edge && o && c.area <= I.comps[o - 1].area) fill[c.id] = 1;
+    if (!edge && o && c.area <= I.comps[o - 1].area && c.area <= 0.02 * N) fill[c.id] = 1;
   }
   for (let i = 0; i < N; i++) if (gap[i] && fill[G.lab[i]]) out[i] = 1;
   return out;

@@ -25,6 +25,11 @@ Sans compte · Sans publicité · Sans suivi · Fonctionne hors connexion · Fra
 <td align="center"><img src="docs/img/fr/read.png" width="170" alt="La carte « Lecture des couleurs » : photo ou capture d’écran, balance des blancs automatique et feutres proposés"><br><sub>Comment les couleurs sont lues</sub></td>
 </tr>
 <tr>
+<td align="center"><img src="docs/img/fr/buy.png" width="170" alt="Quoi acheter ? : le coffret du catalogue qui couvrirait les couleurs d’une page, avec les feutres qu’il apporte"><br><sub>Quoi acheter pour une page</sub></td>
+<td align="center"><img src="docs/img/fr/measure.png" width="170" alt="Mesurer ma gamme : la photo des aplats avec des repères numérotés et la couleur lue pour chaque feutre"><br><sub>Mesurer la vraie encre</sub></td>
+<td align="center"><img src="docs/img/fr/delete.png" width="170" alt="Supprimer un coffret : ce qui part avec lui, une case à cocher et un bouton rouge inactif tant qu’elle ne l’est pas"><br><sub>Supprimer un coffret, avec une double vérification</sub></td>
+</tr>
+<tr>
 <td align="center"><img src="docs/img/fr/cart.png" width="170" alt="Liste de courses avec quantités, prix et total estimé"><br><sub>Liste de courses avec total</sub></td>
 <td align="center"><img src="docs/img/fr/tour.png" width="170" alt="La visite guidée montre une pastille"><br><sub>Visite guidée d’une minute</sub></td>
 <td align="center"><img src="docs/img/fr/light.png" width="170" alt="Le thème clair"><br><sub>Thème néon ou clair</sub></td>
@@ -51,16 +56,19 @@ Des coffrets de 120, 238 ou 360 feutres numérotés, c’est facile à acheter e
 - **Photo → feutres.** Touche **Scanner** dans la barre du bas et photographie la palette imprimée sur un coloriage, ou choisis une capture d’écran ou une page de PDF. L’appli lit les pastilles et propose, pour chacune, le feutre le plus proche parmi ceux que tu possèdes, avec son degré de ressemblance. Quand l’idéal est épuisé, elle propose le meilleur remplaçant qu’il te reste et montre ce qu’il faudrait racheter, déjà dans ta liste de courses. Chaque page est gardée comme un projet (nom, notes, état).
 - **Des couleurs lues à ta façon.** Une photo est lue avec une balance des blancs automatique : le papier compte pour du blanc, donc la lampe et les ombres sont corrigées. Tu peux la lire telle que photographiée, ou pointer toi-même un blanc, et relire pendant que le projet est ouvert. Une capture d’écran ou une page de PDF est lue exactement, sans aucune correction. Quand deux feutres qui ne se ressemblent pas sont presque aussi proches, l’appli te dit qu’elle hésite et les montre côte à côte.
 - **Un seul type à la fois.** Un projet propose des marqueurs acryliques, des feutres à alcool ou des stylos gel, jamais un mélange : choisis le type au-dessus de la liste. Touche la miniature d’un projet pour voir son image en grand.
-- **Trouver par couleur.** Choisis une couleur dans la palette, au réglage fin, en code `#RRGGBB` ou sur une photo (une fleur, un tissu…). Tes feutres les plus proches s’affichent, tous coffrets confondus, avec ou sans ceux qui sont épuisés.
+- **Quoi acheter ?** Quand des couleurs d’une page n’ont aucun feutre assez proche dans ta collection, l’appli te le dit et propose les coffrets du catalogue qui les couvriraient en le moins de coffrets possible (trois au plus, du type du projet). Ajoute un coffret à ta liste de courses, ou dis que tu l’as déjà.
+- **Trouver par couleur.** Choisis une couleur dans la palette, au réglage fin, en code `#RRGGBB` ou sur une photo (une fleur, un tissu…). Tes feutres les plus proches s’affichent, tous coffrets confondus, avec ou sans ceux qui sont épuisés, ou **gamme par gamme** (*Par gamme*) : l’équivalent d’une couleur d’une marque à l’autre, avec des filtres de ressemblance, de possession et de type de feutres.
 - **Couleurs proches** : sur la fiche de chaque feutre, ses voisins dans tous tes coffrets.
 
 **Acheter malin**
-- La liste de courses rassemble ce qui est épuisé ou marqué. Note une quantité, le prix d’un feutre et un lien d’achat par coffret : le total se calcule tout seul. Un toucher sur *Acheté* remet la réserve à jour. Partage ou copie la liste complète.
+- La liste de courses rassemble ce qui est épuisé ou marqué, et les **coffrets** que tu décides d’acheter. Note une quantité, le prix d’un feutre et un lien d’achat par coffret : le total se calcule tout seul. Un toucher sur *Acheté* remet la réserve à jour. Partage ou copie la liste complète.
 - Exporte ton nuancier en **PDF** à imprimer (pastilles numérotées, feutres épuisés barrés) ou en **CSV** pour un tableur.
 
 **Le rendre à toi**
 - Des favoris (★) et une note sur chaque feutre ; la recherche retrouve tes notes.
 - Un éditeur de couleur pour corriger n’importe quelle pastille (palette, réglage fin, photo). Ajoute tes propres coffrets ou modifie leurs numéros.
+- **Mesurer ma gamme.** Colorie un petit aplat avec chacun de tes feutres sur du papier blanc, photographie la feuille d’en haut : l’appli lit la vraie couleur de l’encre et la garde comme couleur de ce feutre. Tu vérifies les lignes dont elle doute, puis tu enregistres, avec « Annuler ».
+- **Supprimer un coffret** que tu n’as pas, après une double confirmation (une case à cocher, puis un bouton rouge). Rien n’est perdu : ⋯ › *Coffrets supprimés* le remet avec ses réserves, ses favoris et ses notes. Les coffrets du catalogue que tu as supprimés sont ceux que *Quoi acheter ?* peut suggérer.
 - Une barre en bas garde l’essentiel sous le pouce : Collection · Scanner · Courses · Menu.
 - Thème néon (par défaut), thème clair ou automatique. Français et anglais.
 - Appui long sur une pastille pour un menu rapide, raccourcis clavier sur ordinateur, raccourcis sur l’icône de l’appli installée.
@@ -100,6 +108,8 @@ Les couleurs ont été relevées sur des nuanciers et des photos : elles sont **
 
 L’appli convertit les couleurs dans l’espace CIE Lab et mesure l’écart avec **CIEDE2000**, la formule de référence qui suit la façon dont on perçoit les différences. Un écart jusqu’à 3 est présenté comme *quasi identique*, jusqu’à 6 *très proche*, jusqu’à 10 *proche*, jusqu’à 16 *à peu près* ; au-delà, *différent*. Une photo n’est jamais exacte : pour les couleurs lues sur une photo, les mots sont un peu plus généreux (jusqu’à 5 *très proche*, 9 *proche*, 14 *à peu près*). Une photo n’est fidèle que dans la limite de la lumière, de l’appareil et de l’impression : prends-la à la lumière du jour, sans flash, l’appareil bien à plat. Une capture d’écran ou une page de PDF n’a pas cette limite et est lue exactement.
 
+**Comment lit-elle les photos ?** Le lecteur est essayé sur des photos simulées de nuanciers dans 22 conditions (une lampe jaune, l’ombre d’une main, un reflet, du flou, du bruit, une page penchée, une petite page sur une table, un livre ouvert, tout qui va mal à la fois…), avec la bonne réponse connue : il trouve toutes les pastilles dans chacune, avec au plus une fausse détection par page dans la plus dure. Un reflet ou une ombre franche sur une pastille peut encore donner une mauvaise couleur, sans avertissement. **Ce sont des photos simulées, pas de vraies** : le comportement avec ton téléphone et ta lampe reste à essayer. La méthode et les limites sont dans [le banc d’essai](Documentation/architecture/bench.md) (en anglais).
+
 ## Construire depuis les sources
 
 Python 3.9 ou plus récent suffit pour construire le site ; il n’y a rien à installer.
@@ -116,13 +126,14 @@ python3 -m http.server -d dist/public    # puis ouvre http://localhost:8000
 | `src/js/` | l’application, en petits fichiers rangés par thème : état, modèle, lecteur de photo, écrans, projets, visite |
 | `src/css/`, `src/html/` | la feuille de style par thème, et les modèles de la page |
 | `src/data/` | le catalogue (un dossier par produit, un fichier par coffret) et les textes anglais |
-| `tools/` | la construction, les générateurs d’icônes et d’aperçu, les contrôles de traduction, le générateur de documentation |
+| `tools/` | la construction, les générateurs d’icônes et d’aperçu, les contrôles de traduction, le générateur de documentation, le banc d’essai du lecteur de photos |
 | `tests/` | tests unitaires (Node), tests de structure et tests de bout en bout (Python et Chromium) |
 | `Documentation/` | l’architecture, les règles de développement et la référence de chaque fichier et fonction (en anglais) |
 
 ```sh
 python3 tests/run.py          # tests unitaires et de structure, quelques secondes
-python3 tests/run.py all      # ajoute les tests de bout en bout (Playwright et Chromium)
+python3 tests/run.py all      # ajoute les tests de bout en bout (Playwright et Chromium) et le banc d’essai
+python3 tests/run.py bench    # le lecteur de photos sur des nuanciers photographiés simulés, une demi-minute
 python3 tools/make_docs.py    # réécrit Documentation/reference/ après une modification
 python3 tools/make_icons.py   # redessine les icônes (Playwright, Chromium et Pillow)
 ```

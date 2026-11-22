@@ -27,8 +27,10 @@ Object.assign(ACT, {
     if (set) items.push({ t: T('Modifier ce coffret'), i: 'edit', fn: () => openEditSet(set) });
     items.push({ t: T('Ajouter un coffret à ce produit'), i: 'plus', fn: () => openNewSet(P, (pid, sid) => { L.props.sid = sid; KINDS.product.update(L); }) });
     if (set && set.list.length) items.push({ t: T('Définir les couleurs'), i: 'palette', fn: () => openLayer('qc', { sid: set.id, idx: Math.max(0, nextUncolored(set, -1)) }) });
+    if (set && set.list.length) items.push({ t: T('Mesurer les couleurs avec une photo'), i: 'camera', fn: () => openLayer('calib', { sid: set.id }) });
     items.push({ t: T('Modifier le produit'), i: 'edit', fn: () => openEditProduct(P) });
     if (set && set.list.length) items.push({ t: T('Exporter ce coffret (PDF, CSV)'), i: 'down', fn: () => openLayer('export', { sid: set.id }) });
+    if (set) items.push({ t: T('Supprimer ce coffret'), i: 'trash', dg: 1, fn: () => openLayer('delset', { sid: set.id }) });
     openMenu(items);
   },
   /** Starts the quick colour mode on the current set, at the first marker without a colour. */

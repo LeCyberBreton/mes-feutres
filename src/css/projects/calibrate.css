@@ -1,0 +1,39 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file « Mesurer ma gamme » : the instructions, the photo with its pins, the rows of the check and the foot.
+ */
+.cal-card{padding:14px 16px 12px}
+.cal-card h3{margin:0 0 10px;font-size:17px}
+.cal-card .field{margin:0}
+.cal-card .hint.tight{padding:8px 0 0;text-align:left}
+.cal-steps{margin:0;padding-left:20px;color:var(--mute);font-size:14.5px;line-height:1.45}
+.cal-steps li+li{margin-top:7px}
+.cal-go{display:flex;justify-content:center;padding:16px 16px 6px}
+.cal-go .pillbtn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;font-size:16px}
+.cal-go .pillbtn:disabled{opacity:.4}
+.cal-wait{padding-top:6px}
+.cal-ph{position:relative;width:min(100%,250px);margin:14px auto 0;border-radius:14px;overflow:hidden;box-shadow:var(--lift)}
+.cal-ph img{display:block;width:100%;height:auto}
+.cal-pin{position:absolute;display:grid;place-items:center;min-width:24px;height:24px;padding:0 3px;border-radius:12px;transform:translate(-50%,-50%);background:var(--c);color:var(--t);font-style:normal;font-weight:700;font-size:11px;max-width:48px;overflow:hidden;white-space:nowrap;box-shadow:0 0 0 2px #fff,0 1px 6px rgba(0,0,0,.5)}
+.cal-pin.extra{box-shadow:0 0 0 2px var(--mute),0 1px 6px rgba(0,0,0,.5)}
+.cal-pin.warn{box-shadow:0 0 0 2px var(--fav-d),0 1px 6px rgba(0,0,0,.5)}
+.cal-pin.on{box-shadow:0 0 0 3px var(--accent),0 1px 6px rgba(0,0,0,.5)}
+.cal-sum{margin:12px 16px 4px;font-size:14px;color:var(--mute);text-align:center}
+.cal-sum b{color:var(--ink)}
+.cal-rows{margin:8px 0 0}
+.cal-r{border-top:1px solid var(--line);padding:2px 0}
+.cal-r.on{background:var(--soft)}
+.cal-row{display:flex;align-items:center;gap:10px;width:100%;padding:8px 16px;text-align:left}
+.cal-row .dot{width:44px;height:44px;flex:none;font-size:14px}
+.cal-ar{display:grid;place-items:center;color:var(--mute)}
+.cal-ar .ic{width:16px;height:16px}
+.cal-tx{flex:1;min-width:0}
+.cal-tx b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal-tx small{color:var(--mute);font-size:13px}
+.cal-r.none .cal-tx small{font-style:italic}
+.cal-r .pj-warn{margin:0 16px 6px 70px;flex-wrap:wrap}
+.cal-r .pj-warn span{flex:1 1 100%}
+.cal-ft{display:flex;gap:10px}
+.cal-ft .btn{flex:1;padding:14px 12px}
+.cal-ft .btn:first-child{flex:1.6}

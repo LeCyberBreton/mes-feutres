@@ -13,7 +13,9 @@ How Mes feutres is built, from the first line of the page to the pixels. Read th
 | [Styling](styling.md) | Where does the CSS live? How are colours applied without any style attribute? |
 | [Translations](i18n.md) | How does a French sentence become English? |
 | [Photo reader](photo-reader.md) | How are colours found on a photograph or a screenshot? |
-| [Projects](projects.md) | How does a photo become a list of markers? Reading modes, confidence, comparison. |
+| [The bench](bench.md) | How well does the reader read photos taken in bad conditions? |
+| [Projects](projects.md) | How does a photo become a list of markers? Reading modes, confidence, comparison, what to buy. |
+| [Measuring your own range](calibration.md) | How is the real colour of your markers read from a photo of strokes? |
 | [Build and offline use](build-and-pwa.md) | How are the single page, the service worker and the update banner made? |
 
 ## Five ideas to keep in mind

@@ -2,7 +2,7 @@
 
 [Documentation](../index.md) › [Guidelines](index.md)
 
-Three kinds of tests, from the fastest to the most complete. The tests are part of the repository and follow the same rules as the code (headers, `index.json`, at most 100 lines per file).
+Four kinds of tests, from the fastest to the most complete. The tests are part of the repository and follow the same rules as the code (headers, `index.json`, at most 100 lines per file).
 
 ## Running them
 
@@ -12,6 +12,7 @@ Three kinds of tests, from the fastest to the most complete. The tests are part 
 | `python3 tests/run.py unit` | the unit tests only | Node |
 | `python3 tests/run.py structure` | the rules of the code base, the build, the icons | Python 3, Pillow for the icons |
 | `python3 tests/run.py e2e` | end-to-end tests in Chromium | Playwright and Chromium |
+| `python3 tests/run.py bench` | the [bench](../architecture/bench.md): the photo reader on simulated photographed charts, within `tools/bench/thresholds.json` (half a minute) | Node |
 | `python3 tests/run.py all` | everything | all of the above |
 
 The exit code is 0 when everything that ran passed. The end-to-end tests are skipped, not failed, when Playwright or Chromium is missing (`pip install playwright`, then `playwright install chromium`). One end-to-end file: `python3 -m unittest discover -s tests/e2e -t tests/e2e -p "test_update.py"`.
@@ -20,7 +21,7 @@ The exit code is 0 when everything that ran passed. The end-to-end tests are ski
 
 - One file per area and topic: `<area>-<topic>.test.js` (`detect-exact`, `projects-confidence`, `data-merge`…), written with `node:test` and `node:assert/strict`.
 - `loader.js` loads the application the way the build assembles it, without the start-up and the global listeners (`boot/`, `ui/events/`), and returns a scope: `A.name` reads any top-level name, `A.set('name', value)` replaces one (to stub a function or to put a state in place). `dom-stub.js` gives the minimal DOM the code needs.
-- `synth.js` builds pictures without any file: `photo` (paper, swatches, light cast, shade, noise), `flat`, `digital`, `grid`, plus `rgbOf` and `srgbToLin`. Noise is seeded, so a test never flickers.
+- `synth.js` builds pictures without any file: `photo` (paper, swatches, light cast, shade, noise), `flat`, `digital`, `grid`, plus `rgbOf` and `srgbToLin`; `synth-strokes.js` draws strokes of felt-tip on paper. Noise is seeded, so a test never flickers.
 
 ```js
 const test = require('node:test');

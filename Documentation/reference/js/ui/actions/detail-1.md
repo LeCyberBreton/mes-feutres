@@ -51,6 +51,11 @@ Handlers of « Trouver par couleur ».
 - **`ACT.fstock(t, L)`** — Colour search: toggles « only the ones I have ».
 - **`ACT.fmore(t, L)`** — Colour search: shows ten more results.
 - **`ACT.mfind(t)`** — Opens the colour search from a marker card (data-hex, data-key, data-stock).
+- **`ACT.mrange(t)`** — Opens the « by range » view from a marker card (data-hex, data-key, data-stock).
+- **`ACT.fview(t, L)`** — Colour search: switches between the list and the « by range » view (data-v).
+- **`ACT.fown(t, L)`** — « By range »: what to look at (data-v: all, mine, buy).
+- **`ACT.flvl(t, L)`** — « By range »: how exact the markers have to be (data-v: index in RANGE_LEVELS).
+- **`ACT.fkd(t, L)`** — « By range »: the kind of marker (data-v, empty for all).
 
 ### `product.js`
 
@@ -89,10 +94,5 @@ Handlers of the colour editor and the quick colour mode.
 - **`ACT.phz(t, L)`** — Zooms the photo in or out (data-d).
 - **`ACT.phtap(t, L, e)`** — Reads the colour where the photo was touched.
 - **`ACT.csave(t, L)`** — Saves the editor colour as the colour of the marker.
-- **`ACT.creset(t, L)`** — Removes the personal colour of the marker (catalogue colour or none again).
-- **`ACT.qpick(t, L)`** — Quick mode: picks a palette colour for the current number and moves on.
-- **`ACT.qmove(t, L)`** — Quick mode: previous or next number (data-d).
-- **`ACT.qskip(t, L)`** — Quick mode: skips to the next number.
-- **`ACT.qok(t, L)`** — Quick mode: saves the working colour and moves on.
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

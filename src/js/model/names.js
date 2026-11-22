@@ -24,3 +24,10 @@ const setFull = s => s.name + (s.tag ? ' · ' + s.tag : '');                  /*
  * @returns {string}
  */
 const setShort = s => shortName(s.name) + (s.tag ? ' · ' + s.tag : '');       /* "72 · Glitter color (pailleté) · SG" */
+
+/**
+ * A set with its brand, for the messages: "Flysea 164".
+ * @param {MarkerSet} s - a set with its product
+ * @returns {string}
+ */
+const setBrand = s => s.product.brand + ' ' + setShort(s);

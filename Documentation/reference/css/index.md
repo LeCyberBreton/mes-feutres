@@ -17,9 +17,9 @@ Style sheet of the application, split by theme; the order below is the cascade o
 - [`find/`](find/index.md) — Styles of the find-by-colour sheet: the colour picker and the list of closest markers. *(1 files, 0 items)*
 - [`photo/`](photo/index.md) — Reading a colour from a photo. *(1 files, 0 items)*
 - [`help/`](help/index.md) — Notice, tour entrances and about. *(4 files, 0 items)*
-- [`lists/`](lists/index.md) — Rows of a list. *(1 files, 0 items)*
+- [`lists/`](lists/index.md) — Rows of a list. *(2 files, 0 items)*
 - [`cart/`](cart/index.md) — Styles of the shopping list: groups, rows, quantities, prices and totals. *(1 files, 0 items)*
-- [`projects/`](projects/index.md) — Projects built from a photo. *(5 files, 0 items)*
+- [`projects/`](projects/index.md) — Projects built from a photo, and the calibration of your own markers (« Mesurer ma gamme »). *(7 files, 0 items)*
 - [`theme/`](theme/index.md) — Looks that depend on the selected theme. *(1 files, 0 items)*
 - [`tour/`](tour/index.md) — Styles of the guided tour: the dimmed screen, the outline around a control and the explanation card. *(1 files, 0 items)*
 - [`utility/`](utility/index.md) — Single-purpose classes used by the markup instead of style attributes, and states switched by the code. *(2 files, 0 items)*

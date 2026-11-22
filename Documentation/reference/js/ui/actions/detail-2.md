@@ -4,6 +4,11 @@
 
 ### `editor.js` (continued)
 
+- **`ACT.creset(t, L)`** — Removes the personal colour of the marker (catalogue colour or none again).
+- **`ACT.qpick(t, L)`** — Quick mode: picks a palette colour for the current number and moves on.
+- **`ACT.qmove(t, L)`** — Quick mode: previous or next number (data-d).
+- **`ACT.qskip(t, L)`** — Quick mode: skips to the next number.
+- **`ACT.qok(t, L)`** — Quick mode: saves the working colour and moves on.
 
 ### `cart.js`
 
@@ -34,7 +39,7 @@ Handlers of the form sheets.
 
 - **`ACT.fsubmit(t, L)`** — Submits a form: reads the fields, shows the error or closes the sheet.
 - **`ACT.unhide(t, L)`** — Shows again the hidden numbers of a set.
-- **`ACT.delset(t, L)`** — Deletes a set (touch twice to confirm; with undo).
+- **`ACT.delset(t, L)`** — Closes the « edit set » form and opens the sheet that asks twice before the set is deleted.
 
 ### `backup.js`
 

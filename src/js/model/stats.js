@@ -27,11 +27,11 @@ function setStats(set) {
 }
 
 /**
- * Counters of the whole collection.
+ * Counters of the whole collection (the shopping list counts the markers to buy and the sets to buy).
  * @returns {Object}
  */
 function totals() {
-  const t = { out: 0, res: 0, sum: 0, cart: 0, known: 0, all: 0, fav: 0, note: 0 };
+  const t = { out: 0, res: 0, sum: 0, cart: wishSets().length, known: 0, all: 0, fav: 0, note: 0 };
   for (const P of M.prods) for (const s of P.sets) { const x = setStats(s); t.out += x.out; t.res += x.res; t.sum += x.sum; t.cart += x.cart; t.known += x.known; t.all += x.total; t.fav += x.fav; t.note += x.note; }
   return t;
 }

@@ -15,3 +15,4 @@
 .rowx .lbl small{display:block;color:var(--mute);font-size:13px;margin-top:1px}
 .rowx .chev{color:var(--mute)}
 .rowx .ico.fav{background:var(--fav-tint);color:var(--fav-d)}
+.rowx .ico.find{background:var(--soft);color:var(--find)}

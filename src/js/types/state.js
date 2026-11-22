@@ -14,7 +14,7 @@
  * @property {Object<string, {b?: string, n?: string, k?: string, z?: number}>} p - products: brand, name, kind of marker (acrylic, alcohol, gel, other), deleted
  * @property {{w?: number, t?: number}} f - flags of this device: welcome seen, tour seen
  * @property {Object<string, Project>} j - projects, keyed by project id
- * @property {{cu?: string, q?: Object<string, number>, g?: Object<string, {pr?: number, ln?: string}>}} k - shopping list: currency, quantities, price and link per set
+ * @property {{cu?: string, q?: Object<string, number>, g?: Object<string, {pr?: number, ln?: string}>, w?: Object<string, number>}} k - shopping list: currency, quantities, price and link per set, sets to buy (set id: 1)
  * @property {Object<string, {f?: number, n?: string}>} m - favourites (f) and notes (n)
  */
 

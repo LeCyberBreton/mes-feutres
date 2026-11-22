@@ -2,6 +2,25 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.9 — 2026-11-22
+
+### Nouveautés
+- **Quoi acheter ?** Dans un projet, quand des couleurs n’ont aucun feutre assez proche dans ta collection, une carte te le dit et propose les coffrets du catalogue qui les couvriraient en le moins de coffrets possible (trois au plus, du type du projet), avec ce que chacun couvre. Ajoute un coffret à ta liste de courses, ou dis que tu l’as déjà. Une couleur qu’aucun coffret du catalogue ne couvre est listée à part.
+- **Par gamme** dans *Trouver par couleur* : en plus des feutres les plus proches, le feutre le plus proche de chaque gamme, pour trouver l’équivalent d’une couleur d’une marque à l’autre. Des filtres règlent la ressemblance voulue (de *quasi identique* à *à peu près*), ce que tu as ou non, et le type de feutres.
+- **Mesurer ma gamme** (menu ⋯, ou menu d’un coffret) : colorie un petit aplat avec chaque feutre sur du papier blanc, dans l’ordre des numéros, photographie la feuille, et l’appli lit la vraie couleur de l’encre pour la garder comme couleur de ce feutre. Tu peux échanger deux lignes, sauter un feutre ou écarter une trace ; les lignes où un aplat ressemble plus à un autre feutre sont signalées et laissées de côté tant que tu ne les confirmes pas. L’enregistrement s’annule.
+- **Supprimer un coffret**, avec une double vérification : une feuille montre ce qui part avec lui (réserves, favoris, notes, projets), tu coches une case, et seulement alors le bouton rouge fonctionne. Rien n’est perdu : ⋯ › *Coffrets supprimés* remet un coffret avec ses réserves, ses favoris et ses notes. Un coffret supprimé n’est plus proposé pour tes projets.
+- **Des coffrets dans la liste de courses** : un coffret que tu veux acheter apparaît dans la liste (et dans le texte partagé) à côté des feutres à racheter, avec son prix et son lien.
+- **Un banc d’essai pour le lecteur de photos** : des nuanciers photographiés dans 22 conditions simulées, avec la bonne réponse connue, mesurent combien de pastilles sont trouvées, de combien les couleurs s’écartent, et à quelle fréquence le bon feutre est dans les trois premiers. `python3 tests/run.py bench` le lance. Les photos sont simulées, pas de vraies.
+
+### Améliorations
+- **Les photos d’une page posée sur une table** sont lues : une page qui couvre moins de la moitié de l’image était prise pour un trou de la table et ne donnait rien.
+- **Les photos « grainées »** (pièce sombre, lampe jaune, couleur foncée) sont lues : le lecteur mesure le bruit sur le papier et relève ses seuils en conséquence. Une photo nette est lue exactement comme avant. Sur la photo simulée la plus dure (tout va mal à la fois), la part de pastilles trouvées est passée de 2 % à 100 %.
+- Un reflet ou une ombre franche sur une pastille peut encore donner une mauvaise couleur sans avertissement : c’est désormais mesuré, et écrit dans la documentation.
+
+### Sous le capot
+- Nouveaux dossiers : `calibrate/` (mesurer une gamme), `detect/` gagne le lecteur de traits et la mesure du bruit, `projects/buy-*.js` (quoi acheter), `ui/sets/` (supprimer, remettre, acheter un coffret), `ui/find/range.js`, `tools/bench/`. L’état gagne `k.w` (coffrets à acheter) ; un coffret supprimé garde ses données sous `e[id].z`. Les sauvegardes et les fusions portent les deux.
+- Tests : le lecteur sur des photos difficiles, le lecteur de traits, l’appariement des traits, le planificateur d’achats, les limites du banc d’essai et des parcours de bout en bout pour chaque nouvelle feuille. Documentation : *Le banc d’essai*, *Mesurer sa gamme*, *Quoi acheter* dans Projets.
+
 ## 2.8 — 2026-11-22
 
 ### Nouveautés

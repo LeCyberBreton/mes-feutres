@@ -5,5 +5,12 @@
   "Aucun feutre à proposer.": "No marker to suggest.",
   "Voir plus de feutres ›": "Show more markers ›",
   "Les feutres de ta collection les plus proches d’une couleur": "The markers in your collection closest to a color",
-  "Plus": "More"
+  "Plus": "More",
+  "Par gamme": "By range",
+  "Identique": "Identical",
+  "Large": "Wide",
+  "Tout": "All",
+  "Que j’ai": "Only mine",
+  "Tous types": "All kinds",
+  "Aucun feutre aussi proche dans cette sélection. Essaie « Large » ou « Tout ».": "No marker that close in this selection. Try “Wide” or “All”."
 }

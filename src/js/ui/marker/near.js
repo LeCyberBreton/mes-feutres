@@ -12,7 +12,7 @@
 function nearHTML(m) {
   if (!m.color) return '';
   const cell = x => `<div class="nb">${dotHTML(x.m, 'mgo')}<small>${esc(x.m.set.product.brand)}</small><em>${esc(closeWord(x.d))}</em></div>`;
-  const more = stock => `<button class="more" data-act="mfind" data-hex="${m.color}" data-key="${esc(m.key)}"${stock ? ' data-stock="1"' : ''}>${T('Chercher plus large ›')}</button>`;
+  const more = stock => `<button class="more" data-act="mfind" data-hex="${m.color}" data-key="${esc(m.key)}"${stock ? ' data-stock="1"' : ''}>${T('Chercher plus large ›')}</button><button class="more" data-act="mrange" data-hex="${m.color}" data-key="${esc(m.key)}"${stock ? ' data-stock="1"' : ''}>${T('Équivalents par gamme ›')}</button>`;
   if (m.o) {
     const rep = nearest(m.color, { skip: m.key, stock: true, n: 6, max: 16 });
     return `<div class="near rep"><h4>${T('Épuisé : tes remplaçants')}</h4>` + (rep.length ? `<div class="nrow">${rep.map(cell).join('')}</div>` : `<p class="hint tight">${T('Aucune couleur proche en stock.')}</p>`) + more(1) + '</div>';

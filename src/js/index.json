@@ -12,6 +12,7 @@
     "exporters/",
     "ui/",
     "projects/",
+    "calibrate/",
     "tour/",
     "boot/"
   ]

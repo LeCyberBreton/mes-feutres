@@ -41,7 +41,8 @@ build.py        the build: python3 build.py writes dist/
 |---|---|
 | `python3 build.py` | builds the site into `dist/public/` |
 | `python3 tests/run.py` | unit and structure tests (seconds, no browser) |
-| `python3 tests/run.py all` | adds the end-to-end tests (Playwright and Chromium) |
+| `python3 tests/run.py bench` | the photo reader on simulated photographed charts, against its limits (about 30 s) |
+| `python3 tests/run.py all` | adds the end-to-end tests (Playwright and Chromium) and the bench |
 | `python3 tools/make_docs.py` | rewrites `reference/` after a comment changed |
 | `python3 tools/make_icons.py` | redraws the app icons from `tools/artwork/` |
 

@@ -1,5 +1,5 @@
 {
-  "about": "Steps 1 and 2 of the photo reader: working copy in linear light, paper colour, removal of the lighting (automatic white balance), and the two checks for digital pictures: flatness and background colour.",
+  "about": "Steps 1 and 2 of the photo reader: working copy in linear light, paper colour, removal of the lighting (automatic white balance), the noise of the picture, and the two checks for digital pictures: flatness and background colour.",
   "order": [
     "downsample.js",
     "paper.js",
@@ -7,6 +7,7 @@
     "local-paper.js",
     "normalise.js",
     "lighting.js",
+    "noise.js",
     "flatness.js",
     "background.js"
   ]

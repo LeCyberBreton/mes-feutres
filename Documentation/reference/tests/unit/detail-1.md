@@ -50,6 +50,41 @@ Synthetic photos for the photo-reader tests: a sheet of paper with round colour 
 - **`digital(o)`** → `{data: Uint8ClampedArray, width: number, height: number}` — A screenshot or a PDF page: one flat background and swatches with smooth edges (anti-aliased, one pixel wide), no noise and no light.
   - `o` `Object` — w, h; bg: [r, g, b] (sRGB); sw: swatches [{x, y, r, hex, square, hole}] (hole: a number in the colour of the page, cut in the swatch)
 
+### `synth-strokes.js`
+
+Synthetic photos of strokes of felt-tip on white paper, for the tests of the reader that measures your own markers.
+
+- **`across(s, x, y)`** — Distance from a point to a stroke (a segment with round ends) and its position across the stroke, from -1 to 1.
+- **`strokes(o)`** → `{data: Uint8ClampedArray, width: number, height: number}` — A photo of a sheet of white paper with strokes: thick segments with round ends. The light is a colour cast times a brightness that falls off from left to right; the ink reflects its colour times the paper's.
+  - `o` `Object` — w, h; paper: [r, g, b]; st: [{x, y, len, w, ang, hex}]; cast; shade; noise; seed; streak: depth (0..1) of the streaks along the strokes; lines: pitch of printed lines (0 = none); table: width of the table seen around the sheet
+- **`layout(hexes, cols, o)`** → `Object[]` — Strokes in a grid, drawn in reading order.
+  - `hexes` `string[]` — colours
+  - `cols` `number` — strokes per row
+  - `o` `Object` — x0, y0 (centre of the first), dx, dy (pitch), len, w, ang, jitter (hand-drawn shift, ± pixels)
+
+### `bench-check.test.js`
+
+The bench's limits: a result outside them is reported, a scene's own limits replace the default ones, and the files are consistent.
+
+- a result inside every limit gives no complaint
+- a result outside a limit is reported, with the measure and the limit
+- the limits of a scene replace the default ones, the others stay
+- a measure without a limit is not checked
+- summarise: recall and top 3 are shares of the swatches, false detections are per page
+- every limit names a scene of the bench, and every scene has a name and a sentence
+
+### `calibrate-plan.test.js`
+
+« Mesurer ma gamme » : the markers to measure, the pairing with the strokes, the rows to check and the patch that saves the colours.
+
+- the first markers proposed are the next ones that have no colour of their own
+- the numbers typed are kept when they belong to the set, in the order given, without repeats
+- first pairing: one stroke per marker in reading order; missing strokes leave empty rows, extra ones go after
+- swap, gap and drop fix the pairing without losing a stroke by mistake
+- a stroke that looks more like another marker of the sheet is a doubt; a colour far from all of them is not
+- the patch gives each marker the colour read and leaves out the rows that were not confirmed
+- a list of numbers is written as a short spec, the way it is typed
+
 ### `color-balance.test.js`
 
 White balance with a reference white (what a tap on something white does).
@@ -59,40 +94,5 @@ White balance with a reference white (what a tap on something white does).
 - a colour brighter than the white is limited to white, and a black « white » does not divide by zero
 - with a grey white, greys stay grey
 
-### `color-convert.test.js`
-
-Colour conversions: hex parsing, RGB / HSL, linear light.
-
-- isHex accepts six hexadecimal digits only
-- hex2rgb reads the three channels
-- parseHexInput cleans what a person types
-- hex -> hsl -> hex gives the colour back (within one step of rounding)
-- a grey keeps the previous hue, so sliders do not jump
-- linear light round trip: byteHex / linHex / lin2srgb
-
-### `color-lab.test.js`
-
-CIELAB and the CIEDE2000 distance, against the published reference pairs.
-
-- hex2lab: white is L=100, black is L=0, a mid grey has no chroma
-- dE00 matches the published CIEDE2000 reference pairs (4 decimals)
-- dE00 of a colour with itself is 0
-
-### `color-names.test.js`
-
-Colour vocabulary and display helpers: contrast, lightness shift, names and families.
-
-- textOn returns white on dark colours and dark ink on light colours
-- shiftL lightens or darkens and stays inside 3..97 %
-- colorName gives the plain-language name, in French
-- every colour belongs to one of the known families, and the sort key orders hues
-- colorName speaks English when the browser does
-
-### `data-backup.test.js`
-
-Backups: reading a backup file safely and summarising what it holds.
-
-- parseBackup reads a backup file, a bare state, and refuses anything else
-- parseBackup drops keys that could reach the prototype
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

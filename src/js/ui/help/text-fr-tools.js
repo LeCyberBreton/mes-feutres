@@ -13,7 +13,8 @@ function helpToolsFR() {
   a.push(['palette', 'Les couleurs des pastilles', `
     <p>Beaucoup de pastilles ont déjà leur couleur, relevée sur des captures d’écran : elle est <b>approximative</b>. Les pastilles <b>grises en pointillés</b> n’ont pas encore de couleur : à toi de les définir.</p>
     <ul><li><b>Un seul feutre</b> : touche sa pastille, puis <b>Couleur</b>.</li>
-    <li><b>Plusieurs d’affilée</b> : ouvre le coffret et touche <b>Définir</b> (ou ⋯ › Définir les couleurs). L’appli passe seule au numéro suivant.</li></ul>
+    <li><b>Plusieurs d’affilée</b> : ouvre le coffret et touche <b>Définir</b> (ou ⋯ › Définir les couleurs). L’appli passe seule au numéro suivant.</li>
+    <li><b>Avec une photo de ton encre</b> : ⋯ › <b>Mesurer ma gamme</b>. Colorie un petit aplat avec chaque feutre, sur du papier blanc, dans l’ordre des numéros, en colonne de haut en bas, puis photographie la feuille d’en haut, en pleine lumière. L’appli lit la couleur de l’encre ; tu vérifies les lignes signalées, puis tu enregistres (« Annuler » rattrape).</li></ul>
     <p>L’éditeur de couleur a trois onglets :</p>
     <ul><li><b>Palette</b> : touche la couleur la plus proche.</li>
     <li><b>Réglage fin</b> : trois curseurs (Teinte, Intensité, Luminosité) et des boutons − / + pour ajuster d’un cran. Tu peux aussi taper un code #RRGGBB.</li>
@@ -25,6 +26,7 @@ function helpToolsFR() {
     <li>Chaque pastille repérée reçoit un feutre proposé, avec son degré de ressemblance. Si le plus proche est <b>épuisé</b>, l’appli propose celui que tu as encore.</li>
     <li><b>⇄</b> choisit un autre feutre, <b>✕</b> retire une couleur, et toucher la photo ajoute une pastille oubliée.</li>
     <li><b>Lecture des couleurs</b>, sous le nom du projet : <b>Auto</b> prend le papier pour blanc et corrige la lampe et les ombres, <b>Manuelle</b> te laisse toucher une zone blanche de la photo, <b>Aucune</b> garde les couleurs de l’appareil. Pour une capture d’écran ou un PDF, choisis <b>Capture d’écran</b> : les couleurs sont exactes. Ces réglages ne sont possibles que tant que la photo est ouverte.</li>
+    <li><b>Quoi acheter ?</b> : quand des couleurs n’ont aucun feutre assez proche dans ta collection, une carte te le dit et propose les coffrets du catalogue qui les couvriraient (trois au plus, du type du projet). <b>Ajouter à la liste de courses</b> pour y penser, <b>Je l’ai</b> si tu l’as déjà.</li>
     <li>Quand deux feutres sont presque aussi proches, une ligne <b>Hésitation</b> apparaît : <b>Comparer</b> les montre côte à côte, en grand, avec leur écart.</li>
     <li><b>Type de feutres</b>, au-dessus de la liste : acryliques, alcool ou gel, jamais mélangés. L’appli commence par le type dont tu as le plus. Le type d’un produit se règle dans sa fiche (⋯ › Modifier le produit).</li>
     <li>Le projet est gardé avec son nom, ses notes, son état (en cours, terminé) et une miniature de la photo : touche-la pour l’agrandir. Les feutres épuisés sont déjà dans ta liste de courses.</li></ul>
@@ -38,7 +40,8 @@ function helpToolsFR() {
     <p>Sur l’accueil, touche la <b>palette</b> à côté de la recherche (ou ⋯ › Trouver par couleur).</p>
     <ul><li>Choisis une couleur : dans la <b>palette</b>, avec le <b>réglage fin</b>, en tapant un code #RRGGBB, ou sur une <b>photo</b> (une fleur, un tissu, une image…).</li>
     <li>Les feutres de <b>tous tes coffrets</b> s’affichent du plus proche au plus éloigné, avec leur degré de ressemblance.</li>
-    <li><b>Seulement ceux que j’ai</b> écarte les feutres épuisés.</li></ul>`]);
+    <li><b>Seulement ceux que j’ai</b> écarte les feutres épuisés.</li>
+    <li><b>Par gamme</b> montre le feutre le plus proche de chaque gamme (GuangNa, Flysea…) : l’équivalent de la couleur, d’une marque à l’autre. Des boutons règlent la ressemblance voulue, ce que tu as ou non, et le type de feutres.</li></ul>`]);
   a.push(['down', 'Exporter son nuancier', `
     <p>⋯ › <b>Exporter le nuancier</b> (ou ⋯ › Exporter ce coffret, dans un coffret) crée :</p>
     <ul><li>un <b>PDF à imprimer</b> : chaque coffret en pastilles de couleur numérotées, les feutres épuisés barrés ;</li>

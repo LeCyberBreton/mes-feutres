@@ -1,0 +1,15 @@
+{
+  "about": "The bench: the photo reader tried on charts photographed in many conditions (simulated), with the right answer known, to measure how well it reads and to catch regressions.",
+  "order": [
+    "geometry.js",
+    "glyphs.js",
+    "render.js",
+    "camera.js",
+    "scenes.js",
+    "palette.js",
+    "page.js",
+    "score.js",
+    "run.js",
+    "thresholds.json"
+  ]
+}

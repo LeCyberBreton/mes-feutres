@@ -2,6 +2,25 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.9 — 2026-11-22
+
+### New
+- **What to buy?** In a project, when some colours have no marker close enough in your collection, a card says so and suggests the fewest sets of the catalogue (three at most, of the type of the project) that would cover them, with what each one covers. Add a set to your shopping list, or tell the app you already have it. A colour no set of the catalogue covers is listed apart.
+- **By range** in *Find by colour*: besides the closest markers, the closest marker of every range, to find the equivalent of a colour from one brand to the next. Filters set how close it must be (*almost identical* to *roughly*), what you own or not, and the marker type.
+- **Measure my range** (⋯ menu, or a set’s menu): colour a small swatch with each marker on white paper, in the order of the numbers, photograph the sheet, and the app reads the real colour of the ink and keeps it as the colour of that marker. You can swap two rows, skip a marker or set aside a mark; rows where a swatch looks more like another marker are flagged and left out until you confirm them. Saving can be undone.
+- **Delete a set**, with a double check: a sheet shows what goes with it (stock, favourites, notes, projects), you tick a box, and only then does the red button work. Nothing is lost: ⋯ › *Deleted sets* puts a set back with its stock, favourites and notes. A deleted set is no longer proposed for your projects.
+- **Sets on the shopping list**: a set you want to buy appears in the list (and in the shared text) next to the markers to buy, with its price and link.
+- **A bench for the photo reader**: charts photographed in 22 simulated conditions, with the right answer known, measure how many swatches are found, how far the colours are off, and how often the right marker is in the first three. `python3 tests/run.py bench` runs it. The photographs are simulated, not real ones.
+
+### Improved
+- **Photos of a page on a table** are read: a page that covers less than half of the picture was taken for a hole in the table and read as nothing.
+- **Grainy photos** (a dim room, a yellow lamp, a dark colour) are read: the reader measures the noise on the paper and raises its thresholds to match. A sharp photo is read exactly as before. On the hardest simulated photograph (everything wrong at once), the share of swatches found went from 2 % to 100 %.
+- A glare or a hard shadow across a swatch can still give a wrong colour without any warning: this is now measured, and written in the documentation.
+
+### Under the hood
+- New folders: `calibrate/` (measuring a range), `detect/` gains the stroke reader and the noise measure, `projects/buy-*.js` (what to buy), `ui/sets/` (deleting, putting back, buying a set), `ui/find/range.js`, `tools/bench/`. The state gains `k.w` (sets to buy); a deleted set keeps its data under `e[id].z`. Backups and merges carry both.
+- Tests: the reader on hard photographs, the stroke reader, the pairing of strokes, the planner of purchases, the limits of the bench, and end-to-end journeys for each new sheet. Documentation: *The bench*, *Measuring your own range*, *What to buy* in Projects.
+
 ## 2.8 — 2026-11-22
 
 ### New

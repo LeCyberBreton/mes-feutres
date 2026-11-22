@@ -6,6 +6,7 @@
     python3 tests/run.py unit         only the unit tests (needs Node 20 or later)
     python3 tests/run.py structure    only the structure tests (rules of the code base, build)
     python3 tests/run.py e2e          end-to-end tests in a real browser (needs Playwright and Chromium)
+    python3 tests/run.py bench        the bench: the photo reader on simulated photographed charts, within the limits of tools/bench/thresholds.json
     python3 tests/run.py all          everything
 
 The exit code is 0 when everything that ran passed.
@@ -34,7 +35,15 @@ def unittest_dir(folder):
     return subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', start, '-t', start, '-p', 'test_*.py'], cwd=start).returncode
 
 
-SUITES = {'unit': unit, 'structure': lambda: unittest_dir('structure'), 'e2e': lambda: unittest_dir('e2e')}
+def bench():
+    """The bench: one page of every scene, compared with tools/bench/thresholds.json (about half a minute)."""
+    if not shutil.which('node'):
+        print('bench skipped: Node is not installed')
+        return 0
+    return subprocess.run(['node', os.path.join('tools', 'bench', 'run.js'), '--pages', '1', '--check'], cwd=ROOT).returncode
+
+
+SUITES = {'unit': unit, 'structure': lambda: unittest_dir('structure'), 'e2e': lambda: unittest_dir('e2e'), 'bench': bench}
 
 
 def main(argv):

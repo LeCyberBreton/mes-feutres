@@ -24,11 +24,13 @@
     "ui-update.json",
     "ui-menu.json",
     "ui-forms.json",
+    "ui-sets.json",
     "ui-export.json",
     "ui-backup.json",
     "ui-actions.json",
     "projects.json",
     "tour.json",
+    "calibrate.json",
     "dynamic.json",
     "catalog.json"
   ]

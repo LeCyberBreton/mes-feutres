@@ -8,6 +8,7 @@
     "reread.js",
     "confidence.js",
     "rows.js",
+    "buy-plan.js",
     "home.js",
     "load.js",
     "start.js",
@@ -20,6 +21,8 @@
     "actions-read.js",
     "actions-cmp.js",
     "viewer.js",
+    "buy-html.js",
+    "buy.js",
     "inputs.js"
   ]
 }

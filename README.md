@@ -25,6 +25,11 @@ No account · No ads · No tracking · Works offline · French and English
 <td align="center"><img src="docs/img/en/read.png" width="170" alt="The color reading card: photo or screenshot, automatic white balance, and the suggested markers"><br><sub>How the colors are read</sub></td>
 </tr>
 <tr>
+<td align="center"><img src="docs/img/en/buy.png" width="170" alt="What to buy?: the set of the catalogue that would cover the colors of a page, with the markers it brings"><br><sub>What to buy for a page</sub></td>
+<td align="center"><img src="docs/img/en/measure.png" width="170" alt="Measure my range: the photo of the swatches with numbered pins and the color read for each marker"><br><sub>Measure the real ink</sub></td>
+<td align="center"><img src="docs/img/en/delete.png" width="170" alt="Delete a set: what goes with it, a box to tick, and a red button that stays off until then"><br><sub>Delete a set, with a double check</sub></td>
+</tr>
+<tr>
 <td align="center"><img src="docs/img/en/cart.png" width="170" alt="Shopping list with quantities, prices and an estimated total"><br><sub>Shopping list with total</sub></td>
 <td align="center"><img src="docs/img/en/tour.png" width="170" alt="The guided tour pointing at a dot"><br><sub>One-minute guided tour</sub></td>
 <td align="center"><img src="docs/img/en/light.png" width="170" alt="The light theme"><br><sub>Neon or light theme</sub></td>
@@ -51,16 +56,19 @@ Sets of 120, 238 or 360 numbered markers are easy to buy and hard to keep track 
 - **Photo to markers.** Tap **Scan** in the bottom bar and take a photo of the palette printed on a coloring page, or pick a screenshot or a PDF page. The app reads the dots and suggests, for each one, the closest marker you own, with how close it is. When the ideal one is out of stock, it proposes the best replacement you still have and shows what you would need to buy, which is already on your shopping list. Every page is kept as a project (name, notes, status).
 - **Colors read your way.** A photo is read with an automatic white balance: the paper counts as white, so the lamp and the shadows are corrected. You can read it as photographed, or point at a white yourself, and read it again while the project is open. A screenshot or a PDF page is read exactly, with no correction at all. When two markers that do not look alike are almost as close, the app tells you it hesitates and shows them side by side.
 - **One type at a time.** A project proposes acrylic markers, alcohol markers or gel pens, never a mix: pick the type above the list. Touch the thumbnail of a project to see its picture large.
-- **Find by color.** Pick a color in the palette, with fine tuning, as `#RRGGBB`, or from a photo (a flower, a fabric…). Your closest markers appear across all your sets, with or without the ones you have run out of.
+- **What to buy?** When some colors of a page have no marker close enough in your collection, the app says so and suggests the fewest sets of the catalogue (three at most, of the type of the project) that would cover them. Add a set to your shopping list, or say you already have it.
+- **Find by color.** Pick a color in the palette, with fine tuning, as `#RRGGBB`, or from a photo (a flower, a fabric…). Your closest markers appear across all your sets, with or without the ones you have run out of, or **range by range** (*By range*): the equivalent of a color from one brand to the next, with filters for how close, what you own and the marker type.
 - **Similar colors** on every marker card show its neighbors in all your sets.
 
 **Shop smartly**
-- The shopping list gathers what is out of stock or flagged. Set a quantity, the price of one marker and a shop link for each set, and the total adds itself up. One tap on *Bought* restocks. Share or copy the whole list.
+- The shopping list gathers what is out of stock or flagged, and the **sets** you decide to buy. Set a quantity, the price of one marker and a shop link for each set, and the total adds itself up. One tap on *Bought* restocks. Share or copy the whole list.
 - Export your color chart as a printable **PDF** (numbered dots, out-of-stock markers crossed out) or as a **CSV** for a spreadsheet.
 
 **Make it yours**
 - Favorites (★) and a note on any marker; the search finds your notes.
 - A color editor to correct any dot (palette, fine tuning, photo). Add your own sets or edit number ranges.
+- **Measure my range.** Color a small swatch with each of your markers on white paper, photograph the sheet from above, and the app reads the real color of the ink and keeps it as the color of that marker. You check the rows it doubts, then save, with Undo.
+- **Delete a set** you do not own, after a double confirmation (a tick box, then a red button). Nothing is lost: ⋯ › *Deleted sets* puts it back with its stock, favorites and notes. The catalogue sets you deleted are the ones *What to buy?* may suggest.
 - A bottom bar keeps the main places under your thumb: Collection · Scan · Shopping · Menu.
 - Neon theme (default), light theme, or automatic. French and English.
 - Long press on a dot for a quick menu, keyboard shortcuts on a computer, and shortcuts on the installed app icon.
@@ -100,6 +108,8 @@ The colors were read from color charts and photos, so they are **approximate**: 
 
 The app converts colors to the CIE Lab space and measures the distance with **CIEDE2000**, the standard formula that follows how people see differences. A distance up to 3 is shown as *almost identical*, up to 6 *very close*, up to 10 *close*, up to 16 *roughly*; beyond that, *different*. A photo is never exact, so for the colors read from a photo the words are a little more generous (up to 5 *very close*, 9 *close*, 14 *roughly*). A photo is only as faithful as its light, the camera and the print: use daylight, no flash, and hold the camera flat. A screenshot or a PDF page has no such limit and is read exactly.
 
+**How well does it read photos?** The reader is tried on simulated photographs of color charts in 22 conditions (a yellow lamp, the shadow of a hand, a glare, blur, noise, a tilted page, a small page on a table, an open book, everything wrong at once…), with the right answer known: it finds every swatch in all of them, with at most one false detection per page in the hardest. A glare or a hard shadow across a swatch can still give a wrong color without any warning. **These are simulated photographs, not real ones**: how the app behaves with your phone and your lamp is still to be tried. The method and the limits are in [the bench](Documentation/architecture/bench.md).
+
 ## Build from source
 
 Python 3.9 or later is enough to build the site; there is nothing to install.
@@ -116,13 +126,14 @@ python3 -m http.server -d dist/public    # then open http://localhost:8000
 | `src/js/` | the application, in small files grouped by theme: state, model, photo reader, screens, projects, tour |
 | `src/css/`, `src/html/` | the style sheet by theme, and the templates of the page |
 | `src/data/` | the catalogue (one folder per product, one file per set) and the English texts |
-| `tools/` | the build, the icon and preview generators, the translation checks, the documentation generator |
+| `tools/` | the build, the icon and preview generators, the translation checks, the documentation generator, the bench of the photo reader |
 | `tests/` | unit tests (Node), structure tests and end-to-end tests (Python and Chromium) |
 | `Documentation/` | the architecture, the rules for development, and the reference of every file and function |
 
 ```sh
 python3 tests/run.py          # unit and structure tests, a few seconds
-python3 tests/run.py all      # adds the end-to-end tests (needs Playwright and Chromium)
+python3 tests/run.py all      # adds the end-to-end tests (needs Playwright and Chromium) and the bench
+python3 tests/run.py bench    # the photo reader on simulated photographed charts, half a minute
 python3 tools/make_docs.py    # rewrites Documentation/reference/ after a change
 python3 tools/make_icons.py   # redraws the icons (needs Playwright, Chromium and Pillow)
 ```

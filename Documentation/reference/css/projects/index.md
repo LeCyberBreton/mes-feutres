@@ -2,7 +2,7 @@
 
 [Reference](../../index.md) › [css](../index.md) › [projects](index.md)
 
-Projects built from a photo.
+Projects built from a photo, and the calibration of your own markers (« Mesurer ma gamme »).
 
 ## Files
 
@@ -11,5 +11,7 @@ Projects built from a photo.
 - `read.css` — The card « Lecture des couleurs » of a project: the summary line, the two choices and the explanation.
 - `compare.css` — The « Hésitation » line under a colour and the sheet « Comparer ».
 - `viewer.css` — The thumbnail of a project as a button, and the sheet that shows it enlarged.
+- `buy.css` — « Quoi acheter » : the cards of the sets to buy and the colours nothing covers.
+- `calibrate.css` — « Mesurer ma gamme » : the instructions, the photo with its pins, the rows of the check and the foot.
 
 [detail-1.md →](detail-1.md)

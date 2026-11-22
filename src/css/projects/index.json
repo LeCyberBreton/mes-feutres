@@ -1,10 +1,12 @@
 {
-  "about": "Projects built from a photo.",
+  "about": "Projects built from a photo, and the calibration of your own markers (« Mesurer ma gamme »).",
   "order": [
     "home.css",
     "sheet.css",
     "read.css",
     "compare.css",
-    "viewer.css"
+    "viewer.css",
+    "buy.css",
+    "calibrate.css"
   ]
 }

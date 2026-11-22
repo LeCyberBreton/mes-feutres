@@ -1,7 +1,8 @@
 {
-  "about": "Find by colour: choose a colour, see the closest markers of every set.",
+  "about": "Find by colour: choose a colour, see the closest markers of every set, as a list or range by range.",
   "order": [
     "results.js",
+    "range.js",
     "kind.js"
   ]
 }

@@ -78,5 +78,19 @@
   "Détection relancée": "Detection run again",
   "Un seul type de feutres par coloriage, sans mélange.": "One type of marker per coloring page, never mixed.",
   "Type de feutres modifié": "Marker type changed",
-  "Agrandir la photo": "Enlarge the photo"
+  "Agrandir la photo": "Enlarge the photo",
+  "Quoi acheter ?": "What to buy?",
+  "{0} sans feutre assez proche dans ta collection": "{0} without a close enough marker in your collection",
+  "Voir les coffrets qui aident": "See the sets that help",
+  "Couvre {0} sur {1}": "Covers {0} of {1}",
+  "Sur ma liste de courses": "On my shopping list",
+  "Je l’ai": "I have it",
+  "Chaque couleur de ce coloriage a un feutre assez proche dans ta collection : rien à acheter pour le couvrir.": "Every color of this coloring page has a close enough marker in your collection: nothing to buy to cover it.",
+  "Je n’ai aucun coffret à te proposer : le catalogue ne contient que des coffrets déjà dans ta collection. Si tu n’en as pas certains, supprime-les (⋯ › Supprimer ce coffret) : ils seront proposés ici.": "I have no set to suggest: the catalogue only holds sets that are already in your collection. If you do not own some of them, delete them (⋯ › Delete this set) and they will be suggested here.",
+  "Aucun coffret du catalogue ne couvre ces couleurs.": "No set of the catalogue covers these colors.",
+  "Sans solution dans le catalogue": "No answer in the catalogue",
+  "Un feutre est compté quand il est « proche » de la couleur lue (« très proche » pour une couleur exacte).": "A marker counts when it is “close” to the color read (“very close” for an exact color).",
+  "{0} à couvrir": "{0} to cover",
+  "tout est couvert": "everything is covered",
+  "{0} sans feutre très proche dans ta collection": "{0} without a very close marker in your collection"
 }

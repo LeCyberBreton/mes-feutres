@@ -58,6 +58,16 @@ Removing the lighting: three rounds of « estimate the paper, divide by it ».
   - `p0` `number[]` — global paper colour
   - `mask` `Uint8Array` — paper-like pixels (updated in place)
 
+### `noise.js`
+
+How noisy a photo is, read on the paper itself, so that the ink test can be as strict as the picture allows.
+
+- **`detNoise(p, d, mask, ref)`** → `{step: number, dist: number}` — Reads the noise on the paper-like pixels (one in nine): the median step between the two neighbours of a pixel, which is what the edge test looks at, and the median distance from the colour that is not ink, both in Lab on the blurred planes. A sharp photo gives values near zero; a photo taken in a dark room gives large ones, and the fixed thresholds of the ink test would take the paper for ink.
+  - `p` `Float32Array[]` — the blurred L, a and b planes
+  - `d` `Scan` — the scan (W and H)
+  - `mask` `Uint8Array` — paper-like pixels
+  - `ref` `number[]` — Lab colour that is not ink
+
 ### `flatness.js`
 
 Is the picture flat? A screenshot or the render of a PDF page is made of a few exact colours, one of them (the background) covering a large share of it; a photograph never is.

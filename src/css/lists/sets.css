@@ -1,0 +1,17 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file Taking a set out of the collection: the strip of colour spots, the confirmation sheet and the list of removed sets.
+ */
+.strip{display:flex;flex:none;gap:3px;align-items:center}
+.strip .mini{width:12px;height:12px}
+.dl-set{display:flex;align-items:center;gap:12px;padding:6px 16px 4px}
+.dl-set .strip{flex-wrap:wrap;width:62px}
+.dl-set .tx{flex:1;min-width:0}
+.dl-set .tx b{display:block;font-size:17px}
+.dl-set .tx small{color:var(--mute);font-size:13px}
+.dl-list{margin:8px 16px 0;padding-left:20px;color:var(--mute);font-size:14.5px;line-height:1.45}
+.dl-list li+li{margin-top:5px}
+.dl-ok{display:flex;align-items:center;gap:12px;margin:16px 16px 0;padding:14px;border-radius:16px;border:1.5px solid var(--out);font-weight:650;font-size:15.5px}
+.dl-ok input{width:24px;height:24px;flex:none;accent-color:var(--out)}
+.li .strip{flex-wrap:wrap;width:44px;align-self:flex-start;margin-top:5px}

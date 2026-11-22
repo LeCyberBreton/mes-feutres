@@ -12,9 +12,10 @@ KINDS.cart = {
     this.update(L);
   },
   update(L) {
-    const gs = cartGroups(), t = cartTotals(gs);
-    setR(L.el, 'sub', t.n ? (t.pieces === t.n ? plural(t.n, T('feutre'), T('feutres')) : plural(t.n, T('référence'), T('références')) + ' · ' + plural(t.pieces, T('feutre'), T('feutres'))) : T('Liste vide'));
-    setR(L.el, 'body', gs.map(cartGroupHTML).join('') || `<p class="empty">${T('Rien à racheter pour l’instant.<br>Les feutres « Je ne l’ai plus » et « Acheter plus tard » apparaissent ici.')}</p>`);
-    setR(L.el, 'foot', t.n ? cartFootHTML(t) : '');
+    const gs = cartGroups(), t = cartTotals(gs), ws = wishSets();
+    const mk = t.n ? (t.pieces === t.n ? plural(t.n, T('feutre'), T('feutres')) : plural(t.n, T('référence'), T('références')) + ' · ' + plural(t.pieces, T('feutre'), T('feutres'))) : '';
+    setR(L.el, 'sub', [mk, ws.length ? plural(ws.length, T('coffret'), T('coffrets')) : ''].filter(Boolean).join(' · ') || T('Liste vide'));
+    setR(L.el, 'body', gs.map(cartGroupHTML).join('') + cartWishHTML(ws) || `<p class="empty">${T('Rien à racheter pour l’instant.<br>Les feutres « Je ne l’ai plus » et « Acheter plus tard » apparaissent ici.')}</p>`);
+    setR(L.el, 'foot', t.n || ws.length ? cartFootHTML(t) : '');
   }
 };

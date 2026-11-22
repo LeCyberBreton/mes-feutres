@@ -7,7 +7,7 @@
 /** Fills the product list, or the search results. */
 function renderHomeBody() {
   const qn = fold(ui.hq.trim());
-  setR(document, 'home', qn ? searchHTML(qn) : (M.prods.length ? brandsHTML(M.prods) : `<p class="empty">${T('Aucun produit. Touche + pour en ajouter.')}</p>`));
+  setR(document, 'home', qn ? searchHTML(qn) : (M.prods.length ? brandsHTML(M.prods) : `<p class="empty">${T('Aucun produit. Touche + pour en ajouter.')}</p>` + (goneSets().length ? `<div class="pad"><button class="btn ghost" data-act="gone">${T('Remettre un coffret supprimé')}</button></div>` : '')));
 }
 
 /** Fills every region of the home screen. */

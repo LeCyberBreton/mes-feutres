@@ -14,10 +14,12 @@ function helpStartFR(local) {
   a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'Nouveautés de la version 2.8', `
-    <ul><li><b>Un type de feutres par coloriage</b> : acryliques, alcool et gel ne se mélangent plus. Choisis le type au-dessus de la liste ; le type de chaque produit se règle dans sa fiche (⋯ › Modifier le produit).</li>
-    <li><b>Miniature agrandie</b> : dans un projet, touche la miniature pour voir l’image en grand.</li>
-    <li><b>Nouvelle icône</b> : une grille de pastilles néon et un feutre de dessin, sur fond noir.</li></ul>`]);
+  a.push(['spark', 'Nouveautés de la version 2.9', `
+    <ul><li><b>Quoi acheter ?</b> : dans un projet, l’appli cherche les coffrets du catalogue (trois au plus) qui couvriraient les couleurs que tes feutres ne couvrent pas, et te laisse les ajouter à ta liste de courses.</li>
+    <li><b>Par gamme</b> : dans « Trouver par couleur », le feutre le plus proche de chaque gamme, pour trouver l’équivalent d’une couleur d’une marque à l’autre.</li>
+    <li><b>Mesurer ma gamme</b> (menu ⋯) : la vraie couleur de l’encre de tes feutres, lue sur une photo de petits aplats.</li>
+    <li><b>Supprimer un coffret</b>, avec une double confirmation ; ⋯ › Coffrets supprimés le remet.</li>
+    <li>La lecture des photos tient mieux le coup : page posée sur une table, photo prise dans la pénombre.</li></ul>`]);
   a.push(['search', 'Retrouver un feutre', `
     <p>Sur l’accueil, touche un coffret pour l’ouvrir. Dans la barre de recherche, tape un <b>numéro</b> (ex. 612), une <b>couleur</b> (ex. « bleu ») ou un mot de tes <b>notes</b>.</p>
     <ul><li>Les boutons <b>Tous · Épuisés · En réserve · À acheter</b> (et <b>Favoris</b>, <b>Avec note</b> quand il y en a) filtrent la liste.</li>
@@ -33,6 +35,7 @@ function helpStartFR(local) {
   a.push(['bag', 'Liste de courses', `
     <p><b>Courses</b>, dans la barre du bas, rassemble les feutres épuisés et ceux marqués « acheter plus tard ».</p>
     <ul><li><b>− / +</b> : la quantité à racheter de chaque feutre.</li>
+    <li><b>Coffrets à acheter</b> : ceux que tu ajoutes depuis « Quoi acheter ? » ou depuis une proposition de feutre sont aussi dans la liste, et dans la liste partagée.</li>
     <li><b>Acheté</b> : le feutre sort de la liste et ta réserve augmente de la quantité achetée. <b>Tout acheté</b> en fait autant pour un coffret entier. « Annuler » rattrape une erreur.</li>
     <li><b>Prix et lien</b>, sous le nom du coffret : note le prix d’un feutre et l’adresse de la page où tu le rachètes. Le total de la liste se calcule tout seul, et le lien s’ouvre d’un toucher.</li>
     <li><b>Partager</b> ou <b>Copier</b> : la liste complète (quantités, prix, liens) à envoyer par message ou à emporter en magasin.</li></ul>`]);

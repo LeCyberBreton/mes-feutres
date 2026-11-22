@@ -2,8 +2,64 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
-### `test_thumbnail.py` (continued)
+### `test_collection.py` (continued)
 
+- Typing a number in the search box lists the sets that hold it.
+
+### `test_backup.py`
+
+Rule: a backup saved from one notebook restores the same stock into another one.
+
+- Download the file from the first notebook, give it to the second one, confirm: same counters.
+- Pasting nonsense shows a message and changes nothing.
+
+### `test_delete_set.py`
+
+Rule: a set leaves the collection only after two deliberate steps, and comes back from the list of deleted sets.
+
+- Touching « Supprimer » is not enough: the sheet names the set and what goes with it, and asks for a tick.
+- The set goes, the product stays (it has another set); « Annuler » brings it back; so does the menu.
+- Chen Rui has one set: deleting it removes the card from the home screen; the list brings both back.
+- The colours of a deleted alcohol set are not offered any more; the kind switch has gone with it.
+
+### `test_kinds.py`
+
+Rule: a project proposes one kind of markers (acrylic, alcohol, gel) and never a mix; the kind of a product can be changed.
+
+- Acrylic first (you own the most of it), then alcohol and gel: every row of a kind comes from that kind; « Annuler » goes back.
+- After a reload the project is still on its kind; the next project starts on it.
+- No kind in the project: the proposals are acrylic, and the switch is there.
+
+### `test_product_kinds.py`
+
+Rule: the kind of a product (acrylic, alcohol, gel) can be changed, and a new product takes it from its name.
+
+- Languo gel pens become acrylic: the product says so, and a project then offers two kinds only.
+- « alcool » in the name selects Alcool; once you pick a kind yourself the name no longer changes it.
+
+### `test_range.py`
+
+Rule: « Par gamme » shows the closest marker of every range, whether you own it or could buy it.
+
+- With the Flysea set in the collection, its marker is the identical one; the other ranges follow.
+- Once the set is removed, « Tout » still shows it, marked « à acheter »; « Que j’ai » hides it; « À acheter » keeps only it.
+- The menu offers to put the set on the list or to say you have it.
+
+### `test_projects.py`
+
+Rule: a page scanned from the bottom bar is read the right way (exact for a screenshot, white balance for a photo), and the reading can be changed and undone.
+
+- The first reading depends on the picture; a screenshot gives its colours exactly.
+- Photo, then Capture d’écran: the line changes; « Annuler » brings the first reading back.
+- « Aucune » reads the colours as photographed; « Manuelle » waits for a tap on something white.
+- The row says the second marker is almost as close; « Comparer » shows both; choosing one keeps it.
+
+### `test_thumbnail.py`
+
+Rule: the thumbnail of a project opens enlarged when it is touched, and one tap brings the project back.
+
+- While the photo is in memory the photo itself is shown; once saved the thumbnail is about 360 pixels and under 36 000 characters.
+- The enlarged picture fills the sheet; a tap, the cross and Escape all bring the project back.
 - A 150-pixel thumbnail still opens (it is only less sharp).
 
 ### `test_update.py`

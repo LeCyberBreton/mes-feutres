@@ -2,6 +2,21 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
+### `buy-plan.js`
+
+« Quoi acheter » : the fewest sets of the catalogue that would cover the colours of a project that your markers do not cover.
+
+- **`pjOkDist(exact)`** → `number` — The largest distance for which a marker covers a colour of a project: « proche » on a photo, « très proche » on an exact colour.
+  - `exact` `boolean` — the colour was read exactly (screenshot or PDF page)
+- **`pjGaps(rows)`** → `Array<Object>` — The colours that no marker of yours covers well enough (a marker picked by hand always counts as covering).
+  - `rows` `Array<Object>` — rows from pjRows()
+- **`pjCoverage(gaps, kind)`** → `Map<MarkerSet, Map<number, {r: Object, m: Marker, d: number}>>` — For each set you do not have (of the kind of the project), the markers that cover the colours your own markers leave open.
+  - `gaps` `Array<Object>` — rows from pjGaps()
+  - `kind` `string` — the kind of marker of the project ("" for any)
+- **`pjBuyPlan(p, rows)`** → `{gaps: Object[], picks: Array<{set: MarkerSet, hits: Array<{r: Object, m: Marker, d: number}>}>, left: Object[]}` — What to buy to cover a project: sets chosen one after the other, each time the one that covers the most colours still open (the closest markers in a tie), three sets at most.
+  - `p` `Object` — the project
+  - `rows` `Array<Object>` — rows from pjRows()
+
 ### `home.js`
 
 The call to action and the strip of projects on the home screen.
@@ -15,6 +30,8 @@ Reading a photo file: canvas, colour detection and thumbnail.
 - **`PJ_THUMB`** — The longest sides tried for the thumbnail kept with a project (the largest that fits first), and the most characters its data URL may have.
 - **`pjThumb(cv)`** → `string` — The thumbnail kept with a project: a JPEG as large as the budget allows, so that it can be enlarged later.
   - `cv` `HTMLCanvasElement` — the picture
+- **`pjCanvas(file)`** → `Promise<?HTMLCanvasElement>` — Draws a photo file on a canvas (1000 pixels on the longest side at most), once the browser has decoded it.
+  - `file` `File` — the image
 - **`pjLoad(file)`** → `Promise<?{cv: HTMLCanvasElement, det: Detection, exact: boolean, thumb: string}>` — Reads a photo file: canvas, colour detection (as a photograph, or exactly when the picture is a screenshot or a PDF page) and a JPEG thumbnail.
   - `file` `File` — the image
 
@@ -24,7 +41,9 @@ Starting a project from a photo: analysis, first save, photo chooser.
 
 - **`pjStart(file)`** — Starts a project from a photo: analysis screen, first save and the sheet of the new project.
   - `file` `File` — the image
-- **`pjPick()`** — Opens the photo chooser from a menu (a file input must be clicked during the touch that asked for it).
+- **`pickImage(fn)`** — Opens the photo chooser from a menu (a file input must be clicked during the touch that asked for it) and gives the chosen file to a function.
+  - `fn` `function(File): void` — called with the photo
+- **`pjPick()`** — Opens the photo chooser to start a project.
 
 ### `html.js`
 
@@ -33,7 +52,9 @@ Markup of a project: one colour row and the « à racheter » card.
 - **`pjRowHTML(r, hl)`** → `string` — One colour of a project: the colour read, the marker proposed and the buttons.
   - `r` `Object` — a row of pjRows()
   - `hl` `boolean` — highlighted
-- **`pjCartHTML(rows)`** → `string` — The « à racheter pour ce projet » card (or « tout est en stock »).
+- **`pjCartHTML(rows)`** → `string` — The « à racheter pour ce projet » card (or « tout est en stock »), and under it the way to « Quoi acheter ».
+  - `rows` `Array` — rows from pjRows()
+- **`pjStockHTML(rows)`** → `string` — The « à racheter pour ce projet » card (or « tout est en stock »).
   - `rows` `Array` — rows from pjRows()
 
 ### `read-html.js`
@@ -71,28 +92,5 @@ The sheet « Comparer »: the colour read and the two nearest markers side by si
 - **`pjCmpHTML(r)`** → `string` — The content of the sheet: the colour read, then the two markers.
   - `r` `Object` — a row of pjRows() that has a second choice
 
-### `kind.js`
-
-Layer kind « proj » and the writers of the project.
-
-- **`pjPatch(id, patch, msg)`** — Changes a project, with an undo message when one is given.
-  - `id` `string` — project id
-  - `patch` `Object` — fields of the project
-  - `msg` `string` — message (none: no undo)
-- **`pjSet(L, patch, msg)`** — Changes the open project.
-  - `L` `Layer` — the sheet of the project
-  - `patch` `Object` — fields of the project
-  - `msg` `string` — message (none: no undo)
-- **`pjText(p, rows, only)`** → `string` — The project as text to copy.
-  - `p` `Object` — the project
-  - `rows` `Array` — rows from pjRows()
-  - `only` `boolean` — only what has to be bought
-
-### `actions.js`
-
-Handlers of the project sheet.
-
-- **`ACT.pj(t)`** — Opens a project (data-id).
-- **`ACT.pjst(t, L)`** — Sets the status of the project: in progress or done (data-v).
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)

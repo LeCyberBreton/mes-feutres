@@ -23,5 +23,5 @@ function detectPalette(img, opt) {
   const mask = detPaperMask(d, p0), n = detRemoveLighting(d, p0, mask);
   d.nR = n.R; d.nG = n.G; d.nB = n.B;
   d.re = Math.max(1, Math.round(2 * d.s));
-  return detAssemble(d, detInkMask(d, n, opt), linHex(p0[0], p0[1], p0[2]), false);
+  return detAssemble(d, detInkMask(d, n, Object.assign({ mask }, opt)), linHex(p0[0], p0[1], p0[2]), false);
 }

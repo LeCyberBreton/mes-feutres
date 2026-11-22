@@ -2,8 +2,41 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `data-backup.test.js` (continued)
+### `color-convert.test.js`
 
+Colour conversions: hex parsing, RGB / HSL, linear light.
+
+- isHex accepts six hexadecimal digits only
+- hex2rgb reads the three channels
+- parseHexInput cleans what a person types
+- hex -> hsl -> hex gives the colour back (within one step of rounding)
+- a grey keeps the previous hue, so sliders do not jump
+- linear light round trip: byteHex / linHex / lin2srgb
+
+### `color-lab.test.js`
+
+CIELAB and the CIEDE2000 distance, against the published reference pairs.
+
+- hex2lab: white is L=100, black is L=0, a mid grey has no chroma
+- dE00 matches the published CIEDE2000 reference pairs (4 decimals)
+- dE00 of a colour with itself is 0
+
+### `color-names.test.js`
+
+Colour vocabulary and display helpers: contrast, lightness shift, names and families.
+
+- textOn returns white on dark colours and dark ink on light colours
+- shiftL lightens or darkens and stays inside 3..97 %
+- colorName gives the plain-language name, in French
+- every colour belongs to one of the known families, and the sort key orders hues
+- colorName speaks English when the browser does
+
+### `data-backup.test.js`
+
+Backups: reading a backup file safely and summarising what it holds.
+
+- parseBackup reads a backup file, a bare state, and refuses anything else
+- parseBackup drops keys that could reach the prototype
 - backupText writes the whole state with the application name and version
 - backupSummary counts reserve, out of stock, custom colours, sets, projects, favourites and notes
 
@@ -60,37 +93,6 @@ Telling a screenshot or a PDF page from a photograph (flat background) and findi
 - the bar for « digital » is high: half of the picture in one colour
 - the background is the most common colour, whatever its shade
 - a photograph has no background colour of its own (no colour covers 8 % of it)
-
-### `detect-exact.test.js`
-
-The exact reader: screenshots and PDF pages give back the colours they contain, whatever the background.
-
-- every colour comes back exactly, in reading order, on a white, cream, dark or grey page
-- a number cut out of a swatch (in the colour of the page) does not hide the swatch nor change its colour
-- a tap gives the colour under it, and the colour of the page when it lands on the background
-- the same page read as a photograph still finds every swatch, and does not claim to be exact
-- a flat page has nothing to read, in exact mode too
-
-### `detect-flat.test.js`
-
-Photo reader on images that have nothing to read: flat pages, screens, tiny pictures, one lonely swatch.
-
-- a perfectly flat page (screenshot, PDF) gives its colour as paper and no swatch, without failing
-- detPaper finds the paper even when no pixel is brighter than the others (flat page)
-- a tiny picture comes back empty
-- fewer than three swatches is not a palette
-- dust and specks much smaller than the swatches are ignored
-
-### `detect-holes.test.js`
-
-Filling the small holes of ink shapes (the number printed in a swatch) without filling frames, letters or open shapes.
-
-- a small hole inside a solid shape is filled
-- the mask given is not modified
-- the inside of a thin frame stays empty: the hole is larger than the line around it
-- a gap that reaches the border of the picture is not a hole
-- an open shape (a "C") is left alone
-- every swatch with a hole is filled, each by the shape around it
 
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)
