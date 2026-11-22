@@ -111,7 +111,7 @@ if PRIVATE:
 
 # ---------- 2. Standalone page (no Claude account: data stays in the browser) ----------
 sa_core = core.replace('/*STANDALONE*/false', '/*STANDALONE*/true').replace('/*SEED*/null', '/*SEED*/' + seed)
-assert '/*STANDALONE*/true' in sa_core and (not PRIVATE or '"gn-360:601"' in sa_core)
+assert '/*STANDALONE*/true' in sa_core and (not PRIVATE or '/*SEED*/' + seed in sa_core)
 sa = PAGE % dict(notice=NOTICE, extra=EXTRA, css=css, cat=cat, i18n=i18n_js, core=sa_core, ui=strip_markers(ui))
 check_neutral('standalone', sa)
 
@@ -237,7 +237,7 @@ Le texte de la licence est dans le fichier LICENSE ; le code source est sur
 pub = 'dist/public'
 os.makedirs(pub)
 pub_html = sa.replace('/*SEED*/' + seed, '/*SEED*/null') if PRIVATE else sa
-assert not PRIVATE or (pub_html != sa and '"gn-360:601"' not in pub_html)          # the sample reserves are gone
+assert not PRIVATE or (pub_html != sa and '/*SEED*/' + seed not in pub_html and '/*SEED*/null' in pub_html)          # the sample reserves are gone
 PUB_TITLE = 'Mes feutres — carnet gratuit de feutres de coloriage'
 OG_TITLE = 'Mes feutres — le carnet gratuit de tes feutres de coloriage · Your free coloring-marker notebook'
 DESC = ('Carnet gratuit de feutres de coloriage : réserve, épuisés, courses, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. '
