@@ -1,0 +1,10 @@
+{
+  "about": "The bottom sheets: frame, chips, menu rows and the toast.",
+  "order": [
+    "frame.css",
+    "chips.css",
+    "note.css",
+    "menu.css",
+    "toast.css"
+  ]
+}

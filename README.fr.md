@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="icon-512.png" width="112" alt="Icône de Mes feutres : neuf pastilles de feutres lumineuses sur fond noir">
+<img src="icon-512.png" width="112" alt="Icône de Mes feutres : un feutre rose et cyan lumineux au-dessus de cinq pastilles néon sur fond noir">
 
 # Mes feutres · My markers
 
@@ -9,7 +9,7 @@ Sache ce que tu possèdes, ne tombe plus en panne d’un numéro sans le voir ve
 
 Sans compte · Sans publicité · Sans suivi · Fonctionne hors connexion · Français et anglais
 
-**[Ouvrir l’appli](https://lecyberbreton.github.io/mes-feutres/)** · [English](README.md) · [Notes de version](CHANGELOG.fr.md) · [Licence](LICENSE)
+**[Ouvrir l’appli](https://lecyberbreton.github.io/mes-feutres/)** · [English](README.md) · [Notes de version](CHANGELOG.fr.md) · [Documentation](Documentation/index.md) · [Licence](LICENSE)
 
 <br>
 
@@ -18,10 +18,13 @@ Sans compte · Sans publicité · Sans suivi · Fonctionne hors connexion · Fra
 <td align="center"><img src="docs/img/fr/home.png" width="170" alt="Accueil : compteurs d’épuisés, de réserve et d’achats, projets, une carte par produit"><br><sub>Ta collection d’un coup d’œil</sub></td>
 <td align="center"><img src="docs/img/fr/set.png" width="170" alt="Un coffret de 360 feutres en pastilles numérotées de la couleur de chaque feutre"><br><sub>Chaque numéro, une pastille de sa couleur</sub></td>
 <td align="center"><img src="docs/img/fr/marker.png" width="170" alt="Fiche d’un feutre : réserve, acheter plus tard, favori et note"><br><sub>Réserve, favori, note</sub></td>
-<td align="center"><img src="docs/img/fr/find.png" width="170" alt="Trouver par couleur : une couleur choisie et les feutres les plus proches"><br><sub>Trouver par couleur</sub></td>
 </tr>
 <tr>
+<td align="center"><img src="docs/img/fr/find.png" width="170" alt="Trouver par couleur : une couleur choisie et les feutres les plus proches"><br><sub>Trouver par couleur</sub></td>
 <td align="center"><img src="docs/img/fr/project.png" width="170" alt="Un projet de coloriage : la palette photographiée et les feutres proposés"><br><sub>Photo d’une page, tes feutres</sub></td>
+<td align="center"><img src="docs/img/fr/read.png" width="170" alt="La carte « Lecture des couleurs » : photo ou capture d’écran, balance des blancs automatique et feutres proposés"><br><sub>Comment les couleurs sont lues</sub></td>
+</tr>
+<tr>
 <td align="center"><img src="docs/img/fr/cart.png" width="170" alt="Liste de courses avec quantités, prix et total estimé"><br><sub>Liste de courses avec total</sub></td>
 <td align="center"><img src="docs/img/fr/tour.png" width="170" alt="La visite guidée montre une pastille"><br><sub>Visite guidée d’une minute</sub></td>
 <td align="center"><img src="docs/img/fr/light.png" width="170" alt="Le thème clair"><br><sub>Thème néon ou clair</sub></td>
@@ -45,7 +48,8 @@ Des coffrets de 120, 238 ou 360 feutres numérotés, c’est facile à acheter e
 - Recherche par numéro (`612`, `BG 181`), par nom de couleur (`bleu`) ou par mot de tes notes. Filtre par famille de couleur ou tri par teinte.
 
 **Trouver le bon feutre**
-- **Photo → feutres.** Photographie la palette imprimée sur un coloriage. L’appli lit les pastilles et propose, pour chacune, le feutre le plus proche parmi ceux que tu possèdes, avec son degré de ressemblance. Quand l’idéal est épuisé, elle propose le meilleur remplaçant qu’il te reste et montre ce qu’il faudrait racheter, déjà dans ta liste de courses. Chaque page est gardée comme un projet (nom, notes, état).
+- **Photo → feutres.** Touche **Scanner** dans la barre du bas et photographie la palette imprimée sur un coloriage, ou choisis une capture d’écran ou une page de PDF. L’appli lit les pastilles et propose, pour chacune, le feutre le plus proche parmi ceux que tu possèdes, avec son degré de ressemblance. Quand l’idéal est épuisé, elle propose le meilleur remplaçant qu’il te reste et montre ce qu’il faudrait racheter, déjà dans ta liste de courses. Chaque page est gardée comme un projet (nom, notes, état).
+- **Des couleurs lues à ta façon.** Une photo est lue avec une balance des blancs automatique : le papier compte pour du blanc, donc la lampe et les ombres sont corrigées. Tu peux la lire telle que photographiée, ou pointer toi-même un blanc, et relire pendant que le projet est ouvert. Une capture d’écran ou une page de PDF est lue exactement, sans aucune correction. Quand deux feutres qui ne se ressemblent pas sont presque aussi proches, l’appli te dit qu’elle hésite et les montre côte à côte.
 - **Trouver par couleur.** Choisis une couleur dans la palette, au réglage fin, en code `#RRGGBB` ou sur une photo (une fleur, un tissu…). Tes feutres les plus proches s’affichent, tous coffrets confondus, avec ou sans ceux qui sont épuisés.
 - **Couleurs proches** : sur la fiche de chaque feutre, ses voisins dans tous tes coffrets.
 
@@ -56,6 +60,7 @@ Des coffrets de 120, 238 ou 360 feutres numérotés, c’est facile à acheter e
 **Le rendre à toi**
 - Des favoris (★) et une note sur chaque feutre ; la recherche retrouve tes notes.
 - Un éditeur de couleur pour corriger n’importe quelle pastille (palette, réglage fin, photo). Ajoute tes propres coffrets ou modifie leurs numéros.
+- Une barre en bas garde l’essentiel sous le pouce : Collection · Scanner · Courses · Menu.
 - Thème néon (par défaut), thème clair ou automatique. Français et anglais.
 - Appui long sur une pastille pour un menu rapide, raccourcis clavier sur ordinateur, raccourcis sur l’icône de l’appli installée.
 - Une visite guidée d’une minute à la première visite, à relancer quand tu veux depuis ⋯ › Visite guidée.
@@ -63,7 +68,7 @@ Des coffrets de 120, 238 ou 360 feutres numérotés, c’est facile à acheter e
 **Respectueux par conception**
 - Sans compte, sans statistiques, sans requête réseau : l’appli ne charge que ses propres fichiers. Tes données restent dans ton navigateur et tes photos ne quittent jamais ton téléphone.
 - Sauvegarde dans un fichier et restauration. Ouvrir la sauvegarde d’une autre personne montre ce qu’elle changerait et permet d’ajouter seulement ce qui manque ou de laisser la sauvegarde l’emporter, avec « Annuler ».
-- Fonctionne hors connexion dès la première visite et s’installe sur l’écran d’accueil.
+- Fonctionne hors connexion dès la première visite et s’installe sur l’écran d’accueil. Un bandeau te prévient quand une nouvelle version est prête et la recharge quand tu le décides.
 
 ## Pour commencer
 
@@ -90,33 +95,44 @@ Les couleurs ont été relevées sur des nuanciers et des photos : elles sont **
 
 ## Comment les couleurs sont comparées
 
-L’appli convertit les couleurs dans l’espace CIE Lab et mesure l’écart avec **CIEDE2000**, la formule de référence qui suit la façon dont on perçoit les différences. Un écart jusqu’à 3 est présenté comme *quasi identique*, jusqu’à 6 *très proche*, jusqu’à 10 *proche*, jusqu’à 16 *à peu près* ; au-delà, *différent*. Une photo n’est fidèle que dans la limite de la lumière, de l’appareil et de l’impression : prends-la à la lumière du jour, sans flash, l’appareil bien à plat.
+L’appli convertit les couleurs dans l’espace CIE Lab et mesure l’écart avec **CIEDE2000**, la formule de référence qui suit la façon dont on perçoit les différences. Un écart jusqu’à 3 est présenté comme *quasi identique*, jusqu’à 6 *très proche*, jusqu’à 10 *proche*, jusqu’à 16 *à peu près* ; au-delà, *différent*. Une photo n’est jamais exacte : pour les couleurs lues sur une photo, les mots sont un peu plus généreux (jusqu’à 5 *très proche*, 9 *proche*, 14 *à peu près*). Une photo n’est fidèle que dans la limite de la lumière, de l’appareil et de l’impression : prends-la à la lumière du jour, sans flash, l’appareil bien à plat. Une capture d’écran ou une page de PDF n’a pas cette limite et est lue exactement.
 
 ## Construire depuis les sources
 
-Aucune dépendance à installer : Python 3.9 ou plus récent suffit pour construire le site.
+Python 3.9 ou plus récent suffit pour construire le site ; il n’y a rien à installer.
 
 ```sh
 python3 build.py                         # écrit le site dans dist/public/
 python3 -m http.server -d dist/public    # puis ouvre http://localhost:8000
 ```
 
-`build.py` vérifie que chaque texte français a son texte anglais (`tools/check_i18n.py`), puis assemble `src/*.js`, `src/style.css`, `catalog.json` et `en.json` en un seul `index.html`, avec le service worker, le manifeste et les icônes. Les fichiers à la racine de ce dépôt (`index.html`, `sw.js`, `manifest.webmanifest`, icônes) sont une copie de `dist/public/`, ce que sert GitHub Pages : après une construction, lance `cp -r dist/public/. .`. Les icônes et l’image d’aperçu du lien viennent de `make_icons.py` et `make_preview.py` (ils demandent Pillow, et l’aperçu demande les polices citées dans le script).
+`build.py` assemble les petits fichiers de `src/` en un seul `index.html`, avec le service worker, le manifeste et les icônes. Les fichiers à la racine de ce dépôt (`index.html`, `sw.js`, `manifest.webmanifest`, icônes) sont une copie de `dist/public/`, ce que sert GitHub Pages : après une construction, lance `cp -r dist/public/. .`.
 
 | Chemin | Contenu |
 |---|---|
-| `src/core.js`, `merge.js`, `palette.js` | état et stockage, fusion de sauvegardes, science des couleurs et lecture des palettes |
-| `src/ui.js`, `proj.js`, `tour.js`, `boot.js` | écrans, projets, visite guidée, démarrage |
-| `src/i18n.js`, `en.json` | le français sert de clé, `en.json` contient le texte anglais |
-| `catalog.json` | les produits et coffrets inclus, avec leurs couleurs |
+| `src/js/` | l’application, en petits fichiers rangés par thème : état, modèle, lecteur de photo, écrans, projets, visite |
+| `src/css/`, `src/html/` | la feuille de style par thème, et les modèles de la page |
+| `src/data/` | le catalogue (un dossier par produit, un fichier par coffret) et les textes anglais |
+| `tools/` | la construction, les générateurs d’icônes et d’aperçu, les contrôles de traduction, le générateur de documentation |
+| `tests/` | tests unitaires (Node), tests de structure et tests de bout en bout (Python et Chromium) |
+| `Documentation/` | l’architecture, les règles de développement et la référence de chaque fichier et fonction (en anglais) |
+
+```sh
+python3 tests/run.py          # tests unitaires et de structure, quelques secondes
+python3 tests/run.py all      # ajoute les tests de bout en bout (Playwright et Chromium)
+python3 tools/make_docs.py    # réécrit Documentation/reference/ après une modification
+python3 tools/make_icons.py   # redessine les icônes (Playwright, Chromium et Pillow)
+```
+
+Chaque fichier fait 100 lignes au plus et commence par un commentaire qui dit à quoi il sert, il n’y a pas de CSS en ligne et chaque fonction est documentée. Les tests vérifient ces règles, écrites dans les [règles de développement](Documentation/guidelines/index.md). Commence par la [documentation](Documentation/index.md) pour t’y retrouver.
 
 ## Contribuer
 
 Signalements, idées et corrections sont les bienvenus dans les [tickets](https://github.com/LeCyberBreton/mes-feutres/issues).
 
 - **Une couleur est fausse ?** Indique le coffret, le numéro et ce que tu vois sur ton feutre.
-- **Un nouveau coffret ?** Ajoute-le à `catalog.json` : `{ id, name, nums, colors: { numéro: "RRGGBB" } }` dans un produit. Relève les couleurs sur **tes propres** feutres, nuanciers ou photos, et ne copie pas de données d’autres applis ou sites sans en avoir le droit. Ajoute les noms anglais dans `en.json`, puis lance `python3 build.py`.
-- **Une nouvelle langue ?** Les textes français sont les clés du dictionnaire : pars de `en.json` et de `src/i18n.js`.
+- **Un nouveau coffret ?** Ajoute un fichier dans le dossier de son produit, dans `src/data/catalog/` (et cite-le dans le `index.json` de ce dossier) : `{ id, name, nums, colors: { numéro: "RRGGBB" } }`. Relève les couleurs sur **tes propres** feutres, nuanciers ou photos, et ne copie pas de données d’autres applis ou sites sans en avoir le droit. Ajoute les noms anglais dans `src/data/i18n/en/catalog.json`, puis lance `python3 tests/run.py`.
+- **Une nouvelle langue ?** Les textes français sont les clés du dictionnaire : pars de `src/data/i18n/en/` et de `src/js/i18n/`, et lis [Documentation/guidelines/i18n.md](Documentation/guidelines/i18n.md).
 
 ## Licence
 

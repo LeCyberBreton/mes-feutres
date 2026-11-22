@@ -1,0 +1,46 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file The user guide in French, part 2: colours, photos, notes and export.
+ */
+
+/**
+ * The sections of the guide in French about colours: dot colours, the photo of a colouring page, notes, finding by colour and export.
+ * @returns {Array<Array>} [icon, title, html, open?]
+ */
+function helpToolsFR() {
+  const a = [];
+  a.push(['palette', 'Les couleurs des pastilles', `
+    <p>Beaucoup de pastilles ont déjà leur couleur, relevée sur des captures d’écran : elle est <b>approximative</b>. Les pastilles <b>grises en pointillés</b> n’ont pas encore de couleur : à toi de les définir.</p>
+    <ul><li><b>Un seul feutre</b> : touche sa pastille, puis <b>Couleur</b>.</li>
+    <li><b>Plusieurs d’affilée</b> : ouvre le coffret et touche <b>Définir</b> (ou ⋯ › Définir les couleurs). L’appli passe seule au numéro suivant.</li></ul>
+    <p>L’éditeur de couleur a trois onglets :</p>
+    <ul><li><b>Palette</b> : touche la couleur la plus proche.</li>
+    <li><b>Réglage fin</b> : trois curseurs (Teinte, Intensité, Luminosité) et des boutons − / + pour ajuster d’un cran. Tu peux aussi taper un code #RRGGBB.</li>
+    <li><b>Photo</b> : choisis une photo de ta planche de couleurs (ou une capture d’écran) puis touche la couleur voulue. Zoome pour viser juste.</li></ul>
+    <p class="tip">Pour une photo fidèle : lumière du jour, sans flash, appareil bien à plat.</p>`]);
+  a.push(['camera', 'Trouver les feutres d’un coloriage', `
+    <p>Beaucoup de coloriages ont une <b>palette de pastilles de couleur</b> imprimée au-dessus du dessin. Photographie-la : l’appli lit les couleurs et cherche, dans <b>tous tes coffrets</b>, les feutres qui s’en approchent le plus.</p>
+    <ul><li>Touche <b>Scanner</b>, dans la barre du bas (ou ⋯ › Photo d’un nuancier), puis prends ou choisis une photo.</li>
+    <li>Chaque pastille repérée reçoit un feutre proposé, avec son degré de ressemblance. Si le plus proche est <b>épuisé</b>, l’appli propose celui que tu as encore.</li>
+    <li><b>⇄</b> choisit un autre feutre, <b>✕</b> retire une couleur, et toucher la photo ajoute une pastille oubliée.</li>
+    <li><b>Lecture des couleurs</b>, sous le nom du projet : <b>Auto</b> prend le papier pour blanc et corrige la lampe et les ombres, <b>Manuelle</b> te laisse toucher une zone blanche de la photo, <b>Aucune</b> garde les couleurs de l’appareil. Pour une capture d’écran ou un PDF, choisis <b>Capture d’écran</b> : les couleurs sont exactes. Ces réglages ne sont possibles que tant que la photo est ouverte.</li>
+    <li>Quand deux feutres sont presque aussi proches, une ligne <b>Hésitation</b> apparaît : <b>Comparer</b> les montre côte à côte, en grand, avec leur écart.</li>
+    <li>Le projet est gardé avec son nom, ses notes et son état (en cours, terminé). Les feutres épuisés sont déjà dans ta liste de courses.</li></ul>
+    <p>Sur la fiche d’un feutre, <b>Couleurs proches</b> montre les voisins de sa couleur dans tous tes coffrets.</p>
+    <p class="tip">Pour une lecture fidèle : lumière du jour, sans flash, page à plat. La photo est analysée sur ton téléphone, elle n’est envoyée nulle part.</p>`]);
+  a.push(['star', 'Notes et favoris', `
+    <p>Sur la fiche d’un feutre :</p>
+    <ul><li><b>Favori</b> : met une étoile ★ sur sa pastille. Retrouve-les avec le bouton <b>Favoris</b> d’un coffret, ou avec ⋯ › <b>Mes favoris</b> pour tous les coffrets.</li>
+    <li><b>Note</b> : écris ce que tu veux (« parfait pour les ciels », « à racheter chez… »). Elle s’enregistre toute seule. Le bouton <b>Avec note</b> et la recherche la retrouvent.</li></ul>`]);
+  a.push(['palette', 'Trouver par couleur', `
+    <p>Sur l’accueil, touche la <b>palette</b> à côté de la recherche (ou ⋯ › Trouver par couleur).</p>
+    <ul><li>Choisis une couleur : dans la <b>palette</b>, avec le <b>réglage fin</b>, en tapant un code #RRGGBB, ou sur une <b>photo</b> (une fleur, un tissu, une image…).</li>
+    <li>Les feutres de <b>tous tes coffrets</b> s’affichent du plus proche au plus éloigné, avec leur degré de ressemblance.</li>
+    <li><b>Seulement ceux que j’ai</b> écarte les feutres épuisés.</li></ul>`]);
+  a.push(['down', 'Exporter son nuancier', `
+    <p>⋯ › <b>Exporter le nuancier</b> (ou ⋯ › Exporter ce coffret, dans un coffret) crée :</p>
+    <ul><li>un <b>PDF à imprimer</b> : chaque coffret en pastilles de couleur numérotées, les feutres épuisés barrés ;</li>
+    <li>un fichier <b>CSV</b> pour un tableur : couleur, réserve, épuisé, à acheter, favori et note de chaque feutre.</li></ul>`]);
+  return a;
+}

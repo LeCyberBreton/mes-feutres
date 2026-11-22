@@ -1,0 +1,64 @@
+MES FEUTRES — version autonome (sans compte Claude)
+====================================================
+
+Ce dossier contient tout ce qu'il faut pour mettre l'appli en ligne :
+  index.html              l'application (tout est dedans)
+  manifest.webmanifest    pour l'installer sur l'écran d'accueil
+  icon-*.png              les icônes
+  sw.js                   permet de l'ouvrir sans connexion après la 1re visite
+  LICENSE                 la licence (GNU AGPL v3)
+
+IMPORTANT : mets en ligne TOUT le dossier (pas seulement index.html).
+
+Les données (stock, couleurs choisies) restent dans le navigateur du téléphone
+de la personne qui s'en sert. Le site lui-même ne contient aucune donnée
+personnelle : il n'y a donc rien de confidentiel à protéger sur l'hébergement.
+
+
+METTRE L'APPLI EN LIGNE (gratuit, depuis un ordinateur)
+-------------------------------------------------------
+Option A — Netlify Drop (la plus simple)
+  1. Va sur app.netlify.com/drop et glisse-y ce dossier (ou le .zip).
+  2. Tu obtiens une adresse en .netlify.app.
+  3. Sans compte, le site est supprimé au bout d'environ une heure :
+     crée un compte gratuit (e-mail ou Google) et "revendique" le site
+     (bouton Claim) pour le garder.
+  4. Pour une mise à jour plus tard : glisse le nouveau dossier sur la page
+     du site dans ton tableau de bord Netlify. L'adresse ne change pas et
+     les données de ta conjointe sont conservées.
+
+Option B — Cloudflare Pages (envoi direct, compte gratuit)
+  Tableau de bord Cloudflare > Workers et Pages > Créer > Pages > envoi direct
+  (« Upload assets »), puis glisse le dossier.
+
+Option C — GitHub Pages (si tu as un compte GitHub)
+  Le dépôt doit être PUBLIC (c'est la condition de la formule gratuite).
+  Envoie les fichiers dans un dépôt, puis Settings > Pages > Deploy from a branch.
+
+
+MESSAGE À ENVOYER À TA CONJOINTE
+--------------------------------
+« Voici mon carnet de feutres : <ton lien>
+  Ouvre-le sur ton téléphone, puis ajoute-le à l'écran d'accueil
+  (iPhone, dans Safari : Partager > Sur l'écran d'accueil ;
+   Android, dans Chrome : menu ⋮ > Installer l'application).
+  Fais-le AVANT de saisir quoi que ce soit, puis ouvre toujours l'appli
+  depuis son icône. Une visite guidée d'une minute se lance au premier
+  lancement ; on la retrouve plus tard dans le menu ⋯ > Visite guidée,
+  et la notice dans ⋯ > Notice d'utilisation. »
+
+L'appli s'affiche en français si le téléphone est réglé en français (sinon en anglais) ;
+le bouton « FR / EN » en haut à droite permet de changer de langue.
+Le thème est néon (noir, couleurs fluo) par défaut ; ⋯ > Thème permet de choisir
+le thème clair ou de suivre le téléphone.
+
+Pense à lui dire de faire une sauvegarde de temps en temps
+(menu ⋯ > Sauvegarde et restauration) : sans elle, un changement de téléphone
+ou l'effacement des données du navigateur fait tout perdre.
+
+
+LICENCE ET CODE SOURCE
+----------------------
+Mes feutres {{version}} est un logiciel libre (GNU Affero General Public License v3).
+Le texte de la licence est dans le fichier LICENSE ; le code source est sur
+{{repo}}

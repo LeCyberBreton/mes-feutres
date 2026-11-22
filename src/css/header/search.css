@@ -1,0 +1,14 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file Search fields (header, sheets) and the row that holds the home search and its button.
+ */
+.search{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:16px;padding:0 14px;height:50px}
+.search .ic{width:20px;height:20px;color:var(--mute)}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);height:100%}
+.search input{text-overflow:ellipsis}
+.search input::placeholder{color:var(--mute)}
+.search input:focus-visible{outline:0}
+.homesearch{padding:8px 16px 4px;display:flex;align-items:center;gap:8px}
+.homesearch .search{flex:1;min-width:0}
+.homesearch .ibtn{width:50px;height:50px;border-radius:16px;background:var(--soft)}

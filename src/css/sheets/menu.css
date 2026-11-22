@@ -1,0 +1,17 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file Menu rows (long-press menu, ⋯ menu): icon, label, small text and neon icon colours.
+ */
+.mi{display:flex;align-items:center;gap:14px;width:100%;padding:15px 18px;font-size:17px}
+.mi+.mi{border-top:1px solid var(--line)}
+.mi .ic{color:var(--mute)}
+.mi.dg{color:var(--out)}
+.mh{padding:14px 18px 4px;font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.2px}
+.mi span{min-width:0}
+.mi small{display:block;color:var(--mute);font-size:13px;margin-top:1px}
+.mi.k-find .ic{color:var(--find)}
+.mi.k-fav .ic{color:var(--fav-d)}
+.mi.k-buy .ic{color:var(--accent-d)}
+.mi.k-res .ic{color:var(--reserve)}
+.mi.k-out .ic{color:var(--out)}

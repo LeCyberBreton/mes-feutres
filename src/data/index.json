@@ -1,0 +1,7 @@
+{
+  "about": "Data of the application: the product catalogue and the translations.",
+  "order": [
+    "catalog/",
+    "i18n/"
+  ]
+}

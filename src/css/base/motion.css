@@ -1,0 +1,6 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file Respect for the « reduce motion » setting of the device.
+ */
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

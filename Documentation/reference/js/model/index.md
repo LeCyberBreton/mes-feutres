@@ -1,0 +1,23 @@
+# js / model
+
+[Reference](../../index.md) › [js](../index.md) › [model](index.md)
+
+The collection as the screens see it: products, sets and markers built from the catalogue and the state, plus every query on them.
+
+## Sub-folders
+
+- [`cart/`](cart/index.md) — The shopping list: quantities and prices, parsing what the person types, grouping by set, the text to share and the purchase patch. *(5 files, 12 items)*
+
+## Files
+
+- [`build.js`](detail-1.md) — buildModel(): catalogue + user changes -> products, sets and their numbers.
+- [`spec.js`](detail-1.md) — parseSpec(): reads a list of marker numbers such as « 1-120, 130 ».
+- [`marker.js`](detail-1.md) — A marker's full information (stock, colour, favourite, note) and the lookup by layer or key.
+- [`stats.js`](detail-1.md) — Counters of a set and of the whole collection.
+- [`names.js`](detail-1.md) — Display names of a set.
+- [`stock.js`](detail-1.md) — Stock patches: reserve, épuisé, buy later.
+- [`notes.js`](detail-1.md) — Favourites and notes (S.m) and the note being typed.
+- [`nearest.js`](detail-1.md) — Nearest markers to a colour across every set (CIEDE2000) and the wording of the distance.
+- [`filter.js`](detail-2.md) — filtered(): the markers of a set that match a filter, a search text, a colour family and a sort order.
+
+[detail-1.md →](detail-1.md)

@@ -1,0 +1,15 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file Head of the marker sheet: big dot, number, set name and status tag.
+ */
+.mk-top{display:flex;gap:16px;align-items:center;padding:8px 16px 4px}
+.mk-top .dot{width:80px;flex:none;font-size:22px}
+.mk-top .mkt{flex:1;min-width:0}
+.mk-top h3{font-size:23px;font-weight:700;letter-spacing:-.2px}
+.mk-top p{color:var(--mute);font-size:15px;margin-top:1px}
+.mk-top p.sm{font-size:13.5px}
+.tag{
+  display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--out);color:var(--out-ink);
+  margin-right:6px;vertical-align:1px
+}

@@ -1,0 +1,66 @@
+# tests / unit
+
+[Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
+
+### `projects-mode.test.js`
+
+Reading modes of a project (automatic, none, white by hand, exact): which colour each one keeps, and reading again.
+
+- a project without a mode was read with the automatic white balance; bad values count as automatic
+- each mode keeps its own colour: corrected, as photographed, white by hand, exact
+- the picture can be read again only while it is in memory and belongs to the project
+- the first reading of a screenshot is exact, of a photograph is not, of a blank page finds nothing
+- reading again keeps the places and changes the colours with the mode; hand-picked markers keep their key
+- without the picture, reading again returns the colours as they are
+- the paper is told from a colour: by the corrected white in a photo, by the page colour on a screenshot
+
+### `projects-rows.test.js`
+
+The rows of a project: the marker to use for each colour, the one it replaces, and how sure the choice is.
+
+- each colour gets the nearest marker you still have, with its second choice
+- two markers that differ and are almost as close are a hesitation, except for an exact colour read with a finer scale
+- when the ideal marker is épuisé the next one is used and the ideal one is shown as missing
+- a marker chosen by hand is kept and never questioned
+- two colours of the page do not claim the same marker when a close one is free
+- nothing in stock gives a row without a marker; a bad colour is skipped
+
+### `ui-bottombar.test.js`
+
+The bottom bar of the home screen: its four buttons and the handlers behind them.
+
+- the bar has Collection, Scanner, Courses and Menu, in that order
+- Scanner is the large button, and Courses opens the shopping list
+- every button of the bar has a handler
+- the bar is a labelled navigation, and the page it shows is the current one
+- in English the bar speaks English
+
+### `ui-update.test.js`
+
+The « new version available » banner: when it is offered, only once, and what its two buttons do.
+
+- the page knows the build it was made with, and says nothing when it has none
+- a service worker of another build makes the banner appear, with its two buttons
+- the same build, an empty message or a page without a build do not bother anyone
+- the banner is shown once per visit, even if the worker speaks again
+- « Plus tard » takes the banner off, « Recharger » reloads the page
+- the app looks for a new version each time it comes back to the screen, never while hidden
+- a failing update check is ignored
+
+### `util.test.js`
+
+Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, ids, URLs and dates.
+
+- esc escapes the five HTML characters and tolerates null
+- clone makes an independent deep copy
+- isObj is true for plain objects only
+- unsafeKey blocks the names that reach the prototype
+- fold removes accents and case, for searching
+- plural follows French (0 and 1 are singular) and English (only 1) rules
+- r2 rounds to two decimals; fmtNum formats with the language of the page
+- rid gives distinct ids starting with u
+- hostOf returns the host without www, or the text itself when it is not a URL
+- stamp is today as YYYY-MM-DD, where the person is
+
+
+[← detail-3.md](detail-3.md)

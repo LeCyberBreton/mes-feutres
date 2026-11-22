@@ -1,0 +1,9 @@
+{
+  "about": "Steps 7 and 8 of the photo reader and the manual reading: colour of each swatch, reading order, colour under a tap, and the assembly of the answer.",
+  "order": [
+    "colours.js",
+    "order.js",
+    "sample.js",
+    "assemble.js"
+  ]
+}

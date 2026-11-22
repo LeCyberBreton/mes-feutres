@@ -2,6 +2,25 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.7 — 2026-11-22
+
+### Nouveautés
+- **Barre du bas** sur l’accueil : Collection, un grand bouton **Scanner**, Courses (liste de courses) et Menu. L’appareil photo est à un geste.
+- **Lecture des couleurs rendue visible** : chaque projet a une carte *Lecture des couleurs*. Par défaut le papier sert de blanc, ce qui corrige la lampe et les ombres (**balance des blancs automatique**). Tu peux couper la correction, ou toucher une zone blanche de la photo pour la prendre comme référence. Les couleurs sont relues aux mêmes endroits, et le changement s’annule.
+- **Mode exact pour les captures d’écran et les pages de PDF** : les couleurs sont lues telles quelles, sans correction. L’appli le propose toute seule quand l’image est plate (capture d’écran, page de PDF) ; passe de *Photo* à *Capture d’écran* quand tu veux.
+- **Fiabilité de chaque proposition** : quand deux feutres différents sont aussi proches d’une couleur, la ligne affiche un avertissement et une feuille *Comparer* les met côte à côte pour que tu choisisses.
+- **Bannière de nouvelle version** dans l’appli web et installée : *Nouvelle version disponible*, avec *Recharger* et *Plus tard*. L’appli cherche aussi une mise à jour à chaque retour à l’écran.
+- **Nouvelles icônes** qui suivent le thème Néon (aplats fluo, lisibles en petit) et nouvelle image d’aperçu du lien.
+
+### Améliorations
+- Un numéro imprimé dans une pastille ne la cache plus : les petits trous sont comblés avant de compter les pastilles.
+- La visite guidée a une étape pour le bouton Scanner, et la notice une nouvelle entrée *Nouveautés*.
+
+### Sous le capot
+- Le code source est découpé en petits fichiers de 100 lignes au plus, rangés dans des dossiers nommés selon leur rôle, chacun avec un commentaire qui dit à quoi il sert. Plus de CSS en ligne, et chaque fonction JavaScript est documentée.
+- **Tests** dans `tests/` : tests unitaires, tests de structure (règles du code) et tests de bout en bout dans un vrai navigateur. Lance-les avec `python3 tests/run.py all`.
+- **Documentation** dans `Documentation/` : structure de l’application, référence des fonctions et règles pour les développements futurs.
+
 ## 2.6 — 2026-11-22
 
 ### Nouveautés

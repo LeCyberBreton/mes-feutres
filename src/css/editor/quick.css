@@ -1,0 +1,26 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file Quick colour mode: progress bar, number field, navigation and footer.
+ */
+.bar{height:8px;border-radius:4px;background:var(--line);margin:8px 16px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--reserve);border-radius:4px}
+.qrow{display:flex;gap:10px;padding:10px 16px 0}
+.qrow .btn{padding:12px 10px;font-size:15px}
+.qmeta{display:flex;align-items:center;gap:10px;padding:8px 16px 2px;color:var(--mute);font-size:14.5px}
+.qmeta .tx{flex:1;min-width:0}
+.qmeta input{
+  width:118px;font:inherit;font-size:15px;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);
+  color:var(--ink);text-align:center
+}
+.qfoot{flex:none;padding:8px 16px 14px;border-top:1px solid var(--line);background:var(--bg)}
+.qfoot .qrow{padding:0 0 8px}
+.qfoot .qrow:last-child{padding-bottom:0}
+.qnav{display:flex;align-items:center;gap:8px;padding:8px 16px 0}
+.qnav .qtx{flex:1;min-width:0}
+.qnav .qtx b{display:block;font-size:17px}
+.qnav .qtx small{display:block;color:var(--mute);font-size:13px}
+.qnav input{
+  width:104px;font:inherit;font-size:15px;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);
+  color:var(--ink);text-align:center
+}

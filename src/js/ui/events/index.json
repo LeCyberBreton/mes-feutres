@@ -1,0 +1,9 @@
+{
+  "about": "Global DOM listeners: clicks and inputs, long press, repeat buttons, keyboard.",
+  "order": [
+    "clicks.js",
+    "longpress.js",
+    "hold.js",
+    "keyboard.js"
+  ]
+}

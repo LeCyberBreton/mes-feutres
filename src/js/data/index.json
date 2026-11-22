@@ -1,0 +1,18 @@
+{
+  "about": "Application state, persistence and sync: settings, the patch engine, the saving queue, local / Claude storage, backups and merging.",
+  "order": [
+    "config.js",
+    "storage.js",
+    "patch.js",
+    "state.js",
+    "change.js",
+    "flush.js",
+    "remote.js",
+    "local.js",
+    "flags.js",
+    "status.js",
+    "lifecycle.js",
+    "backup/",
+    "merge/"
+  ]
+}

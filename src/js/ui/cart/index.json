@@ -1,0 +1,7 @@
+{
+  "about": "The shopping list sheet.",
+  "order": [
+    "html.js",
+    "kind.js"
+  ]
+}

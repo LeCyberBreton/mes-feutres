@@ -1,0 +1,98 @@
+# js / ui / actions
+
+[Reference](../../../index.md) › [js](../../index.md) › [ui](../index.md) › [actions](index.md)
+
+### `registry.js`
+
+The ACT and IN registries and two helpers shared by handlers.
+
+- **`ACT`** — Click handlers keyed by data-act. Each is called as handler(t, L, e): t = the clicked element, L = its layer (or null), e = the event.
+- **`IN`** — Input handlers keyed by data-in. Each is called as handler(t, e): t = the field that changed, e = the event.
+- **`armed(L, key, btn, label, fn)`** — Two-step confirmation: the first touch relabels the button, a second touch within four seconds runs the action.
+  - `L` `Layer` — the sheet (layer) the function works on
+  - `key` `string` — name of the flag kept in L.props
+  - `btn` `Element` — the button
+  - `label` `string` — text shown while armed
+  - `fn` `Function` — the action
+- **`copyText(txt, okMsg)`** → `Promise<boolean>` — Copies a text to the clipboard and shows a message.
+  - `txt` `string` — the text
+  - `okMsg` `string` — message shown
+
+### `nav.js`
+
+Handlers for navigation: open a sheet, close, tiles, language.
+
+- **`ACT.prod(t)`** — Opens the product sheet of a card (data-pid; data-sid; data-q keeps the home search).
+- **`ACT.close(t, L)`** — Closes the sheet the button is in.
+- **`ACT.mk(t)`** — Opens the marker card of a dot (data-set, data-num).
+- **`ACT.help()`** — Opens the user guide.
+- **`ACT.tour()`** — Starts the guided tour.
+- **`ACT.about()`** — Opens the About sheet.
+- **`ACT.tourno()`** — Dismisses the tour invitation for good (flags t and w).
+- **`ACT.bkopen()`** — Opens the backup sheet.
+- **`ACT.tile(t)`** — Opens the list behind a home tile (data-k: out, res or cart).
+- **`ACT.find()`** — Opens « Trouver par couleur ».
+- **`ACT.bhome()`** — Bottom bar « Collection »: clears the search and goes back to the top of the home screen.
+- **`ACT.scan()`** — Bottom bar « Scanner »: opens the photo chooser, then the project made from the photo.
+- **`ACT.lang()`** — Opens the language menu.
+- **`ACT.mi(t, L)`** — Closes the menu and runs the action of the item that was touched (data-i).
+- **`ACT.newset()`** — Opens the « new set » form, then the sheet of the new product.
+
+### `menu.js`
+
+Handler of the main menu (⋯).
+
+- **`ACT.hmenu()`** — Opens the main menu (⋯ on the home screen).
+
+### `find.js`
+
+Handlers of « Trouver par couleur ».
+
+- **`ACT.fstock(t, L)`** — Colour search: toggles « only the ones I have ».
+- **`ACT.fmore(t, L)`** — Colour search: shows ten more results.
+- **`ACT.mfind(t)`** — Opens the colour search from a marker card (data-hex, data-key, data-stock).
+
+### `product.js`
+
+Handlers of the product sheet.
+
+- **`ACT.setsel(t, L)`** — Selects another set in a product sheet.
+- **`ACT.filt(t, L)`** — Applies a filter chip (data-f).
+- **`ACT.sort(t, L)`** — Toggles number order / hue order.
+- **`ACT.fam(t, L)`** — Opens the colour-family menu of a product sheet.
+- **`ACT.pmenu(t, L)`** — Opens the ⋯ menu of a product sheet.
+- **`ACT.qc(t, L)`** — Starts the quick colour mode on the current set, at the first marker without a colour.
+- **`ACT.addset(t, L)`** — Opens the « new set » form for the current product.
+- **`ACT.editset(t, L)`** — Opens the « edit set » form for the current set.
+
+### `marker.js`
+
+Handlers of the marker card.
+
+- **`ACT.adj(t, L)`** — Changes the reserve of the open marker by data-d.
+- **`ACT.buy(t, L)`** — Toggles « acheter plus tard » for the open marker.
+- **`ACT.fav(t, L)`** — Toggles the favourite star of the open marker.
+- **`ACT.out(t, L)`** — Marks the open marker as épuisé (with undo).
+- **`ACT.unout(t, L)`** — Marks the open marker as available again (with undo).
+- **`ACT.mgo(t, L)`** — Jumps to another marker (a « couleurs proches » cell) inside the same sheet.
+- **`ACT.mnav(t, L)`** — Goes to the previous or next marker of the set (data-d).
+- **`ACT.rmnum(t, L)`** — Hides the number from the set (with undo).
+- **`ACT.color(t, L)`** — Opens the colour editor of the open marker.
+
+### `editor.js`
+
+Handlers of the colour editor and the quick colour mode.
+
+- **`ACT.ctab(t, L)`** — Switches the editor tab (data-t).
+- **`ACT.cpal(t, L)`** — Picks a palette colour in the editor (data-hex).
+- **`ACT.crestore(t, L)`** — Puts back the colour the editor started with.
+- **`ACT.phz(t, L)`** — Zooms the photo in or out (data-d).
+- **`ACT.phtap(t, L, e)`** — Reads the colour where the photo was touched.
+- **`ACT.csave(t, L)`** — Saves the editor colour as the colour of the marker.
+- **`ACT.creset(t, L)`** — Removes the personal colour of the marker (catalogue colour or none again).
+- **`ACT.qpick(t, L)`** — Quick mode: picks a palette colour for the current number and moves on.
+- **`ACT.qmove(t, L)`** — Quick mode: previous or next number (data-d).
+- **`ACT.qskip(t, L)`** — Quick mode: skips to the next number.
+- **`ACT.qok(t, L)`** — Quick mode: saves the working colour and moves on.
+
+[← index.md](index.md) · [detail-2.md →](detail-2.md)

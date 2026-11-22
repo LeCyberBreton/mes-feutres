@@ -1,0 +1,15 @@
+# css / marker
+
+[Reference](../../index.md) › [css](../index.md) › [marker](index.md)
+
+The marker sheet and the similar colours.
+
+## Files
+
+- `top.css` — Head of the marker sheet: big dot, number, set name and status tag.
+- `rows.css` — Card of rows (reserve, to buy, favourite, colour) with round icons and the colour swatch.
+- `controls.css` — Stepper (− n +) and on / off switch.
+- `near.css` — Similar colours: horizontal list of dots with their distance and the « more » tile.
+- `notes.css` — The note field of a marker and the favourite / note lines of a list.
+
+[detail-1.md →](detail-1.md)

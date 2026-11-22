@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres
+"""Output 3: the public site (GitHub Pages): an empty notebook, link-preview tags, screenshots; never any personal data."""
+import os
+import shutil
+
+from .. import config, tree
+from ..page import assemble, manifest
+from .common import check_neutral, write_install_files
+
+
+def build(parts, private_seed):
+    """Writes dist/public/. private_seed: the sample data JSON (or None), only used to prove that none of it was published."""
+    folder = config.OUT + 'public/'
+    os.makedirs(folder)
+    html = assemble.public(assemble.page('standalone', parts, 'null'), parts['version'])
+    assert '/*SEED*/null' in html and not (private_seed and private_seed in html), 'sample data found in the public page'
+    check_neutral('public', html)
+    write_install_files(folder, html, manifest.with_screenshots())
+    if os.path.isdir(config.ROOT + 'docs/img'):
+        shutil.copytree(config.ROOT + 'docs/img', folder + 'docs/img')
+    shutil.copy(config.ASSETS + 'preview.png', folder + 'preview.png')
+    tree.write(folder + '.nojekyll', '')
+    print('public bytes', len(html.encode()), '| version', parts['version'])

@@ -1,0 +1,45 @@
+# Privacy and release
+
+[Documentation](../index.md) › [Guidelines](index.md)
+
+What must never be published, and how a version is released. Checked by `test_repo_hygiene`, `test_build` and `test_icons`.
+
+## Privacy
+
+- **The data belongs to the person.** It stays on their device (`localStorage`) or, in the Claude artifact, in their own Claude document. Nothing is sent anywhere else: the photo reader, the PDF and the CSV all run on the device.
+- **The public build holds no personal data.** `SEED` is `null` in `dist/public/`, so the public page is an empty notebook. `build.py` fails if the private seed appears in it.
+- **`seed_stock.json` is private.** It is the maintainer's sample data: listed in `.gitignore`, never committed, never copied into a test, a screenshot or a document. Tests use invented collections.
+- **`dist/` is git-ignored.** The public site is copied to the repository root at release (see below), never committed from `dist/`.
+- **No secret** in any file: no token, key or password. A test scans for the usual patterns. Never paste a token into a command that is logged.
+- **No other application's name, code or data.** The code, the tests and these pages do not name the application the first colours were read from (a test searches for it), and nothing of it is copied: the code is written from the problem. The catalogue colours are approximate, and the person's own colour always wins.
+- **Licence**: AGPL-3.0-only. Every source file carries the two licence lines, `LICENSE` is copied into every output and the About sheet links to the source code.
+- **No dependency at run time.** Do not add a library, a font, an analytics script or a remote image: the page works offline and calls no server.
+
+## Versions
+
+The version is written once in `src/js/data/config.js` (`APP_VER`) and at the top of both changelogs (`## 2.7 — 2026-11-22`). A test compares the three. Use `major.minor`: a new minor version for what people can see. A changelog entry explains the change in plain words for the people who use the app, in French (`CHANGELOG.fr.md`) and in English (`CHANGELOG.md`), with a last part « under the hood » for developers.
+
+## Releasing
+
+1. Work in small commits; each one passes `python3 tests/run.py`.
+2. Raise `APP_VER` and write the entry in both changelogs.
+3. Regenerate what depends on the code: the reference (`python3 tools/make_docs.py`), the icons (`python3 tools/make_icons.py`, `make_preview.py`) and the screenshots of `docs/img/` when a screen changed.
+4. Run `python3 tests/run.py all`. **Everything must pass before anything is published.**
+5. Build with `python3 build.py`, open `dist/public/index.html` and look at it in both themes and both languages, on a phone-sized window.
+6. Copy the build into the repository root, because GitHub Pages serves the site from the root of the `main` branch: `index.html`, `sw.js`, `manifest.webmanifest`, `icon-*.png`, `preview.png`, `LICENSE`, `.nojekyll`, `docs/img/`. Commit the sources and the site together, with a message that says what changed for the person.
+7. Push, then check that the « pages build and deployment » run succeeds and that the site shows the new version in the About sheet.
+8. On a phone that already has the app, the banner « Nouvelle version disponible » appears within a visit; « Recharger » loads the new version.
+
+The files of the site at the root (`index.html`, `sw.js`, `manifest.webmanifest`, the icons) are build output: never edit them by hand.
+
+## Private outputs
+
+Next to `seed_stock.json` the build also writes the Claude artifact and the standalone zip (`dist/artifact/`, `dist/standalone/`, `dist/feutres-conjointe.zip`). They hold the sample data: share them only with the person they are made for, and never commit them. The artifact is published from `dist/artifact/index.html`.
+
+## Icons and images
+
+The icons are drawn by code (`tools/artwork/`, run by `make_icons.py`): an SVG, then the PNG sizes 180, 192, 512 and a maskable 512. They use the colours of the interface; `test_icons` checks the sizes, the colours of `base/tokens-neon.css` and that the picture stays inside the safe zone of a maskable icon. Do not draw them by hand: change the generator and run it. The screenshots of `docs/img/` show the app with invented data, never the maintainer's.
+
+## Next
+
+[New feature](new-feature.md) · [Build and offline use](../architecture/build-and-pwa.md)

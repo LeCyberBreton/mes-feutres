@@ -1,0 +1,13 @@
+{
+  "about": "The home screen: header, search, tiles, product cards, backup reminder.",
+  "order": [
+    "skeleton.js",
+    "bottombar.js",
+    "mosaic.js",
+    "cards.js",
+    "search.js",
+    "tiles.js",
+    "banner.js",
+    "render.js"
+  ]
+}

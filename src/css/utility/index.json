@@ -1,0 +1,7 @@
+{
+  "about": "Single-purpose classes used by the markup instead of style attributes, and states switched by the code.",
+  "order": [
+    "spacing.css",
+    "states.css"
+  ]
+}

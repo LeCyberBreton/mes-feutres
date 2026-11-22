@@ -1,0 +1,23 @@
+{
+  "about": "Projects: a photo of a printed colour chart becomes a list of the closest markers you own.",
+  "order": [
+    "store.js",
+    "mode.js",
+    "detect.js",
+    "reread.js",
+    "confidence.js",
+    "rows.js",
+    "home.js",
+    "load.js",
+    "start.js",
+    "html.js",
+    "read-html.js",
+    "photo.js",
+    "compare.js",
+    "kind.js",
+    "actions.js",
+    "actions-read.js",
+    "actions-cmp.js",
+    "inputs.js"
+  ]
+}

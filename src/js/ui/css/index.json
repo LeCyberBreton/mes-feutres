@@ -1,0 +1,9 @@
+{
+  "about": "Styling decided at run time (colours of markers, percentages, stacking). The code never writes a style attribute: it asks this folder for a class or a live rule in one dedicated stylesheet.",
+  "order": [
+    "sheet.js",
+    "classes.js",
+    "colors.js",
+    "live.js"
+  ]
+}

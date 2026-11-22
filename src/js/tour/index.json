@@ -1,0 +1,13 @@
+{
+  "about": "The guided tour: dims the screen, outlines one real control at a time and explains it. It never changes the data.",
+  "order": [
+    "state.js",
+    "steps.js",
+    "scene.js",
+    "show.js",
+    "place.js",
+    "input.js",
+    "start.js",
+    "invite.js"
+  ]
+}

@@ -2,6 +2,25 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.7 — 2026-11-22
+
+### New
+- **Bottom bar** on the home screen: Collection, a large **Scanner** button, Courses (shopping list) and Menu. The camera is one tap away.
+- **Colour reading, made visible**: each project gets a *Colour reading* card. By default the paper counts as white, so the lamp and the shadows are corrected (**automatic white balance**). You can switch the correction off, or tap something white on the photo to use it as the reference. The colours are read again at the same places, and the change can be undone.
+- **Exact mode for screenshots and PDF pages**: the colours are read as they are, with no correction. The app suggests it by itself when the picture is flat (a screenshot, a PDF page); switch between *Photo* and *Screenshot* whenever you like.
+- **How sure is each proposal**: when two different markers come as close to a colour, the row shows a warning and a *Compare* sheet puts them side by side so you can pick one.
+- **New version banner** in the web and installed app: *New version available*, with *Reload* and *Later*. The app also looks for an update each time it comes back to the screen.
+- **New icons** that follow the Neon theme (flat, fluorescent, readable when small), and a new link-preview image.
+
+### Improved
+- A number printed inside a swatch no longer hides it: small holes are filled before the swatches are counted.
+- The guided tour has a step for the Scanner button, and the guide has a new *What’s new* entry.
+
+### Under the hood
+- The source code is split into small files of 100 lines at most, in folders named after what they do, each with a comment that says what it is for. No inline CSS, and every JavaScript function is documented.
+- **Tests** in `tests/`: unit tests, structure tests (rules of the code base) and end-to-end tests in a real browser. Run them with `python3 tests/run.py all`.
+- **Documentation** in `Documentation/`: structure of the application, reference of the functions and the rules for future development.
+
 ## 2.6 — 2026-11-22
 
 ### New

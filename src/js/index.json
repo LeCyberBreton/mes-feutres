@@ -1,0 +1,18 @@
+{
+  "about": "Source tree of the application (JavaScript). The build concatenates the files in the order of the index files.",
+  "order": [
+    "types/",
+    "i18n/",
+    "util/",
+    "icons/",
+    "color/",
+    "detect/",
+    "data/",
+    "model/",
+    "exporters/",
+    "ui/",
+    "projects/",
+    "tour/",
+    "boot/"
+  ]
+}

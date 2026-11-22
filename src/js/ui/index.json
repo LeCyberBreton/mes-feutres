@@ -1,0 +1,25 @@
+{
+  "about": "Everything drawn on screen: layers (sheets), the home screen, each sheet kind, the click / input handlers and the global listeners.",
+  "order": [
+    "css/",
+    "core/",
+    "shared/",
+    "home/",
+    "product/",
+    "marker/",
+    "photo/",
+    "editor/",
+    "find/",
+    "quick/",
+    "lists/",
+    "cart/",
+    "help/",
+    "menu/",
+    "forms/",
+    "export/",
+    "backup/",
+    "actions/",
+    "update/",
+    "events/"
+  ]
+}

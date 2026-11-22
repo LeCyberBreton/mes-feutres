@@ -1,0 +1,46 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file The user guide in English, part 2: colours, photos, notes and export.
+ */
+
+/**
+ * The sections of the guide in English about colours: dot colours, the photo of a colouring page, notes, finding by colour and export.
+ * @returns {Array<Array>} [icon, title, html, open?]
+ */
+function helpToolsEN() {
+  const a = [];
+  a.push(['palette', 'The colors of the dots', `
+    <p>Many dots already have their color, read from screenshots: it is <b>approximate</b>. The <b>dashed gray</b> dots have no color yet: it is up to you to set them.</p>
+    <ul><li><b>A single marker</b>: tap its dot, then <b>Color</b>.</li>
+    <li><b>Several in a row</b>: open the set and tap <b>Set colors</b> (or ⋯ › Set colors). The app moves on to the next number by itself.</li></ul>
+    <p>The color editor has three tabs:</p>
+    <ul><li><b>Palette</b>: tap the closest color.</li>
+    <li><b>Fine tuning</b>: three sliders (Hue, Saturation, Lightness) and − / + buttons to adjust one step at a time. You can also type a #RRGGBB code.</li>
+    <li><b>Photo</b>: pick a photo of your color chart (or a screenshot of one), then tap the color you want. Zoom in to aim precisely.</li></ul>
+    <p class="tip">For a faithful photo: daylight, no flash, camera held flat.</p>`]);
+  a.push(['camera', 'Finding the markers for a coloring page', `
+    <p>Many coloring pages have a <b>palette of color dots</b> printed above the drawing. Take a photo of it: the app reads the colors and looks, across <b>all your sets</b>, for the markers that come closest.</p>
+    <ul><li>Tap <b>Scan</b> in the bottom bar (or ⋯ › Photo of a color chart), then take or pick a photo.</li>
+    <li>Each dot that is found gets a suggested marker, with how close it is. If the closest one is <b>out of stock</b>, the app suggests the one you still have.</li>
+    <li><b>⇄</b> picks another marker, <b>✕</b> removes a color, and tapping the photo adds a dot that was missed.</li>
+    <li><b>Color reading</b>, under the project name: <b>Auto</b> takes the paper as white and corrects the lamp and the shadows, <b>Manual</b> lets you tap something white on the photo, <b>None</b> keeps the camera’s colors. For a screenshot or a PDF, choose <b>Screenshot</b>: the colors are exact. These settings only work while the photo is open.</li>
+    <li>When two markers are almost equally close, a <b>Hesitation</b> line appears: <b>Compare</b> shows them side by side, large, with their gap.</li>
+    <li>The project is kept with its name, notes and status (in progress, done). Markers that are out of stock are already on your shopping list.</li></ul>
+    <p>On a marker’s card, <b>Similar colors</b> shows its neighbors in all your sets.</p>
+    <p class="tip">For a faithful reading: daylight, no flash, page held flat. The photo is analyzed on your phone and is not sent anywhere.</p>`]);
+  a.push(['star', 'Notes and favorites', `
+    <p>On a marker’s card:</p>
+    <ul><li><b>Favorite</b>: puts a ★ star on its dot. Find them with a set’s <b>Favorites</b> button, or with ⋯ › <b>My favorites</b> for all sets.</li>
+    <li><b>Note</b>: write whatever you like (“perfect for skies”, “buy again at…”). It saves by itself. The <b>With note</b> button and the search find it.</li></ul>`]);
+  a.push(['palette', 'Finding a color', `
+    <p>On the home screen, tap the <b>palette</b> next to the search bar (or ⋯ › Find by color).</p>
+    <ul><li>Pick a color: from the <b>palette</b>, with <b>fine tuning</b>, by typing a #RRGGBB code, or on a <b>photo</b> (a flower, a fabric, a picture…).</li>
+    <li>The markers of <b>all your sets</b> are listed from the closest to the farthest, with how close they are.</li>
+    <li><b>Only the ones I have</b> leaves out the markers that are out of stock.</li></ul>`]);
+  a.push(['down', 'Exporting your color chart', `
+    <p>⋯ › <b>Export the color chart</b> (or ⋯ › Export this set, inside a set) creates:</p>
+    <ul><li>a <b>PDF to print</b>: each set as numbered color dots, the markers out of stock crossed out;</li>
+    <li>a <b>CSV</b> file for a spreadsheet: color, stock, out of stock, to buy, favorite and note for every marker.</li></ul>`]);
+  return a;
+}

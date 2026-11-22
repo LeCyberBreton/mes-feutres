@@ -1,0 +1,9 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file Marker numbers that carry a letter prefix (BG 902) and the tag of a set chip.
+ */
+.dot .pf{display:flex;flex-direction:column;align-items:center;line-height:1.02;letter-spacing:-.3px}
+.dot .pf small{font-size:.62em;font-weight:600;opacity:.88;letter-spacing:0;line-height:1}
+.dot .lg{font-size:.58em;letter-spacing:-.4px;line-height:1.1;white-space:nowrap}
+.setc .tg{display:inline-block;max-width:100%;color:var(--ink);font-weight:600;font-size:12px;line-height:1.35;margin:3px 0 4px}

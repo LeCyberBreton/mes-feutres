@@ -1,0 +1,13 @@
+{
+  "about": "Small generic helpers with no knowledge of the application (DOM lookup, escaping, objects, text, numbers, ids).",
+  "order": [
+    "dom.js",
+    "html.js",
+    "object.js",
+    "text.js",
+    "id.js",
+    "time.js",
+    "number.js",
+    "url.js"
+  ]
+}

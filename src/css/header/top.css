@@ -1,0 +1,22 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file Sticky header of the home screen: title, round icon buttons, badge, status line.
+ */
+.top{position:sticky;top:0;z-index:4;background:var(--bg);padding:12px 16px 6px;border-bottom:1px solid transparent}
+.top-row{display:flex;align-items:center;gap:6px}
+.title{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px}
+.title h1{font-size:28px;letter-spacing:-.4px;font-weight:700}
+.title .cnt{color:var(--mute);font-size:16px;font-weight:600}
+.ibtn{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ibtn:active{background:var(--soft)}
+.ibtn.s{width:40px;height:40px;background:var(--soft)}
+.ibtn .ic{width:24px;height:24px}
+.ibtn.s .ic{width:20px;height:20px}
+.nbadge{
+  position:absolute;top:1px;right:0;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--out);color:var(--out-ink);
+  font-size:12px;font-weight:700;display:grid;place-items:center;border:2px solid var(--bg)
+}
+.nbadge:empty{display:none}
+.stat{font-size:12.5px;color:var(--mute);min-height:18px;margin-top:-2px}
+.stat.err{color:var(--out)}

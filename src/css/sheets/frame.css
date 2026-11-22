@@ -1,0 +1,23 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file The bottom sheet: scrim, panel, grab handle, title, scrolling area and entrance animations.
+ */
+.scrim{position:fixed;inset:0;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center;animation:fade .18s ease-out}
+.sheet{
+  width:100%;max-width:640px;background:var(--bg);border-radius:26px 26px 0 0;max-height:94vh;max-height:94dvh;display:flex;flex-direction:column;
+  border:1px solid var(--sheet-edge);border-bottom:0;box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:up .22s cubic-bezier(.2,.8,.3,1);
+  padding-bottom:env(safe-area-inset-bottom)
+}
+.sheet.tall{height:94vh;height:94dvh}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.grab{width:46px;height:5px;border-radius:3px;background:var(--line);margin:9px auto 4px;flex:none}
+.sh-head{flex:none;padding:4px 0 2px}
+.sh-title{display:flex;align-items:center;gap:8px;padding:2px 16px 8px}
+.sh-title .tt{flex:1;min-width:0}
+.sh-title h2{font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-.2px}
+.sh-title p{color:var(--mute);font-size:15px;margin-top:2px}
+.sh-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.sh-head .search{margin:0 16px}
+.sheet.mid{min-height:52vh;min-height:52dvh}

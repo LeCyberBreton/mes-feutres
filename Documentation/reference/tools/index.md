@@ -1,0 +1,22 @@
+# tools
+
+[Reference](../index.md) › [tools](index.md)
+
+Maintenance tools: the build modules, the icon and image generators, the documentation generator and the translation checks.
+
+## Sub-folders
+
+- [`buildlib/`](buildlib/index.md) — The build of Mes feutres: reads the sources (src/), assembles the single-file page and writes dist/ (artifact, standalone, public). *(18 files, 33 items)*
+- [`artwork/`](artwork/index.md) — Generators of the artwork: the app icons (SVG, then PNG sizes) and the link-preview image (1200x630). Run them through tools/make_icons.py and tools/make_preview.py. *(7 files, 20 items)*
+- [`docgen/`](docgen/index.md) — The documentation generator: reads the sources and writes the reference pages of the Documentation folder. *(12 files, 41 items)*
+
+## Files
+
+- `build.py (root of the repository)` — Builds "Mes feutres" from the sources in src/ (the modules of the build are in tools/buildlib/).
+- [`check_i18n.py`](detail-1.md) — Static consistency checks of the FR -> EN dictionary (python3 tools/check_i18n.py).
+- [`prune_en.py`](detail-1.md) — Removes the dictionary entries no code uses any more, after a text was reworded (python3 tools/prune_en.py).
+- `make_icons.py` — Draws the app icons: assets/icon.svg and the PNG sizes (python3 tools/make_icons.py).
+- `make_preview.py` — Draws the link-preview image: assets/preview.png, 1200x630 (python3 tools/make_preview.py).
+- [`make_docs.py`](detail-1.md) — Writes the reference of the Documentation folder from the comments of the sources.
+
+[detail-1.md →](detail-1.md)

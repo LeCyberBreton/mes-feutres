@@ -1,0 +1,7 @@
+{
+  "about": "Merging a backup into the current state: the comparison helpers and the plan of what is added or differs.",
+  "order": [
+    "helpers.js",
+    "plan.js"
+  ]
+}

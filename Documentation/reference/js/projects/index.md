@@ -1,0 +1,28 @@
+# js / projects
+
+[Reference](../../index.md) › [js](../index.md) › [projects](index.md)
+
+Projects: a photo of a printed colour chart becomes a list of the closest markers you own.
+
+## Files
+
+- [`store.js`](detail-1.md) — The open project in memory and the readers of the stored projects (S.j).
+- [`mode.js`](detail-1.md) — How the colours of a project were read: automatic white balance, none, a white chosen by hand, or exactly.
+- [`detect.js`](detail-1.md) — Running the photo reader on the picture kept in memory: the reading as a photograph and the exact reading.
+- [`reread.js`](detail-1.md) — Reading the colours of a project again at the same places, and telling the paper from a colour.
+- [`confidence.js`](detail-1.md) — How sure the proposal for a colour is: the second choice, and whether it comes as close as the first.
+- [`rows.js`](detail-1.md) — For each colour read on the page: the marker to use and the ideal one when it is épuisé.
+- [`home.js`](detail-1.md) — The call to action and the strip of projects on the home screen.
+- [`load.js`](detail-1.md) — Reading a photo file: canvas, colour detection and thumbnail.
+- [`start.js`](detail-2.md) — Starting a project from a photo: analysis, first save, photo chooser.
+- [`html.js`](detail-2.md) — Markup of a project: one colour row and the « à racheter » card.
+- [`read-html.js`](detail-2.md) — The card « Lecture des couleurs » of a project: source of the picture, white balance and what each choice means.
+- [`photo.js`](detail-2.md) — The photo kept above the list, with a ring on every colour read.
+- [`compare.js`](detail-2.md) — The sheet « Comparer »: the colour read and the two nearest markers side by side, large.
+- [`kind.js`](detail-2.md) — Layer kind « proj » and the writers of the project.
+- [`actions.js`](detail-2.md) — Handlers of the project sheet.
+- [`actions-read.js`](detail-2.md) — Handlers of the card « Lecture des couleurs »: source, white balance, white pointed by hand, new detection.
+- [`actions-cmp.js`](detail-3.md) — Handlers of the comparison of two markers.
+- [`inputs.js`](detail-3.md) — Input handlers of the project sheet.
+
+[detail-1.md →](detail-1.md)

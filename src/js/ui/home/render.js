@@ -1,0 +1,23 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file Fills the regions of the home screen.
+ */
+
+/** Fills the product list, or the search results. */
+function renderHomeBody() {
+  const qn = fold(ui.hq.trim());
+  setR(document, 'home', qn ? searchHTML(qn) : (M.prods.length ? brandsHTML(M.prods) : `<p class="empty">${T('Aucun produit. Touche + pour en ajouter.')}</p>`));
+}
+
+/** Fills every region of the home screen. */
+function renderHome() {
+  const t = totals();
+  setR(document, 'cnt', String(M.prods.length));
+  setR(document, 'cartn', t.cart ? String(t.cart) : '');
+  setR(document, 'tour', tourInviteHTML());
+  setR(document, 'tiles', tilesHTML(t));
+  setR(document, 'proj', projHomeHTML());
+  setR(document, 'bk', bkBannerHTML());
+  renderHomeBody();
+}

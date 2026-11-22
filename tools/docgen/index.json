@@ -1,0 +1,17 @@
+{
+  "about": "The documentation generator: reads the sources and writes the reference pages of the Documentation folder.",
+  "order": [
+    "jsparse.py",
+    "jsfile.py",
+    "jstypes.py",
+    "cssfile.py",
+    "pyfile.py",
+    "testfile.py",
+    "source.py",
+    "docs.py",
+    "paginate.py",
+    "pages.py",
+    "reference.py",
+    "writer.py"
+  ]
+}

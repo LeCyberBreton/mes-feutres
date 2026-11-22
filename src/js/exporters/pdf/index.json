@@ -1,0 +1,8 @@
+{
+  "about": "The printable PDF colour chart, written by hand: text encoding, file structure and the chart layout.",
+  "order": [
+    "encode.js",
+    "build.js",
+    "chart.js"
+  ]
+}

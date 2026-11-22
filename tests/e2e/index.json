@@ -1,0 +1,14 @@
+{
+  "about": "End-to-end tests: the public site is built, served on a local port and driven in Chromium (Playwright). They are skipped when Playwright or Chromium is missing.",
+  "order": [
+    "build_site.py",
+    "server.py",
+    "helpers.py",
+    "fixtures.py",
+    "test_boot.py",
+    "test_collection.py",
+    "test_backup.py",
+    "test_projects.py",
+    "test_update.py"
+  ]
+}

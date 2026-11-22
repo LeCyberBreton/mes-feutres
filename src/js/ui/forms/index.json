@@ -1,0 +1,9 @@
+{
+  "about": "Generic form sheet and the forms built on it (new set, edit set, rename product).",
+  "order": [
+    "field.js",
+    "kind.js",
+    "new-set.js",
+    "edit-set.js"
+  ]
+}

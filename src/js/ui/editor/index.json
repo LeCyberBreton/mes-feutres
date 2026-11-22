@@ -1,0 +1,11 @@
+{
+  "about": "The colour editor shared by the marker colour sheet, « Trouver par couleur » and the quick colour mode.",
+  "order": [
+    "palette.js",
+    "html.js",
+    "foot.js",
+    "paint.js",
+    "controls.js",
+    "kind.js"
+  ]
+}

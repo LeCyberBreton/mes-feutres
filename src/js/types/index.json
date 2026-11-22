@@ -1,0 +1,9 @@
+{
+  "about": "Shared data shapes, written as JSDoc @typedef blocks. No code: this folder only explains what the objects look like.",
+  "order": [
+    "state.js",
+    "model.js",
+    "ui.js",
+    "detect.js"
+  ]
+}

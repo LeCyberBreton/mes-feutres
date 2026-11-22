@@ -1,0 +1,18 @@
+{
+  "feutre épuisé": "marker out of stock",
+  "feutres épuisés": "markers out of stock",
+  "{0} · {1} de rechange": "{0} · {1} spare",
+  "Aucun feutre épuisé.": "No marker is out of stock.",
+  "Rien en réserve pour l’instant.": "Nothing in stock yet.",
+  "référence": "number",
+  "références": "numbers",
+  "pièce": "piece",
+  "pièces": "pieces",
+  "Feutres avec une note": "Markers with a note",
+  "feutre favori": "favorite marker",
+  "feutres favoris": "favorite markers",
+  "feutre avec une note": "marker with a note",
+  "feutres avec une note": "markers with a note",
+  "Aucun favori pour l’instant. Touche « Favori » sur la fiche d’un feutre.": "No favorites yet. Turn on “Favorite” on a marker’s card.",
+  "Aucune note pour l’instant. Tu peux en écrire une sur la fiche d’un feutre.": "No notes yet. You can write one on a marker’s card."
+}

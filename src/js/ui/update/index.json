@@ -1,0 +1,8 @@
+{
+  "about": "The « new version available » banner of the web and installed builds: it watches the service worker and offers a reload.",
+  "order": [
+    "banner.js",
+    "watch.js",
+    "actions.js"
+  ]
+}

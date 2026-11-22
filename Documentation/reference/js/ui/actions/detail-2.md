@@ -1,0 +1,65 @@
+# js / ui / actions
+
+[Reference](../../../index.md) › [js](../../index.md) › [ui](../index.md) › [actions](index.md)
+
+### `editor.js` (continued)
+
+
+### `cart.js`
+
+Handlers of the shopping list.
+
+- **`ACT.cqty(t)`** — Changes the quantity to buy of a marker (data-d).
+- **`ACT.cbought(t)`** — Records one marker as bought (with undo).
+- **`ACT.cboughtall(t)`** — Records every marker of a set as bought (with undo).
+- **`ACT.cunbuy(t)`** — Removes a marker from the shopping list.
+- **`ACT.cprice(t)`** — Opens the price and link form of a set.
+- **`ACT.cclear(t, L)`** — Clears the price and link of a set (with undo).
+- **`ACT.fchip(t, L)`** — Copies a suggestion chip (a currency, say) into its form field.
+- **`ACT.cshare()`** — Shares the shopping list (share sheet), or copies it.
+- **`ACT.ccopy()`** — Copies the shopping list.
+
+### `export.js`
+
+Handlers of the export sheet.
+
+- **`ACT.xscope(t, L)`** — Chooses what is exported: this set or all of them.
+- **`ACT.xmark(t, L)`** — Toggles « barrer les feutres épuisés » on the PDF.
+- **`ACT.xpdf(t, L)`** — Creates and delivers the PDF colour chart.
+- **`ACT.xcsv(t, L)`** — Creates and delivers the CSV table.
+
+### `forms.js`
+
+Handlers of the form sheets.
+
+- **`ACT.fsubmit(t, L)`** — Submits a form: reads the fields, shows the error or closes the sheet.
+- **`ACT.unhide(t, L)`** — Shows again the hidden numbers of a set.
+- **`ACT.delset(t, L)`** — Deletes a set (touch twice to confirm; with undo).
+
+### `backup.js`
+
+Handlers of the backup sheet.
+
+- **`ACT.bkcopy(t, L)`** — Copies the backup text.
+- **`ACT.bkdl()`** — Saves or shares the backup file.
+- **`ACT.bkcheck(t, L)`** — Checks the pasted or chosen backup and shows what it contains.
+- **`ACT.bkmerge(t, L)`** — Adds what is missing from the backup to the data (nothing else changes).
+- **`ACT.bkmergeb(t, L)`** — Merges the backup into the data; its values win where both differ.
+- **`ACT.bkapply(t, L)`** — Replaces all the data by the backup (touch twice to confirm; with undo).
+
+### `inputs.js`
+
+Input handlers (IN): fields that react while typing or when a file is chosen.
+
+- **`IN.note(el, e)`** — Marker note field: saved shortly after the last key, and at once when the field is left.
+- **`IN.hq(el)`** — Home search field.
+- **`IN.pq(el)`** — Product search field.
+- **`IN.nums(el)`** — Live preview under a numbers field (« = 120 feutres »).
+- **`IN.hex(el)`** — Hex code field of the editor.
+- **`IN.sl(el)`** — A slider of the editor.
+- **`IN.phfile(el)`** — A photo chosen in the editor.
+- **`IN.bkfile(el)`** — A backup file chosen in the backup sheet.
+- **`IN.qgo(el)`** — Quick mode: the « go to number » field.
+
+
+[← detail-1.md](detail-1.md)

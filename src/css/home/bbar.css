@@ -1,0 +1,26 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file The bottom bar of the home screen: Collection, Scanner (the large button), Courses and Menu.
+ */
+:root{--bbh:64px}
+.bbar{
+  position:fixed;left:50%;bottom:0;z-index:6;width:100%;max-width:640px;transform:translateX(-50%);height:calc(var(--bbh) + env(safe-area-inset-bottom));
+  padding:0 8px env(safe-area-inset-bottom);display:grid;grid-template-columns:1fr 1.7fr 1fr 1fr;align-items:center;gap:2px;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line)
+}
+.bb{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:54px;border-radius:16px;color:var(--mute);
+  font-size:11.5px;font-weight:650;line-height:1
+}
+.bb .ic{width:24px;height:24px}
+.bb:active{background:var(--soft)}
+.bb[aria-current=page]{color:var(--ink)}
+.bb .nbadge{top:2px;right:auto;left:calc(50% + 6px)}
+.bb.scan{flex-direction:row;gap:8px;height:48px;margin:0 4px;border-radius:24px;background:var(--find);color:var(--find-ink);font-size:15px;font-weight:700}
+.bb.scan:active{background:var(--find);filter:brightness(.92);transform:scale(.97)}
+.bb.scan .ic{width:26px;height:26px}
+body:has(.homesearch input:focus) :is(.bbar,.fab){display:none}
+@media (min-width:640px){
+  .bbar{border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0}
+}

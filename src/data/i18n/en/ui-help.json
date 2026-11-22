@@ -1,0 +1,19 @@
+{
+  "Un feutre : la pastille a sa couleur et son numéro.": "A marker: the dot shows its color and its number.",
+  "Le rond bleu indique combien d’exemplaires tu as <b>en réserve</b>.": "The blue circle shows how many copies you have <b>in stock</b>.",
+  "Pastille pâle avec une croix : le feutre est <b>épuisé</b>.": "Pale dot with a cross: the marker is <b>out of stock</b>.",
+  "Pastille grise en pointillés : sa <b>couleur n’est pas encore définie</b>.": "Dashed gray dot: its <b>color is not set yet</b>.",
+  "Petit sac : à <b>racheter plus tard</b>.": "Small bag: <b>buy later</b>.",
+  "Mes feutres — mode d’emploi": "My markers — how to use it",
+  "Mes feutres · version {0}": "My markers · version {0}",
+  "Visite guidée": "Guided tour",
+  "Découvre l’appli pas à pas, en une minute.": "Discover the app step by step, in a minute.",
+  "À propos et licence": "About and license",
+  "À propos": "About",
+  "Mes feutres est un logiciel libre et gratuit : tu peux l’utiliser, l’étudier, le modifier et le partager, selon les termes de la licence GNU AGPL v3. Il est fourni sans aucune garantie.": "My markers is free software: you can use, study, modify and share it under the terms of the GNU AGPL v3 license. It comes with no warranty at all.",
+  "Code source": "Source code",
+  "Texte de la licence": "License text",
+  "Pas de compte, pas de suivi, aucun service tiers : tes données restent sur cet appareil.": "No account, no tracking, no third-party service: your data stays on this device.",
+  "Tes données sont enregistrées dans ton espace Claude.": "Your data is saved in your Claude space.",
+  "Les marques citées (GuangNa, Flysea, Languo, Chen Rui…) appartiennent à leurs propriétaires. Ce projet est indépendant : il n’a aucun lien avec elles.": "The brands mentioned (GuangNa, Flysea, Languo, Chen Rui…) belong to their owners. This project is independent and has no connection with them."
+}

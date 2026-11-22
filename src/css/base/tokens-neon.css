@@ -1,0 +1,14 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file Design tokens of the default « Néon » theme: black paper, one fluorescent colour per function (pink = buy, cyan = in reserve, orange = out of stock, yellow = favourite, violet = find a colour / photo).
+ */
+:root{
+  color-scheme:dark;--bg:#000;--card:#0C0C10;--ink:#F5F5F9;--mute:#9D9DAD;--line:#2B2B36;--soft:#17171E;--dash:#4D4D5C;--accent:#FF2E93;
+  --accent-d:#FF5BAA;--accent-ink:#07070A;--reserve:#19E3FF;--reserve-ink:#03151A;--out:#FF6B3D;--out-ink:#1C0A03;--fav:#FFE23B;--fav-d:#FFE23B;
+  --fav-ink:#171300;--find:#B77DFF;--find-ink:#07070A;--accent-tint:rgba(255,46,147,.16);--res-tint:rgba(25,227,255,.14);--fav-tint:rgba(255,226,59,.14);
+  --find-tint:rgba(183,125,255,.16);--hl:rgba(255,226,59,.14);--ring:rgba(255,255,255,.18);--scrim:rgba(0,0,0,.78);--toast-bg:#17171F;
+  --toast-ink:#F5F5F9;--pill-bg:rgba(18,18,24,.92);--gl-accent:rgba(255,46,147,.5);--gl-res:rgba(25,227,255,.45);--gl-out:rgba(255,107,61,.45);
+  --gl-fav:rgba(255,226,59,.4);--gl-find:rgba(183,125,255,.45);--shadow:0 0 0 1px rgba(255,255,255,.03),0 14px 30px rgba(0,0,0,.65);
+  --fab-sh:0 0 28px -2px var(--gl-accent),0 8px 18px rgba(0,0,0,.6);--lift:0 0 0 1px var(--dash);--sheet-edge:rgba(255,255,255,.11);
+}

@@ -1,0 +1,61 @@
+# tools / artwork
+
+[Reference](../../index.md) › [tools](../index.md) › [artwork](index.md)
+
+### `palette.py`
+
+Colours and fonts shared by the artwork generators (the colours of the interface, "Néon" theme).
+
+- **`font_path(name)`** — Full path of a font file; stops with a clear message when the font is not installed.
+
+### `icon_svg.py`
+
+The icon as SVG text: a felt-tip marker (pink cap, cyan body) above five dots in the colours of the interface, on black.
+
+- **`_defs()`** — Background (black with a faint violet haze) and the two glows.
+- **`_marker()`** — The marker, drawn upright (cap on top) and turned by 45 degrees: flat shapes, one highlight on the cap and one on the body.
+- **`_dots()`** — The five dots, each with its glow.
+- **`svg(scale)`** — The icon as SVG text. `scale` < 1 shrinks the artwork inside the square (the maskable icon keeps it inside the safe zone).
+
+### `raster.py`
+
+From the SVG to the PNG files of the icons (rendered with Chromium, reduced with Pillow).
+
+- **`render(svg_text, px)`** — Rasterises the SVG with Chromium and returns a Pillow image.
+- **`write_icons()`** — Writes assets/icon.svg, icon-512.png, icon-192.png, icon-180.png and icon-512-maskable.png.
+
+### `preview_colours.py`
+
+Preview image: the rows of colour dots, picked from the app's own catalogue (vivid colours only: dark ones vanish on black).
+
+- **`rgb(h)`** — 'RRGGBB' -> (r, g, b).
+- **`hsl(h)`** — 'RRGGBB' -> (hue, saturation, lightness), each in 0..1.
+- **`pick_rows()`** — Three rows of COLS dots [(number, 'RRGGBB', hue, saturation, lightness), ...], each row spread across the hue circle.
+
+### `preview_dots.py`
+
+Preview image: the glowing colour dots with their numbers and a few "in stock" count badges.
+
+- **`font(name, size)`** — A Poppins font at `size` px (1x).
+- **`centre(i, j, scale)`** — Centre (x, y) and radius, in supersampled px, of the dot at row i, column j.
+- **`text_centered(d, xy, text, f, fill)`** — Draws `text` centred on xy (its bounding box, not its baseline).
+- **`draw_halos(im, rows)`** — Blurred glow behind every dot; returns the new image.
+- **`draw_dots(im, rows)`** — Crisp dots with their numbers and count badges, on top of the halos.
+
+### `preview_text.py`
+
+Preview image: title with a pink glow, captions, and the app icon at the left of the title.
+
+- **`draw_title(im, title)`** — The title with a soft pink glow behind it; returns the new image.
+- **`draw_captions(im)`** — The French and English taglines above and below the dots.
+- **`draw_icon(im)`** — The app icon (rounded square, soft violet halo) at the left of the title.
+
+### `preview.py`
+
+Preview image: the whole picture (1200x630), written to assets/preview.png.
+
+- **`build()`** — Draws the preview image on pure black ("Néon" theme) and returns it, reduced to 256 colours.
+- **`write_preview()`** — Writes assets/preview.png.
+
+
+[← index.md](index.md)

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="icon-512.png" width="112" alt="Mes feutres icon: nine glowing marker dots on black">
+<img src="icon-512.png" width="112" alt="Mes feutres icon: a glowing pink and cyan marker above five neon dots on black">
 
 # Mes feutres · My markers
 
@@ -9,7 +9,7 @@ Know what you own, never run out of a number without noticing, and find the righ
 
 No account · No ads · No tracking · Works offline · French and English
 
-**[Open the app](https://lecyberbreton.github.io/mes-feutres/)** · [Français](README.fr.md) · [Changelog](CHANGELOG.md) · [License](LICENSE)
+**[Open the app](https://lecyberbreton.github.io/mes-feutres/)** · [Français](README.fr.md) · [Changelog](CHANGELOG.md) · [Documentation](Documentation/index.md) · [License](LICENSE)
 
 <br>
 
@@ -18,10 +18,13 @@ No account · No ads · No tracking · Works offline · French and English
 <td align="center"><img src="docs/img/en/home.png" width="170" alt="Home screen: counters for out of stock, in stock and to buy, projects, and one card per product"><br><sub>Your collection at a glance</sub></td>
 <td align="center"><img src="docs/img/en/set.png" width="170" alt="A set of 360 markers shown as numbered dots in the color of each marker"><br><sub>Every number, as a dot in its color</sub></td>
 <td align="center"><img src="docs/img/en/marker.png" width="170" alt="Marker card with stock, buy later, favorite and a note"><br><sub>Stock, favorite, note</sub></td>
-<td align="center"><img src="docs/img/en/find.png" width="170" alt="Find by color: a chosen color and the closest markers"><br><sub>Find by color</sub></td>
 </tr>
 <tr>
+<td align="center"><img src="docs/img/en/find.png" width="170" alt="Find by color: a chosen color and the closest markers"><br><sub>Find by color</sub></td>
 <td align="center"><img src="docs/img/en/project.png" width="170" alt="A coloring page project: the photographed palette and the suggested markers"><br><sub>Photo of a page, your markers</sub></td>
+<td align="center"><img src="docs/img/en/read.png" width="170" alt="The color reading card: photo or screenshot, automatic white balance, and the suggested markers"><br><sub>How the colors are read</sub></td>
+</tr>
+<tr>
 <td align="center"><img src="docs/img/en/cart.png" width="170" alt="Shopping list with quantities, prices and an estimated total"><br><sub>Shopping list with total</sub></td>
 <td align="center"><img src="docs/img/en/tour.png" width="170" alt="The guided tour pointing at a dot"><br><sub>One-minute guided tour</sub></td>
 <td align="center"><img src="docs/img/en/light.png" width="170" alt="The light theme"><br><sub>Neon or light theme</sub></td>
@@ -45,7 +48,8 @@ Sets of 120, 238 or 360 numbered markers are easy to buy and hard to keep track 
 - Search by number (`612`, `BG 181`), color name (`blue`) or a word from your notes. Filter by color family or sort by hue.
 
 **Find the right marker**
-- **Photo to markers.** Take a photo of the palette printed on a coloring page. The app reads the dots and suggests, for each one, the closest marker you own, with how close it is. When the ideal one is out of stock, it proposes the best replacement you still have and shows what you would need to buy, which is already on your shopping list. Every page is kept as a project (name, notes, status).
+- **Photo to markers.** Tap **Scan** in the bottom bar and take a photo of the palette printed on a coloring page, or pick a screenshot or a PDF page. The app reads the dots and suggests, for each one, the closest marker you own, with how close it is. When the ideal one is out of stock, it proposes the best replacement you still have and shows what you would need to buy, which is already on your shopping list. Every page is kept as a project (name, notes, status).
+- **Colors read your way.** A photo is read with an automatic white balance: the paper counts as white, so the lamp and the shadows are corrected. You can read it as photographed, or point at a white yourself, and read it again while the project is open. A screenshot or a PDF page is read exactly, with no correction at all. When two markers that do not look alike are almost as close, the app tells you it hesitates and shows them side by side.
 - **Find by color.** Pick a color in the palette, with fine tuning, as `#RRGGBB`, or from a photo (a flower, a fabric…). Your closest markers appear across all your sets, with or without the ones you have run out of.
 - **Similar colors** on every marker card show its neighbors in all your sets.
 
@@ -56,6 +60,7 @@ Sets of 120, 238 or 360 numbered markers are easy to buy and hard to keep track 
 **Make it yours**
 - Favorites (★) and a note on any marker; the search finds your notes.
 - A color editor to correct any dot (palette, fine tuning, photo). Add your own sets or edit number ranges.
+- A bottom bar keeps the main places under your thumb: Collection · Scan · Shopping · Menu.
 - Neon theme (default), light theme, or automatic. French and English.
 - Long press on a dot for a quick menu, keyboard shortcuts on a computer, and shortcuts on the installed app icon.
 - A one-minute guided tour on your first visit, which you can replay any time from ⋯ › Guided tour.
@@ -63,7 +68,7 @@ Sets of 120, 238 or 360 numbered markers are easy to buy and hard to keep track 
 **Private by design**
 - No account, no analytics, no network request: the app only loads its own files. Your data stays in your browser and your photos never leave your phone.
 - Back up to a file and restore it. Opening someone else's backup shows what it would change, and lets you add only what is missing or let the backup win, with Undo.
-- Works offline after the first visit and installs on the home screen.
+- Works offline after the first visit and installs on the home screen. A banner tells you when a new version is ready, and reloads it when you choose.
 
 ## Get started
 
@@ -90,33 +95,44 @@ The colors were read from color charts and photos, so they are **approximate**: 
 
 ## How colors are matched
 
-The app converts colors to the CIE Lab space and measures the distance with **CIEDE2000**, the standard formula that follows how people see differences. A distance up to 3 is shown as *almost identical*, up to 6 *very close*, up to 10 *close*, up to 16 *roughly*; beyond that, *different*. A photo is only as faithful as its light, the camera and the print: use daylight, no flash, and hold the camera flat.
+The app converts colors to the CIE Lab space and measures the distance with **CIEDE2000**, the standard formula that follows how people see differences. A distance up to 3 is shown as *almost identical*, up to 6 *very close*, up to 10 *close*, up to 16 *roughly*; beyond that, *different*. A photo is never exact, so for the colors read from a photo the words are a little more generous (up to 5 *very close*, 9 *close*, 14 *roughly*). A photo is only as faithful as its light, the camera and the print: use daylight, no flash, and hold the camera flat. A screenshot or a PDF page has no such limit and is read exactly.
 
 ## Build from source
 
-No dependency to install: Python 3.9 or later is enough to build the site.
+Python 3.9 or later is enough to build the site; there is nothing to install.
 
 ```sh
 python3 build.py                         # writes the site to dist/public/
 python3 -m http.server -d dist/public    # then open http://localhost:8000
 ```
 
-`build.py` checks that every French text has its English text (`tools/check_i18n.py`), then bundles `src/*.js`, `src/style.css`, `catalog.json` and `en.json` into one `index.html`, together with the service worker, the manifest and the icons. The files at the root of this repository (`index.html`, `sw.js`, `manifest.webmanifest`, icons) are a copy of `dist/public/`, which is what GitHub Pages serves: after a build, run `cp -r dist/public/. .`. The icons and the link preview image come from `make_icons.py` and `make_preview.py` (they need Pillow, and the preview needs the fonts named in the script).
+`build.py` bundles the small files of `src/` into one `index.html`, together with the service worker, the manifest and the icons. The files at the root of this repository (`index.html`, `sw.js`, `manifest.webmanifest`, icons) are a copy of `dist/public/`, which is what GitHub Pages serves: after a build, run `cp -r dist/public/. .`.
 
 | Path | What it holds |
 |---|---|
-| `src/core.js`, `merge.js`, `palette.js` | state and storage, backup merging, color science and palette reading |
-| `src/ui.js`, `proj.js`, `tour.js`, `boot.js` | screens, projects, guided tour, start-up |
-| `src/i18n.js`, `en.json` | French is the key, `en.json` holds the English text |
-| `catalog.json` | the products and sets included, with their colors |
+| `src/js/` | the application, in small files grouped by theme: state, model, photo reader, screens, projects, tour |
+| `src/css/`, `src/html/` | the style sheet by theme, and the templates of the page |
+| `src/data/` | the catalogue (one folder per product, one file per set) and the English texts |
+| `tools/` | the build, the icon and preview generators, the translation checks, the documentation generator |
+| `tests/` | unit tests (Node), structure tests and end-to-end tests (Python and Chromium) |
+| `Documentation/` | the architecture, the rules for development, and the reference of every file and function |
+
+```sh
+python3 tests/run.py          # unit and structure tests, a few seconds
+python3 tests/run.py all      # adds the end-to-end tests (needs Playwright and Chromium)
+python3 tools/make_docs.py    # rewrites Documentation/reference/ after a change
+python3 tools/make_icons.py   # redraws the icons (needs Playwright, Chromium and Pillow)
+```
+
+Every file has at most 100 lines and starts with a comment that says what it is for, there is no inline CSS, and every function is documented. The tests check these rules, which are written down in the [guidelines](Documentation/guidelines/index.md). Start with the [documentation](Documentation/index.md) to find your way.
 
 ## Contributing
 
 Bug reports, ideas and corrections are welcome in the [issues](https://github.com/LeCyberBreton/mes-feutres/issues).
 
 - **A color is off?** Tell us the set, the number and what you see on your marker.
-- **A new set?** Add it to `catalog.json`: `{ id, name, nums, colors: { number: "RRGGBB" } }` inside a product. Please read the colors from **your own** markers, charts or photos, and do not copy data from other apps or sites unless you have the right to share it. Add the English names to `en.json`, then run `python3 build.py`.
-- **A new language?** The French texts are the keys of the dictionary: start from `en.json` and `src/i18n.js`.
+- **A new set?** Add a file to the folder of its product in `src/data/catalog/` (and list it in the `index.json` of that folder): `{ id, name, nums, colors: { number: "RRGGBB" } }`. Please read the colors from **your own** markers, charts or photos, and do not copy data from other apps or sites unless you have the right to share it. Add the English names to `src/data/i18n/en/catalog.json`, then run `python3 tests/run.py`.
+- **A new language?** The French texts are the keys of the dictionary: start from `src/data/i18n/en/` and `src/js/i18n/`, and read [Documentation/guidelines/i18n.md](Documentation/guidelines/i18n.md).
 
 ## License
 

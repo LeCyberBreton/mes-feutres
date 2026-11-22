@@ -1,0 +1,31 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file Hue / saturation / lightness sliders with their − and + buttons; the track colours come from --g and --tc.
+ */
+.sl{padding:6px 16px 8px}
+.slh{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--mute);margin-bottom:5px;font-weight:600}
+.slh b{color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
+.slr{display:flex;align-items:center;gap:8px}
+.stp{
+  width:42px;height:42px;border-radius:13px;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none;
+  touch-action:manipulation;user-select:none;-webkit-user-select:none
+}
+.stp:active{background:var(--soft)}
+.stp:disabled{opacity:.35}
+.stp .ic{width:18px;height:18px}
+input[type=range].grad{
+  -webkit-appearance:none;appearance:none;flex:1;min-width:0;height:34px;margin:0;padding:0;border-radius:17px;background:var(--g,var(--soft));
+  border:1.5px solid var(--line);outline:none;touch-action:pan-y;cursor:pointer
+}
+input[type=range].grad::-webkit-slider-runnable-track{height:31px;background:transparent;border:0}
+input[type=range].grad::-moz-range-track{height:31px;background:transparent;border:0}
+input[type=range].grad::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;box-sizing:border-box;width:31px;height:31px;border-radius:50%;background:var(--tc,#fff);
+  border:4px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.35)
+}
+input[type=range].grad::-moz-range-thumb{
+  box-sizing:border-box;width:31px;height:31px;border-radius:50%;background:var(--tc,#fff);border:4px solid #fff;
+  box-shadow:0 0 0 1.5px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.35)
+}
+input[type=range].grad:focus-visible{outline:2px solid var(--accent);outline-offset:2px}

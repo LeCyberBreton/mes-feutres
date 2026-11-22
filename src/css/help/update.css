@@ -1,0 +1,14 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file The « Nouvelle version disponible » banner above the bottom bar.
+ */
+.upd{
+  position:fixed;left:50%;bottom:calc(var(--bbh) + 14px + env(safe-area-inset-bottom));z-index:7;transform:translateX(-50%);display:flex;align-items:center;gap:10px;
+  width:min(420px,calc(100vw - 24px));padding:8px 8px 8px 16px;border-radius:24px;background:var(--toast-bg);color:var(--toast-ink);
+  border:1px solid var(--sheet-edge);box-shadow:var(--shadow);font-size:14.5px;font-weight:600;animation:fade .2s ease-out
+}
+.upd span{flex:1;min-width:0}
+.upd .pillbtn{flex:none}
+.upd .ibtn.s{width:34px;height:34px;background:rgba(255,255,255,.14);color:inherit}
+.upd .ibtn .ic{width:16px;height:16px}

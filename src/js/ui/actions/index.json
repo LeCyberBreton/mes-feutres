@@ -1,0 +1,17 @@
+{
+  "about": "Click handlers (ACT, keyed by data-act) and input handlers (IN, keyed by data-in), grouped by screen.",
+  "order": [
+    "registry.js",
+    "nav.js",
+    "menu.js",
+    "find.js",
+    "product.js",
+    "marker.js",
+    "editor.js",
+    "cart.js",
+    "export.js",
+    "forms.js",
+    "backup.js",
+    "inputs.js"
+  ]
+}

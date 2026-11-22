@@ -1,17 +1,39 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres
-"""Remove the dictionary entries the checker reports as unused (after a text was reworded)."""
-import json, os, subprocess, sys, re
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'      # the folder that holds build.py
-out = subprocess.run([sys.executable, ROOT + 'tools/check_i18n.py'], capture_output=True, text=True).stdout
-d = json.load(open(ROOT + 'en.json', encoding='utf-8'))
-gone = []
-for line in out.splitlines():
-    m = re.match(r"UNUSED EN key (.*)$", line)
-    if m:
-        k = eval(m.group(1))                      # the checker prints repr(key)
-        if k in d: del d[k]; gone.append(k)
-json.dump(d, open(ROOT + 'en.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=False)
-print('removed', len(gone), gone)
-other = [l for l in out.splitlines() if not l.startswith('UNUSED') and not l.startswith('i18n ok')]
-if other: print('\n'.join(other)); sys.exit(1)
+"""Removes the dictionary entries no code uses any more, after a text was reworded (python3 tools/prune_en.py)."""
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import check_i18n                              # noqa: E402  (the path above must be set first)
+from buildlib import config, tree              # noqa: E402
+from buildlib.sources import data              # noqa: E402
+
+
+def prune():
+    """Rewrites each file of src/data/i18n/en/ without its unused entries; returns the removed keys."""
+    used, dyn = check_i18n.used_keys(), check_i18n.dynamic_keys()
+    gone = []
+    for f in tree.ordered(config.SRC + 'data/i18n/en/', ext='.json'):
+        entries = json.loads(tree.read(f))
+        keep = {k: v for k, v in entries.items() if k in used or k in dyn}
+        if len(keep) != len(entries):
+            gone += [k for k in entries if k not in keep]
+            tree.write(f, json.dumps(keep, ensure_ascii=False, indent=2) + '\n')
+    return gone
+
+
+def main():
+    """Prunes, then reports any other problem of the dictionary (exit code 1)."""
+    gone = prune()
+    print('removed', len(gone), gone)
+    others = [e for e in check_i18n.problems(data.english(), check_i18n.used_keys(), check_i18n.dynamic_keys()) if not e.startswith('UNUSED')]
+    if others:
+        print('\n'.join(others))
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    main()

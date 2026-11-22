@@ -1,0 +1,31 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file The « Néon » touches: glows, borders and shadows that only exist in the dark theme.
+ */
+::selection{background:var(--accent);color:var(--accent-ink)}
+input,textarea{caret-color:var(--accent)}
+.title h1{font-weight:800;letter-spacing:-.6px}
+.homesearch .ibtn{color:var(--find)}
+.btn{box-shadow:0 0 26px -8px var(--gl-accent)}
+.btn.ghost,.btn.danger{box-shadow:none}
+.btn.teal{box-shadow:0 0 26px -8px var(--gl-res)}
+.chip.on{box-shadow:0 0 18px -5px var(--gl-accent)}
+.setc.on{box-shadow:0 0 0 1px var(--accent),0 0 20px -6px var(--gl-accent)}
+.sw[aria-checked=true]{box-shadow:0 0 14px -3px var(--gl-accent)}
+.pj-cl{box-shadow:0 0 24px -12px var(--gl-find)}
+.bb.scan{box-shadow:0 0 26px -6px var(--gl-find)}
+:root:not([data-theme="light"]) .bbar{box-shadow:0 -12px 32px -20px var(--gl-find)}
+.tile b{text-shadow:0 0 16px color-mix(in srgb,currentColor 45%,transparent)}
+:root:not([data-theme="light"]) .tile.out{border-color:color-mix(in srgb,var(--out) 50%,var(--line))}
+:root:not([data-theme="light"]) .tile.res{border-color:color-mix(in srgb,var(--reserve) 50%,var(--line))}
+:root:not([data-theme="light"]) .tile.buy{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+:root:not([data-theme="light"]) .dot:not(.unk):not(.out){
+  box-shadow:inset 0 0 0 1.5px var(--ring),0 0 9px -3px color-mix(in srgb,var(--c) 70%,transparent)
+}
+:root:not([data-theme="light"]) :is(.mk-top,.cprev,.edprev,.nb,.pj-dot,.li,.nline) .dot:not(.unk):not(.out){
+  box-shadow:inset 0 0 0 1.5px var(--ring),0 0 18px -3px color-mix(in srgb,var(--c) 80%,transparent)
+}
+:root:not([data-theme="light"]) .mosaic i:not(.u){box-shadow:inset 0 0 0 1px var(--ring),0 0 10px -2px color-mix(in srgb,var(--c) 70%,transparent)}
+:root:not([data-theme="light"]) .sheet{box-shadow:0 -14px 56px -22px var(--gl-accent),0 -10px 40px rgba(0,0,0,.5)}
+.btn.out{background:var(--out);color:var(--out-ink);box-shadow:0 0 26px -8px var(--gl-out)}

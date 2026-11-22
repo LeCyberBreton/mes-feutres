@@ -1,0 +1,8 @@
+{
+  "about": "Start-up: service worker, deep links and the first render.",
+  "order": [
+    "sw.js",
+    "deeplink.js",
+    "start.js"
+  ]
+}

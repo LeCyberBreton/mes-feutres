@@ -1,0 +1,21 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file Form fields, live previews, section titles, fold-out blocks and the paste area.
+ */
+.field{display:block;margin:0 0 14px}
+.field>span{display:block;font-size:13.5px;color:var(--mute);margin-bottom:5px;font-weight:600}
+.field input,.field textarea,.paste{
+  width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);
+  color:var(--ink);resize:vertical
+}
+.field small{display:block;color:var(--mute);font-size:12.5px;margin-top:5px}
+.prev{font-size:13.5px;margin-top:6px;color:var(--reserve);font-weight:600}
+.prev.bad{color:var(--out)}
+.prev.ferr{margin:-4px 0 10px}
+.formbody{padding:4px 16px 16px}
+.sh-title.f{padding-bottom:4px}
+h4.sec{font-size:14px;letter-spacing:.1px;color:var(--mute);padding:20px 16px 0;font-weight:700}
+details{margin:14px 16px 0}
+summary{cursor:pointer;color:var(--mute);font-size:14px}
+.paste{display:block;margin:10px 0 0;font-size:12.5px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:110px}

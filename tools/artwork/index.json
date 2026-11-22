@@ -1,0 +1,12 @@
+{
+  "about": "Generators of the artwork: the app icons (SVG, then PNG sizes) and the link-preview image (1200x630). Run them through tools/make_icons.py and tools/make_preview.py.",
+  "order": [
+    "palette.py",
+    "icon_svg.py",
+    "raster.py",
+    "preview_colours.py",
+    "preview_dots.py",
+    "preview_text.py",
+    "preview.py"
+  ]
+}

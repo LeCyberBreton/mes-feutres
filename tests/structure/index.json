@@ -1,0 +1,17 @@
+{
+  "about": "Structure tests (Python unittest): they check the rules of the code base, not the behaviour of the application.",
+  "order": [
+    "helpers.py",
+    "test_size.py",
+    "test_headers.py",
+    "test_indexes.py",
+    "test_jsdoc.py",
+    "test_python_doc.py",
+    "test_no_inline_css.py",
+    "test_repo_hygiene.py",
+    "test_i18n.py",
+    "test_build.py",
+    "test_icons.py",
+    "test_documentation.py"
+  ]
+}

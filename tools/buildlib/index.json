@@ -1,0 +1,11 @@
+{
+  "about": "The build of Mes feutres: reads the sources (src/), assembles the single-file page and writes dist/ (artifact, standalone, public).",
+  "order": [
+    "config.py",
+    "tree.py",
+    "sources/",
+    "page/",
+    "outputs/",
+    "main.py"
+  ]
+}

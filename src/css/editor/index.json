@@ -1,0 +1,10 @@
+{
+  "about": "The colour editor and the quick colour mode.",
+  "order": [
+    "palette.css",
+    "quick.css",
+    "preview.css",
+    "tabs.css",
+    "sliders.css"
+  ]
+}

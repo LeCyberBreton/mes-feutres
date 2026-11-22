@@ -1,0 +1,39 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file Shape of the saved state S and of the patches that change it.
+ */
+
+/**
+ * The saved state. Keys of the maps are "setId:number" (a marker) unless said otherwise.
+ * @typedef {Object} State
+ * @property {number} v - format version (always 1)
+ * @property {Object<string, number[]>} s - stock: [reserve, out (0|1), buyLater (0|1)]
+ * @property {Object<string, string>} c - the person's own colour of a marker, "RRGGBB"
+ * @property {Object<string, {n?: string, u?: string, x?: string[], p?: string, z?: number}>} e - sets: name, numbers, hidden numbers, product, deleted
+ * @property {Object<string, {b?: string, n?: string, z?: number}>} p - products: brand, name, deleted
+ * @property {{w?: number, t?: number}} f - flags of this device: welcome seen, tour seen
+ * @property {Object<string, Project>} j - projects, keyed by project id
+ * @property {{cu?: string, q?: Object<string, number>, g?: Object<string, {pr?: number, ln?: string}>}} k - shopping list: currency, quantities, price and link per set
+ * @property {Object<string, {f?: number, n?: string}>} m - favourites (f) and notes (n)
+ */
+
+/**
+ * A project: a photo of a printed colour chart.
+ * @typedef {Object} Project
+ * @property {string} n - name
+ * @property {string} no - notes
+ * @property {number} st - 0 in progress, 1 done
+ * @property {number} at - creation time (ms since 1970)
+ * @property {string} t - thumbnail (JPEG data URL), may be empty
+ * @property {Array<Array>} p - colours read: [hex, chosen marker key or "", x, y] with x, y in 1/1000 of the photo
+ * @property {number} [m] - how the colours were read: 0 automatic white balance (also when absent), 1 none, 2 white chosen by hand, 3 exact (screenshot or PDF page)
+ * @property {string} [w] - the reference white of reading mode 2, "RRGGBB"
+ * @property {number} [z] - 1 when deleted
+ */
+
+/**
+ * A patch is a partial State: objects are merged into the state, other values replace it.
+ * Applied by applyPatch(), reversed by inversePatch().
+ * @typedef {Object} Patch
+ */

@@ -1,0 +1,11 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file Previous / next row at the bottom of a sheet.
+ */
+.navrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 10px 14px;color:var(--mute);font-size:14.5px}
+.navrow button{padding:8px 10px;border-radius:12px;display:inline-flex;align-items:center;gap:4px}
+.navrow button:active{background:var(--soft)}
+.navrow .ic{width:18px;height:18px}
+.navrow .mid{font-size:13px}
+.navrow button:disabled{opacity:.3;pointer-events:none}

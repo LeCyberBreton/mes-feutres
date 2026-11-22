@@ -1,0 +1,9 @@
+{
+  "about": "Notice, tour entrances and about.",
+  "order": [
+    "notice.css",
+    "tour-entry.css",
+    "about.css",
+    "update.css"
+  ]
+}

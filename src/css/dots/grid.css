@@ -1,0 +1,10 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file Grid of marker dots inside a set and the small labels around it.
+ */
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px 9px;padding:10px 16px 28px}
+.grid.sm{padding:6px 16px 14px}
+.glabel{display:flex;align-items:baseline;gap:8px;padding:16px 16px 0;font-weight:650;font-size:16px}
+.glabel small{color:var(--mute);font-weight:500;font-size:13px}
+.more{margin:0 16px 8px;color:var(--accent-d);font-weight:650;font-size:14px}

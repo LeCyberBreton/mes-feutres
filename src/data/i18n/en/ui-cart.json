@@ -1,0 +1,17 @@
+{
+  "Liste vide": "Empty list",
+  "Plus tard": "Later",
+  "Retirer de la liste": "Remove from list",
+  "Acheté": "Bought",
+  "Rien à racheter pour l’instant.<br>Les feutres « Je ne l’ai plus » et « Acheter plus tard » apparaissent ici.": "Nothing to buy for now.<br>Markers marked “I’ve run out” or “Buy later” show up here.",
+  "Copier la liste": "Copy the list",
+  "Acheter un de moins": "Buy one less",
+  "Acheter un de plus": "Buy one more",
+  "{0} le feutre": "{0} each",
+  "Prix et lien": "Price and link",
+  "Tout acheté": "All bought",
+  "Total estimé": "Estimated total",
+  "hors {0} sans prix": "excluding {0} without a price",
+  "Partager": "Share",
+  "Copier": "Copy"
+}

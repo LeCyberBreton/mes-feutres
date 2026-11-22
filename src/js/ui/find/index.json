@@ -1,0 +1,7 @@
+{
+  "about": "Find by colour: choose a colour, see the closest markers of every set.",
+  "order": [
+    "results.js",
+    "kind.js"
+  ]
+}

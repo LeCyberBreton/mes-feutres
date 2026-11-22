@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+  <radialGradient id="bg" cx=".66" cy=".3" r=".95"><stop offset="0" stop-color="#1A0F2E"/><stop offset=".62" stop-color="#050508"/><stop offset="1" stop-color="#000"/></radialGradient>
+  <filter id="soft" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="wide" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="26"/></filter>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<g transform="translate(256 256) scale(0.92) translate(-256 -256)">
+  <g transform="translate(256 236) rotate(45)">
+  <g filter="url(#wide)" opacity=".55"><rect x="-52" y="-170" width="104" height="320" rx="30" fill="#19E3FF"/></g>
+  <rect x="-54" y="-200" width="108" height="126" rx="34" fill="#FF2E93"/>
+  <rect x="-54" y="-86" width="108" height="150" fill="#19E3FF"/>
+  <rect x="-54" y="-86" width="108" height="22" fill="#000" fill-opacity=".22"/>
+  <path d="M-54 64 L54 64 L24 132 Q0 146 -24 132 Z" fill="#19E3FF"/>
+  <path d="M-54 64 L54 64 L24 132 Q0 146 -24 132 Z" fill="#000" fill-opacity=".28"/>
+  <path d="M-15 132 L15 132 L12 168 Q0 180 -12 168 Z" fill="#FF2E93"/>
+  <rect x="-33" y="-182" width="11" height="84" rx="5.5" fill="#fff" fill-opacity=".55"/>
+  <rect x="-33" y="-50" width="11" height="96" rx="5.5" fill="#fff" fill-opacity=".32"/>
+</g>
+  <circle cx="158" cy="430" r="28.7" fill="#FF2E93" opacity=".45" filter="url(#soft)"/><circle cx="158" cy="430" r="25" fill="#FF2E93"/><circle cx="226" cy="441" r="28.7" fill="#FF6B3D" opacity=".45" filter="url(#soft)"/><circle cx="226" cy="441" r="25" fill="#FF6B3D"/><circle cx="294" cy="441" r="28.7" fill="#FFE23B" opacity=".45" filter="url(#soft)"/><circle cx="294" cy="441" r="25" fill="#FFE23B"/><circle cx="362" cy="430" r="28.7" fill="#19E3FF" opacity=".45" filter="url(#soft)"/><circle cx="362" cy="430" r="25" fill="#19E3FF"/><circle cx="416" cy="392" r="28.7" fill="#B77DFF" opacity=".45" filter="url(#soft)"/><circle cx="416" cy="392" r="25" fill="#B77DFF"/>
+</g>
+</svg>

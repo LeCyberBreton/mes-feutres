@@ -1,0 +1,23 @@
+{
+  "Touche une couleur : elle est enregistrée et on passe au numéro suivant.": "Tap a color: it is saved and we move on to the next number.",
+  "Touche la couleur la plus proche, puis ajuste-la dans « Réglage fin ».": "Tap the closest color, then adjust it in “Fine tuning”.",
+  "{0} : moins": "{0}: less",
+  "{0} : plus": "{0}: more",
+  "Code couleur hexadécimal": "Hexadecimal color code",
+  "Palette": "Palette",
+  "Réglage fin": "Fine tuning",
+  "Photo": "Photo",
+  "Intensité": "Saturation",
+  "Luminosité": "Lightness",
+  "Glisse le curseur, ou touche − / + (maintiens pour aller plus vite) pour ajuster d’un cran.": "Drag the slider, or tap − / + (hold to go faster) to adjust one step at a time.",
+  "Valider et passer au suivant": "Confirm and go to the next",
+  "Passer": "Skip",
+  "Terminer": "Done",
+  "Enregistrer cette couleur": "Save this color",
+  "Revenir à la couleur d’origine": "Back to the original color",
+  "Effacer la couleur": "Clear the color",
+  "Aucune couleur pour l’instant.": "No color yet.",
+  "Couleur d’avant": "Previous color",
+  "Couleur du n° {0}": "Color of #{0}",
+  "Touche une couleur, ajuste-la ou prends une photo : les feutres les plus proches s’affichent plus haut.": "Tap a color, fine-tune it or use a photo: the closest markers show up above."
+}

@@ -1,0 +1,9 @@
+{
+  "about": "Reads the sources of the application: JavaScript, CSS, catalogue and English dictionary.",
+  "order": [
+    "js.py",
+    "css.py",
+    "data.py",
+    "parts.py"
+  ]
+}

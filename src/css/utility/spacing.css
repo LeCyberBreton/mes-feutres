@@ -1,0 +1,19 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file Utility classes for spacing, text size and cursor. They end with !important on purpose: they replace
+ * what used to be a style attribute, so they must win over any component rule. Add one only when a
+ * value is needed in several places; otherwise give the component its own rule.
+ */
+.mt6{margin-top:6px!important}
+.mt10{margin-top:10px!important}
+.mt12{margin-top:12px!important}
+.mt16{margin-top:16px!important}
+.pt4{padding-top:4px!important}
+.m0{margin:0!important}
+.fs15{font-size:15px!important}
+.ptr{cursor:pointer!important}
+.sp10{height:10px}
+.sp14{height:14px}
+.sp16{height:16px}
+.sp26{height:26px}

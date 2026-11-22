@@ -1,0 +1,9 @@
+{
+  "about": "Tests of the application: unit tests, structure tests (rules of the code base) and end-to-end tests in a real browser.",
+  "order": [
+    "unit/",
+    "structure/",
+    "e2e/",
+    "run.py"
+  ]
+}

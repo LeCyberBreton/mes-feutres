@@ -1,0 +1,9 @@
+{
+  "about": "The three outputs of the build: Claude artifact, standalone folder with its zip, public site.",
+  "order": [
+    "common.py",
+    "artifact.py",
+    "standalone.py",
+    "public.py"
+  ]
+}
