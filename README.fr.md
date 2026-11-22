@@ -18,7 +18,10 @@ Ouvre-le sur ton téléphone, puis ajoute-le à l’écran d’accueil (iPhone, 
 
 - Un coffret par page, avec tous ses numéros sous forme de pastilles colorées.
 - Par numéro : quantité en réserve (− / +), « épuisé », « à racheter ».
-- Recherche par numéro ou par couleur, filtres Tous · Épuisés · En réserve · À acheter, tri par teinte.
+- Recherche par numéro, par couleur ou dans tes notes ; filtres Tous · Épuisés · En réserve · À acheter · Favoris · Avec note, filtre par **famille de couleur** (rouge, bleu, beige…), tri par teinte.
+- **Notes et favoris** : une note libre et une étoile ★ sur chaque feutre.
+- **Trouver par couleur** : choisis une couleur (palette, réglage fin ou photo) et l’appli classe les feutres de tous tes coffrets du plus proche au plus éloigné, avec ou sans les épuisés.
+- **Appui long** sur une pastille (ou clic droit) : réserve ± 1, épuisé, liste de courses, favori, sans ouvrir la fiche.
 - Liste de courses (épuisés + à racheter) : quantité par feutre, prix et lien d’achat par coffret, total estimé, bouton « Acheté » qui met la réserve à jour, partage ou copie en un geste.
 - **Un coloriage = un projet** : photographie la palette de pastilles imprimée au-dessus de ton dessin, l’appli repère chaque couleur et propose le feutre le plus proche de ta collection (tous coffrets confondus). Si le meilleur est épuisé, elle propose un remplaçant en réserve ; chaque choix se change d’un toucher. Un projet garde sa palette, une miniature, un nom, des notes et un statut, et ce qu’il faut racheter se copie en un geste.
 - « Couleurs proches » sur chaque feutre, et remplaçants proposés quand il est épuisé.
@@ -28,6 +31,8 @@ Ouvre-le sur ton téléphone, puis ajoute-le à l’écran d’accueil (iPhone, 
 - Notice d’utilisation intégrée (menu ⋯).
 - Français et anglais, au choix.
 - Sauvegarde et restauration dans un fichier, avec fusion de deux sauvegardes (ajouter ce qui manque, ou laisser la sauvegarde l’emporter).
+- **Exports** : un nuancier en PDF à imprimer (pastilles numérotées, épuisés barrés) et un fichier CSV pour un tableur.
+- Thème clair, sombre ou automatique ; raccourcis sur l’icône de l’appli installée (Android) : À racheter, Épuisés, Couleur, Recherche.
 - Utilisable sans connexion après la première ouverture.
 
 ## Coffrets déjà inclus

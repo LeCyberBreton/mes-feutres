@@ -18,7 +18,10 @@ Open it on your phone, then add it to your home screen (iPhone, in Safari: Share
 
 - One set per page, with all its numbers shown as colored dots.
 - Per number: quantity in stock (− / +), “out of stock”, “buy later”.
-- Search by number or by color, filters All · Out of stock · In stock · Buy later, sort by hue.
+- Search by number, by color or inside your notes; filters All · Out of stock · In stock · Buy later · Favorites · With note, filter by **color family** (red, blue, beige…), sort by hue.
+- **Notes and favorites**: a free note and a ★ star on every marker.
+- **Find by color**: pick a color (palette, fine tuning or photo) and the app ranks the markers of all your sets from closest to farthest, with or without the ones you ran out of.
+- **Long press** on a dot (or right click): stock ± 1, out of stock, shopping list, favorite, without opening the card.
 - Shopping list (out of stock + to buy): quantity per marker, price and shop link per set, estimated total, a “Bought” button that updates your stock, share or copy in one tap.
 - **One coloring page = one project**: photograph the strip of printed color dots above your drawing and the app spots every color and suggests the closest marker in your collection (all sets together). If the best match is out of stock, it suggests an in-stock replacement; each choice can be changed with a tap. A project keeps its palette, a thumbnail, a name, notes and a status, and what you need to buy for it can be copied in one tap.
 - “Similar colors” on every marker, and replacements suggested when it is out of stock.
@@ -27,6 +30,8 @@ Open it on your phone, then add it to your home screen (iPhone, in Safari: Share
 - Add and edit your own sets.
 - Built-in user guide (⋯ menu).
 - Backup and restore through a file, with merging of two backups (add what is missing, or let the backup win).
+- **Exports**: a printable color chart as a PDF (numbered dots, out-of-stock ones crossed out) and a CSV file for a spreadsheet.
+- Light, dark or automatic theme; shortcuts on the installed app’s icon (Android): To buy, Out of stock, Color, Search.
 - English and French.
 - Works offline after the first visit.
 

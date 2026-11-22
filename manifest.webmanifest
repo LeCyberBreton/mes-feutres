@@ -26,5 +26,27 @@
    "type": "image/png",
    "purpose": "maskable"
   }
+ ],
+ "shortcuts": [
+  {
+   "name": "À racheter · To buy",
+   "short_name": "À racheter",
+   "url": "./?go=cart"
+  },
+  {
+   "name": "Épuisés · Out of stock",
+   "short_name": "Épuisés",
+   "url": "./?go=out"
+  },
+  {
+   "name": "Trouver par couleur · Find by color",
+   "short_name": "Couleur",
+   "url": "./?go=find"
+  },
+  {
+   "name": "Rechercher · Search",
+   "short_name": "Chercher",
+   "url": "./?go=search"
+  }
  ]
 }
