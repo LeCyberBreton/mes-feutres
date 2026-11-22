@@ -46,6 +46,22 @@ class Collection(helpers.AppCase):
             self.assertEqual(page.locator('.sheet .li').count(), 1)
             self.close_sheets(page, 1)
 
+    def test_the_counters_of_a_card_never_overlap(self):
+        """Number of sets, épuisés and réserve stay side by side from the narrowest phone to a tablet; the full label comes when there is room."""
+        stock = {'gn-360:%d' % n: [1, 0, 0] for n in range(600, 760)}
+        stock.update({'gn-360:%d' % n: [0, 1, 1] for n in range(760, 792)})
+        for width, roomy in ((320, False), (360, False), (439, False), (440, True), (640, True)):
+            page = self.open_page(nb=helpers.notebook(s=stock), size=(width, 800))
+            seen = page.evaluate("""() => {
+                const card = document.querySelector('.pcard:has(.pill.l):has(.pill.r)'), l = card.querySelector('.pill.l'), r = card.querySelector('.pill.r');
+                return {gap: r.getBoundingClientRect().left - l.getBoundingClientRect().right, clipped: l.scrollWidth > l.clientWidth + 1,
+                        full: getComputedStyle(l.querySelector('.full')).display !== 'none', stock: r.innerText.replace(/\\s+/g, ' ').trim()};
+            }""")
+            self.assertGreaterEqual(seen['gap'], 0, 'the pills overlap at %d px' % width)
+            self.assertFalse(seen['clipped'], 'the number of sets is cut at %d px' % width)
+            self.assertEqual(seen['full'], roomy, 'label at %d px' % width)
+            self.assertEqual(seen['stock'], '32 160', 'counters at %d px' % width)
+
     def test_search_finds_a_number(self):
         """Typing a number in the search box lists the sets that hold it."""
         page = self.open_page()

@@ -8,6 +8,7 @@
 const ICON = {
   bag: '<path d="M5.5 8h13l1 12.5h-15z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
   layers: '<path d="m12 3.5 9 4.8-9 4.8-9-4.8z"/><path d="m3 12.7 9 4.8 9-4.8"/>',
+  box: '<path d="M12 3.5 19.5 7.5v9L12 20.5l-7.5-4v-9z"/><path d="m4.5 7.5 7.5 4 7.5-4M12 11.5v9"/>',
   noway: '<circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/>',
   x: '<path d="M6 6l12 12M18 6 6 18"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',

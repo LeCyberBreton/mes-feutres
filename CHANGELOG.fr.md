@@ -15,6 +15,7 @@ Tous les changements notables de **Mes feutres · My markers**. [English](CHANGE
 ### Améliorations
 - Un numéro imprimé dans une pastille ne la cache plus : les petits trous sont comblés avant de compter les pastilles.
 - La visite guidée a une étape pour le bouton Scanner, et la notice une nouvelle entrée *Nouveautés*.
+- Sur une carte de produit, les compteurs (nombre de coffrets, épuisés, réserve) ne se chevauchent plus sur un écran étroit : une petite icône de boîte avec le nombre remplace « 2 coffrets » sur téléphone, et le libellé complet revient sur les écrans plus larges.
 
 ### Sous le capot
 - Le code source est découpé en petits fichiers de 100 lignes au plus, rangés dans des dossiers nommés selon leur rôle, chacun avec un commentaire qui dit à quoi il sert. Plus de CSS en ligne, et chaque fonction JavaScript est documentée.

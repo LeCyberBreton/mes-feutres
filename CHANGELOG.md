@@ -15,6 +15,7 @@ All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.m
 ### Improved
 - A number printed inside a swatch no longer hides it: small holes are filled before the swatches are counted.
 - The guided tour has a step for the Scanner button, and the guide has a new *What’s new* entry.
+- On a product card, the counters (number of sets, out of stock, in reserve) no longer run into each other on a narrow screen: a small box icon with the number replaces “2 sets” on phones, and the full label comes back on wider screens.
 
 ### Under the hood
 - The source code is split into small files of 100 lines at most, in folders named after what they do, each with a comment that says what it is for. No inline CSS, and every JavaScript function is documented.

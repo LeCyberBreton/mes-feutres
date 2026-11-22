@@ -36,7 +36,7 @@
 <meta name="twitter:image:alt" content="Mes feutres — My markers : une grille de pastilles de couleur numérotées, néon sur fond noir / a grid of numbered neon color dots on black.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mes feutres", "alternateName": "My markers", "softwareVersion": "2.7", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser, installable)", "description": "Carnet gratuit de feutres de coloriage : réserve, épuisés, courses, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.", "url": "https://lecyberbreton.github.io/mes-feutres/", "image": "https://lecyberbreton.github.io/mes-feutres/preview.png", "inLanguage": ["fr", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/agpl-3.0.html", "sameAs": "https://github.com/LeCyberBreton/mes-feutres", "author": {"@type": "Person", "name": "LeCyberBreton", "url": "https://github.com/LeCyberBreton"}, "featureList": ["Stock, out-of-stock and shopping list per marker", "Photo of a coloring page palette to closest markers (CIEDE2000)", "Find markers by color", "Notes and favorites", "PDF color chart and CSV export", "Backup and merge", "Works offline", "Neon and light themes", "French and English"]}</script>
 <meta name="theme-color" content="#000000">
-<meta name="build" content="43ed094d">
+<meta name="build" content="f18fe200">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mes feutres">
@@ -137,14 +137,30 @@ h1,h2,h3,h4,p{margin:0}
 .mosaic{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:82%}
 .mosaic i{aspect-ratio:1;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px var(--ring)}
 .mosaic i.u{background:transparent;box-shadow:none;border:1.5px dashed var(--dash)}
+.pills{position:absolute;top:8px;left:8px;right:8px;display:flex;align-items:center;gap:6px}
 .pill{
-  position:absolute;top:8px;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:650;
+  display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:650;
   background:var(--pill-bg);color:#fff;white-space:nowrap
 }
-.pill.l{left:8px}
-.pill.r{right:8px;gap:7px}
+.pill.l{display:block;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.pill.r{flex:none;gap:7px;margin-left:auto}
 .pill .ic{width:13px;height:13px}
 .pill span{display:inline-flex;align-items:center;gap:3px}
+.pill.l .full{display:inline}
+.pill.l .short{display:none}
+@media (max-width:439px){
+  .pill{padding:4px 7px}
+  .pill.l{display:inline-flex}
+  .pill.l .full{display:none}
+  .pill.l .short{display:inline-flex}
+  .pill.r{gap:5px}
+}
+@media (max-width:359px){
+  .pills{left:6px;right:6px;gap:4px}
+  .pill{padding:4px 6px;font-size:11px}
+  .pill.r{gap:4px}
+  .pill .ic{width:12px;height:12px}
+}
 .ptxt{padding:10px 12px 14px}
 .ptxt b{display:block;font-size:15px;line-height:1.25;font-weight:650}
 .ptxt small{display:block;color:var(--mute);margin-top:4px;font-size:13px}
@@ -875,6 +891,7 @@ const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } 
 const ICON = {
   bag: '<path d="M5.5 8h13l1 12.5h-15z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
   layers: '<path d="m12 3.5 9 4.8-9 4.8-9-4.8z"/><path d="m3 12.7 9 4.8 9-4.8"/>',
+  box: '<path d="M12 3.5 19.5 7.5v9L12 20.5l-7.5-4v-9z"/><path d="m4.5 7.5 7.5 4 7.5-4M12 11.5v9"/>',
   noway: '<circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/>',
   x: '<path d="M6 6l12 12M18 6 6 18"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
@@ -2153,8 +2170,10 @@ function pcardHTML(P) {
   for (const s of P.sets) { const t = setStats(s); out += t.out; res += t.res; if (t.known > bk) { bk = t.known; best = s; } }
   const names = P.sets.slice().sort((a, b) => (parseInt(shortName(a.name)) || 0) - (parseInt(shortName(b.name)) || 0)).map(s => shortName(s.name));
   const sub = !names.length ? T('Aucun coffret') : (names.every(n => /^\d+$/.test(n)) ? names.join(', ') + ' ' + T('coul.') : P.sets.map(s => s.name).join(', '));
-  const pills = (P.sets.length > 1 ? `<span class="pill l">${T('{0} coffrets', P.sets.length)}</span>` : '') +
-    ((out || res) ? `<span class="pill r">${out ? `<span>${ic('noway')}${out}</span>` : ''}${res ? `<span>${ic('layers')}${res}</span>` : ''}</span>` : '');
+  const label = T('{0} coffrets', P.sets.length);
+  const many = P.sets.length > 1 ? `<span class="pill l" aria-label="${esc(label)}"><span class="full">${esc(label)}</span><span class="short">${ic('box')}${P.sets.length}</span></span>` : '';
+  const stock = (out || res) ? `<span class="pill r">${out ? `<span>${ic('noway')}${out}</span>` : ''}${res ? `<span>${ic('layers')}${res}</span>` : ''}</span>` : '';
+  const pills = many || stock ? `<div class="pills">${many}${stock}</div>` : '';
   return `<button class="pcard${P.sets.length > 1 ? ' stack' : ''}" data-act="prod" data-pid="${esc(P.id)}"><div class="pimg">${mosaicHTML(best)}${pills}</div><div class="ptxt"><b>${esc(P.name)}</b><small>${esc(sub)}</small></div></button>`;
 }
 function groupBrands(prods) {
