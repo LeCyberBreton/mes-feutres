@@ -8,7 +8,10 @@
     "test_boot.py",
     "test_collection.py",
     "test_backup.py",
+    "test_kinds.py",
+    "test_product_kinds.py",
     "test_projects.py",
+    "test_thumbnail.py",
     "test_update.py"
   ]
 }

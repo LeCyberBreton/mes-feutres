@@ -25,7 +25,8 @@ function openNewSet(P, after) {
   const fields = [];
   if (!P) {
     fields.push({ id: 'brand', label: T('Marque'), ph: T('Ex. GuangNa'), list: allBrands() });
-    fields.push({ id: 'pname', label: T('Produit'), ph: T('Ex. Marqueurs acryliques'), list: Array.from(new Set(M.prods.map(p => p.name))) });
+    fields.push({ id: 'pname', label: T('Produit'), ph: T('Ex. Marqueurs acryliques'), list: Array.from(new Set(M.prods.map(p => p.name))), guess: 1 });
+    fields.push({ id: 'kind', label: T('Type de feutres'), value: 'other', options: kindOptions(), hint: T('Un seul type de feutres par coloriage, sans mélange.') });
   }
   fields.push({ id: 'name', label: T('Nom du coffret'), ph: T('Ex. 120 couleurs') });
   fields.push({ id: 'nums', label: T('Numéros sur les capuchons'), area: true, live: true, ph: '1-120', hint: numsHint() });
@@ -41,7 +42,7 @@ function openNewSet(P, after) {
       if (P) pid = P.id;
       else {
         const hit = M.prods.find(p => fold(p.brand) === fold(v.brand) && fold(p.name) === fold(v.pname));
-        if (hit) pid = hit.id; else { pid = rid(); patch.p = { [pid]: { b: v.brand, n: v.pname } }; }
+        if (hit) pid = hit.id; else { pid = rid(); patch.p = { [pid]: { b: v.brand, n: v.pname, k: v.kind } }; }
       }
       const sid = rid();
       patch.e = { [sid]: { p: pid, n: v.name, u: v.nums } };

@@ -10,11 +10,12 @@ Colours and fonts shared by the artwork generators (the colours of the interface
 
 ### `icon_svg.py`
 
-The icon as SVG text: a felt-tip marker (pink cap, cyan body) above five dots in the colours of the interface, on black.
+The icon as SVG text: a grid of glowing dots in the colours of the interface, on black, and a felt-tip drawing pen whose nib touches the middle dot.
 
 - **`_defs()`** — Background (black with a faint violet haze) and the two glows.
-- **`_marker()`** — The marker, drawn upright (cap on top) and turned by 45 degrees: flat shapes, one highlight on the cap and one on the body.
-- **`_dots()`** — The five dots, each with its glow.
+- **`_dot(x, y, colour)`** — One dot: its glow, its disc, a lighter core and a small shine, like a lit cap.
+- **`_dots()`** — The dots of the grid, row by row, except the one the pen stands in.
+- **`_pen()`** — The felt-tip pen drawn upright, tip at the origin, then turned so that the nib points to the upper left: ink nib, white cone, cyan body, pink cap.
 - **`svg(scale)`** — The icon as SVG text. `scale` < 1 shrinks the artwork inside the square (the maskable icon keeps it inside the safe zone).
 
 ### `raster.py`

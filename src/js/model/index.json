@@ -2,6 +2,7 @@
   "about": "The collection as the screens see it: products, sets and markers built from the catalogue and the state, plus every query on them.",
   "order": [
     "build.js",
+    "kinds.js",
     "spec.js",
     "marker.js",
     "stats.js",

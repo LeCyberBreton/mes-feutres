@@ -7,7 +7,22 @@
 buildModel(): catalogue + user changes -> products, sets and their numbers.
 
 - **`M`** — The model: every product with its sets (see types/model.js) and lookup maps by id.
-- **`buildModel()`** → `{prods: Product[], pmap: Object, smap: Object}` — Builds the model from the catalogue and the changes of the person (renamed products, added, hidden or removed sets and numbers).
+- **`buildModel()`** → `{prods: Product[], pmap: Object, smap: Object}` — Builds the model from the catalogue and the changes of the person (renamed products, their kind of marker, added, hidden or removed sets and numbers).
+
+### `kinds.js`
+
+The kinds of marker (acrylic, alcohol, gel, other): a project proposes only one kind, never a mix.
+
+- **`MKINDS`** — The kinds of marker, in the order they are offered. A product has one; the person can change it.
+- **`kindLabel(k)`** → `string` — The name of a kind of marker, as it is offered to choose from.
+  - `k` `string` — a value of MKINDS
+- **`kindOptions()`** → `Array<Array<string>>` — The kinds of marker as the choices of a form.
+- **`kindGuess(text)`** → `string` — The kind that a product name tells: alcohol, acrylic or gel; nothing when the name does not say.
+  - `text` `string` — the name or the brand, as typed
+- **`kindStats()`** → `Object<string, {n: number, have: number}>` — How many markers with a known colour each kind has, and how many of them you still have, as {kind: {n, have}}; only the kinds that have some are listed (cached in M.kst).
+- **`kindOf(chosen, dflt)`** → `string` — The kind of a product: the one the person chose, else the default one (the catalogue's, or what the name of a product the person added says), else "other".
+  - `chosen` `string` — the person's choice (field k of the product), may be empty
+  - `dflt` `string` — the kind in the catalogue, or guessed from the name
 
 ### `spec.js`
 
@@ -79,17 +94,5 @@ Favourites and notes (S.m) and the note being typed.
   - `key` `string` — "setId:number"
   - `text` `string` — the note
 - **`noteFlush()`** — Saves the note being typed at once (field left, card closed) and writes to storage.
-
-### `nearest.js`
-
-Nearest markers to a colour across every set (CIEDE2000) and the wording of the distance.
-
-- **`colIndex()`** → `Array<{m: Marker, lab: number[]}>` — Index of every marker that has a colour, with its Lab value (cached in M.idx).
-- **`nearest(hex, o)`** → `Array<{m: Marker, d: number}>` — The markers closest to a colour (CIEDE2000), nearest first.
-  - `hex` `string` — colour as "RRGGBB" (no #)
-  - `o` `{skip?: string, stock?: boolean, max?: number, n?: number}` — skip: a key to leave out; stock: only markers you still have; max: largest distance; n: how many (default 5)
-- **`closeWord(d)`** → `string` — The word for a colour distance, from « Quasi identique » to « Différent ».
-  - `d` `number` — CIEDE2000 distance
-
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

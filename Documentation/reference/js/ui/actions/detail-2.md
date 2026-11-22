@@ -59,6 +59,8 @@ Input handlers (IN): fields that react while typing or when a file is chosen.
 - **`IN.sl(el)`** — A slider of the editor.
 - **`IN.phfile(el)`** — A photo chosen in the editor.
 - **`IN.bkfile(el)`** — A backup file chosen in the backup sheet.
+- **`IN.kguess(el)`** — Name or brand typed in a product form: the choice « Type de feutres » follows what the text says, until the person has chosen one.
+- **`IN.kset(el)`** — The person chose a kind of marker in a product form: it is no longer guessed from the name.
 - **`IN.qgo(el)`** — Quick mode: the « go to number » field.
 
 

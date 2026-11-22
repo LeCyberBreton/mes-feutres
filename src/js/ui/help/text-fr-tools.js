@@ -26,7 +26,8 @@ function helpToolsFR() {
     <li><b>⇄</b> choisit un autre feutre, <b>✕</b> retire une couleur, et toucher la photo ajoute une pastille oubliée.</li>
     <li><b>Lecture des couleurs</b>, sous le nom du projet : <b>Auto</b> prend le papier pour blanc et corrige la lampe et les ombres, <b>Manuelle</b> te laisse toucher une zone blanche de la photo, <b>Aucune</b> garde les couleurs de l’appareil. Pour une capture d’écran ou un PDF, choisis <b>Capture d’écran</b> : les couleurs sont exactes. Ces réglages ne sont possibles que tant que la photo est ouverte.</li>
     <li>Quand deux feutres sont presque aussi proches, une ligne <b>Hésitation</b> apparaît : <b>Comparer</b> les montre côte à côte, en grand, avec leur écart.</li>
-    <li>Le projet est gardé avec son nom, ses notes et son état (en cours, terminé). Les feutres épuisés sont déjà dans ta liste de courses.</li></ul>
+    <li><b>Type de feutres</b>, au-dessus de la liste : acryliques, alcool ou gel, jamais mélangés. L’appli commence par le type dont tu as le plus. Le type d’un produit se règle dans sa fiche (⋯ › Modifier le produit).</li>
+    <li>Le projet est gardé avec son nom, ses notes, son état (en cours, terminé) et une miniature de la photo : touche-la pour l’agrandir. Les feutres épuisés sont déjà dans ta liste de courses.</li></ul>
     <p>Sur la fiche d’un feutre, <b>Couleurs proches</b> montre les voisins de sa couleur dans tous tes coffrets.</p>
     <p class="tip">Pour une lecture fidèle : lumière du jour, sans flash, page à plat. La photo est analysée sur ton téléphone, elle n’est envoyée nulle part.</p>`]);
   a.push(['star', 'Notes et favoris', `

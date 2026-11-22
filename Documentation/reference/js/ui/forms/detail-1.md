@@ -7,7 +7,7 @@
 Markup of one form field.
 
 - **`fieldHTML(f)`** → `string` — Markup of one form field.
-  - `f` `Object` — the field { id, label, value, ph, hint, list, area, live, im, chips }
+  - `f` `Object` — the field { id, label, value, ph, hint, list, area, live, guess, im, chips, options }; options [[value, label], …] make it a choice
 
 ### `kind.js`
 
@@ -28,11 +28,11 @@ The « new set » form.
 
 ### `edit-set.js`
 
-The « edit set » and « rename product » forms.
+The « edit set » and « edit product » forms.
 
 - **`openEditSet(set)`** — Opens the form that edits a set (name, numbers, hidden numbers, deletion).
   - `set` `MarkerSet` — the set
-- **`openRename(P)`** — Opens the form that renames a product and its brand.
+- **`openEditProduct(P)`** — Opens the form that edits a product: its brand, its name and its kind of marker.
   - `P` `Product` — the product
 
 

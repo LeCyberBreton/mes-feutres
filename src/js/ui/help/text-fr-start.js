@@ -14,11 +14,10 @@ function helpStartFR(local) {
   a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'Nouveautés de la version 2.7', `
-    <ul><li><b>Barre du bas</b> : Collection, <b>Scanner</b>, Courses et Menu (⋯). Touche <b>Scanner</b>, choisis une photo : le résultat s’affiche aussitôt.</li>
-    <li><b>Lecture des couleurs</b> : dans un projet, choisis la balance des blancs (<b>Auto</b>, <b>Manuelle</b> en touchant une zone blanche, ou <b>Aucune</b>).</li>
-    <li><b>Capture d’écran ou PDF</b> : une image numérique est reconnue et lue sans correction, sur n’importe quel fond : couleurs exactes.</li>
-    <li><b>Hésitation</b> : quand deux feutres sont presque aussi proches, l’appli te le dit et les montre côte à côte.</li>${STANDALONE ? '\n    <li><b>Nouvelle version</b> : un bandeau te prévient quand l’appli est mise à jour, et la recharge d’un toucher.</li>' : ''}</ul>`]);
+  a.push(['spark', 'Nouveautés de la version 2.8', `
+    <ul><li><b>Un type de feutres par coloriage</b> : acryliques, alcool et gel ne se mélangent plus. Choisis le type au-dessus de la liste ; le type de chaque produit se règle dans sa fiche (⋯ › Modifier le produit).</li>
+    <li><b>Miniature agrandie</b> : dans un projet, touche la miniature pour voir l’image en grand.</li>
+    <li><b>Nouvelle icône</b> : une grille de pastilles néon et un feutre de dessin, sur fond noir.</li></ul>`]);
   a.push(['search', 'Retrouver un feutre', `
     <p>Sur l’accueil, touche un coffret pour l’ouvrir. Dans la barre de recherche, tape un <b>numéro</b> (ex. 612), une <b>couleur</b> (ex. « bleu ») ou un mot de tes <b>notes</b>.</p>
     <ul><li>Les boutons <b>Tous · Épuisés · En réserve · À acheter</b> (et <b>Favoris</b>, <b>Avec note</b> quand il y en a) filtrent la liste.</li>

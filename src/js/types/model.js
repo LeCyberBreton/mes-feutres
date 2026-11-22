@@ -10,6 +10,7 @@
  * @property {string} brand
  * @property {string} name
  * @property {boolean} custom - added by the person (not in the catalogue)
+ * @property {string} kind - the kind of marker: "acrylic", "alcohol", "gel" or "other" (see MKINDS)
  * @property {MarkerSet[]} sets
  */
 

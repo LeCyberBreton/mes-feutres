@@ -22,7 +22,7 @@ function pjStart(file) {
     }
     const room = JSON.stringify(S).length + res.thumb.length < 800000;        /* the stored data must stay small */
     const when = new Date().toLocaleDateString(LANG === 'en' ? 'en-US' : 'fr-FR', { day: 'numeric', month: 'long' });
-    change({ j: { [id]: { n: T('Projet du {0}', when), no: '', st: 0, at: Date.now(), t: room ? res.thumb : '', m, w: '', p: sw.map(s => [pjHexFor(s, m), '', Math.round(s.x * 1000), Math.round(s.y * 1000)]) } } });
+    change({ j: { [id]: { n: T('Projet du {0}', when), no: '', st: 0, at: Date.now(), t: room ? res.thumb : '', g: pjStartGroup(), m, w: '', p: sw.map(s => [pjHexFor(s, m), '', Math.round(s.x * 1000), Math.round(s.y * 1000)]) } } });
     L.props.id = id; L.props.busy = false; L.props.hl = -1;
     KINDS.proj.draw(L);
     toast(sw.length ? plural(sw.length, T('couleur repérée'), T('couleurs repérées')) + (res.exact ? ' · ' + T('couleurs exactes') : '') : T('Aucune pastille repérée : touche la photo pour en ajouter'));

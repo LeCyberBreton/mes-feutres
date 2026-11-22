@@ -2,7 +2,21 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
-### `actions-read.js` (continued)
+### `actions.js` (continued)
+
+- **`ACT.pjz(t, L)`** — Zooms the project photo in or out (data-d).
+- **`ACT.pjrm(t, L)`** — Removes a colour from the project (with undo).
+- **`ACT.pjalt(t, L)`** — Lets the person choose another marker for a colour of the project.
+- **`ACT.pjtap(t, L, e)`** — Touch on the project photo: points at a white (when asked to), selects the nearest colour, or reads and adds a new one.
+- **`ACT.pjmenu(t, L)`** — Opens the ⋯ menu of the project.
+- **`ACT.pjcopy(t, L)`** — Copies what is to buy for the project.
+- **`ACT.pjlist()`** — Opens the shopping list.
+- **`ACT.pjph(t, L)`** — Shows or hides the project photo.
+- **`ACT.pjdel(t, L)`** — Deletes the project (with undo).
+
+### `actions-read.js`
+
+Handlers of the card « Lecture des couleurs »: source, white balance, white pointed by hand, new detection.
 
 - **`pjApplyMode(L, p, m, white)`** — Reads the colours of the open project again with another reading mode (undoable).
   - `L` `Layer` — the sheet of the project
@@ -26,6 +40,12 @@ Handlers of the comparison of two markers.
 
 - **`ACT.pjcmp(t, L)`** — Opens the comparison of the first two markers of a colour of the project (data-i).
 - **`ACT.pjuse(t, L)`** — Takes the marker of the comparison (data-key) for that colour, and closes the comparison.
+
+### `viewer.js`
+
+The picture of a project enlarged: the sheet that opens when its thumbnail is touched.
+
+- **`ACT.pjimg(t, L)`** — Opens the thumbnail of the open project, enlarged.
 
 ### `inputs.js`
 

@@ -26,7 +26,8 @@ function helpToolsEN() {
     <li><b>⇄</b> picks another marker, <b>✕</b> removes a color, and tapping the photo adds a dot that was missed.</li>
     <li><b>Color reading</b>, under the project name: <b>Auto</b> takes the paper as white and corrects the lamp and the shadows, <b>Manual</b> lets you tap something white on the photo, <b>None</b> keeps the camera’s colors. For a screenshot or a PDF, choose <b>Screenshot</b>: the colors are exact. These settings only work while the photo is open.</li>
     <li>When two markers are almost equally close, a <b>Hesitation</b> line appears: <b>Compare</b> shows them side by side, large, with their gap.</li>
-    <li>The project is kept with its name, notes and status (in progress, done). Markers that are out of stock are already on your shopping list.</li></ul>
+    <li><b>Marker type</b>, above the list: acrylic, alcohol or gel, never mixed. The app starts with the type you own the most of. A product’s type is set on its sheet (⋯ › Edit the product).</li>
+    <li>The project is kept with its name, notes, status (in progress, done) and a thumbnail of the photo: tap it to enlarge. Markers that are out of stock are already on your shopping list.</li></ul>
     <p>On a marker’s card, <b>Similar colors</b> shows its neighbors in all your sets.</p>
     <p class="tip">For a faithful reading: daylight, no flash, page held flat. The photo is analyzed on your phone and is not sent anywhere.</p>`]);
   a.push(['star', 'Notes and favorites', `

@@ -37,6 +37,10 @@ Object.assign(IN, {
     const L = layerOf(el), f = el.files && el.files[0]; if (!f || !L) return;
     f.text().then(txt => { $('[data-f="bkpaste"]', L.el).value = txt; ACT.bkcheck(el, L); }).catch(() => toast(T('Lecture du fichier impossible')));
   },
+  /** Name or brand typed in a product form: the choice « Type de feutres » follows what the text says, until the person has chosen one. */
+  kguess(el) { const L = layerOf(el), sel = L && $('select[data-f="kind"]', L.el), k = kindGuess(el.value); if (sel && k && !sel.dataset.set) sel.value = k; },
+  /** The person chose a kind of marker in a product form: it is no longer guessed from the name. */
+  kset(el) { el.dataset.set = '1'; },
   /** Quick mode: the « go to number » field. */
   qgo(el) {
     const L = layerOf(el), set = L && M.smap[L.props.sid]; if (!set) return;

@@ -30,14 +30,6 @@ class Projects(helpers.AppCase):
         super().tearDownClass()
         shutil.rmtree(cls.dir, True)
 
-    def scan(self, page, path):
-        """Taps Scanner, gives the picture, waits for the colours; returns how they were read (the line of the card)."""
-        with page.expect_file_chooser() as chooser:
-            page.click('.bbar .scan')
-        chooser.value.set_files(path)
-        page.wait_for_selector('.pjr', timeout=30000)
-        return page.inner_text('.pj-rh small')
-
     def reading(self, page):
         """The line of the card « Lecture des couleurs »."""
         return page.inner_text('.pj-rh small')

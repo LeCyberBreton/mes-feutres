@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file The « edit set » and « rename product » forms.
+ * @file The « edit set » and « edit product » forms.
  */
 
 /**
@@ -30,18 +30,21 @@ function openEditSet(set) {
 }
 
 /**
- * Opens the form that renames a product and its brand.
+ * Opens the form that edits a product: its brand, its name and its kind of marker.
  * @param {Product} P - the product
  */
-function openRename(P) {
+function openEditProduct(P) {
   openForm({
-    title: T('Renommer le produit'), fields: [
+    title: T('Modifier le produit'), fields: [
       { id: 'brand', label: T('Marque'), value: P.brand, list: allBrands() },
-      { id: 'pname', label: T('Produit'), value: P.name }],
+      { id: 'pname', label: T('Produit'), value: P.name },
+      { id: 'kind', label: T('Type de feutres'), value: P.kind, options: kindOptions(), hint: T('Un seul type de feutres par coloriage, sans mélange.') }],
     onSubmit(v) {
       if (!v.pname) return T('Le nom du produit est vide.');
-      change({ p: { [P.id]: { b: v.brand, n: v.pname } } });
-      toast(T('Produit renommé'));
+      const o = { b: v.brand, n: v.pname };
+      if (v.kind !== P.kind) o.k = v.kind;
+      change({ p: { [P.id]: o } });
+      toast(T('Produit modifié'));
     }
   });
 }

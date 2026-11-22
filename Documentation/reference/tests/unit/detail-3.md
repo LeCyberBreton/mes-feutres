@@ -58,6 +58,19 @@ The shopping list: prices, links, quantities, groups, totals, the text to share 
 - cartText writes the list to share, and says when there is nothing to buy
 - boughtPatch puts the bought quantity back in reserve and clears the flags and the quantity
 
+### `model-kinds.test.js`
+
+The kinds of marker: the kind of each product, the guess from a name, and the search restricted to one kind.
+
+- the catalogue says what each product is made of
+- the person can change the kind of a product; an unknown value and a product without one give « other »
+- a product the person added takes its kind from its name until a kind is chosen
+- a name that says « alcool », « acrylique » or « gel » tells the kind; other names tell nothing
+- the kinds have names and make the choices of a form
+- only the kinds that have markers with a colour are counted, with how many you still have
+- nearest() can be restricted to one kind: the nearest marker of that kind, never a marker of another
+- a product that changes kind moves its markers with it
+
 ### `model-search.test.js`
 
 Searching the collection: list filters, text search, sorting by hue, and the closest marker to a colour.
@@ -81,18 +94,5 @@ Number lists of a set ("1-10, 12, A3"): ranges, padding, duplicates, errors and 
 - an empty or missing text gives an empty list
 - bad ranges and symbols are reported, the rest is still read
 - a huge list is cut with an ellipsis instead of freezing the page
-
-### `projects-confidence.test.js`
-
-How sure a proposal is: second choice, hesitation between two markers that differ, and the words for the distance.
-
-- the second choice is the next marker you still have; with nothing else the proposal is sure
-- two markers that differ and are nearly as close to the colour are a hesitation
-- a second marker clearly farther away is not a hesitation
-- two markers that nobody tells apart are interchangeable: no need to choose
-- an exact colour is held to a finer scale than a photographed one
-- the same marker is never its own second choice, and a nearer one is not a second choice
-- the words for a distance: generous for a photo, the usual scale for an exact colour
-
 
 [← detail-2.md](detail-2.md) · [detail-4.md →](detail-4.md)

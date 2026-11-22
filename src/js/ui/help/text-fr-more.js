@@ -31,6 +31,7 @@ function helpMoreFR(local) {
     <p>Pour l’avoir sur l’écran d’accueil, comme une vraie appli :</p>
     <ul><li><b>iPhone (Safari)</b> : touche le bouton Partager, puis <b>Sur l’écran d’accueil</b>.</li>
     <li><b>Android (Chrome)</b> : touche le menu ⋮, puis <b>Installer l’application</b> (ou <b>Ajouter à l’écran d’accueil</b>).</li></ul>
+    <p>Quand une nouvelle version est disponible, un bandeau en haut de l’écran te le dit : un toucher recharge l’appli.</p>
     <p class="tip">Fais-le <b>avant</b> de saisir tes données, puis ouvre toujours l’appli depuis son icône : sur iPhone, l’icône et Safari peuvent ne pas partager leurs données. Si tu as déjà saisi des choses dans Safari, fais une sauvegarde puis restaure-la dans l’appli installée.</p>`]);
   return a;
 }

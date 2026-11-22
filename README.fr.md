@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="icon-512.png" width="112" alt="Icône de Mes feutres : un feutre rose et cyan lumineux au-dessus de cinq pastilles néon sur fond noir">
+<img src="icon-512.png" width="112" alt="Icône de Mes feutres : une grille de pastilles néon lumineuses sur fond noir, avec un feutre de dessin à la place de la dernière pastille">
 
 # Mes feutres · My markers
 
@@ -50,6 +50,7 @@ Des coffrets de 120, 238 ou 360 feutres numérotés, c’est facile à acheter e
 **Trouver le bon feutre**
 - **Photo → feutres.** Touche **Scanner** dans la barre du bas et photographie la palette imprimée sur un coloriage, ou choisis une capture d’écran ou une page de PDF. L’appli lit les pastilles et propose, pour chacune, le feutre le plus proche parmi ceux que tu possèdes, avec son degré de ressemblance. Quand l’idéal est épuisé, elle propose le meilleur remplaçant qu’il te reste et montre ce qu’il faudrait racheter, déjà dans ta liste de courses. Chaque page est gardée comme un projet (nom, notes, état).
 - **Des couleurs lues à ta façon.** Une photo est lue avec une balance des blancs automatique : le papier compte pour du blanc, donc la lampe et les ombres sont corrigées. Tu peux la lire telle que photographiée, ou pointer toi-même un blanc, et relire pendant que le projet est ouvert. Une capture d’écran ou une page de PDF est lue exactement, sans aucune correction. Quand deux feutres qui ne se ressemblent pas sont presque aussi proches, l’appli te dit qu’elle hésite et les montre côte à côte.
+- **Un seul type à la fois.** Un projet propose des marqueurs acryliques, des feutres à alcool ou des stylos gel, jamais un mélange : choisis le type au-dessus de la liste. Touche la miniature d’un projet pour voir son image en grand.
 - **Trouver par couleur.** Choisis une couleur dans la palette, au réglage fin, en code `#RRGGBB` ou sur une photo (une fleur, un tissu…). Tes feutres les plus proches s’affichent, tous coffrets confondus, avec ou sans ceux qui sont épuisés.
 - **Couleurs proches** : sur la fiche de chaque feutre, ses voisins dans tous tes coffrets.
 
@@ -83,13 +84,15 @@ Liens pratiques (à ajouter à l’adresse) : `?go=cart` liste de courses · `?g
 
 ## Coffrets inclus
 
-| Marque et produit | Coffrets | Couleurs déjà renseignées |
-|---|---|---|
-| GuangNa, marqueurs acryliques | 360 (numéros 600–959) et 120 | 360. Pour le 120, tu saisis les numéros de tes capuchons |
-| Flysea, marqueurs fins 0,7–1 mm (ZX-1805) | 164 (001–010, 013–166) | 164 |
-| Languo, marqueurs | 238 (1–238) | Aucune pour l’instant : définis celles qu’il te faut |
-| Languo, stylos gel 1 mm | Standard BG 144 et Glitter SG 72 | 144 et 72 |
-| Chen Rui, feutres à alcool | 80 (numéros 1 à 198 et 12 gris CG, GG, BG, WG) | 80 |
+| Marque et produit | Type | Coffrets | Couleurs déjà renseignées |
+|---|---|---|---|
+| GuangNa, marqueurs acryliques | acrylique | 360 (numéros 600–959) et 120 | 360. Pour le 120, tu saisis les numéros de tes capuchons |
+| Flysea, marqueurs fins 0,7–1 mm (ZX-1805) | acrylique | 164 (001–010, 013–166) | 164 |
+| Languo, marqueurs | acrylique | 238 (1–238) | Aucune pour l’instant : définis celles qu’il te faut |
+| Languo, stylos gel 1 mm | gel | Standard BG 144 et Glitter SG 72 | 144 et 72 |
+| Chen Rui, feutres à alcool | alcool | 80 (numéros 1 à 198 et 12 gris CG, GG, BG, WG) | 80 |
+
+Le **type** (acrylique, alcool, gel, autre) est ma meilleure lecture de chaque produit : tu peux le changer dans la fiche du produit (⋯ › Modifier le produit). Un produit que tu ajoutes le prend dans son nom quand il dit « alcool », « acrylique » ou « gel », jusqu’à ce que tu en choisisses un.
 
 Les couleurs ont été relevées sur des nuanciers et des photos : elles sont **approximatives**. Corrige une pastille en deux touches, et les correspondances suivent.
 

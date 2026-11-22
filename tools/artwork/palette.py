@@ -4,6 +4,7 @@
 import os
 
 PINK, ORANGE, YELLOW, CYAN, VIOLET = '#FF2E93', '#FF6B3D', '#FFE23B', '#19E3FF', '#B77DFF'
+DOT_COLOURS = [PINK, ORANGE, YELLOW, '#A6FF3B', '#19FFB0', CYAN, '#4D7CFF', VIOLET, '#FF4FD8']      # the nine dots of the icon, row by row
 
 INK = (245, 245, 249)           # text on black
 MUTE = (157, 157, 173)          # secondary text

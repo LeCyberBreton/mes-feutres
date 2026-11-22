@@ -27,6 +27,7 @@ Shared by the end-to-end tests: a test case that drives the app in Chromium (Pla
 - **`AppCase.setUp()`** — No page open, no error seen.
 - **`AppCase.tearDown()`** — Closes the pages; a test fails when the app wrote an error or a warning in the console.
 - **`AppCase.open_page(locale, nb, theme, size, wait)`** — Opens the app in a new browser profile holding the notebook `nb` (an empty one by default); returns the page.
+- **`AppCase.scan(page, path)`** — Taps Scanner, gives the picture, waits for the colours; returns how they were read (the line of the card « Lecture des couleurs »).
 
 ### `fixtures.py`
 
@@ -63,6 +64,21 @@ Rule: a backup saved from one notebook restores the same stock into another one.
 - Download the file from the first notebook, give it to the second one, confirm: same counters.
 - Pasting nonsense shows a message and changes nothing.
 
+### `test_kinds.py`
+
+Rule: a project proposes one kind of markers (acrylic, alcohol, gel) and never a mix; the kind of a product can be changed.
+
+- Acrylic first (you own the most of it), then alcohol and gel: every row of a kind comes from that kind; « Annuler » goes back.
+- After a reload the project is still on its kind; the next project starts on it.
+- No kind in the project: the proposals are acrylic, and the switch is there.
+
+### `test_product_kinds.py`
+
+Rule: the kind of a product (acrylic, alcohol, gel) can be changed, and a new product takes it from its name.
+
+- Languo gel pens become acrylic: the product says so, and a project then offers two kinds only.
+- « alcool » in the name selects Alcool; once you pick a kind yourself the name no longer changes it.
+
 ### `test_projects.py`
 
 Rule: a page scanned from the bottom bar is read the right way (exact for a screenshot, white balance for a photo), and the reading can be changed and undone.
@@ -72,13 +88,11 @@ Rule: a page scanned from the bottom bar is read the right way (exact for a scre
 - « Aucune » reads the colours as photographed; « Manuelle » waits for a tap on something white.
 - The row says the second marker is almost as close; « Comparer » shows both; choosing one keeps it.
 
-### `test_update.py`
+### `test_thumbnail.py`
 
-Rule: when a new version of the app is published, the page that is open says so once, and offers to reload.
+Rule: the thumbnail of a project opens enlarged when it is touched, and one tap brings the project back.
 
-- The banner has its text and two buttons; « Plus tard » takes it away.
-- A second new version, after « Plus tard », does not bring it back.
-- « Recharger » navigates to the same address.
+- While the photo is in memory the photo itself is shown; once saved the thumbnail is about 360 pixels and under 36 000 characters.
+- The enlarged picture fills the sheet; a tap, the cross and Escape all bring the project back.
 
-
-[← index.md](index.md)
+[← index.md](index.md) · [detail-2.md →](detail-2.md)

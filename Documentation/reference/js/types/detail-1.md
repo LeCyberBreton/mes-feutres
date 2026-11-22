@@ -11,7 +11,7 @@ Shape of the saved state S and of the patches that change it.
   - `s` `Object<string, number[]>` — stock: [reserve, out (0|1), buyLater (0|1)]
   - `c` `Object<string, string>` — the person's own colour of a marker, "RRGGBB"
   - `e` `Object<string, {n?: string, u?: string, x?: string[], p?: string, z?: number}>` — sets: name, numbers, hidden numbers, product, deleted
-  - `p` `Object<string, {b?: string, n?: string, z?: number}>` — products: brand, name, deleted
+  - `p` `Object<string, {b?: string, n?: string, k?: string, z?: number}>` — products: brand, name, kind of marker (acrylic, alcohol, gel, other), deleted
   - `f` `{w?: number, t?: number}` — flags of this device: welcome seen, tour seen
   - `j` `Object<string, Project>` — projects, keyed by project id
   - `k` `{cu?: string, q?: Object<string, number>, g?: Object<string, {pr?: number, ln?: string}>}` — shopping list: currency, quantities, price and link per set
@@ -21,8 +21,9 @@ Shape of the saved state S and of the patches that change it.
   - `no` `string` — notes
   - `st` `number` — 0 in progress, 1 done
   - `at` `number` — creation time (ms since 1970)
-  - `t` `string` — thumbnail (JPEG data URL), may be empty
+  - `t` `string` — thumbnail (JPEG data URL, up to 480 px on its longest side), may be empty
   - `p` `Array<Array>` — colours read: [hex, chosen marker key or "", x, y] with x, y in 1/1000 of the photo
+  - `g` `string` — the kind of marker the project proposes (acrylic, alcohol, gel, other): one kind at a time, never a mix
   - `m` `number` — how the colours were read: 0 automatic white balance (also when absent), 1 none, 2 white chosen by hand, 3 exact (screenshot or PDF page)
   - `w` `string` — the reference white of reading mode 2, "RRGGBB"
   - `z` `number` — 1 when deleted
@@ -37,6 +38,7 @@ Shape of the model built from the catalogue and the state (products, sets, marke
   - `brand` `string` — 
   - `name` `string` — 
   - `custom` `boolean` — added by the person (not in the catalogue)
+  - `kind` `string` — the kind of marker: "acrylic", "alcohol", "gel" or "other" (see MKINDS)
   - `sets` `MarkerSet[]` — 
 - **`MarkerSet`** *(type)* — 
   - `id` `string` — 
@@ -87,11 +89,5 @@ Shape of a layer (sheet) and of a menu item.
 
 Shape of what the photo reader returns.
 
-- **`Swatch`** *(type)* — A colour swatch found on a photo. x, y, r are relative to the width and height of the image.
-  - `x` `number` — centre, 0–1
-  - `y` `number` — centre, 0–1
-  - `r` `number` — radius, relative to the width
-  - `hex` `string` — colour corrected with the paper as white reference, "RRGGBB" (equal to raw when the picture is read exactly)
-  - `raw` `string` — colour as photographed, "RRGGBB"
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

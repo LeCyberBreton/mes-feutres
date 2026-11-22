@@ -2,6 +2,22 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
+### `home.js`
+
+The call to action and the strip of projects on the home screen.
+
+- **`projHomeHTML()`** → `string` — The call to action, then the strip of projects, on the home screen.
+
+### `load.js`
+
+Reading a photo file: canvas, colour detection and thumbnail.
+
+- **`PJ_THUMB`** — The longest sides tried for the thumbnail kept with a project (the largest that fits first), and the most characters its data URL may have.
+- **`pjThumb(cv)`** → `string` — The thumbnail kept with a project: a JPEG as large as the budget allows, so that it can be enlarged later.
+  - `cv` `HTMLCanvasElement` — the picture
+- **`pjLoad(file)`** → `Promise<?{cv: HTMLCanvasElement, det: Detection, exact: boolean, thumb: string}>` — Reads a photo file: canvas, colour detection (as a photograph, or exactly when the picture is a screenshot or a PDF page) and a JPEG thumbnail.
+  - `file` `File` — the image
+
 ### `start.js`
 
 Starting a project from a photo: analysis, first save, photo chooser.
@@ -78,19 +94,5 @@ Handlers of the project sheet.
 
 - **`ACT.pj(t)`** — Opens a project (data-id).
 - **`ACT.pjst(t, L)`** — Sets the status of the project: in progress or done (data-v).
-- **`ACT.pjz(t, L)`** — Zooms the project photo in or out (data-d).
-- **`ACT.pjrm(t, L)`** — Removes a colour from the project (with undo).
-- **`ACT.pjalt(t, L)`** — Lets the person choose another marker for a colour of the project.
-- **`ACT.pjtap(t, L, e)`** — Touch on the project photo: points at a white (when asked to), selects the nearest colour, or reads and adds a new one.
-- **`ACT.pjmenu(t, L)`** — Opens the ⋯ menu of the project.
-- **`ACT.pjcopy(t, L)`** — Copies what is to buy for the project.
-- **`ACT.pjlist()`** — Opens the shopping list.
-- **`ACT.pjph(t, L)`** — Shows or hides the project photo.
-- **`ACT.pjdel(t, L)`** — Deletes the project (with undo).
-
-### `actions-read.js`
-
-Handlers of the card « Lecture des couleurs »: source, white balance, white pointed by hand, new detection.
-
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)

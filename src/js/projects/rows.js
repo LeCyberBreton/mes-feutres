@@ -15,18 +15,20 @@ const photoWord = (d, exact) => exact ? closeWord(d) : d <= 5 ? T('Très proche'
 
 /**
  * One row per colour read on the page: the marker to use from your boxes, the ideal marker when you have
- * run out of it, and how sure the choice is (conf: sure, close, pick = chosen by hand, none).
+ * run out of it, and how sure the choice is (conf: sure, close, pick = chosen by hand, none). Only the
+ * kind of markers of the project is proposed (pjGroup): a marker of another kind, even one picked by
+ * hand earlier, is left out while the project is on another kind.
  * @param {Object} p - the project
  * @returns {Array<Object>}
  */
 function pjRows(p) {
-  const rows = [], taken = new Set(), exact = pjMode(p) === PJ_MODE.EXACT;
+  const rows = [], taken = new Set(), exact = pjMode(p) === PJ_MODE.EXACT, kind = pjGroup(p);
   pjList(p).forEach((e, i) => {
     if (!Array.isArray(e) || !isHex(e[0])) return;
-    const hex = e[0].toUpperCase(), lab = hex2lab(hex), cands = nearest(hex, { n: 14 }), best = cands[0] || null;
+    const hex = e[0].toUpperCase(), lab = hex2lab(hex), cands = nearest(hex, { n: 14, kind }), best = cands[0] || null;
     let use = null, pick = false, ok = [];
     const mk = typeof e[1] === 'string' && e[1] ? markerByKey(e[1]) : null;
-    if (mk && mk.color) { use = { m: mk, d: dE00(lab, hex2lab(mk.color)) }; pick = true; }
+    if (mk && mk.color && (!kind || mk.set.product.kind === kind)) { use = { m: mk, d: dE00(lab, hex2lab(mk.color)) }; pick = true; }
     else {
       ok = cands.filter(c => !c.m.o);                                /* the markers you still have */
       if (ok.length) use = ok.find(c => !taken.has(c.m.key) && c.d <= ok[0].d + 2.5) || ok[0];   /* two colours of the page should not claim the same marker */

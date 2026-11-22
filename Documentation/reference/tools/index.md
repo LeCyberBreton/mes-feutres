@@ -7,7 +7,7 @@ Maintenance tools: the build modules, the icon and image generators, the documen
 ## Sub-folders
 
 - [`buildlib/`](buildlib/index.md) — The build of Mes feutres: reads the sources (src/), assembles the single-file page and writes dist/ (artifact, standalone, public). *(18 files, 33 items)*
-- [`artwork/`](artwork/index.md) — Generators of the artwork: the app icons (SVG, then PNG sizes) and the link-preview image (1200x630). Run them through tools/make_icons.py and tools/make_preview.py. *(7 files, 20 items)*
+- [`artwork/`](artwork/index.md) — Generators of the artwork: the app icons (SVG, then PNG sizes) and the link-preview image (1200x630). Run them through tools/make_icons.py and tools/make_preview.py. *(7 files, 21 items)*
 - [`docgen/`](docgen/index.md) — The documentation generator: reads the sources and writes the reference pages of the Documentation folder. *(12 files, 41 items)*
 
 ## Files

@@ -27,7 +27,7 @@ Object.assign(ACT, {
     if (set) items.push({ t: T('Modifier ce coffret'), i: 'edit', fn: () => openEditSet(set) });
     items.push({ t: T('Ajouter un coffret à ce produit'), i: 'plus', fn: () => openNewSet(P, (pid, sid) => { L.props.sid = sid; KINDS.product.update(L); }) });
     if (set && set.list.length) items.push({ t: T('Définir les couleurs'), i: 'palette', fn: () => openLayer('qc', { sid: set.id, idx: Math.max(0, nextUncolored(set, -1)) }) });
-    items.push({ t: T('Renommer le produit'), i: 'edit', fn: () => openRename(P) });
+    items.push({ t: T('Modifier le produit'), i: 'edit', fn: () => openEditProduct(P) });
     if (set && set.list.length) items.push({ t: T('Exporter ce coffret (PDF, CSV)'), i: 'down', fn: () => openLayer('export', { sid: set.id }) });
     openMenu(items);
   },

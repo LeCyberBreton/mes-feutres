@@ -4,6 +4,12 @@
 
 ### `detect.js` (continued)
 
+- **`Swatch`** *(type)* — A colour swatch found on a photo. x, y, r are relative to the width and height of the image.
+  - `x` `number` — centre, 0–1
+  - `y` `number` — centre, 0–1
+  - `r` `number` — radius, relative to the width
+  - `hex` `string` — colour corrected with the paper as white reference, "RRGGBB" (equal to raw when the picture is read exactly)
+  - `raw` `string` — colour as photographed, "RRGGBB"
 - **`Detection`** *(type)* — 
   - `W` `number` — working width in pixels
   - `H` `number` — working height in pixels

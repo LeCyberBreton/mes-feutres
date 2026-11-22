@@ -16,6 +16,20 @@ The open project in memory and the readers of the stored projects (S.j).
 - **`pjName(p)`** → `string` — The name of a project, with a default.
   - `p` `Object` — the project
 
+### `group.js`
+
+The kind of markers a project proposes: one at a time, acrylics are never mixed with alcohol markers.
+
+- **`pjKinds()`** → `string[]` — The kinds a project can choose from: those of which you have markers with a known colour.
+- **`pjMostOwned(ks)`** → `string` — The kind of which you have the most markers in stock (the first one in a tie).
+  - `ks` `string[]` — the kinds to choose from, at least one
+- **`pjGroup(p)`** → `string` — The kind of markers a project proposes: the one it was given (field g) while you have markers of that kind, otherwise the kind of the first marker picked by hand, otherwise the kind of which you have the most.
+  - `p` `?Object` — the project, or null for none
+- **`pjStartGroup()`** → `string` — The kind to give to a new project: the one of the latest project that has one (you tend to colour with the same markers), otherwise the kind of which you have the most.
+- **`pjGroupHTML(p)`** → `string` — The switch between the kinds of markers, with a line that says they are not mixed; nothing when there is only one kind to choose from.
+  - `p` `Object` — the project
+- **`ACT.pjfam(t, L)`** — Chooses the kind of markers the project proposes (data-v), with undo.
+
 ### `mode.js`
 
 How the colours of a project were read: automatic white balance, none, a white chosen by hand, or exactly.
@@ -72,25 +86,12 @@ For each colour read on the page: the marker to use and the ideal one when it is
 - **`photoWord(d, exact)`** → `string` — The word for the distance between a colour read on a picture and a marker. A printed, photographed colour is never exact, so the scale for a photo is generous; an exact colour has the usual scale.
   - `d` `number` — CIEDE2000 distance
   - `exact` `boolean` — the colour was read exactly (screenshot or PDF page)
-- **`pjRows(p)`** → `Array<Object>` — One row per colour read on the page: the marker to use from your boxes, the ideal marker when you have run out of it, and how sure the choice is (conf: sure, close, pick = chosen by hand, none).
+- **`pjRows(p)`** → `Array<Object>` — One row per colour read on the page: the marker to use from your boxes, the ideal marker when you have run out of it, and how sure the choice is (conf: sure, close, pick = chosen by hand, none). Only the kind of markers of the project is proposed (pjGroup): a marker of another kind, even one picked by hand earlier, is left out while the project is on another kind.
   - `p` `Object` — the project
 - **`pjNeeds(rows)`** → `Marker[]` — Everything to buy for a project: the chosen or ideal markers that are épuisé or already on the shopping list.
   - `rows` `Array` — rows from pjRows()
 - **`mLabel(m)`** → `string` — A marker as text: "Brand 123 (épuisé)".
   - `m` `Marker` — the marker (see mInfo)
-
-### `home.js`
-
-The call to action and the strip of projects on the home screen.
-
-- **`projHomeHTML()`** → `string` — The call to action, then the strip of projects, on the home screen.
-
-### `load.js`
-
-Reading a photo file: canvas, colour detection and thumbnail.
-
-- **`pjLoad(file)`** → `Promise<?{cv: HTMLCanvasElement, det: Detection, exact: boolean, thumb: string}>` — Reads a photo file: canvas, colour detection (as a photograph, or exactly when the picture is a screenshot or a PDF page) and a small JPEG thumbnail.
-  - `file` `File` — the image
 
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

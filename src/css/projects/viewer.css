@@ -1,0 +1,14 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file The thumbnail of a project as a button, and the sheet that shows it enlarged.
+ */
+.pj-tb{position:relative;display:block;padding:0;border-radius:14px;line-height:0}
+.pj-tb .ic{
+  position:absolute;right:3px;bottom:3px;width:16px;height:16px;padding:3px;box-sizing:content-box;border-radius:50%;
+  background:rgba(0,0,0,.6);color:#fff
+}
+.pj-big{display:block;width:100%;padding:6px 14px 18px}
+.pj-big img{
+  display:block;width:100%;height:auto;max-height:calc(94vh - 110px);max-height:calc(94dvh - 110px);object-fit:contain
+}

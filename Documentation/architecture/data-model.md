@@ -14,7 +14,7 @@ Eight sections. The keys of the maps are `setId:number` (one marker) unless said
 | `s` | stock of a marker | `[reserve, out, buyLater]` (`out` and `buyLater` are 0 or 1) |
 | `c` | the person's own colour of a marker | `"RRGGBB"` |
 | `e` | sets, new or changed | `{n name, u numbers, x hidden numbers, p product, z deleted}` |
-| `p` | products, new or renamed | `{b brand, n name, z deleted}` |
+| `p` | products, new or changed | `{b brand, n name, k kind of marker, z deleted}` |
 | `f` | flags of this device | `w` welcome seen, `t` tour seen |
 | `j` | projects, by project id | see below |
 | `k` | shopping list | `cu` currency, `q` quantities, `g` per set: `pr` price, `ln` link |
@@ -24,13 +24,17 @@ A backup can bring over `s c e p j k m`; `f` stays on the device.
 
 ### A project (`S.j[id]`)
 
-`{ n name, no notes, st (0 in progress, 1 done), at creation time, t thumbnail (JPEG data URL), p colours, m reading mode, w reference white, z deleted }`
+`{ n name, no notes, st (0 in progress, 1 done), at creation time, t thumbnail (JPEG data URL, up to 480 px), g kind of marker, p colours, m reading mode, w reference white, z deleted }`
 
 `p` is a list of `[hex, markerKey, x, y]`: the colour read, the marker chosen (or `""`) and the place on the photo, in thousandths of its width and height. `m` is 0 for the automatic white balance (also when absent), 1 none, 2 white chosen by hand, 3 exact (screenshot or PDF page). See [projects](projects.md).
 
+### Kinds of marker
+
+A product has a **kind**: `acrylic`, `alcohol`, `gel` or `other` (`MKINDS`, `model/kinds.js`). The catalogue gives it (`kind` in `product.json`); the person can change it (`S.p[id].k`), and a product the person adds takes the kind its name says (`kindGuess`: « alcool », « acrylique », « gel »), otherwise `other`, until they choose one. `buildModel()` resolves it into `Product.kind` (`kindOf`). A project uses one kind at a time: see [projects](projects.md).
+
 ## The catalogue
 
-`src/data/catalog/` holds one folder per product with `product.json` (id, brand, name) and one file per set: id, name, `nums` (the numbers, such as `"600-959"`) and `colors` (the colour of each number, `"RRGGBB"`). The `index.json` files give the order. The build embeds the catalogue in the page as JSON; it is never written into `S`.
+`src/data/catalog/` holds one folder per product with `product.json` (id, brand, name, kind) and one file per set: id, name, `nums` (the numbers, such as `"600-959"`) and `colors` (the colour of each number, `"RRGGBB"`). The `index.json` files give the order. The build embeds the catalogue in the page as JSON; it is never written into `S`.
 
 The catalogue colours are approximate (read from a screen or a photo; `est` lists the numbers that are only estimates, `src` says where a set's colours come from). The person's own colour (`S.c`) always wins.
 

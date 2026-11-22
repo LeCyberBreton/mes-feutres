@@ -28,8 +28,8 @@ def write_icons():
     """Writes assets/icon.svg, icon-512.png, icon-192.png, icon-180.png and icon-512-maskable.png."""
     os.makedirs(config.ASSETS, exist_ok=True)
     with open(config.ASSETS + 'icon.svg', 'w', encoding='utf-8') as f:
-        f.write(svg(0.92))
-    big, safe = render(svg(0.92)), render(svg(0.78))          # the maskable icon keeps its artwork inside the safe zone
+        f.write(svg(1.0))
+    big, safe = render(svg(1.0)), render(svg(0.8))          # the maskable icon keeps its artwork inside the safe zone
     for name, src, size in (('icon-512.png', big, 512), ('icon-192.png', big, 192), ('icon-180.png', big, 180), ('icon-512-maskable.png', safe, 512)):
         src.resize((size, size), Image.LANCZOS).save(config.ASSETS + name, optimize=True)
     print('icons ok', [(f, os.path.getsize(config.ASSETS + f)) for f in sorted(os.listdir(config.ASSETS)) if f.startswith('icon')])

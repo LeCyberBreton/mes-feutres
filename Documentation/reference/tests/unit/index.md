@@ -27,9 +27,11 @@ Unit tests (node:test): the application files are loaded in Node and single func
 - [`i18n.test.js`](detail-3.md) — Language: detection from the browser and the stored choice, and the T() translation function.
 - [`model-build.test.js`](detail-3.md) — The model built from the catalogue and the state: products, sets, markers, statistics.
 - [`model-cart.test.js`](detail-3.md) — The shopping list: prices, links, quantities, groups, totals, the text to share and the purchase patch.
+- [`model-kinds.test.js`](detail-3.md) — The kinds of marker: the kind of each product, the guess from a name, and the search restricted to one kind.
 - [`model-search.test.js`](detail-3.md) — Searching the collection: list filters, text search, sorting by hue, and the closest marker to a colour.
 - [`model-spec.test.js`](detail-3.md) — Number lists of a set ("1-10, 12, A3"): ranges, padding, duplicates, errors and limits.
-- [`projects-confidence.test.js`](detail-3.md) — How sure a proposal is: second choice, hesitation between two markers that differ, and the words for the distance.
+- [`projects-confidence.test.js`](detail-4.md) — How sure a proposal is: second choice, hesitation between two markers that differ, and the words for the distance.
+- [`projects-group.test.js`](detail-4.md) — The kind of markers of a project: which one it starts with, and that its proposals never mix two kinds.
 - [`projects-mode.test.js`](detail-4.md) — Reading modes of a project (automatic, none, white by hand, exact): which colour each one keeps, and reading again.
 - [`projects-rows.test.js`](detail-4.md) — The rows of a project: the marker to use for each colour, the one it replaces, and how sure the choice is.
 - [`ui-bottombar.test.js`](detail-4.md) — The bottom bar of the home screen: its four buttons and the handlers behind them.

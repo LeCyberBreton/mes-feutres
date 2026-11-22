@@ -2,6 +2,21 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.8 — 2026-11-22
+
+### Nouveautés
+- **Un seul type de feutres par projet** : acryliques, feutres à alcool et stylos gel ne sont plus jamais proposés ensemble dans un même coloriage. Un sélecteur au-dessus de la liste (*Acryliques · Alcool · Gel*) choisit le type ; l’appli commence par le type de ton dernier projet, ou celui dont tu as le plus, et retient le choix de chaque projet. Un feutre que tu avais choisi à la main dans un autre type est mis de côté (pas perdu) tant que le projet est sur un autre type.
+- **Le type de chaque produit** se règle dans sa fiche (⋯ › *Modifier le produit*, ex-*Renommer le produit*), et à l’ajout d’un produit. Le catalogue le connaît déjà : GuangNa, Flysea et Languo 238 sont acryliques, Chen Rui est à alcool, les stylos gel Languo sont des gels. Un produit que tu ajoutes prend son type dans son nom quand il dit « alcool », « acrylique » ou « gel » (aussi pour ceux ajoutés avant), jusqu’à ce que tu en choisisses un. La recherche par couleur et *Couleurs proches* regardent toujours dans tous tes coffrets.
+- **Miniature agrandie** : dans un projet, touche la miniature (à côté du nom) pour voir l’image en grand ; touche-la encore, la croix ou Échap pour revenir. Les nouveaux projets gardent une miniature plus nette (jusqu’à 480 pixels, tant qu’elle reste légère) ; les projets faits avant gardent leur petite miniature.
+
+### Améliorations
+- **Nouvelle icône** : la grille de pastilles néon est de retour, sur fond noir, avec un feutre de dessin qui prend la place de la dernière pastille. Une couleur par pastille.
+- La notice a une entrée sur la bannière de mise à jour dans *Installer comme une appli*, et l’entrée *Nouveautés* suit cette version.
+
+### Sous le capot
+- Nouveaux fichiers : `model/kinds.js` (les types de feutres), `projects/group.js` (le type d’un projet), `projects/viewer.js` (l’image agrandie). `nearest()` accepte un `kind`. Le catalogue a un `kind` par produit ; l’état a `p[id].k` (produit) et `j[id].g` (projet). Les sauvegardes et les fusions gèrent les deux sans changement.
+- Tests : types de feutres et de projets (unitaires), sélecteur, formulaire du produit et miniature agrandie (de bout en bout, dans un navigateur).
+
 ## 2.7 — 2026-11-22
 
 ### Nouveautés

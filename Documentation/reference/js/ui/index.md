@@ -23,7 +23,7 @@ Everything drawn on screen: layers (sheets), the home screen, each sheet kind, t
 - [`forms/`](forms/index.md) — Generic form sheet and the forms built on it (new set, edit set, rename product). *(4 files, 7 items)*
 - [`export/`](export/index.md) — The export sheet (PDF and CSV). *(1 files, 0 items)*
 - [`backup/`](backup/index.md) — The backup sheet: export, restore and merge. *(3 files, 6 items)*
-- [`actions/`](actions/index.md) — Click handlers (ACT, keyed by data-act) and input handlers (IN, keyed by data-in), grouped by screen. *(12 files, 82 items)*
+- [`actions/`](actions/index.md) — Click handlers (ACT, keyed by data-act) and input handlers (IN, keyed by data-in), grouped by screen. *(12 files, 84 items)*
 - [`update/`](update/index.md) — The « new version available » banner of the web and installed builds: it watches the service worker and offers a reload. *(3 files, 9 items)*
 - [`events/`](events/index.md) — Global DOM listeners: clicks and inputs, long press, repeat buttons, keyboard. *(4 files, 18 items)*
 

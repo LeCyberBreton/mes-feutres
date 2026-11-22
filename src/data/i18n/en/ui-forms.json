@@ -18,7 +18,8 @@
   "Réafficher {0}": "Show {0} again",
   "Supprimer ce coffret": "Delete this set",
   "Coffret enregistré": "Set saved",
-  "Renommer le produit": "Rename the product",
+  "Modifier le produit": "Edit the product",
+  "Type de feutres": "Marker type",
   "Le nom du produit est vide.": "The product name is empty.",
-  "Produit renommé": "Product renamed"
+  "Produit modifié": "Product updated"
 }

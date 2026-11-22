@@ -57,3 +57,11 @@ class AppCase(unittest.TestCase):
         page.goto(self.server.url + 'index.html')
         page.wait_for_selector(wait)
         return page
+
+    def scan(self, page, path):
+        """Taps Scanner, gives the picture, waits for the colours; returns how they were read (the line of the card « Lecture des couleurs »)."""
+        with page.expect_file_chooser() as chooser:
+            page.click('.bbar .scan')
+        chooser.value.set_files(path)
+        page.wait_for_selector('.pjr', timeout=30000)
+        return page.inner_text('.pj-rh small')

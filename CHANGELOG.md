@@ -2,6 +2,21 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.8 — 2026-11-22
+
+### New
+- **One marker type per project**: acrylics, alcohol markers and gel pens are never proposed together in the same colouring. A switch above the list (*Acrylic · Alcohol · Gel*) chooses the type; the app starts with the type of your latest project, or the one you own the most of, and remembers the choice for each project. A marker you had picked by hand in another type is set aside (not lost) while the project is on a different type.
+- **The type of each product** is set from its sheet (⋯ › *Edit the product*, formerly *Rename the product*), and when you add a product. The catalogue already knows: GuangNa, Flysea and Languo 238 are acrylic, Chen Rui is alcohol, Languo gel pens are gel. A product you add takes its type from its name when it says “alcohol”, “acrylic” or “gel” (also for the products you added before), until you choose one. Searching by colour and *Similar colors* still look across all your sets.
+- **Enlarge the thumbnail**: in a project, touch the thumbnail (next to the name) to see the picture large; touch it again, the cross or Escape to come back. New projects keep a sharper thumbnail (up to 480 pixels, while it stays light); projects made earlier keep their small one.
+
+### Improved
+- **New icon**: the grid of neon dots is back, on black, with a drawing marker that takes the place of the last dot. One colour per dot.
+- The user guide has an entry for the update banner in *Install it like an app*, and the *What’s new* entry follows this version.
+
+### Under the hood
+- New files: `model/kinds.js` (the kinds of marker), `projects/group.js` (the type of a project), `projects/viewer.js` (the enlarged picture). `nearest()` accepts a `kind`. The catalogue has a `kind` per product; the state has `p[id].k` (product) and `j[id].g` (project). Backups and merges handle both without changes.
+- Tests: kinds and project types (unit), the switch, the product form and the enlarged thumbnail (end to end in a browser).
+
 ## 2.7 — 2026-11-22
 
 ### New

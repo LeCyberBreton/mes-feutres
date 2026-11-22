@@ -31,6 +31,7 @@ function helpMoreEN(local) {
     <p>To have it on your home screen, like a real app:</p>
     <ul><li><b>iPhone (Safari)</b>: tap the Share button, then <b>Add to Home Screen</b>.</li>
     <li><b>Android (Chrome)</b>: tap the ⋮ menu, then <b>Install app</b> (or <b>Add to Home screen</b>).</li></ul>
+    <p>When a new version is available, a banner at the top of the screen says so: one tap reloads the app.</p>
     <p class="tip">Do it <b>before</b> entering your data, then always open the app from its icon: on iPhone, the icon and Safari may not share their data. If you have already entered things in Safari, make a backup, then restore it in the installed app.</p>`]);
   return a;
 }

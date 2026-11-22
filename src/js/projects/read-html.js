@@ -17,7 +17,7 @@ const pjModeNames = () => [T('Photo · balance des blancs automatique'), T('Phot
  * @param {Array<Array>} items - [value, label] of each button
  * @returns {string}
  */
-const pjSeg = (act, cur, items) => `<div class="seg">${items.map(([v, l]) => `<button class="${cur === v ? 'on' : ''}" data-act="${act}" data-v="${v}">${l}</button>`).join('')}</div>`;
+const pjSeg = (act, cur, items) => `<div class="seg">${items.map(([v, l]) => `<button class="${cur === v ? 'on' : ''}" data-act="${act}" data-v="${v}" aria-pressed="${cur === v}">${l}</button>`).join('')}</div>`;
 
 /**
  * The sentence that explains the current reading mode, with the colour it relies on when there is one.

@@ -4,9 +4,29 @@
  * @file Reading a photo file: canvas, colour detection and thumbnail.
  */
 
+/** The longest sides tried for the thumbnail kept with a project (the largest that fits first), and the most characters its data URL may have. */
+const PJ_THUMB = { sides: [480, 360, 240, 150], max: 36000 };
+
+/**
+ * The thumbnail kept with a project: a JPEG as large as the budget allows, so that it can be enlarged later.
+ * @param {HTMLCanvasElement} cv - the picture
+ * @returns {string} a data URL
+ */
+function pjThumb(cv) {
+  let url = '';
+  for (const side of PJ_THUMB.sides) {
+    const k = Math.min(1, side / Math.max(cv.width, cv.height)), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(cv.width * k)); c.height = Math.max(1, Math.round(cv.height * k));
+    const ctx = c.getContext('2d'); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(cv, 0, 0, c.width, c.height);
+    url = c.toDataURL('image/jpeg', 0.6);
+    if (url.length <= PJ_THUMB.max) break;
+  }
+  return url;
+}
+
 /**
  * Reads a photo file: canvas, colour detection (as a photograph, or exactly when the picture is a screenshot
- * or a PDF page) and a small JPEG thumbnail.
+ * or a PDF page) and a JPEG thumbnail.
  * @param {File} file - the image
  * @returns {Promise<?{cv: HTMLCanvasElement, det: Detection, exact: boolean, thumb: string}>}
  */
@@ -24,11 +44,8 @@ function pjLoad(file) {
           ctx.imageSmoothingQuality = 'high';
           ctx.drawImage(img, 0, 0, w, h);
           const first = pjFirstRead(cv);
-          const tk = 150 / Math.max(w, h), tc = document.createElement('canvas');
-          tc.width = Math.max(1, Math.round(w * tk)); tc.height = Math.max(1, Math.round(h * tk));
-          tc.getContext('2d').drawImage(cv, 0, 0, tc.width, tc.height);
           cv.className = 'ph-cv'; cv.dataset.act = 'pjtap';
-          resolve({ cv, det: first.det, exact: first.exact, thumb: tc.toDataURL('image/jpeg', 0.55) });
+          resolve({ cv, det: first.det, exact: first.exact, thumb: pjThumb(cv) });
         } catch (e) { resolve(null); }
       }, 40);
     };

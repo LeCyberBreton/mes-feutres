@@ -8,21 +8,21 @@
 let M = { prods: [], pmap: {}, smap: {} };
 
 /**
- * Builds the model from the catalogue and the changes of the person (renamed products, added, hidden
- * or removed sets and numbers).
+ * Builds the model from the catalogue and the changes of the person (renamed products, their kind of
+ * marker, added, hidden or removed sets and numbers).
  * @returns {{prods: Product[], pmap: Object, smap: Object}}
  */
 function buildModel() {
   const prods = [], pmap = {}, smap = {};
   const pov = S.p || {}, eov = S.e || {};
-  const mkProd = (id, b, n, custom) => {
+  const mkProd = (id, b, n, custom, kind) => {
     const pv = pov[id] || {};
     if (pv.z) return;
-    const o = { id, brand: pv.b != null ? pv.b : b, name: pv.n != null ? pv.n : n, custom, sets: [] };
+    const o = { id, brand: pv.b != null ? pv.b : b, name: pv.n != null ? pv.n : n, custom, kind: kindOf(pv.k, kind), sets: [] };
     prods.push(o); pmap[id] = o;
   };
-  for (const p of CAT.products) mkProd(p.id, p.brand, T(p.name), false);
-  for (const id in pov) if (!pmap[id] && !pov[id].z) mkProd(id, pov[id].b || '', pov[id].n || T('Produit'), true);
+  for (const p of CAT.products) mkProd(p.id, p.brand, T(p.name), false, p.kind);
+  for (const id in pov) if (!pmap[id] && !pov[id].z) mkProd(id, pov[id].b || '', pov[id].n || T('Produit'), true, kindGuess((pov[id].b || '') + ' ' + (pov[id].n || '')));
   const addSet = (id, pid, name, nums, colors, custom, est, tag, src) => {
     const ev = eov[id] || {};
     if (ev.z) return;

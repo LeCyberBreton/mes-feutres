@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="icon-512.png" width="112" alt="Mes feutres icon: a glowing pink and cyan marker above five neon dots on black">
+<img src="icon-512.png" width="112" alt="Mes feutres icon: a grid of glowing neon dots on black, with a drawing marker in place of the last dot">
 
 # Mes feutres · My markers
 
@@ -50,6 +50,7 @@ Sets of 120, 238 or 360 numbered markers are easy to buy and hard to keep track 
 **Find the right marker**
 - **Photo to markers.** Tap **Scan** in the bottom bar and take a photo of the palette printed on a coloring page, or pick a screenshot or a PDF page. The app reads the dots and suggests, for each one, the closest marker you own, with how close it is. When the ideal one is out of stock, it proposes the best replacement you still have and shows what you would need to buy, which is already on your shopping list. Every page is kept as a project (name, notes, status).
 - **Colors read your way.** A photo is read with an automatic white balance: the paper counts as white, so the lamp and the shadows are corrected. You can read it as photographed, or point at a white yourself, and read it again while the project is open. A screenshot or a PDF page is read exactly, with no correction at all. When two markers that do not look alike are almost as close, the app tells you it hesitates and shows them side by side.
+- **One type at a time.** A project proposes acrylic markers, alcohol markers or gel pens, never a mix: pick the type above the list. Touch the thumbnail of a project to see its picture large.
 - **Find by color.** Pick a color in the palette, with fine tuning, as `#RRGGBB`, or from a photo (a flower, a fabric…). Your closest markers appear across all your sets, with or without the ones you have run out of.
 - **Similar colors** on every marker card show its neighbors in all your sets.
 
@@ -83,13 +84,15 @@ Handy links (add them to the address): `?go=cart` shopping list · `?go=out` out
 
 ## Sets included
 
-| Brand and product | Sets | Colors already filled in |
-|---|---|---|
-| GuangNa, acrylic markers | 360 (numbers 600–959) and 120 | 360. For the 120, you enter the numbers printed on your caps |
-| Flysea, fine markers 0.7–1 mm (ZX-1805) | 164 (001–010, 013–166) | 164 |
-| Languo, markers | 238 (1–238) | None yet: set the ones you need |
-| Languo, gel pens 1 mm | Standard BG 144 and Glitter SG 72 | 144 and 72 |
-| Chen Rui, alcohol markers | 80 (numbers 1–198 and 12 grays CG, GG, BG, WG) | 80 |
+| Brand and product | Type | Sets | Colors already filled in |
+|---|---|---|---|
+| GuangNa, acrylic markers | acrylic | 360 (numbers 600–959) and 120 | 360. For the 120, you enter the numbers printed on your caps |
+| Flysea, fine markers 0.7–1 mm (ZX-1805) | acrylic | 164 (001–010, 013–166) | 164 |
+| Languo, markers | acrylic | 238 (1–238) | None yet: set the ones you need |
+| Languo, gel pens 1 mm | gel | Standard BG 144 and Glitter SG 72 | 144 and 72 |
+| Chen Rui, alcohol markers | alcohol | 80 (numbers 1–198 and 12 grays CG, GG, BG, WG) | 80 |
+
+The **type** (acrylic, alcohol, gel, other) is my best reading of each product and you can change it from the product sheet (⋯ › Edit the product). A product you add takes it from its name when it says “alcohol”, “acrylic” or “gel”, until you choose one.
 
 The colors were read from color charts and photos, so they are **approximate**: fix any dot in two taps, and the matching will follow.
 

@@ -14,9 +14,9 @@ photo ─▶ pjLoad (canvas, thumbnail) ─▶ pjFirstRead ─▶ change({ j: { 
 2. **First reading** (`pjFirstRead`): a flat picture is read exactly, anything else as a photograph. The project is saved in `S.j` with its reading mode `m`.
 3. **Rows** (`pjRows`): for each colour read, the nearest markers (`nearest()`, CIEDE2000) and the one to use.
 4. **Edit**: tap a ring on the photo to read another colour (`det.sample`), choose a marker by hand, rename, mark as done, delete (`z: 1`).
-5. **Reopen**: the project keeps its colours, their places and a small thumbnail. **The picture itself is not stored**: it stays in memory while the project is open and is lost when the page closes.
+5. **Reopen**: the project keeps its colours, their places and a thumbnail (`pjThumb`: the largest of 480, 360, 240 and 150 pixels whose data URL stays under `PJ_THUMB.max` characters). **The picture itself is not stored**: it stays in memory while the project is open and is lost when the page closes.
 
-Saved: name, notes, state, date, thumbnail (only while the stored data stay under about 800 kB), the colours `[hex, markerKey, x, y]`, the mode `m` and the white `w`. See the [data model](data-model.md).
+Saved: name, notes, state, date, thumbnail (only while the stored data stay under about 800 kB), the kind of marker `g`, the colours `[hex, markerKey, x, y]`, the mode `m` and the white `w`. See the [data model](data-model.md).
 
 ## Reading modes
 
@@ -30,6 +30,20 @@ The card « Lecture des couleurs » lets the person choose how colours are read.
 | Exact | `EXACT` 3 | `raw` of the exact reader (screenshot or PDF page) |
 
 `pjReread(project, mode, white)` reads the colours again at the same places; colours without a place and markers chosen by hand are kept. It needs the picture in memory (`pjCanRead`). `pjDetFor(mode)` makes the reading the first time it is needed and keeps it in `PJ.det` (photograph) or `PJ.dex` (exact). `pjIsPaper` tells the paper from a colour when the person taps the photo.
+
+## One kind at a time
+
+A project proposes markers of **one kind** (`acrylic`, `alcohol`, `gel`, `other`: see the [data model](data-model.md)), never a mix. The kind is stored in `g` and chosen with the switch above the list (`pjfam`, undoable).
+
+- `pjKinds()`: the kinds you have markers of with a known colour. With fewer than two, there is no switch.
+- `pjGroup(project)`: `g` while you still have markers of that kind; otherwise the kind of the first marker picked by hand; otherwise the kind of which you have the most in stock. A project saved before the kinds existed has no `g` and gets that last rule, so it never changes when other projects do.
+- `pjStartGroup()`: the kind of a new project: the latest project that has one, otherwise the one you own the most of.
+- `pjRows()` calls `nearest(hex, { n: 14, kind })`, so the proposals, the second choice, the « Comparer » sheet, the menu « Choisir un autre feutre » and the « à racheter » card are all of that kind. A marker picked by hand in another kind is ignored, not deleted: it comes back when the project returns to that kind.
+- Searching by colour and « Couleurs proches » are not projects: they still look across every set.
+
+## The enlarged picture
+
+The thumbnail of a project (`.pj-tb`, shown while the photo is not in memory) opens the sheet « pjimg » (`viewer.js`): the stored picture as large as the sheet allows. A tap on it, on the cross or Escape closes it. A project made before version 2.8 has a 150-pixel thumbnail; it opens too, less sharp.
 
 ## Which marker is proposed
 
@@ -54,10 +68,10 @@ A poor match in stock is dropped when the ideal marker is only épuisé. The wor
 
 | Job | Files |
 |---|---|
-| data and modes | `store.js`, `mode.js`, `detect.js`, `reread.js` |
+| data and modes | `store.js`, `group.js`, `mode.js`, `detect.js`, `reread.js` |
 | decisions | `rows.js`, `confidence.js` |
 | markup | `html.js`, `read-html.js`, `photo.js`, `home.js` |
-| sheet kind and handlers | `kind.js`, `actions.js`, `actions-read.js`, `actions-cmp.js`, `inputs.js` |
+| sheet kind and handlers | `kind.js`, `actions.js`, `actions-read.js`, `actions-cmp.js`, `viewer.js`, `inputs.js` |
 | start | `load.js`, `start.js` |
 
 ## Rules for changes

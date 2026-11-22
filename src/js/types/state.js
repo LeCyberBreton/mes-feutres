@@ -11,7 +11,7 @@
  * @property {Object<string, number[]>} s - stock: [reserve, out (0|1), buyLater (0|1)]
  * @property {Object<string, string>} c - the person's own colour of a marker, "RRGGBB"
  * @property {Object<string, {n?: string, u?: string, x?: string[], p?: string, z?: number}>} e - sets: name, numbers, hidden numbers, product, deleted
- * @property {Object<string, {b?: string, n?: string, z?: number}>} p - products: brand, name, deleted
+ * @property {Object<string, {b?: string, n?: string, k?: string, z?: number}>} p - products: brand, name, kind of marker (acrylic, alcohol, gel, other), deleted
  * @property {{w?: number, t?: number}} f - flags of this device: welcome seen, tour seen
  * @property {Object<string, Project>} j - projects, keyed by project id
  * @property {{cu?: string, q?: Object<string, number>, g?: Object<string, {pr?: number, ln?: string}>}} k - shopping list: currency, quantities, price and link per set
@@ -25,8 +25,9 @@
  * @property {string} no - notes
  * @property {number} st - 0 in progress, 1 done
  * @property {number} at - creation time (ms since 1970)
- * @property {string} t - thumbnail (JPEG data URL), may be empty
+ * @property {string} t - thumbnail (JPEG data URL, up to 480 px on its longest side), may be empty
  * @property {Array<Array>} p - colours read: [hex, chosen marker key or "", x, y] with x, y in 1/1000 of the photo
+ * @property {string} [g] - the kind of marker the project proposes (acrylic, alcohol, gel, other): one kind at a time, never a mix
  * @property {number} [m] - how the colours were read: 0 automatic white balance (also when absent), 1 none, 2 white chosen by hand, 3 exact (screenshot or PDF page)
  * @property {string} [w] - the reference white of reading mode 2, "RRGGBB"
  * @property {number} [z] - 1 when deleted

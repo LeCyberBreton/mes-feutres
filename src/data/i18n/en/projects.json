@@ -75,5 +75,8 @@
   "Remplace les couleurs de la liste": "Replaces the colors of the list",
   "Lecture modifiée": "Reading changed",
   "Trop sombre pour être du blanc : touche une zone blanche.": "Too dark to be white: tap something white.",
-  "Détection relancée": "Detection run again"
+  "Détection relancée": "Detection run again",
+  "Un seul type de feutres par coloriage, sans mélange.": "One type of marker per coloring page, never mixed.",
+  "Type de feutres modifié": "Marker type changed",
+  "Agrandir la photo": "Enlarge the photo"
 }
