@@ -13,7 +13,12 @@
   "Mes feutres est un logiciel libre et gratuit : tu peux l’utiliser, l’étudier, le modifier et le partager, selon les termes de la licence GNU AGPL v3. Il est fourni sans aucune garantie.": "My markers is free software: you can use, study, modify and share it under the terms of the GNU AGPL v3 license. It comes with no warranty at all.",
   "Code source": "Source code",
   "Texte de la licence": "License text",
-  "Pas de compte, pas de suivi, aucun service tiers : tes données restent sur cet appareil.": "No account, no tracking, no third-party service: your data stays on this device.",
   "Tes données sont enregistrées dans ton espace Claude.": "Your data is saved in your Claude space.",
-  "Les marques citées (GuangNa, Flysea, Languo, Chen Rui…) appartiennent à leurs propriétaires. Ce projet est indépendant : il n’a aucun lien avec elles.": "The brands mentioned (GuangNa, Flysea, Languo, Chen Rui…) belong to their owners. This project is independent and has no connection with them."
+  "Les marques citées (GuangNa, Flysea, Languo, Chen Rui…) appartiennent à leurs propriétaires. Ce projet est indépendant : il n’a aucun lien avec elles.": "The brands mentioned (GuangNa, Flysea, Languo, Chen Rui…) belong to their owners. This project is independent and has no connection with them.",
+  "Pas de compte, pas de suivi, aucun service tiers : tes données restent sur cet appareil. Les pages A4 gardées avec un projet y restent aussi : elles ne sont pas dans la sauvegarde, pense à les enregistrer en PDF ou en SVG.": "No account, no tracking, no third-party service: your data stays on this device. A4 pages kept with a project stay on this device too: they are not in the backup, so save them as PDF or SVG.",
+  "Ton carnet de feutres de coloriage, et tes photos transformées en pages numérotées à colorier.": "Your coloring-marker notebook, and your photos turned into numbered pages to color.",
+  "Ce que chaque version a changé": "What each version changed",
+  "Signaler un problème": "Report a problem",
+  "Une idée, une couleur à corriger, un bug": "An idea, a color to fix, a bug",
+  "Notes de version": "Release notes"
 }

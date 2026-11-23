@@ -18,7 +18,7 @@ Everything drawn on screen: layers (sheets), the home screen, each sheet kind, t
 - [`quick/`](quick/index.md) — Quick colour mode: define the colours of a whole set, one number after the other. *(2 files, 2 items)*
 - [`lists/`](lists/index.md) — The lists opened from the home tiles and the menu: épuisés, réserve, favourites, notes. *(1 files, 1 items)*
 - [`cart/`](cart/index.md) — The shopping list sheet: the markers to buy and the sets to buy. *(3 files, 5 items)*
-- [`help/`](help/index.md) — Help: first-visit welcome, legend, the user guide (FR / EN) and the about sheet. *(13 files, 14 items)*
+- [`help/`](help/index.md) — Help: first-visit welcome, legend, the user guide (FR / EN) and the about sheet. *(13 files, 15 items)*
 - [`menu/`](menu/index.md) — Menus: the generic menu sheet, language, theme and the long-press quick menu. *(4 files, 11 items)*
 - [`forms/`](forms/index.md) — Generic form sheet and the forms built on it (new set, edit set, rename product). *(4 files, 7 items)*
 - [`export/`](export/index.md) — The export sheet (PDF and CSV). *(1 files, 0 items)*
