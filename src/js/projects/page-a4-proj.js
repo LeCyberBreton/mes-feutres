@@ -32,7 +32,7 @@ function paProject(L) {
   const room = JSON.stringify(S).length + thumb.length < 800000;       /* the stored data must stay small */
   const list = r.palette.map(e => [String(e.hex).replace(/^#/, '').toUpperCase(), e.id, null, null, e.n]);
   change({ j: { [id]: { n: T('Page A4 du {0}', when), no: '', st: 0, at: Date.now(), t: room ? thumb : '', g: p.kind, m: PJ_MODE.EXACT, w: '', a: 1, p: list } } });
-  paKeepPrune().then(() => paKeepPut(id, { svg: r.svg, pdf: r.pdf || mysPdf(r.draw) }));
+  paKeepPrune().then(() => paKeepPut(id, { svg: r.svg, pdf: r.pdf || mysPdf(r.draw), sol: paSolOf(p) }));
   p.saved = true; KINDS.pa.update(L); toast(T('Projet créé'));
 }
 
@@ -65,7 +65,7 @@ function paProjView(L, p) {
 function paProjHTML(p, pg) {
   const src = pg && pg.url ? pg.url : p.t; if (!src) return '';
   const pic = `<button class="pa-pv" data-act="pjimg" aria-label="${esc(T('Agrandir le coloriage'))}"><img class="pa-pg" src="${esc(src)}" alt="${esc(T('Coloriage à imprimer'))}">${ic('expand')}</button>`;
-  const btns = pg && pg.url ? `<div class="pj-btns pa-pb"><button class="pillbtn main" data-act="pjpdf">${T('Enregistrer le PDF')}</button><button class="pillbtn" data-act="pjsvg">${T('Enregistrer le SVG')}</button></div>`
+  const btns = pg && pg.url ? `<div class="pj-btns pa-pb"><button class="pillbtn main" data-act="pjpdf">${T('Enregistrer le PDF')}</button><button class="pillbtn" data-act="pjsvg">${T('Enregistrer le SVG')}</button>${pg.sol ? `<button class="pillbtn" data-act="pjsol">${T('Voir la solution')}</button>` : ''}</div>`
     : pg === null ? `<p class="hint2">${T('Le coloriage complet est gardé seulement sur l’appareil qui l’a créé.')}</p>` : '';
   return `<div class="pa-pj">${pic}${btns}</div>`;
 }
@@ -89,5 +89,7 @@ Object.assign(ACT, {
   /** Saves again the PDF of the page of the open project. */
   pjpdf(t, L) { const pg = L.props.pg; if (pg && pg.pdf) deliver(paFileName('pdf'), 'application/pdf', pg.pdf); },
   /** Saves again the SVG of the page of the open project. */
-  pjsvg(t, L) { const pg = L.props.pg; if (pg && pg.svg) deliver(paFileName('svg'), 'image/svg+xml', pg.svg); }
+  pjsvg(t, L) { const pg = L.props.pg; if (pg && pg.svg) deliver(paFileName('svg'), 'image/svg+xml', pg.svg); },
+  /** Opens the solution of the page of the open project, behind its two checks. */
+  pjsol(t, L) { const pg = L.props.pg, p = pjGet(L.props.id); if (pg && pg.sol && p) paSolOpen(pg.sol, pjName(p)); }
 });

@@ -4,13 +4,13 @@
  * @file « Page A4 à colorier » : the calculation in a Web Worker, built from the module's own source text.
  */
 
-/** What the Worker runs after the module: every stage, a message before each one, then the result and the PDF. */
+/** What the Worker runs after the module: every stage, a message before each one, then the result, the PDF and the solution. */
 const PA_GLUE = `
 onmessage = e => {
   const m = e.data, st = mysStart(m.grid, m.items, m.over), names = mysStages();
   names.forEach((n, i) => { postMessage({ p: i + 1, of: names.length }); mysRun(st, n); });
-  const r = mysResult(st), pdf = mysPdf(r.draw);
-  postMessage({ done: true, svg: r.svg, stats: r.stats, palette: r.palette, pdf }, [pdf.buffer]);
+  const r = mysResult(st), pdf = mysPdf(r.draw), sol = mysSolution(r);
+  postMessage({ done: true, svg: r.svg, stats: r.stats, palette: r.palette, pdf, sol }, [pdf.buffer, sol.rgba.buffer]);
 };`;
 
 /**

@@ -33,6 +33,8 @@
     "page-a4-cart.js",
     "page-a4-keep.js",
     "page-a4-proj.js",
+    "page-a4-sol.js",
+    "page-a4-sol-kind.js",
     "page-a4-actions.js"
   ]
 }

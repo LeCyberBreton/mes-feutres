@@ -72,7 +72,7 @@ Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered co
 
 « Page A4 à colorier » : the calculation in a Web Worker, built from the module's own source text.
 
-- **`PA_GLUE`** — What the Worker runs after the module: every stage, a message before each one, then the result and the PDF.
+- **`PA_GLUE`** — What the Worker runs after the module: every stage, a message before each one, then the result, the PDF and the solution.
 - **`paWorkerSource()`** → `string` — The source text of the module as found in the page script (from its first function to the end of its last one) followed by the Worker code; "" when the page does not hold it in that form.
 - **`paStop(L)`** — Stops the calculation of a sheet: a new token and the Worker, if any, ended at once.
   - `L` `Layer` — the sheet
@@ -91,6 +91,6 @@ Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered co
 - **`paDone(L, tok, res)`** — Shows the result of a calculation (from the Worker or from the main thread), unless it was cancelled.
   - `L` `Layer` — the sheet
   - `tok` `number` — the token of the run
-  - `res` `Object` — svg, stats, palette and either pdf (bytes) or draw
+  - `res` `Object` — svg, stats, palette, sol (from the Worker) and either pdf (bytes) or draw
 
 [← detail-3.md](detail-3.md) · [detail-5.md →](detail-5.md)

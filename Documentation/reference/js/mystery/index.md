@@ -12,7 +12,7 @@ Offline photo to numbered A4 colouring page (SVG and PDF): colours, zones, vecto
 - [`warp/`](warp/index.md) — Straighten a photo taken at an angle: four corners, homography, bilinear resampling, automatic corners. *(2 files, 6 items)*
 - [`ink/`](ink/index.md) — Ink stage: find the dark lead lines of a photo, wall the zones with them, draw the lines no border covers. *(8 files, 23 items)*
 - [`trace/`](trace/index.md) — Vector tracing: crack-edge lattice, each shared border walked once, Taubin smoothing, Bezier fit. *(8 files, 18 items)*
-- [`out/`](out/index.md) — Page output: digit font, number placement, legend, SVG and hand-written PDF writers, preview. *(9 files, 17 items)*
+- [`out/`](out/index.md) — Page output: digit font, number placement, legend, SVG and hand-written PDF writers, preview. *(10 files, 18 items)*
 
 ## Files
 

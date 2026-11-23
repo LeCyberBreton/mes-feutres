@@ -15,5 +15,6 @@ Page output: digit font, number placement, legend, SVG and hand-written PDF writ
 - [`pdfdraw.js`](detail-1.md) — PDF page content stream. Drawing happens in millimetres, y down, through one `cm`.
 - [`pdf.js`](detail-1.md) — Hand-written single-page PDF (vector, standard Helvetica fonts, no compression).
 - [`preview.js`](detail-1.md) — Colour preview of the label map (what the finished picture will look like).
+- [`solution.js`](detail-2.md) — The solution: the label map painted with the colour of each zone's marker.
 
 [detail-1.md →](detail-1.md)

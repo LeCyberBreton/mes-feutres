@@ -31,3 +31,12 @@
 .pa-key{display:inline-flex;align-items:center;gap:5px;padding:3px 8px 3px 6px;border:1px solid var(--line);border-radius:99px;font-size:13px}
 .pa-key b{min-width:1.4em;text-align:right;font-variant-numeric:tabular-nums}
 .pj-no{flex:none;min-width:22px;font-size:14px;text-align:center;font-variant-numeric:tabular-nums;color:var(--ink)}
+.pa-gate{padding:18px 20px 4px;text-align:center}
+.pa-gate h3{margin:0 0 8px;font-size:19px}
+.pa-gate p{margin:0 auto;max-width:34ch;color:var(--mute);line-height:1.45}
+.pa-emo{font-size:46px;line-height:1;margin:0 0 10px!important}
+.pa-sum{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0 0;font-size:26px}
+.pa-sum b{font-variant-numeric:tabular-nums}
+.pa-sum input{width:3.2em;padding:8px 10px;font-size:24px;text-align:center;border:1.5px solid var(--line);border-radius:12px;background:var(--card,transparent);color:var(--ink)}
+.pa-sol{padding:12px 16px 0}
+.pa-done .btn .ic,.pa-done+.pad .btn .ic{margin-right:6px}

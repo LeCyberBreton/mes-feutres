@@ -2,6 +2,14 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.16 — 2026-11-23
+
+### New
+- **See the solution of an A4 page**: « See the solution » shows the page as it looks once colored (each area filled with its marker, outlines kept, numbers hidden), and it can be saved as an SVG. To keep the surprise, it is guarded twice: « Do you really want to see the solution? », then a little random sum (such as 2 + 7 = ?); a wrong answer asks another one. It is offered on the finished page and in the project made from it (for pages made from this version on).
+
+### Under the hood
+- `mystery/out/solution.js` (`mysSolution`): the label map painted with the legend colors and placed on the page; `mysResult` gives `k` (millimetres per grid pixel); the Worker sends it with the PDF. `projects/page-a4-sol.js` (`paSolSvg`, `paSolMark`, `paSolQuiz`, `paSolRight`, `paSolOpen`, `paSolOf`) and `page-a4-sol-kind.js` (sheets `pasol`, `pasolbig`). The project keeps the solution SVG in IndexedDB (`sol`). Tests: `projects-solution`, e2e `test_page_a4_solution`.
+
 ## 2.15 — 2026-11-23
 
 ### Fixed
