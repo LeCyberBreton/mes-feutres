@@ -67,16 +67,18 @@ our runs).
 
 ## Page
 
-8. **draw** (`layout.js`, `out/draw.js`): A4 portrait 210 x 297 mm, or landscape when the photo
-   is at least 1.15 times wider than high. Margin 5 mm, gap 3 mm, palette column 32 mm (portrait)
-   or 40 mm (landscape); the picture takes the rest: 165 mm wide in portrait, 244 mm in landscape.
+8. **draw** (`layout.js`, `out/draw.js`): A4, margin 5 mm, gap 3 mm. The legend is a block of
+   compact cells (30 x 5.5 mm: number, swatch, marker name on one line), either a column beside
+   the picture or a band under it; with orient "auto" both orientations and both places are
+   tried, and the one that gives the largest picture wins (a square photo: 400 cm2 instead of
+   272 with the old fixed column; a 2.2:1 photo: 371 instead of 268).
    Curves and numbers are converted to millimetres. The frame is a `<rect>` with mitred corners.
 9. **svg** (`out/svg.js`): black lines of 0.25 mm, no fill. Path data uses relative cubic
    commands in integer hundredths of a millimetre, with the rounding error carried along so
    that it never builds up. Digits are strokes of 2.4 mm height defined once in `<defs>` and
-   drawn with `<use>`, so printing never depends on a font. The palette column has, per
-   colour, the number (bold), a swatch of the marker colour and its name (18 characters at most)
-   in the standard Helvetica.
+   drawn with `<use>`, so printing never depends on a font. Each legend cell has the number
+   (bold, 3.2 mm), a 7 x 4 mm swatch of the marker colour and its name (14 characters at most,
+   2.1 mm) in the standard Helvetica.
 
 `mysPdf(draw)` writes the same page by hand: one content stream, the standard fonts Helvetica
 and Helvetica-Bold, a cross-reference table. SVG and PDF agree to within 2 pixels at 150 dpi.

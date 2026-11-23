@@ -9,7 +9,7 @@ Page output: digit font, number placement, legend, SVG and hand-written PDF writ
 - [`fmt.js`](detail-1.md) — Compact number and path formatting (0.01 mm resolution) for the SVG and PDF writers.
 - [`font.js`](detail-1.md) — Single-stroke digit font for the zone numbers (no font file, identical on every printer).
 - [`numbers.js`](detail-1.md) — Zone numbers: one per zone, at the spot found by the merge step.
-- [`legend.js`](detail-1.md) — Palette column geometry: number, colour swatch and marker name, one row per colour.
+- [`legend.js`](detail-1.md) — Legend geometry: one compact cell per colour (number, swatch, marker name on one line), filled down the columns of the block that mysLayout reserved beside or under the picture.
 - [`draw.js`](detail-1.md) — Page model in millimetres, shared by the SVG and PDF writers.
 - [`svg.js`](detail-1.md) — SVG writer: A4 page in millimetres, black 0.25 mm lines, <use> digits, side palette.
 - [`pdfdraw.js`](detail-1.md) — PDF page content stream. Drawing happens in millimetres, y down, through one `cm`.

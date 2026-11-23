@@ -4,6 +4,7 @@
 
 ### `projects-mode.test.js` (continued)
 
+- reading again keeps the places and changes the colours with the mode; hand-picked markers keep their key
 - without the picture, reading again returns the colours as they are
 - the paper is told from a colour: by the corrected white in a photo, by the page colour on a screenshot
 

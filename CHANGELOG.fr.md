@@ -2,6 +2,15 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.13 — 2026-11-23
+
+### Modifié
+- **Nombre de couleurs de la page A4 : 10, 14, 18, 22, 26 ou 30** (au lieu de 10 à 20). Plus de couleurs rapprochent la page de la photo avec une grande gamme, ou la rendent plus difficile à colorier. Quand la gamme a moins de couleurs distinctes que demandé, la page utilise celles qu’elle a.
+- **Plus de place pour le dessin** : la légende est compacte (numéro, pastille et nom sur une ligne) et se met à côté ou en dessous du dessin, là où elle laisse le plus grand dessin ; en *Auto*, les deux orientations sont essayées. Une photo carrée gagne 47 % de dessin, une photo large 38 %.
+
+### Dans les coulisses
+- `mystery/layout.js` (`mysLegBox`, options `legW`, `legH` à la place de `palW`, `palWLand`) et `out/legend.js` : cellules compactes, bloc à côté ou en dessous. Exemples du README refaits avec les meilleurs réglages. Tests : palette de 30 couleurs, placement de la légende.
+
 ## 2.12 — 2026-11-23
 
 ### Nouveau

@@ -2,6 +2,15 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.13 — 2026-11-23
+
+### Changed
+- **Number of colors for the A4 page: 10, 14, 18, 22, 26 or 30** (was 10 to 20). More colors bring the page closer to the photo with a large range, or make it harder to color. When the range has fewer distinct colors than asked for, the page uses the ones it has.
+- **More room for the drawing**: the legend is now compact (number, swatch and name on one line) and goes beside or under the picture, whichever leaves the larger drawing; in *Auto* both orientations are tried. A square photo gets 47 % more drawing, a wide one 38 %.
+
+### Under the hood
+- `mystery/layout.js` (`mysLegBox`, options `legW`, `legH` replace `palW`, `palWLand`) and `out/legend.js`: compact cells, side or bottom block. README examples remade with the best settings. Tests: 30-color palette, legend placement.
+
 ## 2.12 — 2026-11-23
 
 ### New

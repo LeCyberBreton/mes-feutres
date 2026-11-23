@@ -31,8 +31,8 @@ function mysSvgLegend(d) {
     mysEsc(s) + '</text>';
   return d.rows.map((r) =>
     '<rect x="' + f(r.sx) + '" y="' + f(r.sy) + '" width="' + f(r.sw) + '" height="' + f(r.sh) +
-    '" fill="' + r.hex + '"/>' + txt(r.nx, r.ny, 4, true, r.n) +
-    txt(r.lx, r.ly, 2.3, false, r.label) + (r.note ? txt(r.lx, r.ly + 2.6, 2.3, true, r.note) : '')
+    '" fill="' + r.hex + '"/>' + txt(r.nx, r.ny, r.nf, true, r.n) +
+    txt(r.lx, r.ly, r.lf, false, r.label) + (r.note ? txt(r.tx, r.ty, r.lf, true, r.note) : '')
   ).join('');
 }
 

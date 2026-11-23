@@ -17,7 +17,7 @@ Offline photo to numbered A4 colouring page (SVG and PDF): colours, zones, vecto
 ## Files
 
 - [`config.js`](detail-1.md) — Options, quality presets and number sizes of the photo → A4 mystery page. Lengths are millimetres unless a name ends with "Px".
-- [`layout.js`](detail-1.md) — Page layout: orientation, picture box, palette column and working grid size.
+- [`layout.js`](detail-1.md) — Page layout: orientation, picture box, legend block and working grid size.
 - [`stages.js`](detail-1.md) — The pipeline stages. Each one reads and writes fields of the shared state `st`.
 - [`run.js`](detail-1.md) — Pipeline driver: stage list, state, timing and result. Pure, no DOM, worker friendly.
 - [`dom.js`](detail-1.md) — Browser glue: decode a photo, scale it to the working grid, run the pipeline in steps.

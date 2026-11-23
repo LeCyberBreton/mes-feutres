@@ -14,7 +14,7 @@
 
 - **`PA_OPT`** — The settings a new « Page A4 » sheet starts with (the mystery module's own names).
 - **`PA_CELLS`** — Cell sizes of the mystery cut (mm): small cells hide the picture best.
-- **`PA_COLORS`** — The numbers of colours offered: more colours, closer to the photo with a large range.
+- **`PA_COLORS`** — The numbers of colours offered: more colours, closer to the photo with a large range, or a harder page.
 - **`PA_MIN_SIDE`** — A photo whose shortest side is below this many pixels gives a rough page: the person is warned.
 - **`paTip(k)`** → `string` — What a level of detail is for (shown under the switch).
   - `k` `string` — the preset

@@ -50,12 +50,13 @@ function mysPdfContent(d) {
   d.rows.forEach((r) => {
     const c = r.rgb.map((v) => (v / 255).toFixed(3)).join(' ');
     a.push(c + ' rg ' + f(r.sx) + ' ' + f(r.sy) + ' ' + f(r.sw) + ' ' + f(r.sh) + ' re B 0 g');
-    a.push('BT /F2 4 Tf 1 0 0 -1 ' + f(r.nx) + ' ' + f(r.ny) + ' Tm ' + mysPdfText(r.n) + ' Tj ET');
+    const num = f(r.nx) + ' ' + f(r.ny) + ' Tm ' + mysPdfText(r.n);
+    a.push('BT /F2 ' + f(r.nf) + ' Tf 1 0 0 -1 ' + num + ' Tj ET');
     const lbl = f(r.lx) + ' ' + f(r.ly) + ' Tm ' + mysPdfText(r.label);
-    a.push('BT /F1 2.3 Tf 1 0 0 -1 ' + lbl + ' Tj ET');
+    a.push('BT /F1 ' + f(r.lf) + ' Tf 1 0 0 -1 ' + lbl + ' Tj ET');
     if (r.note) {
-      const at = f(r.lx) + ' ' + f(r.ly + 2.6) + ' Tm ' + mysPdfText(r.note);
-      a.push('BT /F2 2.3 Tf 1 0 0 -1 ' + at + ' Tj ET');
+      const at = f(r.tx) + ' ' + f(r.ty) + ' Tm ' + mysPdfText(r.note);
+      a.push('BT /F2 ' + f(r.lf) + ' Tf 1 0 0 -1 ' + at + ' Tj ET');
     }
   });
   a.push('Q');

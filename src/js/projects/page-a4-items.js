@@ -10,8 +10,8 @@ const PA_OPT = { orient: 'auto', preset: 'normal', colors: 14, stock: true, cell
 /** Cell sizes of the mystery cut (mm): small cells hide the picture best. */
 const PA_CELLS = [4, 6, 8, 10, 12];
 
-/** The numbers of colours offered: more colours, closer to the photo with a large range. */
-const PA_COLORS = [10, 12, 14, 16, 18, 20];
+/** The numbers of colours offered: more colours, closer to the photo with a large range, or a harder page. */
+const PA_COLORS = [10, 14, 18, 22, 26, 30];
 
 /** A photo whose shortest side is below this many pixels gives a rough page: the person is warned. */
 const PA_MIN_SIDE = 700;

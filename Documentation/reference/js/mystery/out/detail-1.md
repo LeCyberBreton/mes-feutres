@@ -39,13 +39,13 @@ Zone numbers: one per zone, at the spot found by the merge step.
 
 ### `legend.js`
 
-Palette column geometry: number, colour swatch and marker name, one row per colour.
+Legend geometry: one compact cell per colour (number, swatch, marker name on one line), filled down the columns of the block that mysLayout reserved beside or under the picture.
 
-- **`mysLegend(lay, pal, o, pen)`** → `Array<Object>` — Lay the palette rows out in the column beside the picture (all values in mm).
-  - `lay` `Object` — page layout from mysLayout
+- **`mysLegend(lay, pal, o, pen)`** → `Array<Object>` — Lay the legend cells out (all values in mm).
+  - `lay` `Object` — page layout from mysLayout (pal: x, y, rows)
   - `pal` `Array<{hex: string, rgb: number[], name: string}>` — palette, number = index + 1
-  - `o` `Object` — options (penNote)
-  - `pen` `number` — palette index of the lead colour: its row also shows o.penNote
+  - `o` `Object` — options (legW, legH, penNote)
+  - `pen` `number` — palette index of the lead colour: the next cell shows o.penNote
 
 ### `draw.js`
 

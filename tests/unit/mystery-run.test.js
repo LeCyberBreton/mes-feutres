@@ -40,7 +40,7 @@ test('result: every zone numbered, palette consistent, SVG far below 300 KB', ()
 });
 
 test('frame: exact rectangle, chain ends on the frame are exact, no curve leaves it', () => {
-  assert.ok(r.svg.includes('<rect x="5" y="5" width="165" height="' + m.mysFmt(Math.round(b.h * 100)) + '"'));
+  assert.ok(r.svg.includes('<rect x="5" y="5" width="' + m.mysFmt(Math.round(b.w * 100)) + '"'));
   assert.ok(r.svg.includes('stroke-linejoin="miter"/>'));
   const lines = [b.x, b.x + b.w], hs = [b.y, b.y + b.h];
   let onFrame = 0;

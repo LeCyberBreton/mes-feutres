@@ -4,6 +4,7 @@
 
 ### `mystery-run.test.js` (continued)
 
+- result: every zone numbered, palette consistent, SVG far below 300 KB
 - frame: exact rectangle, chain ends on the frame are exact, no curve leaves it
 - digit clearance: no line enters a number box (plus 0.1 mm)
 - SVG is well formed and contains one <use> per digit
@@ -93,6 +94,5 @@ Reading modes of a project (automatic, none, white by hand, exact): which colour
 - each mode keeps its own colour: corrected, as photographed, white by hand, exact
 - the picture can be read again only while it is in memory and belongs to the project
 - the first reading of a screenshot is exact, of a photograph is not, of a blank page finds nothing
-- reading again keeps the places and changes the colours with the mode; hand-picked markers keep their key
 
 [← detail-5.md](detail-5.md) · [detail-7.md →](detail-7.md)
