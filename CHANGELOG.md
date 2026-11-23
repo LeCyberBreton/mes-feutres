@@ -2,6 +2,14 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.17 — 2026-11-23
+
+### Changed
+- **The « About and license » sheet says more**: a line that says what the app is for, two new links (*Release notes*, in your language, and *Report a problem*), and a reminder that the A4 pages kept with a project stay on the device and are not in the backup, so they are worth saving as PDF or SVG.
+
+### Under the hood
+- `ui/help/about.js`: `changesUrl()`; the privacy sentence with the A4 pages is shown with the other one in local mode.
+
 ## 2.16 — 2026-11-23
 
 ### New

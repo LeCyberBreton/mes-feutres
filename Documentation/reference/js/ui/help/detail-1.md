@@ -81,6 +81,7 @@ Layer kind « about »: version, licence and source code links.
 
 - **`REPO_URL`** — Address of the source code.
 - **`LICENSE_URL`** — Address of the licence text.
+- **`changesUrl()`** — Address of the list of changes, in the language of the page.
 
 
 [← index.md](index.md)

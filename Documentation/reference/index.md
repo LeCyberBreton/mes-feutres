@@ -6,7 +6,7 @@ Every file of the application is described here: what the folder is for, what ea
 
 ## Sections
 
-- [js](js/index.md) — The JavaScript of the application, by theme *(295 files, 812 items)*
+- [js](js/index.md) — The JavaScript of the application, by theme *(295 files, 813 items)*
 - [css](css/index.md) — The style sheets, by theme *(56 files, 0 items)*
 - [data](data/index.md) — The catalogue of markers and the English dictionary *(45 files, 0 items)*
 - [html](html/index.md) — The page templates the build fills in *(5 files, 2 items)*

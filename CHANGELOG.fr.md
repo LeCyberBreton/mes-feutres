@@ -2,6 +2,14 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.17 — 2026-11-23
+
+### Modifié
+- **La feuille « À propos et licence » en dit plus** : une phrase qui dit à quoi sert l’appli, deux nouveaux liens (*Notes de version*, dans ta langue, et *Signaler un problème*), et un rappel : les pages A4 gardées avec un projet restent sur l’appareil et ne sont pas dans la sauvegarde, autant les enregistrer en PDF ou en SVG.
+
+### Sous le capot
+- `ui/help/about.js` : `changesUrl()` ; la phrase sur les pages A4 s’ajoute à l’autre phrase de confidentialité en mode local.
+
 ## 2.16 — 2026-11-23
 
 ### Nouveau
