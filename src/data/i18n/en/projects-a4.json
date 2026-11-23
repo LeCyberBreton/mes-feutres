@@ -46,9 +46,11 @@
   "Grandes zones, vite colorié.": "Large areas, quick to color.",
   "Un bon équilibre pour la plupart des photos.": "A good balance for most photos.",
   "Plus de zones, pour une photo nette.": "More areas, for a sharp photo.",
-  "Zones petites et nombreuses : le plus fidèle à la photo.": "Many small areas: the closest to the photo.",
   "Vitraux et dessins à contours noirs : les traits deviennent des zones à colorier en foncé.": "Stained glass and drawings with black outlines: the lines become areas to color dark.",
   "Non": "No",
   "Chaque zone est découpée en cellules de cette taille : le dessin ne se devine qu’une fois colorié.": "Each area is cut into cells of this size: the picture only shows once colored.",
-  "Coloriage mystère (cellules en mm)": "Mystery coloring (cells in mm)"
+  "Coloriage mystère (cellules en mm)": "Mystery coloring (cells in mm)",
+  "Papier": "Paper",
+  "laisser en blanc": "leave white",
+  "Le plus fidèle à la photo : petites zones, traits fins gardés. Calcul plus long.": "The closest to the photo: small areas, thin lines kept. Takes longer."
 }

@@ -41,11 +41,12 @@ Zone numbers: one per zone, at the spot found by the merge step.
 
 Legend geometry: one compact cell per colour (number, swatch, marker name on one line), filled down the columns of the block that mysLayout reserved beside or under the picture.
 
-- **`mysLegend(lay, pal, o, pen)`** → `Array<Object>` — Lay the legend cells out (all values in mm).
+- **`mysLegend(lay, pal, o, pen, paper)`** → `Array<Object>` — Lay the legend cells out (all values in mm).
   - `lay` `Object` — page layout from mysLayout (pal: x, y, rows)
   - `pal` `Array<{hex: string, rgb: number[], name: string}>` — palette, number = index + 1
-  - `o` `Object` — options (legW, legH, penNote)
-  - `pen` `number` — palette index of the lead colour: the next cell shows o.penNote
+  - `o` `Object` — options (legW, legH, penNote, paperNote)
+  - `pen` `number` — palette index of the lead colour: o.penNote goes in a cell after the last colour, with the colour number
+  - `paper` `number` — palette index of the paper: same with o.paperNote
 
 ### `draw.js`
 
@@ -94,5 +95,4 @@ Colour preview of the label map (what the finished picture will look like).
   - `h` `number` — height
   - `pal` `Array<{rgb: number[]}>` — palette
 
-
-[← index.md](index.md)
+[← index.md](index.md) · [detail-2.md →](detail-2.md)

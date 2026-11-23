@@ -29,6 +29,6 @@ function mysDraw(st) {
     nums: nums.list,
     unnumbered: nums.miss,
     glyphs: mysGlyphs(st.o.digitMm / 10),
-    rows: mysLegend(plan.lay, st.pal, st.o, st.pen),
+    rows: mysLegend(plan.lay, st.pal, st.o, st.pen, st.paper),
   };
 }

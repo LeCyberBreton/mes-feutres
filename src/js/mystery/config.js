@@ -11,9 +11,9 @@
  */
 function mysPresets() {
   const precise = {
-    pxPerMm: 5, taubin: 18, maxBins: 1400, fitTol: 0.45, minAreaMm2: 2, minWidthMm: 0.6,
+    pxPerMm: 8, taubin: 18, maxBins: 1400, fitTol: 0.45, minAreaMm2: 2, minWidthMm: 0.6,
     modePasses: 1, digitMm: 1.6, digitMinMm: 1.1, clearMm: 0.12, chromaW: 40, blurMm: 0.6,
-    minGain: 0,
+    minGain: 0, lineLight: 1, inkZone: 1, lineHat: 60, lineLenMm: 3, cornerMm: 0.8,
   };
   return {
     fast: { pxPerMm: 2.2, taubin: 10, maxBins: 700, fitTol: 0.5 },
@@ -34,8 +34,10 @@ function mysOptions(over) {
     preset: 'normal', colors: 14, minColors: 10, minSep: 6, rare: 0.75, minGain: 0.0004,
     orient: 'auto', margin: 5, gap: 3, legW: 30, legH: 5.5, stroke: 0.25,
     digitMm: 2.4, digitMinMm: 0, numStroke: 0.22, clearMm: 0.2, minAreaMm2: 7, slackPx: 1.2,
-    blurMm: 0, cellMm: 0, bilateral: 1, sigma: 30, modePasses: 2, maxMerge: 5, minWidthMm: 1.6,
-    chromaW: 0, vivid: 0, ink: 0, inkZone: 0, penNote: '', inkDotMm2: 0.4, inkLo: 0.7,
+    blurMm: 0, voteMm: 0, curveMm: 0.3, cornerMm: 0, cornerDeg: 60, cellMm: 0, bilateral: 1,
+    sigma: 30, modePasses: 2, maxMerge: 5, minWidthMm: 1.6,
+    chromaW: 0, vivid: 0, ink: 0, inkZone: 0, penNote: '', lineLight: 0, lineMm: 0.8,
+    lineHat: 35, lineLenMm: 1.5, paperName: 'Paper', paperNote: '', inkDotMm2: 0.4, inkLo: 0.7,
     inkHi: 0.83, inkFine: 32, inkMinMm2: 0.25, inkLenMm: 1.2, inkSwallowMm2: 0.5, inkShare: 0.3,
   };
   const name = (over && over.preset) || base.preset;

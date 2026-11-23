@@ -28,6 +28,9 @@ driver can pause between them. Lengths are millimetres, `s` is the size of a gri
 3. **assign**: every cell takes the nearest chosen marker (CIEDE2000), then every pixel its
    cell's marker.
 4. **mode**: 3 x 3 majority filter, twice. A pixel changes only when the winner has 5 votes.
+   An optional vote over a disc of `voteMm` (`grid/vote.js`, off by default) gives each pixel
+   the colour that covers most of its neighbourhood; it shortened the borders by 18 % but
+   rounded frets and small inlays, so it is left off.
 
 ## Zones
 
@@ -57,9 +60,12 @@ our runs).
    frame contacts, then closed loops are taken. Each edge is walked once, so a border shared by
    two zones is ONE line (never two lines side by side). A test checks "edges walked = edges
    marked" on random maps.
-7. **fit** (`taubin.js`, `simplify.js`, `bezier.js`, `fit.js`): Taubin smoothing (lambda 0.5,
+7. **fit** (`taubin.js`, `gauss.js`, `simplify.js`, `bezier.js`, `fit.js`): Taubin smoothing (lambda 0.5,
    mu -0.53, `taubin` iterations) removes the pixel staircase without shrinking the shapes; the
-   two ends of a chain stay fixed, so lines that meet at a junction still meet. Douglas-Peucker
+   two ends of a chain stay fixed, so lines that meet at a junction still meet. Then a Gaussian
+   of `curveMm` (0.3 mm, `gauss.js`) takes out the ripples a few pixels long that Taubin keeps;
+   an open chain is mirrored through its ends so they do not move, and on a closed loop sigma is
+   at most a twelfth of its length (13 % shrink at most). Douglas-Peucker
    keeps the needed vertices, then cubic Bézier segments (Hermite form) are fitted; a segment
    that strays more than `fitTol` pixels is split at its worst vertex and fitted again. Turns
    sharper than about 57 degrees stay corners. SVG files weigh 50 to 90 KB (first prototype:

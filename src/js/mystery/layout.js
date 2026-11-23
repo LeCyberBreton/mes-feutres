@@ -32,7 +32,7 @@ function mysLegBox(k, W, H, side, o) {
  * @returns {Object} {land, pw, ph, box: {x, y, w, h}, pal: {x, y, w, h, cols, rows, side}}
  */
 function mysLayout(o, aspect) {
-  const k = o.colors + (o.ink ? 2 : 0), m = o.margin, outs = [];
+  const k = o.colors + (o.ink ? 2 : 0) + (o.lineLight ? 2 : 0), m = o.margin, outs = [];
   const lands = o.orient === 'land' ? [true] : o.orient === 'port' ? [false] : [false, true];
   for (const land of lands) {
     const pw = land ? 297 : 210, ph = land ? 210 : 297, W = pw - 2 * m, H = ph - 2 * m;

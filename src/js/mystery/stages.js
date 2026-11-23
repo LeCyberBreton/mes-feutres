@@ -9,7 +9,7 @@
  * @param {Object} st state
  */
 function mysStSmooth(st) {
-  const g = mysBlur(st.grid, st.o.blurMm / st.plan.s);
+  const g = mysDetex(st.grid, st.o.blurMm / st.plan.s, 1.5 / st.plan.s);
   st.rgb = mysSmooth(g, st.o.bilateral, st.o.sigma).rgb;
 }
 
@@ -38,6 +38,7 @@ function mysStAssign(st) {
  */
 function mysStMode(st) {
   st.lab = mysMode(st.lab, st.w, st.h, st.o.modePasses);
+  st.lab = mysVote(st.lab, st.w, st.h, Math.round(st.o.voteMm / st.plan.s));
   mysInkStamp(st);
 }
 
@@ -66,10 +67,14 @@ function mysStTrace(st) {
  * @param {Object} st state
  */
 function mysStFit(st) {
-  st.curves = st.chains.map((ch) => {
-    const sm = mysTaubin(ch.pts, ch.closed, st.o.taubin);
-    return { c: mysFitChain(sm, ch.closed, st.o.fitTol), closed: ch.closed };
-  });
+  const g = st.o.curveMm / st.plan.s, k = Math.round(st.o.cornerMm / st.plan.s);
+  st.curves = [];
+  for (const ch of st.chains) {
+    for (const p of mysCutCorners(ch, k, st.o.cornerDeg)) {
+      const sm = mysGauss(mysTaubin(p.pts, p.closed, st.o.taubin), p.closed, g);
+      st.curves.push({ c: mysFitChain(sm, p.closed, st.o.fitTol), closed: p.closed });
+    }
+  }
 }
 
 /**

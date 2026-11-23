@@ -19,7 +19,9 @@ function mysNumbers(st) {
   for (let i = 0; i < z.Z; i++) {
     const p = st.spots[i], text = String(z.lab[i] + 1), k = st.spots.k ? st.spots.k[i] : 1;
     const nd = mysNeed(st.o, text.length);
-    if (z.lab[i] === mysInk() || (p < 0 && z.lab[i] === st.pen)) continue;
+    if (z.lab[i] === mysInk() || (p < 0 && (z.lab[i] === st.pen || z.lab[i] === st.paper))) {
+      continue;
+    }
     if (p < 0) { miss++; continue; }
     const cx = (p % st.w) + 0.5, cy = Math.floor(p / st.w) + 0.5;
     list.push({

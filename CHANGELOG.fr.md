@@ -2,6 +2,18 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.14 — 2026-11-23
+
+### Modifié
+- **Une page *Précis* plus nette et plus fidèle** :
+  - **Les traits fins et clairs sont gardés** : un liseré blanc ou argenté, des frettes, une couture claire étaient trop étroits pour un numéro et disparaissaient. Ce sont maintenant des zones à laisser en blanc ; la légende l’indique avec une case « Papier ».
+  - **Les angles restent nets** : les rectangles (incrustations, cases entre les frettes, fenêtres) gardent leurs coins.
+  - **Grille de calcul plus fine** (8 points par mm au lieu de 5), pour voir les détails de 1 mm. La page est plus longue à faire (environ 10 s sur ordinateur, davantage sur téléphone).
+  - Seules les textures fines (une grille tissée, un tissu) sont adoucies ; frettes, coutures et contours restent nets ; les contours sont lissés légèrement.
+
+### Dans les coulisses
+- `ink/light.js` (`lineLight`, `lineHat`, `lineLenMm`) : chapeau haut-de-forme blanc, hors des textures, au moins 3 mm de long ; gardé comme zone pendant la fusion et donné au papier (`mysPaper`). `trace/corner.js` (`cornerMm` 0,8) : chaînes coupées aux virages de plus de 60° avant le lissage. `grid/texture.js` (`mysTexture`, `mysDetex`) : flou seulement dans les textures équilibrées. `trace/gauss.js` (`curveMm` 0,3). `grid/vote.js` (`voteMm`, éteint) : essayé et laissé éteint. Tests : `mystery-lines`, `mystery-smooth`.
+
 ## 2.13 — 2026-11-23
 
 ### Modifié

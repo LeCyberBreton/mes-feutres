@@ -7,23 +7,33 @@ in black: every area, the leads included, is left for the person to colour.
 
 ## `precise` ("Précis"): any photo
 
-Built on `fine` with a 5 px/mm grid, `minAreaMm2` 2, `minWidthMm` 0.6, one mode pass and smaller
-digits (1.6 mm, down to `digitMinMm` 1.1 mm: two smaller sizes are tried before a zone counts as
-having no room, the SVG draws them with a `matrix`). In the merge a zone without room for its number
-joins its closest neighbour through any shared border, so `stats.unnumbered` is 0. The palette
-weighs each colour cell by `1 + chroma / chromaW` (`chromaW` 40) so that a small bright area (an
-eye, a red window) wins a slot over one more grey. A light Gaussian blur (`blurMm` 0.6,
-`grid/blur.js`) runs before the bilateral filter, which would otherwise keep a fine texture (a woven
-grille, a fabric) as edges and split it into blotches; on the test photos below it changes the match
-by less than 0.1. `minGain` is 0, so the palette takes every colour asked for (10, 14, 18, 22, 26 or
-30 on the screen) unless `minSep` forbids it; with the 360-marker range, 20 colours instead of 14
-match the test photos a little better (cat 6.22 → 6.08) with about 10 % more areas; 30 colours:
-astronaut 8.32 → 8.03, the cat stops at 24 distinct colours. Above 7.5 mm per row the legend is one
-column, below two. Measured on four free test photos (scikit-image: astronaut, cat, coffee, rocket;
-each numbered zone painted with its marker and compared with the photo, CIEDE2000): 7.5 to 9.7
-against 8.5 to 9.9 for `fine`, with two to four times more zones (150 to 210). Colour correction and
-line detection were tried there and left out: they made ordinary photos worse (brighter cat, black
-night sky).
+Built on `fine` with an 8 px/mm grid (so 1 mm details such as frets are 8 points wide), `minAreaMm2`
+2, `minWidthMm` 0.6, one mode pass and smaller digits (1.6 mm, down to `digitMinMm` 1.1 mm: two
+smaller sizes are tried before a zone counts as having no room, the SVG draws them with a `matrix`).
+In the merge a zone without room for its number joins its closest neighbour through any shared
+border, so `stats.unnumbered` is 0. The palette weighs each colour cell by `1 + chroma / chromaW`
+(`chromaW` 40) so that a small bright area (an eye, a red window) wins a slot over one more grey. A
+light Gaussian blur (`blurMm` 0.6, `grid/blur.js`, `mysDetex`: only where edges are dense and light
+and dark balanced, so frets and strings stay sharp) runs before the bilateral filter, which would
+otherwise keep a fine texture (a woven grille, a fabric) as edges and split it into blotches; on the
+test photos below it changes the match by less than 0.1. `minGain` is 0, so the palette takes every
+colour asked for (10, 14, 18, 22, 26 or 30 on the screen) unless `minSep` forbids it; with the
+360-marker range, 20 colours instead of 14 match the test photos a little better (cat 6.22 → 6.08)
+with about 10 % more areas; 30 colours: astronaut 8.32 → 8.03, the cat stops at 24 distinct colours.
+Above 7.5 mm per row the legend is one column, below two. Measured on four free test photos (scikit-
+image: astronaut, cat, coffee, rocket; each numbered zone painted with its marker and compared with
+the photo, CIEDE2000): 7.5 to 9.7 against 8.5 to 9.9 for `fine`, with two to four times more zones
+(150 to 210). Colour correction and line detection were tried there and left out: they made ordinary
+photos worse (brighter cat, black night sky).
+
+Thin light lines (`ink/light.js`, `lineLight`): a white top-hat of the luminance over `lineMm`
+(0.8 mm) above `lineHat` (60), chroma under 70, outside fine textures (`mysTexture`), with an
+extent of at least `lineLenMm` (3 mm), finds a white or silver binding and frets. These pixels go
+through the ink path (protected from the mode filter and the merge, `inkZone`), then become zones
+of the paper (`mysPaper`, white, legend note `paperNote`): too narrow for a number, they are left
+white. Corners (`trace/corner.js`, `cornerMm` 0.8, turns over 60°) cut the chains before smoothing
+so rectangles keep their corners. On a guitar photo the board, its frets and binding come out as
+in the photo; the colour match stays within 0.2 of the version without them.
 
 ## `lead` ("Vitrail"): stained glass and drawings with black outlines
 

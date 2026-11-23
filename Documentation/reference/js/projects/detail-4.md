@@ -22,7 +22,7 @@
 - **`paItems(kind, stock)`** → `Array<{id: string, name: string, hex: string}>` — The markers the page may use: those of one kind that have a known colour, optionally only the ones you still have.
   - `kind` `string` — a value of MKINDS
   - `stock` `boolean` — leave out the markers that are épuisé
-- **`paOptions(p)`** → `{preset: string, orient: string, colors: number, cellMm: number, penNote: string}` — The options given to the module from the settings of the sheet.
+- **`paOptions(p)`** → `Object` — The options given to the module from the settings of the sheet.
   - `p` `Object` — the props of the sheet
 - **`paFileName(ext)`** → `string` — A file name for the page: the language and today's date.
   - `ext` `string` — "pdf" or "svg"

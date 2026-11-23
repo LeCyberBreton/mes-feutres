@@ -48,9 +48,9 @@ test('lead mode: the leads are outlined, never filled, and take the darkest mark
   const r = m.mysBuild(dull(), collection(), Object.assign({ penNote: 'no number' }, opts));
   assert.ok(!r.svg.includes('fill-rule') && !/ f\*/.test(m.mysPdfContent(r.draw)));
   assert.ok(cat.every((c) => c.lab[0] >= pen.lab[0]));
-  const last = r.palette[r.palette.length - 1], row = r.draw.rows[r.draw.rows.length - 1];
-  assert.strictEqual(last.hex, pen.hex);
-  assert.strictEqual(row.note, '= no number');
+  const k = r.palette.findIndex((c) => c.hex === pen.hex), row = r.draw.rows[k];
+  assert.ok(k >= 0);
+  assert.strictEqual(row.note, k + 1 + ' = no number');
   assert.ok(r.svg.includes('no number'));
   assert.strictEqual(r.stats.unnumbered, 0);
   assert.ok(r.stats.zones >= 21, 'the 25 cells (less the corner speck) and the lead network');

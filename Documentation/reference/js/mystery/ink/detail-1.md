@@ -49,6 +49,22 @@ Detect the dark lead lines (the "ink") of a photo: local contrast, hysteresis, s
   - `o` `Object` — options (inkLo, inkHi, inkFine, inkMinMm2, inkLenMm)
   - `s` `number` — millimetres per grid pixel
 
+### `light.js`
+
+Light lines: thin, bright and nearly grey strokes of the photo (a white or silver binding, frets, a white seam) are too narrow for a number, so the merge would erase them. They are found here and kept as zones left white: the paper is their colour.
+
+- **`mysLightMask(g, o, s)`** → `Uint8Array` — Mask of the light lines: white top-hat (luminance minus its opening over lineMm) above lineHat, chroma under 70, extent at least lineLenMm, and not in a fine texture (mysTexture: a woven grille has light lines everywhere, they are not drawn).
+  - `g` `{w: number, h: number, rgb: Uint8ClampedArray}` — grid
+  - `o` `Object` — options (lineMm, lineHat, lineLenMm)
+  - `s` `number` — mm per grid pixel
+- **`mysKeepLong(m, w, h, len)`** → `Uint8Array` — Keep the 8-connected groups of a mask whose extent (longer side of their box) is at least len: a line is long, a speck of texture is not, however many pixels it has.
+  - `m` `Uint8Array` — mask
+  - `w` `number` — width
+  - `h` `number` — height
+  - `len` `number` — smallest extent in pixels
+- **`mysPaper(st)`** → `number` — The paper as a palette entry: white, no marker; its legend row says to leave it white.
+  - `st` `Object` — state (pal); adds the entry once and sets st.paper to its index
+
 ### `skel.js`
 
 Centre line of a mask: Zhang-Suen thinning, then removal of staircase corner pixels.
@@ -76,22 +92,5 @@ Walk a 1 pixel wide skeleton into chains of vertices.
   - `i` `number` — pixel index
   - `w` `number` — width
   - `h` `number` — height
-- **`mysSkelFollow(s, seen, a, w, h)`** → `number[]` — Follow the line from pixel `a`, marking what it passes. At a fork it takes the first free neighbour; the other branches are walked later from their own end. When the line stops next to an already walked pixel, that pixel is added so that branches stay joined.
-  - `s` `Uint8Array` — skeleton
-  - `seen` `Uint8Array` — visited flags, updated
-  - `a` `number` — start pixel
-  - `w` `number` — width
-  - `h` `number` — height
-- **`mysSkelChains(s, w, h)`** → `Array<{pts: Float32Array, closed: boolean}>` — Chains of a skeleton as the trace stage makes them ({pts, closed}), vertices at pixel centres. Lines start at their ends first, then wherever pixels are left (loops, inner branches).
-  - `s` `Uint8Array` — skeleton
-  - `w` `number` — width
-  - `h` `number` — height
-
-### `pen.js`
-
-Leads as zones to colour: the ink areas keep their own outline and take the darkest marker.
-
-- **`mysPen(cat)`** → `number` — The darkest marker of the collection (lowest L*): the one to colour the leads with.
-  - `cat` `Array<{lab: number[]}>` — catalogue from mysCatalog
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

@@ -24,7 +24,7 @@ const PA_MIN_SIDE = 700;
 const paTip = k => ({
   fast: T('Grandes zones, vite colorié.'),
   fine: T('Plus de zones, pour une photo nette.'),
-  precise: T('Zones petites et nombreuses : le plus fidèle à la photo.'),
+  precise: T('Le plus fidèle à la photo : petites zones, traits fins gardés. Calcul plus long.'),
   lead: T('Vitraux et dessins à contours noirs : les traits deviennent des zones à colorier en foncé.')
 })[k] || T('Un bon équilibre pour la plupart des photos.');
 
@@ -51,9 +51,10 @@ function paItems(kind, stock) {
 /**
  * The options given to the module from the settings of the sheet.
  * @param {Object} p - the props of the sheet
- * @returns {{preset: string, orient: string, colors: number, cellMm: number, penNote: string}}
+ * @returns {Object} preset, orient, colors, cellMm and the legend words (penNote, paperName, paperNote)
  */
-const paOptions = p => ({ preset: p.preset, orient: p.orient, colors: p.colors, cellMm: p.cell || 0, penNote: T('zones sans numéro') });
+const paOptions = p => ({ preset: p.preset, orient: p.orient, colors: p.colors, cellMm: p.cell || 0, penNote: T('zones sans numéro'),
+  paperName: T('Papier'), paperNote: T('laisser en blanc') });
 
 /**
  * A file name for the page: the language and today's date.

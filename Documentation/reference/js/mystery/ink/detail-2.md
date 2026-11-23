@@ -2,10 +2,29 @@
 
 [Reference](../../../index.md) › [js](../../index.md) › [mystery](../index.md) › [ink](index.md)
 
-### `pen.js` (continued)
+### `walk.js` (continued)
 
-- **`mysPenZones(st)`** — Turn the ink zones into ordinary zones of the lead colour (added at the end of the palette when it is not already in it), then place the numbers again, since the ink zones had none.
+- **`mysSkelFollow(s, seen, a, w, h)`** → `number[]` — Follow the line from pixel `a`, marking what it passes. At a fork it takes the first free neighbour; the other branches are walked later from their own end. When the line stops next to an already walked pixel, that pixel is added so that branches stay joined.
+  - `s` `Uint8Array` — skeleton
+  - `seen` `Uint8Array` — visited flags, updated
+  - `a` `number` — start pixel
+  - `w` `number` — width
+  - `h` `number` — height
+- **`mysSkelChains(s, w, h)`** → `Array<{pts: Float32Array, closed: boolean}>` — Chains of a skeleton as the trace stage makes them ({pts, closed}), vertices at pixel centres. Lines start at their ends first, then wherever pixels are left (loops, inner branches).
+  - `s` `Uint8Array` — skeleton
+  - `w` `number` — width
+  - `h` `number` — height
+
+### `pen.js`
+
+Leads as zones to colour: the ink areas keep their own outline and take the darkest marker.
+
+- **`mysPen(cat)`** → `number` — The darkest marker of the collection (lowest L*): the one to colour the leads with.
+  - `cat` `Array<{lab: number[]}>` — catalogue from mysCatalog
+- **`mysPenZones(st)`** — Turn the ink zones into ordinary zones: mostly light-line pixels → the paper (mysPaper), else the lead colour (mysPenAt); then place the numbers again, since the ink zones had none.
   - `st` `Object` — state after the merge (zones, lab, pal, cat)
+- **`mysPenAt(st)`** → `number` — Palette index of the lead colour (the darkest marker), added to the palette the first time.
+  - `st` `Object` — state (pal, cat); sets st.pen
 
 ### `stage.js`
 
