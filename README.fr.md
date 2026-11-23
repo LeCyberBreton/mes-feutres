@@ -5,7 +5,7 @@
 # Mes feutres · My markers
 
 **Le carnet gratuit de tes feutres de coloriage.**<br>
-Sache ce que tu possèdes, ne tombe plus en panne d’un numéro sans le voir venir, et trouve les bons feutres pour n’importe quel coloriage, à partir d’une photo.
+Sache ce que tu possèdes, ne tombe plus en panne d’un numéro sans le voir venir, trouve les bons feutres pour n’importe quel coloriage à partir d’une photo, et transforme tes propres photos en coloriages numérotés ou mystère.
 
 Sans compte · Sans publicité · Sans suivi · Fonctionne hors connexion · Français et anglais
 
@@ -33,6 +33,11 @@ Sans compte · Sans publicité · Sans suivi · Fonctionne hors connexion · Fra
 <td align="center"><img src="docs/img/fr/cart.png" width="170" alt="Liste de courses avec quantités, prix et total estimé"><br><sub>Liste de courses avec total</sub></td>
 <td align="center"><img src="docs/img/fr/tour.png" width="170" alt="La visite guidée montre une pastille"><br><sub>Visite guidée d’une minute</sub></td>
 <td align="center"><img src="docs/img/fr/light.png" width="170" alt="L’accueil en thème clair, avec un fond de feuillages"><br><sub>Thème clair ou néon</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/img/fr/pagea4.png" width="170" alt="Les réglages de la page A4 : finesse Précis, 20 couleurs et cellules mystère de 6 mm"><br><sub>Page A4 à colorier, jusqu’à 20 couleurs</sub></td>
+<td align="center"><img src="docs/img/fr/warp.png" width="170" alt="Redresser une photo : quatre coins à faire glisser sur les bords de l’image"><br><sub>Redresser une photo prise de biais</sub></td>
+<td align="center"><img src="docs/img/fr/mystery.png" width="170" alt="Une page mystère : le dessin est découpé en petites cellules numérotées, avec la légende de 20 feutres"><br><sub>Coloriage mystère</sub></td>
 </tr>
 </table>
 

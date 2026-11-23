@@ -31,8 +31,24 @@ function mysRing(g) {
 }
 
 /**
+ * Number of photo edges (0 to 4) the blob runs along for more than a third of their length: a
+ * picture on a background leaves background on at least two sides, so three or more means that
+ * the blob is the table or the shelf, not the picture.
+ * @param {Uint8Array} b blob mask
+ * @param {number} w width
+ * @param {number} h height
+ * @returns {number} edges touched
+ */
+function mysEdges(b, w, h) {
+  let t = 0, bo = 0, l = 0, r = 0;
+  for (let x = 0; x < w; x++) { t += b[x]; bo += b[(h - 1) * w + x]; }
+  for (let y = 0; y < h; y++) { l += b[y * w]; r += b[y * w + w - 1]; }
+  return [t > w / 3, bo > w / 3, l > h / 3, r > h / 3].filter(Boolean).length;
+}
+
+/**
  * Corners of the largest area that differs from the background, or null when there is no
- * clear one (less than 20 % of the photo, or no background at all).
+ * clear one (less than 20 % of the photo, no background at all, or a blob along three edges).
  * @param {{w: number, h: number, rgb: Uint8ClampedArray}} g photo (a small copy is enough)
  * @returns {number[]|null} [x0, y0, ... x3, y3] top left, top right, bottom right, bottom left
  */
@@ -60,6 +76,6 @@ function mysAutoQuad(g) {
       }
     }
   }
-  if (!cnt || cnt > n * 0.97) return null;
+  if (!cnt || cnt > n * 0.97 || mysEdges(blob, w, h) >= 3) return null;
   return [].concat(...best.map((b) => [b[1], b[2]]));
 }

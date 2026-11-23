@@ -48,7 +48,7 @@
   "Plus de zones, pour une photo nette.": "More areas, for a sharp photo.",
   "Zones petites et nombreuses : le plus fidèle à la photo.": "Many small areas: the closest to the photo.",
   "Vitraux et dessins à contours noirs : les traits deviennent des zones à colorier en foncé.": "Stained glass and drawings with black outlines: the lines become areas to color dark.",
-  "Coloriage mystère": "Mystery coloring",
   "Non": "No",
-  "Chaque zone est découpée en cellules de cette taille : le dessin ne se devine qu’une fois colorié.": "Each area is cut into cells of this size: the picture only shows once colored."
+  "Chaque zone est découpée en cellules de cette taille : le dessin ne se devine qu’une fois colorié.": "Each area is cut into cells of this size: the picture only shows once colored.",
+  "Coloriage mystère (cellules en mm)": "Mystery coloring (cells in mm)"
 }

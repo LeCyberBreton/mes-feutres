@@ -4,6 +4,7 @@
 
 ### `projects-mode.test.js` (continued)
 
+- without the picture, reading again returns the colours as they are
 - the paper is told from a colour: by the corrected white in a photo, by the page colour on a screenshot
 
 ### `projects-rows.test.js`

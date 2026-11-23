@@ -5,7 +5,7 @@
 # Mes feutres · My markers
 
 **The free notebook for your coloring markers.**<br>
-Know what you own, never run out of a number without noticing, and find the right markers for any coloring page, from a photo.
+Know what you own, never run out of a number without noticing, find the right markers for any coloring page from a photo, and turn your own photos into numbered or mystery coloring pages.
 
 No account · No ads · No tracking · Works offline · French and English
 
@@ -33,6 +33,11 @@ No account · No ads · No tracking · Works offline · French and English
 <td align="center"><img src="docs/img/en/cart.png" width="170" alt="Shopping list with quantities, prices and an estimated total"><br><sub>Shopping list with total</sub></td>
 <td align="center"><img src="docs/img/en/tour.png" width="170" alt="The guided tour pointing at a dot"><br><sub>One-minute guided tour</sub></td>
 <td align="center"><img src="docs/img/en/light.png" width="170" alt="The home screen in the light theme, with a botanical backdrop"><br><sub>Light or neon theme</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/img/en/pagea4.png" width="170" alt="The A4 page settings: Precise level of detail, 20 colors and mystery cells of 6 mm"><br><sub>A4 page to color, up to 20 colors</sub></td>
+<td align="center"><img src="docs/img/en/warp.png" width="170" alt="Straightening a photo: four corners to drag onto the edges of the picture"><br><sub>Straighten a photo taken at an angle</sub></td>
+<td align="center"><img src="docs/img/en/mystery.png" width="170" alt="A mystery page: the picture is cut into small numbered cells, with the legend of 20 markers"><br><sub>Mystery coloring</sub></td>
 </tr>
 </table>
 

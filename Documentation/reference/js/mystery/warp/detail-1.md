@@ -25,7 +25,11 @@ Find the four corners of a picture lying on a plain background (a puzzle on a ta
 
 - **`mysRing(g)`** → `number[]` — Most frequent colour of the outer ring of the photo (3 % of the short side): the background, even when the picture touches two edges of the photo.
   - `g` `{w: number, h: number, rgb: Uint8ClampedArray}` — photo
-- **`mysAutoQuad(g)`** → `number[]|null` — Corners of the largest area that differs from the background, or null when there is no clear one (less than 20 % of the photo, or no background at all).
+- **`mysEdges(b, w, h)`** → `number` — Number of photo edges (0 to 4) the blob runs along for more than a third of their length: a picture on a background leaves background on at least two sides, so three or more means that the blob is the table or the shelf, not the picture.
+  - `b` `Uint8Array` — blob mask
+  - `w` `number` — width
+  - `h` `number` — height
+- **`mysAutoQuad(g)`** → `number[]|null` — Corners of the largest area that differs from the background, or null when there is no clear one (less than 20 % of the photo, no background at all, or a blob along three edges).
   - `g` `{w: number, h: number, rgb: Uint8ClampedArray}` — photo (a small copy is enough)
 
 

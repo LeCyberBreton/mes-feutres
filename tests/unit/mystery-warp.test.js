@@ -72,3 +72,8 @@ test('auto corners: none when the picture fills the photo', () => {
   const g = { w: 50, h: 50, rgb: new Uint8ClampedArray(50 * 50 * 3).map((_, i) => (i * 37) % 255) };
   assert.strictEqual(m.mysAutoQuad(g), null);
 });
+test('auto corners: none when the blob runs along three edges (a shelf, not a picture)', () => {
+  const w = 60, h = 40, rgb = new Uint8ClampedArray(w * h * 3).fill(200);
+  for (let i = 0; i < w * h; i++) if (Math.floor(i / w) > 24) rgb.set([120, 70, 30], i * 3);
+  assert.strictEqual(m.mysAutoQuad({ w, h, rgb }), null);
+});

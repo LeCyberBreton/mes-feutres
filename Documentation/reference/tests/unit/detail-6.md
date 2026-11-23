@@ -39,6 +39,7 @@ Straightening a photo: homography, warp, automatic corners.
 - warp: the corners of the whole photo give the photo back
 - auto corners on a plain wall, then the warp gives a straight red | blue picture
 - auto corners: none when the picture fills the photo
+- auto corners: none when the blob runs along three edges (a shelf, not a picture)
 
 ### `mystery-zones.test.js`
 
@@ -93,6 +94,5 @@ Reading modes of a project (automatic, none, white by hand, exact): which colour
 - the picture can be read again only while it is in memory and belongs to the project
 - the first reading of a screenshot is exact, of a photograph is not, of a blank page finds nothing
 - reading again keeps the places and changes the colours with the mode; hand-picked markers keep their key
-- without the picture, reading again returns the colours as they are
 
 [← detail-5.md](detail-5.md) · [detail-7.md →](detail-7.md)

@@ -9,7 +9,7 @@ Offline photo to numbered A4 colouring page (SVG and PDF): colours, zones, vecto
 - [`color/`](color/index.md) — Colour science: Lab conversion, CIEDE2000, catalogue, histogram, palette choice and assignment. *(8 files, 12 items)*
 - [`grid/`](grid/index.md) — Pixel-grid stages: bilateral smoothing, majority filter, connected zones, distance transform. *(6 files, 8 items)*
 - [`zones/`](zones/index.md) — Zone clean-up: merge zones too small or too thin for a number, cut thin parts, compact the palette. *(8 files, 19 items)*
-- [`warp/`](warp/index.md) — Straighten a photo taken at an angle: four corners, homography, bilinear resampling, automatic corners. *(2 files, 5 items)*
+- [`warp/`](warp/index.md) — Straighten a photo taken at an angle: four corners, homography, bilinear resampling, automatic corners. *(2 files, 6 items)*
 - [`ink/`](ink/index.md) — Ink stage: find the dark lead lines of a photo, wall the zones with them, draw the lines no border covers. *(7 files, 19 items)*
 - [`trace/`](trace/index.md) — Vector tracing: crack-edge lattice, each shared border walked once, Taubin smoothing, Bezier fit. *(6 files, 15 items)*
 - [`out/`](out/index.md) — Page output: digit font, number placement, legend, SVG and hand-written PDF writers, preview. *(9 files, 17 items)*
