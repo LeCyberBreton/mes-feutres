@@ -1,0 +1,4 @@
+{
+  "about": "Colour science: Lab conversion, CIEDE2000, catalogue, histogram, palette choice and assignment.",
+  "order": ["lab.js", "de00.js", "catalog.js", "hist.js", "pick.js", "choose.js", "assign.js"]
+}

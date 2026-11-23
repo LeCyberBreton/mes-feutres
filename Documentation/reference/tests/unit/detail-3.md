@@ -44,18 +44,6 @@ Photo reader on hard photos: a grainy photo in a dim, coloured light, and a smal
 - the noise of a clean photo reads as zero, so its thresholds stay as they were
 - too little paper to measure the noise: the answer is zero, not a guess
 
-### `detect.test.js`
-
-Photo reader on synthetic photos: swatches found, colours read, coloured and uneven light, manual reading.
-
-- every swatch of a clean page is found, in reading order, with the colour that was printed
-- positions are fractions of the photo and the radius a fraction of its width
-- a coloured light does not change the colours read (automatic white balance by the paper)
-- a light that falls off across the page is compensated
-- a little camera noise and an uneven coloured light are tolerated together
-- the manual reader gives the colour under a point, corrected and raw
-- a smaller working size still finds the swatches
-
 ### `detect-strokes.test.js`
 
 Stroke reader on synthetic photos: strokes of felt-tip on white paper, in a column or a grid, under a coloured and uneven light.
@@ -67,6 +55,18 @@ Stroke reader on synthetic photos: strokes of felt-tip on white paper, in a colu
 - strokes drawn at an angle are found too
 - printed lines, the table around the sheet and specks of dust are not strokes
 - a pale ink is found, and a blank sheet gives nothing
+
+### `detect.test.js`
+
+Photo reader on synthetic photos: swatches found, colours read, coloured and uneven light, manual reading.
+
+- every swatch of a clean page is found, in reading order, with the colour that was printed
+- positions are fractions of the photo and the radius a fraction of its width
+- a coloured light does not change the colours read (automatic white balance by the paper)
+- a light that falls off across the page is compensated
+- a little camera noise and an uneven coloured light are tolerated together
+- the manual reader gives the colour under a point, corrected and raw
+- a smaller working size still finds the swatches
 
 ### `exporters.test.js`
 

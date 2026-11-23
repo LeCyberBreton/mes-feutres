@@ -7,92 +7,92 @@
 - a set to buy is listed after the markers to buy, with its shop link
 - only catalogue sets can be on the list: a deleted set of your own never is
 
-### `projects-confidence.test.js`
+### `mystery-async.test.js`
 
-How sure a proposal is: second choice, hesitation between two markers that differ, and the words for the distance.
+Browser glue test with a stubbed canvas: same result as the synchronous path.
 
-- the second choice is the next marker you still have; with nothing else the proposal is sure
-- two markers that differ and are nearly as close to the colour are a hesitation
-- a second marker clearly farther away is not a hesitation
-- two markers that nobody tells apart are interchangeable: no need to choose
-- an exact colour is held to a finer scale than a photographed one
-- the same marker is never its own second choice, and a nearer one is not a second choice
-- the words for a distance: generous for a photo, the usual scale for an exact colour
+- mysBuildAsync plans the grid, reports progress in order, and matches the sync path
+- worker reply carries the SVG and statistics but not the label map
+- worker reply adds the PDF bytes only when asked
 
-### `projects-buy.test.js`
+### `mystery-color.test.js`
 
-« Quoi acheter » : the colours of a project that nothing you own covers, and the sets of the catalogue that would.
+Colour stage tests: Lab, CIEDE2000 against scikit-image, catalogue, palette choice.
 
-- a colour counts as covered when a marker you own is « proche » of it on a photo, « très proche » on an exact colour
-- a marker picked by hand always counts as covering the colour
-- the set to buy is the one of your catalogue that covers the open colours, with the marker for each
-- only the sets of the kind of the project are proposed: nothing to buy when the project is on another kind
-- a colour that no set of the catalogue is close to is left without an answer
-- with several sets to choose from, the ones that cover the most open colours come first, each colour once
+- Lab conversion matches scikit-image on reference colours
+- CIEDE2000 matches scikit-image (Sharma pairs, edge cases, 300 random pairs)
+- hex parsing accepts #rgb and #rrggbb and rejects the rest
+- catalogue keeps valid markers, normalises hex and adds Lab
+- palette choice picks the markers closest to the picture colours, once each
+- minSep keeps near-identical markers apart; assignment follows the nearest marker
 
-### `projects-group.test.js`
+### `mystery-fit.test.js`
 
-The kind of markers of a project: which one it starts with, and that its proposals never mix two kinds.
+Curve fitting tests: Douglas-Peucker, Bezier error bound, corners, closed loops.
 
-- a new project starts with the kind of the latest project, else with the kind of which you have the most
-- a project keeps its kind while you have markers of it; otherwise its first hand pick, then the biggest kind
-- without any marker that has a colour there is no kind, and nothing restricts the proposals
-- the proposals of a project are all of its kind: the colour of an alcohol marker gets an acrylic one in an acrylic project
-- the exact marker of another kind is not proposed, but is when the project is on that kind
-- a marker picked by hand in another kind is left out while the project is on a kind, and comes back with it
-- what is épuisé in the kind shows as the missing ideal one, never a marker of another kind
+- simplify keeps the ends, drops collinear points, keeps a real bend
+- open chain fit stays within the tolerance of a noisy arc and keeps its ends
+- closed loop fit returns to its start, even for a tiny loop
+- sharp corners do not overshoot
 
-### `projects-mode.test.js`
+### `mystery-grid.test.js`
 
-Reading modes of a project (automatic, none, white by hand, exact): which colour each one keeps, and reading again.
+Grid stage tests: bilateral smoothing, majority filter, zones, distance transform, poles.
 
-- a project without a mode was read with the automatic white balance; bad values count as automatic
-- each mode keeps its own colour: corrected, as photographed, white by hand, exact
-- the picture can be read again only while it is in memory and belongs to the project
-- the first reading of a screenshot is exact, of a photograph is not, of a blank page finds nothing
-- reading again keeps the places and changes the colours with the mode; hand-picked markers keep their key
-- without the picture, reading again returns the colours as they are
-- the paper is told from a colour: by the corrected white in a photo, by the page colour on a screenshot
+- bilateral smoothing keeps flat areas and sharp edges, and reduces noise
+- majority filter removes isolated pixels and 1 px lines, keeps blocks, keeps the input
+- zones use 4-connectivity and report area and label
+- distance map equals brute force distance to the nearest border pixel
+- pole of a rectangle is its centre and its radius is half the short side
 
-### `projects-rows.test.js`
+### `mystery-out.test.js`
 
-The rows of a project: the marker to use for each colour, the one it replaces, and how sure the choice is.
+Output tests: number formatting, relative path data, digit font, XML escaping.
 
-- each colour gets the nearest marker you still have, with its second choice
-- two markers that differ and are almost as close are a hesitation, except for an exact colour read with a finer scale
-- when the ideal marker is épuisé the next one is used and the ideal one is shown as missing
-- a marker chosen by hand is kept and never questioned
-- two colours of the page do not claim the same marker when a close one is free
-- nothing in stock gives a row without a marker; a bad colour is skipped
+- mysFmt writes short decimals from hundredths
+- path data reads back to the rounded input, with no drift along the path
+- digit font: ten digits, strokes inside the 6 x 10 box, definitions for <use>
+- XML escaping and PDF text escaping
 
-### `ui-bottombar.test.js`
+### `mystery-run.test.js`
 
-The bottom bar of the home screen: its four buttons and the handlers behind them.
+End-to-end tests: size, exact frame, digit clearance, SVG/PDF validity, async path.
 
-- the bar has Collection, Scanner, Courses and Menu, in that order
-- Scanner is the large button, and Courses opens the shopping list
-- every button of the bar has a handler
-- the bar is a labelled navigation, and the page it shows is the current one
-- in English the bar speaks English
+- result: every zone numbered, palette consistent, SVG far below 300 KB
+- frame: exact rectangle, chain ends on the frame are exact, no curve leaves it
+- digit clearance: no line enters a number box (plus 0.1 mm)
+- SVG is well formed and contains one <use> per digit
+- PDF: header, objects at their xref offsets, stream length, trailer
+- same input, same output; empty collection is refused
 
-### `ui-home-tabs.test.js`
+### `mystery-style.test.js`
 
-The title of the home screen and the switch between the collection and the projects.
+Repository rules for src/js/mystery: size, header, JSDoc, naming, index.json, offline.
 
-- the title is the mark, then « Mes » and « feutres » as two words
-- the switch has two buttons, the shown section is pressed, and each shows its count
-- the switch has a handler, and a search always shows the collection
-- in English the switch and the title speak English
-- the counters keep their three buttons
+- every file has at most 100 lines and 100 columns
+- SPDX header and @file comment come first
+- only functions at top level, all prefixed mys, all documented, names unique
+- index.json lists every file and folder of its directory, and nothing else
+- no network access and no inline styles in the sources
 
-### `ui-update.test.js`
+### `mystery-trace.test.js`
 
-The « new version available » banner: when it is offered, only once, and what its two buttons do.
+Tracing tests: every shared border once, nothing on the frame, pinned ends, Taubin.
 
-- the page knows the build it was made with, and says nothing when it has none
-- a service worker of another build makes the banner appear, with its two buttons
-- the same build, an empty message or a page without a build do not bother anyone
-- the banner is shown once per visit, even if the worker speaks again
-- « Plus tard » takes the banner off, « Recharger » reloads the page
+- a vertical split gives one open chain from frame to frame
+- a T junction gives three chains that meet at the junction vertex
+- an island gives one closed loop of 12 vertices
+- on random maps every edge is walked exactly once and none lies on the frame
+- Taubin keeps the ends fixed, keeps a loop size, flattens a zig-zag
+
+### `mystery-zones.test.js`
+
+Zone clean-up tests: merging, number spots, thin parts, palette compaction.
+
+- a speck is absorbed by its surroundings; big zones stay
+- a number spot exists for a 6 mm zone and not for a 2 mm one
+- thin tails are cut, wide shapes keep their outline
+- compaction renumbers the labels that are still used
+
 
 [← detail-4.md](detail-4.md) · [detail-6.md →](detail-6.md)

@@ -1,0 +1,54 @@
+# Mystery page: tests, benches, measures
+
+[Documentation](../index.md) › [Architecture](index.md)
+
+## Tests
+
+`node --test tests/unit/mystery-*.test.js` runs 42 tests in about 2 seconds. No test downloads
+anything and none uses a marker brand's data: the collection of the tests is generated from hue
+and lightness steps (`tests/unit/mystery/scene.js`, names `T01`, `T02`, ...).
+
+| File | What it proves |
+|---|---|
+| `mystery-color` | Lab and CIEDE2000 match scikit-image (311 pairs, 1e-4); palette choice. |
+| `mystery-grid` | Bilateral filter, majority filter, zones, exact distance map. |
+| `mystery-zones` | Small zones merge, number spots exist or not, thin tails are cut. |
+| `mystery-trace` | Every edge is walked once on random maps; ends and junctions are exact. |
+| `mystery-fit` | Curve error stays under the tolerance; closed loops close; corners keep. |
+| `mystery-out` | Path data has no drift; digit font; XML and PDF escaping. |
+| `mystery-run` | Whole page: frame, number clearance, well formed SVG, valid PDF. |
+| `mystery-async` | Browser driver and Worker reply against a stub canvas. |
+| `mystery-style` | 100 lines and 100 columns, SPDX header, JSDoc, unique `mys` names, no network. |
+
+## Measures
+
+Machine: 2 vCPU Intel Xeon 2.3 GHz, Node 22, Chrome 153. Photo: 640 x 905 demo photo, grid
+sized by the preset. Figures vary by about 25 % between runs. Time is the sum of the nine stages.
+
+| Preset | Grid | Node warm | Node cold | Chrome warm | Chrome cold | Zones | SVG |
+|---|---|---|---|---|---|---|---|
+| fast | 363 x 513 | 180 ms | 350 ms | 210 ms | 330 ms | 46-48 | 53 KB |
+| normal | 495 x 700 | 290-370 ms | 480 ms | 360 ms | 400 ms | 47-51 | 70 KB |
+| fine | 660 x 933 | 520 ms | 700 ms | 590 ms | 760 ms | 52-53 | 88 KB |
+
+"Cold" is the first conversion after the page loads, which is what a person feels. In every
+preset the merge stage takes about 60 % of the time and the smoothing about 20 %.
+On the 640 x 905 grid of the first prototype the module needs 475 ms warm (prototype: 421 ms)
+and writes an 84 KB SVG (prototype: 693 KB); `normal` uses 495 x 700, which is 3 pixels per mm.
+Peak memory above the Node baseline: 35, 62 and 94 MB (fast, normal, fine). PDF writing takes
+10 to 20 ms. Smallest zone: 18 to 31 mm2 (limit 7). Every zone has a number in every run.
+
+**Phone.** Nothing was measured on a phone. Assumption: a core of an entry level phone
+(Helio G85 class) is 3 to 6 times slower than this server, plus 0.4 to 1.2 s to decode and
+scale a 12 MP photo. That gives about 1.5-3 s (fast), 2-4 s (normal) and 2.5-5.5 s (fine).
+Replace these by a measure on the phone (the benchmark page is kept outside the repository for now).
+
+## Known limits
+
+- One number per zone, even a very large one; no answer sheet (page with the colours filled).
+- The picture fits the width left by the palette column. A portrait photo of A4 proportions
+  leaves about 54 mm empty under it. A "fill" mode would crop the photo to 165 x 287 mm.
+- `colors` is an upper bound: 10 to 14 colours come out, fewer with a small marker set.
+- A photo of 24 MP or more is decoded whole (4 bytes per pixel) before scaling. If memory is
+  short, decode with `createImageBitmap(file, {resizeWidth: 2400})` in `mysLoadImage`.
+- The 100 column rule is checked for `src/js/mystery` only; some test lines are longer.

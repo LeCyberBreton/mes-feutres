@@ -1,0 +1,69 @@
+# Mystery page: photo to A4
+
+[Documentation](../index.md) › [Architecture](index.md)
+
+Turns a photo into a printable A4 colouring page: closed zones with one number each, and a side
+column that lists every number with the colour and name of the marker to use. The page uses only
+the markers of the chosen set. It runs on the device, with no network and no dependency, and
+writes a vector SVG (millimetres) and a hand written PDF.
+
+## Where things are
+
+| Path | What |
+|---|---|
+| `src/js/mystery/` | The module: 38 files, about 1,900 lines, 69 KB (22 KB gzipped). |
+| `tests/unit/mystery-*.test.js` | 42 unit tests; helpers in `tests/unit/mystery/`. |
+
+Folders of the module: `color` (Lab, CIEDE2000, palette choice), `grid` (smoothing, majority
+filter, zones, distance map), `zones` (merging, number spots, thin parts), `trace` (edge graph,
+Taubin smoothing, Bézier fit), `out` (numbers, legend, SVG, PDF). Top level files: `config.js`
+(options), `layout.js` (page and grid size), `stages.js` and `run.js` (driver), `dom.js` (browser).
+Details of each stage: `mystery-pipeline.md`. Tests and measures: `mystery-bench.md`.
+
+## Public functions
+
+- `mysBuildAsync(src, items, over, hook)`: browser entry. `src` is an ImageBitmap, an image or a
+  canvas. It scales the photo, runs the 9 stages and yields to the UI between them.
+  `hook(stage, i, count)` drives a progress bar.
+- `mysBuild(grid, items, over, hook)`: the same, synchronous, on a grid `{w, h, rgb}` that is
+  already scaled (`mysPlan` gives the grid size, `mysImageToGrid` fills it).
+- `mysLoadImage(file)`: decodes a photo; the browser applies the EXIF orientation.
+- `mysPdf(result.draw)`: PDF bytes (`Uint8Array`) of the same page.
+- `mysWorkerReply(msg)`: Worker entry. `{grid, items, over, pdf}` in, `{svg, stats, palette,
+  pdf?}` out. The label map stays in the Worker.
+- `mysOptions(over)`, `mysPresets()`: options, see below.
+
+`items` is `[{id, name, hex}]`: the markers of ONE set (a project uses one marker type). Hex is
+`#rgb` or `#rrggbb`; invalid entries are skipped; an empty set throws an `Error`.
+The result is `{svg, draw, stats, palette, labels, w, h}`. `palette` is `[{n, id, name, hex}]`
+and `n` is the number printed on the page (1 is the lightest colour). `stats` holds the zone
+count, the number of numbered zones, the SVG size and the time of each stage.
+
+## Options
+
+`over.preset` is `fast`, `normal` (default) or `fine`; other keys override the defaults.
+
+| Key | Default | Meaning |
+|---|---|---|
+| `pxPerMm` | 2.2 / 3 / 4 | Grid pixels per millimetre (fast / normal / fine). |
+| `colors`, `minColors` | 14, 10 | Upper bound and floor of the palette size. |
+| `minSep` | 6 | Smallest CIEDE2000 distance between two chosen markers. |
+| `minAreaMm2`, `minWidthMm` | 7, 1.6 | Smallest zone, thinnest part kept. |
+| `digitMm`, `clearMm` | 2.4, 0.2 | Digit height and free space around a number. |
+| `orient` | `auto` | `auto` (landscape when width / height is 1.15 or more), `port`, `land`. |
+| `fitTol`, `taubin` | 0.5, 16 | Curve error (grid pixels) and smoothing iterations. |
+
+## Integration checklist
+
+1. Add `"mystery"` to `order` in `src/js/index.json`; list the three pages in `Documentation/architecture/index.md` (done).
+2. Map the marker set of the project to `items`; keep the set of the project, never the whole
+   collection.
+3. Add the action in the project screen. All user texts go through `T('…')` in the UI code: the
+   module has no text of its own, only marker names and numbers.
+4. On a low end phone run the module in a Worker: `onmessage = (e) => { const r =
+   mysWorkerReply(e.data); postMessage(r, r.pdf ? [r.pdf.buffer] : []); }`. Build the grid on
+   the main thread with `mysImageToGrid` (the size comes from `mysPlan`), or in the Worker
+   with an `OffscreenCanvas`.
+5. Save with the existing export path (`downloads` capability in the artifact). SVG is text, PDF
+   is bytes. Nothing else leaves the device.
+6. Run `node --test tests/unit/mystery-*.test.js`, then the repository suites.

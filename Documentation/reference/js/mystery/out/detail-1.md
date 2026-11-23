@@ -1,0 +1,97 @@
+# js / mystery / out
+
+[Reference](../../../index.md) › [js](../../index.md) › [mystery](../index.md) › [out](index.md)
+
+### `fmt.js`
+
+Compact number and path formatting (0.01 mm resolution) for the SVG and PDF writers.
+
+- **`mysFmt(n)`** → `string` — Format a count of hundredths as a short decimal: 1250 → "12.5", 5 → ".05", -300 → "-3".
+  - `n` `number` — integer count of hundredths
+- **`mysPathD(c, closed)`** → `string` — SVG path data of one curve, as relative cubics. Offsets are taken between rounded positions, so rounding never accumulates along the path.
+  - `c` `Float32Array` — curve in mm [x0, y0, (c1x, c1y, c2x, c2y, x, y)...]
+  - `closed` `boolean` — append "z"
+- **`mysEsc(s)`** → `string` — Escape text for XML content.
+  - `s` `string` — raw text
+
+### `font.js`
+
+Single-stroke digit font for the zone numbers (no font file, identical on every printer).
+
+- **`mysArc(cx, cy, rx, ry, a0, a1, n)`** → `number[][]` — Sample an elliptic arc as a polyline (degrees, y axis pointing down).
+  - `cx` `number` — centre x
+  - `cy` `number` — centre y
+  - `rx` `number` — radius x
+  - `ry` `number` — radius y
+  - `a0` `number` — start angle
+  - `a1` `number` — end angle
+  - `n` `number` — number of segments
+- **`mysDigits()`** → `Object<string, number[][][]>` — Digit strokes on a 6 x 10 unit box, origin top-left, y down.
+- **`mysGlyphs(u)`** → `{adv: number, polys: Object, defs: string}` — Scale the digits to millimetres and build the SVG <defs> that draw them.
+  - `u` `number` — size of one font unit in mm (digit height = 10 u)
+
+### `numbers.js`
+
+Zone numbers: one per zone, at the spot found by the merge step.
+
+- **`mysNumbers(st)`** → `{list: Array<{x: number, y: number, s: string, zone: number}>, miss: number}` — Place the number of every zone that has a spot. The merge step already removed the zones that are too small; zones still without a spot (merge pass limit reached) are counted in `miss` rather than given an illegible number.
+  - `st` `Object` — state (zones, spots, plan, o, w)
+
+### `legend.js`
+
+Palette column geometry: number, colour swatch and marker name, one row per colour.
+
+- **`mysLegend(lay, pal, o)`** → `Array<Object>` — Lay the palette rows out in the column beside the picture (all values in mm).
+  - `lay` `Object` — page layout from mysLayout
+  - `pal` `Array<{hex: string, rgb: number[], name: string}>` — palette, number = index + 1
+  - `o` `Object` — options (unused for now, kept for sizing options)
+
+### `draw.js`
+
+Page model in millimetres, shared by the SVG and PDF writers.
+
+- **`mysDraw(st)`** → `Object` — Convert the fitted curves to page millimetres and gather numbers and legend.
+  - `st` `Object` — state (curves, plan, o, pal, zones, peaks, w)
+
+### `svg.js`
+
+SVG writer: A4 page in millimetres, black 0.25 mm lines, <use> digits, side palette.
+
+- **`mysSvgNums(d)`** → `string` — Markup of the zone numbers: one <use> per digit.
+  - `d` `Object` — page model from mysDraw
+- **`mysSvgLegend(d)`** → `string` — Markup of the palette column: swatch, number and marker name per row.
+  - `d` `Object` — page model from mysDraw
+- **`mysSvg(d)`** → `string` — Write the whole page as an SVG document.
+  - `d` `Object` — page model from mysDraw
+
+### `pdfdraw.js`
+
+PDF page content stream. Drawing happens in millimetres, y down, through one `cm`.
+
+- **`mysPdfPath(c, closed)`** → `string` — Stroked path of one curve (absolute cubics).
+  - `c` `Float32Array` — curve in mm [x0, y0, (c1x, c1y, c2x, c2y, x, y)...]
+  - `closed` `boolean` — close the sub-path
+- **`mysPdfText(s)`** → `string` — Text as a PDF string literal (WinAnsi: characters above 255 become "?").
+  - `s` `string` — raw text
+- **`mysPdfContent(d)`** → `string` — Build the content stream of the page.
+  - `d` `Object` — page model from mysDraw
+
+### `pdf.js`
+
+Hand-written single-page PDF (vector, standard Helvetica fonts, no compression).
+
+- **`mysPdf(d)`** → `Uint8Array` — Assemble the PDF file: objects, cross-reference table and trailer.
+  - `d` `Object` — page model from mysDraw
+
+### `preview.js`
+
+Colour preview of the label map (what the finished picture will look like).
+
+- **`mysPreview(lab, w, h, pal)`** → `Uint8ClampedArray` — Paint every pixel with the colour of its marker.
+  - `lab` `Uint8Array` — palette index per pixel
+  - `w` `number` — width
+  - `h` `number` — height
+  - `pal` `Array<{rgb: number[]}>` — palette
+
+
+[← index.md](index.md)
