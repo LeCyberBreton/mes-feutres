@@ -1,0 +1,72 @@
+# Mystery page: the pipeline
+
+[Documentation](../index.md) › [Architecture](index.md)
+
+Nine stages run in this order (`mysStages()`); each one reads and writes the state `st`, so the
+driver can pause between them. Lengths are millimetres, `s` is the size of a grid pixel in mm.
+
+## Colours
+
+1. **smooth** (`grid/smooth.js`): 5 x 5 bilateral filter on the RGB grid (range sigma 30, one
+   pass). It flattens noise and texture, and keeps the edges that make the zones.
+2. **palette** (`color/`): a histogram with 5 bits per channel gives the occupied colour cells
+   (at most `maxBins`, the most populated first) with their mean Lab value. A real CIEDE2000
+   matrix compares every cell with every owned marker. Markers are added one by one (greedy
+   facility location): each time the one that lowers the weighted colour error most, where a
+   cell weighs `count^0.75` so that small but distinct colours still count. Two chosen markers
+   stay at least `minSep` apart. A swap pass (as in k-medoids) then improves the choice. The
+   palette stops at `colors`, or earlier when the gain falls under `minGain`, never under
+   `minColors`. Palette numbers follow lightness: 1 is the lightest.
+3. **assign**: every cell takes the nearest chosen marker (CIEDE2000), then every pixel its
+   cell's marker.
+4. **mode**: 3 x 3 majority filter, twice. A pixel changes only when the winner has 5 votes.
+
+## Zones
+
+5. **merge** (`zones/`): zones are 4-connected components (union-find). A zone is merged when it
+   is smaller than `minAreaMm2` or when its number does not fit. It joins the neighbour whose
+   colour is closest, cost = distance / (0.25 + share of the border), so a long shared border
+   wins over a tiny one. The first two passes only look at the area; the next ones use the exact
+   test below. After the merge the thin parts are cut: an opening with a disc of diameter
+   `minWidthMm` removes every sliver that a marker tip could not colour, and the freed pixels go
+   to the nearest zone. A second merge loop and a renumbering finish the stage.
+
+**Number spot.** The exact Euclidean distance map (Felzenszwalb and Huttenlocher) gives the
+pole of a zone, the centre of the plateau where the distance is nearly maximal. If the number
+box (1 digit: 0.6 x 1.0 digit heights, 2 digits: 1.3 x 1.0) with `clearMm` plus a smoothing
+allowance of 1.2 pixels fits at the pole, that is the spot; else nine nearby centres are tried.
+The test looks at every pixel of the box: no foreign pixel, no border closer than the clearance.
+A zone with no spot is merged away. The loop ends when every zone has a spot, or after
+`maxMerge` full passes; `stats.unnumbered` counts the zones left without a number (none in
+our runs).
+
+## Lines
+
+6. **trace** (`trace/lattice.js`, `walk.js`): the unit edges between pixels of different zones
+   form a lattice; edges on the picture frame are never marked. Chains start at junctions and
+   frame contacts, then closed loops are taken. Each edge is walked once, so a border shared by
+   two zones is ONE line (never two lines side by side). A test checks "edges walked = edges
+   marked" on random maps.
+7. **fit** (`taubin.js`, `simplify.js`, `bezier.js`, `fit.js`): Taubin smoothing (lambda 0.5,
+   mu -0.53, `taubin` iterations) removes the pixel staircase without shrinking the shapes; the
+   two ends of a chain stay fixed, so lines that meet at a junction still meet. Douglas-Peucker
+   keeps the needed vertices, then cubic Bézier segments (Hermite form) are fitted; a segment
+   that strays more than `fitTol` pixels is split at its worst vertex and fitted again. Turns
+   sharper than about 57 degrees stay corners. SVG files weigh 50 to 90 KB (first prototype:
+   693 KB).
+
+## Page
+
+8. **draw** (`layout.js`, `out/draw.js`): A4 portrait 210 x 297 mm, or landscape when the photo
+   is at least 1.15 times wider than high. Margin 5 mm, gap 3 mm, palette column 32 mm (portrait)
+   or 40 mm (landscape); the picture takes the rest: 165 mm wide in portrait, 244 mm in landscape.
+   Curves and numbers are converted to millimetres. The frame is a `<rect>` with mitred corners.
+9. **svg** (`out/svg.js`): black lines of 0.25 mm, no fill. Path data uses relative cubic
+   commands in integer hundredths of a millimetre, with the rounding error carried along so
+   that it never builds up. Digits are strokes of 2.4 mm height defined once in `<defs>` and
+   drawn with `<use>`, so printing never depends on a font. The palette column has, per
+   colour, the number (bold), a swatch of the marker colour and its name (18 characters at most)
+   in the standard Helvetica.
+
+`mysPdf(draw)` writes the same page by hand: one content stream, the standard fonts Helvetica
+and Helvetica-Bold, a cross-reference table. SVG and PDF agree to within 2 pixels at 150 dpi.

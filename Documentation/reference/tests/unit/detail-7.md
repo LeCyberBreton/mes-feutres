@@ -1,0 +1,21 @@
+# tests / unit
+
+[Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
+
+### `util.test.js`
+
+Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, ids, URLs and dates.
+
+- esc escapes the five HTML characters and tolerates null
+- clone makes an independent deep copy
+- isObj is true for plain objects only
+- unsafeKey blocks the names that reach the prototype
+- fold removes accents and case, for searching
+- plural follows French (0 and 1 are singular) and English (only 1) rules
+- r2 rounds to two decimals; fmtNum formats with the language of the page
+- rid gives distinct ids starting with u
+- hostOf returns the host without www, or the text itself when it is not a URL
+- stamp is today as YYYY-MM-DD, where the person is
+
+
+[← detail-6.md](detail-6.md)

@@ -14,11 +14,10 @@ function helpStartFR(local) {
   a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'Nouveautés de la version 2.10', `
-    <ul><li><b>Une page d’accueil plus légère</b> : un sélecteur <b>Collection | Projets</b> sous le titre sépare tes coffrets de tes projets de coloriage.</li>
-    <li><b>Un titre assorti à l’icône</b>, et des compteurs (épuisés, en réserve, à racheter) réduits à trois pastilles.</li>
-    <li><b>Un fond « coloriage pour adultes »</b> : un mandala en thème Néon, des feuillages en thème Clair.</li>
-    <li>Le thème <b>Clair</b> est maintenant celui de départ ; Menu › Thème permet de revenir au Néon.</li></ul>`]);
+  a.push(['spark', 'Nouveautés de la version 2.11', `
+    <ul><li><b>Page A4 à colorier</b> : dans l’onglet <b>Projets</b>, transforme une photo en page numérotée prête à imprimer (PDF ou SVG), avec les feutres de ta collection. Le calcul se fait sur ton téléphone, hors connexion.</li>
+    <li>Tu peux choisir l’orientation, la finesse, le nombre de couleurs, et ne garder que les feutres que tu as en réserve.</li>
+    <li><b>Créer un projet</b> garde la liste des feutres utilisés.</li></ul>`]);
   a.push(['search', 'Retrouver un feutre', `
     <p>Sur l’accueil, touche un coffret pour l’ouvrir. Dans la barre de recherche, tape un <b>numéro</b> (ex. 612), une <b>couleur</b> (ex. « bleu ») ou un mot de tes <b>notes</b>.</p>
     <ul><li>Les boutons <b>Tous · Épuisés · En réserve · À acheter</b> (et <b>Favoris</b>, <b>Avec note</b> quand il y en a) filtrent la liste.</li>

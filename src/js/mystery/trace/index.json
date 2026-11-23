@@ -1,0 +1,4 @@
+{
+  "about": "Vector tracing: crack-edge lattice, each shared border walked once, Taubin smoothing, Bezier fit.",
+  "order": ["lattice.js", "walk.js", "taubin.js", "simplify.js", "bezier.js", "fit.js"]
+}

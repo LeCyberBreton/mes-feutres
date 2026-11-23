@@ -33,6 +33,14 @@ The shopping list: prices, links, quantities, groups, totals, the text to share 
 - cartText writes the list to share, and says when there is nothing to buy
 - boughtPatch puts the bought quantity back in reserve and clears the flags and the quantity
 
+### `model-gone-search.test.js`
+
+What you do not have: the search among the markers of removed sets, the stock rule, and the projects that picked them.
+
+- the markers of the sets you do not have are searched on their own: they are what you could buy
+- a removed set that is épuisé in the stock data still counts as something to buy, but never as stock
+- the projects that picked a marker of a set by hand are counted
+
 ### `model-gone.test.js`
 
 Sets taken out of the collection: the patches that remove and restore them, and the list of removed sets.
@@ -43,14 +51,6 @@ Sets taken out of the collection: the patches that remove and restore them, and 
 - a set the person had added and then deleted can be put back with its name and numbers
 - putting a set back also puts back its product, and keeps the stock that was recorded
 - a patch is undone by its inverse (the « Annuler » of the message)
-
-### `model-gone-search.test.js`
-
-What you do not have: the search among the markers of removed sets, the stock rule, and the projects that picked them.
-
-- the markers of the sets you do not have are searched on their own: they are what you could buy
-- a removed set that is épuisé in the stock data still counts as something to buy, but never as stock
-- the projects that picked a marker of a set by hand are counted
 
 ### `model-kinds.test.js`
 

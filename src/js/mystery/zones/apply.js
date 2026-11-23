@@ -1,0 +1,40 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file Merge the listed zones into their most similar neighbour and relabel the map.
+ */
+
+/**
+ * Give every listed zone the palette label of the neighbour it resembles most.
+ * Cost = colour distance / (0.25 + share of the zone border). A zone that received another
+ * zone is locked for this pass; chains of merges settle over the next passes.
+ * @param {Object} st state (lab, w, h, pal, pde)
+ * @param {Object} z zones from mysFlood
+ * @param {number[]} todo zone ids to merge, smallest first
+ * @returns {number} number of zones merged
+ */
+function mysApplyMerge(st, z, todo) {
+  const Z = z.Z, k = st.pal.length, nbr = Array.from({ length: Z }, () => []);
+  for (const [key, len] of mysAdj(z.zid, Z, st.w, st.h)) {
+    const a = Math.floor(key / Z), b = key % Z;
+    nbr[a].push([b, len]);
+    nbr[b].push([a, len]);
+  }
+  const zl = Uint8Array.from(z.lab), locked = new Uint8Array(Z);
+  let moved = 0;
+  for (const a of todo) {
+    const list = nbr[a];
+    if (locked[a] || !list.length) continue;
+    let tot = 0, best = -1, bc = Infinity;
+    for (const e of list) tot += e[1];
+    for (const [b, len] of list) {
+      const c = st.pde[zl[a] * k + zl[b]] / (0.25 + len / tot);
+      if (c < bc) { bc = c; best = b; }
+    }
+    zl[a] = zl[best];
+    locked[best] = 1;
+    moved++;
+  }
+  for (let i = 0; i < st.lab.length; i++) st.lab[i] = zl[z.zid[i]];
+  return moved;
+}

@@ -1,0 +1,29 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered colouring page).
+ */
+
+/**
+ * Frees what a result holds (the address of the page picture).
+ * @param {Layer} L - the sheet
+ */
+function paFree(L) {
+  if (L.props.url) URL.revokeObjectURL(L.props.url);
+  L.props.url = '';
+}
+
+/** Layer kind "pa": settings, calculation and result of a page to colour. */
+KINDS.pa = {
+  draw(L) {
+    L.sheet.classList.add('mid');
+    L.props = Object.assign({ step: 'set', kind: pjStartGroup(), img: null, thumb: '', tok: 0, url: '', res: null, saved: false }, PA_OPT, L.props);
+    L.sheet.innerHTML = head(T('Page A4 à colorier'), '') + '<div class="sh-scroll" data-r="body"></div>';
+    this.update(L);
+  },
+  update(L) {
+    const p = L.props;
+    setR(L.el, 'body', p.step === 'busy' ? paBusyHTML(p) : p.step === 'done' ? paDoneHTML(p) : paSetHTML(p));
+  },
+  close(L) { L.props.tok++; paFree(L); }
+};

@@ -2,6 +2,17 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.11 — 2026-11-23
+
+### New
+- **A4 coloring page.** In the **Projects** tab, a photo becomes a numbered A4 page to color, with a column of the markers to use (name and color). Choose the kind of markers, the orientation, the level of detail (fast, normal, fine) and 10 to 14 colors, and keep only the markers you have in stock if you wish. Save the page as a **PDF** or an **SVG**, or keep it as a **project** (the list of markers and a thumbnail). Everything is computed on the phone, offline: the photo is never sent anywhere.
+
+### Under the hood
+- New: `src/js/mystery/` (the module, 38 files, `mys…` names, about 69 KB, 22 KB compressed), `projects/page-a4-*.js` (the sheet « pa »), `css/projects/page-a4.css`, `data/i18n/en/projects-a4.json`, three architecture pages and the generated reference.
+- The calculation runs on the main thread, one stage at a time (nine stages, a progress bar and a stop button between them). Moving it to a Worker is planned.
+- The size limit of the page in `tests/structure/test_build.py` goes from 400 000 to 500 000 bytes (the page is now about 435 KB).
+- Tests: 42 unit tests for the module, an end-to-end test (photo, page, PDF, SVG, project, English).
+
 ## 2.10 — 2026-11-22
 
 ### New
