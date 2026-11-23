@@ -71,3 +71,21 @@ test('XML escaping and PDF text escaping', () => {
   assert.strictEqual(m.mysEsc('a<b>&"c"'), 'a&lt;b&gt;&amp;&quot;c&quot;');
   assert.strictEqual(m.mysPdfText('Rouge (n°1) \\ é€'), '(Rouge \\(n°1\\) \\\\ é?)');
 });
+test('layout: the legend goes where it leaves the largest picture, never over it', () => {
+  const o = m.mysOptions({ preset: 'precise', colors: 30 });
+  const wide = m.mysLayout(o, 2.2), tall = m.mysLayout(o, 0.45), square = m.mysLayout(o, 1);
+  assert.ok(wide.land && !wide.pal.side, 'a wide photo: landscape, legend under it');
+  assert.ok(!tall.land && tall.pal.side, 'a tall photo: portrait, legend beside it');
+  assert.ok(square.box.w * square.box.h > 380 * 100, 'a square photo gets more than 380 cm2');
+  for (const L of [wide, tall, square, m.mysLayout(m.mysOptions({ orient: 'land', colors: 30 }), 0.7)]) {
+    const rows = m.mysLegend(L, Array.from({ length: 30 }, (_, i) => ({ hex: '#000000', rgb: [0, 0, 0],
+      name: 'GuangNa ' + (600 + i) })), o);
+    const b = L.box;
+    rows.forEach((r) => {
+      assert.ok(r.sx + r.sw + 14 <= L.pw && r.sy + r.sh <= L.ph - 4, 'inside the page');
+      const over = r.sx < b.x + b.w && r.sx + r.sw > b.x && r.sy < b.y + b.h && r.sy + r.sh > b.y;
+      assert.ok(!over, 'not over the picture');
+    });
+    assert.strictEqual(new Set(rows.map((r) => r.nx + ',' + r.ny)).size, 30, 'one cell each');
+  }
+});

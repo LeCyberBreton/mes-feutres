@@ -16,11 +16,17 @@ Options, quality presets and number sizes of the photo → A4 mystery page. Leng
 
 ### `layout.js`
 
-Page layout: orientation, picture box, palette column and working grid size.
+Page layout: orientation, picture box, legend block and working grid size.
 
-- **`mysLayout(o, aspect)`** → `Object` — Place the picture and the palette column on an A4 page.
-  - `o` `Object` — options (orient, margin, gap, palW, palWLand)
-  - `aspect` `number` — width / height of the picture
+- **`mysLegBox(k, W, H, side, o)`** → `{w: number, h: number, cols: number, rows: number}` — Size of the legend block for k cells of legW x legH mm: a column on the right (as many rows as the height allows, then more columns) or a band at the bottom (as many columns as the width allows).
+  - `k` `number` — number of rows (colours, plus the note of the lead colour)
+  - `W` `number` — usable width (mm)
+  - `H` `number` — usable height (mm)
+  - `side` `boolean` — true for the right column, false for the bottom band
+  - `o` `Object` — options (legW, legH)
+- **`mysLayout(o, aspect)`** → `Object` — Page layout: orientation (both are tried with orient "auto") and legend place (right column or bottom band), whichever gives the largest picture; the legend sits next to the picture.
+  - `o` `Object` — options (orient, margin, gap, legW, legH, colors, ink)
+  - `aspect` `number` — width / height of the photo
 - **`mysPlan(o, w, h, g)`** → `Object` — Plan the working grid. With `g` the real grid is trusted (its size wins).
   - `o` `Object` — options
   - `w` `number` — source width in pixels
@@ -85,10 +91,5 @@ Browser glue: decode a photo, scale it to the working grid, run the pipeline in 
   - `src` `*` — ImageBitmap, HTMLImageElement or canvas
 - **`mysLoadImage(file)`** → `Promise<ImageBitmap|HTMLImageElement>` — Decode a photo file. EXIF orientation is applied by the browser (imageOrientation default).
   - `file` `Blob` — image file
-- **`mysImageToGrid(src, w, h)`** → `{w: number, h: number, rgb: Uint8ClampedArray}` — Scale an image onto a w x h grid (transparent areas become white) and drop the alpha.
-  - `src` `*` — image source accepted by drawImage
-  - `w` `number` — grid width
-  - `h` `number` — grid height
-- **`mysYield()`** → `Promise<void>` — Let the browser paint and handle input between two stages.
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

@@ -35,7 +35,7 @@ No account · No ads · No tracking · Works offline · French and English
 <td align="center"><img src="docs/img/en/light.png" width="170" alt="The home screen in the light theme, with a botanical backdrop"><br><sub>Light or neon theme</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="docs/img/en/pagea4.png" width="170" alt="The A4 page settings: Precise level of detail, 20 colors and mystery cells of 6 mm"><br><sub>A4 page to color, up to 20 colors</sub></td>
+<td align="center"><img src="docs/img/en/pagea4.png" width="170" alt="The A4 page settings: Precise level of detail, 30 colors and mystery cells of 6 mm"><br><sub>A4 page to color, up to 30 colors</sub></td>
 <td align="center"><img src="docs/img/en/warp.png" width="170" alt="Straightening a photo: four corners to drag onto the edges of the picture"><br><sub>Straighten a photo taken at an angle</sub></td>
 <td align="center"><img src="docs/img/en/mystery.png" width="170" alt="A mystery page: the picture is cut into small numbered cells, with the legend of 20 markers"><br><sub>Mystery coloring</sub></td>
 </tr>
@@ -80,7 +80,7 @@ Sets of 120, 238 or 360 numbered markers are easy to buy and hard to keep track 
 - A one-minute guided tour on your first visit, which you can replay any time from ⋯ › Guided tour.
 
 **Make a coloring page**
-- **A4 page to color.** In **Projects**, turn a photo into a numbered page ready to print (PDF or SVG), with a legend of the markers you own: one number per area, each number a marker, 10 to 20 colors.
+- **A4 page to color.** In **Projects**, turn a photo into a numbered page ready to print (PDF or SVG), with a legend of the markers you own: one number per area, each number a marker, 10 to 30 colors: more for a page closer to the photo, or harder to color.
 - **Level of detail**, from *Fast* (large areas) to *Precise* (many small areas, all numbered, the closest to the photo). *Stained glass* is for stained glass and drawings with black outlines: the lines become narrow areas to color with your darkest marker.
 - **Mystery coloring**: every area is cut into cells of 4 to 12 mm; neighbouring cells often share a number, so the picture only shows once colored.
 - **Straighten the photo** taken at an angle: drag its four corners onto the edges of the picture; on a plain background they are found by themselves.
@@ -92,12 +92,12 @@ Sets of 120, 238 or 360 numbered markers are easy to buy and hard to keep track 
 
 ## From a photo to a coloring page
 
-Two photos turned into A4 pages, and one of them as a mystery coloring, with the *Precise* level of detail and 20 colors chosen in a range of 360 markers. The colored version is a simulation: each numbered area filled with the color of its marker.
+Two photos turned into A4 pages, and one of them as a mystery coloring, with the best settings: *Precise* level of detail and 30 colors asked for in a range of 360 markers (24 to 27 distinct ones were found in these photos). The colored version is a simulation: each numbered area filled with the color of its marker.
 
 <table>
 <tr><th>Photo</th><th>Page to color</th><th>Colored</th></tr>
-<tr><td align="center"><img src="docs/img/examples/guitar-photo.jpg" width="110" alt="A black electric guitar lying on a wooden floor"></td><td align="center"><img src="docs/img/examples/guitar-page.png" width="160" alt="The page to color: the outlines of the guitar and of the floor, with numbers and a legend of 20 markers"></td><td align="center"><img src="docs/img/examples/guitar-colored.png" width="160" alt="The same page with every area filled with the color of its marker"></td></tr>
-<tr><td align="center"><img src="docs/img/examples/speaker-photo.jpg" width="250" alt="A black speaker with a woven cream grille on a wooden shelf"></td><td align="center"><img src="docs/img/examples/speaker-page.png" width="250" alt="The page to color: the outlines of the speaker, with numbers and a legend of 19 markers"></td><td align="center"><img src="docs/img/examples/speaker-colored.png" width="250" alt="The same page with every area filled with the color of its marker"></td></tr>
+<tr><td align="center"><img src="docs/img/examples/guitar-photo.jpg" width="110" alt="A black electric guitar lying on a wooden floor"></td><td align="center"><img src="docs/img/examples/guitar-page.png" width="160" alt="The page to color: the outlines of the guitar and of the floor, with numbers and a legend of 24 markers"></td><td align="center"><img src="docs/img/examples/guitar-colored.png" width="160" alt="The same page with every area filled with the color of its marker"></td></tr>
+<tr><td align="center"><img src="docs/img/examples/speaker-photo.jpg" width="250" alt="A black speaker with a woven cream grille on a wooden shelf"></td><td align="center"><img src="docs/img/examples/speaker-page.png" width="250" alt="The page to color: the outlines of the speaker, with numbers and a legend of 27 markers under the picture"></td><td align="center"><img src="docs/img/examples/speaker-colored.png" width="250" alt="The same page with every area filled with the color of its marker"></td></tr>
 <tr><td align="center"><sub><i>Mystery coloring</i>, cells of 6 mm: the picture only shows once colored</sub></td><td align="center"><img src="docs/img/examples/guitar-mystery-page.png" width="160" alt="The mystery page: the guitar is cut into small numbered cells of 6 mm and cannot be seen"></td><td align="center"><img src="docs/img/examples/guitar-mystery-colored.png" width="160" alt="The mystery page colored: the guitar appears"></td></tr>
 </table>
 

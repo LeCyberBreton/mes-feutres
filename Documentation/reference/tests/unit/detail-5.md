@@ -34,7 +34,7 @@ Colour stage tests: Lab, CIEDE2000 against scikit-image, catalogue, palette choi
 - catalogue keeps valid markers, normalises hex and adds Lab
 - palette choice picks the markers closest to the picture colours, once each
 - minSep keeps near-identical markers apart; assignment follows the nearest marker
-- precise uses every colour asked for (up to 20) when the photo and the range allow it
+- precise uses every colour asked for (up to 30) when the photo and the range allow it
 
 ### `mystery-fit.test.js`
 
@@ -88,11 +88,11 @@ Output tests: number formatting, relative path data, digit font, XML escaping.
 - path data reads back to the rounded input, with no drift along the path
 - digit font: ten digits, strokes inside the 6 x 10 box, definitions for <use>
 - XML escaping and PDF text escaping
+- layout: the legend goes where it leaves the largest picture, never over it
 
 ### `mystery-run.test.js`
 
 End-to-end tests: size, exact frame, digit clearance, SVG/PDF validity, async path.
 
-- result: every zone numbered, palette consistent, SVG far below 300 KB
 
 [← detail-4.md](detail-4.md) · [detail-6.md →](detail-6.md)

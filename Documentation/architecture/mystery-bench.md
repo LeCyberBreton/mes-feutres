@@ -59,8 +59,8 @@ Replace these by the numbers of `phone_benchmark.html`.
 ## Known limits
 
 - One number per zone, even a very large one; no answer sheet (page with the colours filled).
-- The picture fits the width left by the palette column. A portrait photo of A4 proportions
-  leaves about 54 mm empty under it. A "fill" mode would crop the photo to 165 x 287 mm.
+- The picture fits the space left by the legend (beside or under it, whichever is larger). A portrait photo of A4 proportions
+  has the legend under it when that leaves a larger picture.
 - `colors` is an upper bound: 10 to 14 colours come out, fewer with a small marker set.
 - A photo of 24 MP or more is decoded whole (4 bytes per pixel) before scaling. If memory is
   short, decode with `createImageBitmap(file, {resizeWidth: 2400})` in `mysLoadImage`.

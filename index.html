@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Mes feutres 2.12 — carnet de feutres de coloriage · coloring-marker notebook
+  Mes feutres 2.13 — carnet de feutres de coloriage · coloring-marker notebook
   Copyright (C) 2026 LeCyberBreton
   Free software under the GNU Affero General Public License v3 (AGPL-3.0-only), without any warranty.
   Source code and license text: https://github.com/LeCyberBreton/mes-feutres
@@ -34,9 +34,9 @@
 <meta name="twitter:description" content="Carnet gratuit de feutres de coloriage : réserve, épuisés, courses, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.">
 <meta name="twitter:image" content="https://lecyberbreton.github.io/mes-feutres/preview.png">
 <meta name="twitter:image:alt" content="Mes feutres — My markers : une grille de pastilles de couleur numérotées, néon sur fond noir / a grid of numbered neon color dots on black.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mes feutres", "alternateName": "My markers", "softwareVersion": "2.12", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser, installable)", "description": "Carnet gratuit de feutres de coloriage : réserve, épuisés, courses, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.", "url": "https://lecyberbreton.github.io/mes-feutres/", "image": "https://lecyberbreton.github.io/mes-feutres/preview.png", "inLanguage": ["fr", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/agpl-3.0.html", "sameAs": "https://github.com/LeCyberBreton/mes-feutres", "author": {"@type": "Person", "name": "LeCyberBreton", "url": "https://github.com/LeCyberBreton"}, "featureList": ["Stock, out-of-stock and shopping list per marker", "Photo of a coloring page palette to closest markers (CIEDE2000)", "Find markers by color", "Notes and favorites", "PDF color chart and CSV export", "Backup and merge", "Works offline", "Neon and light themes", "French and English"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mes feutres", "alternateName": "My markers", "softwareVersion": "2.13", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser, installable)", "description": "Carnet gratuit de feutres de coloriage : réserve, épuisés, courses, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.", "url": "https://lecyberbreton.github.io/mes-feutres/", "image": "https://lecyberbreton.github.io/mes-feutres/preview.png", "inLanguage": ["fr", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/agpl-3.0.html", "sameAs": "https://github.com/LeCyberBreton/mes-feutres", "author": {"@type": "Person", "name": "LeCyberBreton", "url": "https://github.com/LeCyberBreton"}, "featureList": ["Stock, out-of-stock and shopping list per marker", "Photo of a coloring page palette to closest markers (CIEDE2000)", "Find markers by color", "Notes and favorites", "PDF color chart and CSV export", "Backup and merge", "Works offline", "Neon and light themes", "French and English"]}</script>
 <meta name="theme-color" content="#FBF6F1">
-<meta name="build" content="c77aa10c">
+<meta name="build" content="e6cb9034">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mes feutres">
@@ -1573,7 +1573,7 @@ const LS = 'feutres-v1';
 const DOC = 'inv/state';
 const STANDALONE = /*STANDALONE*/true;
 const SEED = /*SEED*/null;
-const APP_VER = '2.12';
+const APP_VER = '2.13';
 
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } };
@@ -2233,7 +2233,7 @@ function mysPresets() {
 function mysOptions(over) {
   const base = {
     preset: 'normal', colors: 14, minColors: 10, minSep: 6, rare: 0.75, minGain: 0.0004,
-    orient: 'auto', margin: 5, gap: 3, palW: 32, palWLand: 40, stroke: 0.25,
+    orient: 'auto', margin: 5, gap: 3, legW: 30, legH: 5.5, stroke: 0.25,
     digitMm: 2.4, digitMinMm: 0, numStroke: 0.22, clearMm: 0.2, minAreaMm2: 7, slackPx: 1.2,
     blurMm: 0, cellMm: 0, bilateral: 1, sigma: 30, modePasses: 2, maxMerge: 5, minWidthMm: 1.6,
     chromaW: 0, vivid: 0, ink: 0, inkZone: 0, penNote: '', inkDotMm2: 0.4, inkLo: 0.7,
@@ -2252,19 +2252,28 @@ function mysInk() {
   return 255;
 }
 
+function mysLegBox(k, W, H, side, o) {
+  if (side) {
+    const rows = Math.max(1, Math.min(k, Math.floor(H / o.legH))), cols = Math.ceil(k / rows);
+    return { w: cols * o.legW, h: rows * o.legH, cols, rows };
+  }
+  const cols = Math.max(1, Math.min(k, Math.floor(W / o.legW))), rows = Math.ceil(k / cols);
+  return { w: cols * o.legW, h: rows * o.legH, cols, rows };
+}
 function mysLayout(o, aspect) {
-  const land = o.orient === 'land' || (o.orient === 'auto' && aspect >= 1.15);
-  const pw = land ? 297 : 210;
-  const ph = land ? 210 : 297;
-  const pal = land ? o.palWLand : o.palW;
-  const bw = pw - 2 * o.margin - o.gap - pal;
-  const bh = ph - 2 * o.margin;
-  const w = Math.min(bw, bh * aspect);
-  return {
-    land, pw, ph,
-    box: { x: o.margin, y: o.margin, w, h: w / aspect },
-    pal: { x: pw - o.margin - pal, y: o.margin, w: pal, h: bh },
-  };
+  const k = o.colors + (o.ink ? 2 : 0), m = o.margin, outs = [];
+  const lands = o.orient === 'land' ? [true] : o.orient === 'port' ? [false] : [false, true];
+  for (const land of lands) {
+    const pw = land ? 297 : 210, ph = land ? 210 : 297, W = pw - 2 * m, H = ph - 2 * m;
+    for (const side of [true, false]) {
+      const g = mysLegBox(k, W, H, side, o);
+      const bw = side ? W - o.gap - g.w : W, bh = side ? H : H - o.gap - g.h;
+      const w = Math.max(10, Math.min(bw, bh * aspect)), h = w / aspect;
+      const pal = side ? { x: m + w + o.gap, y: m } : { x: m, y: m + h + o.gap };
+      outs.push({ land, pw, ph, box: { x: m, y: m, w, h }, pal: Object.assign(pal, g, { side }) });
+    }
+  }
+  return outs.reduce((a, b) => (b.box.w * b.box.h > a.box.w * a.box.h + 1e-6 ? b : a));
 }
 function mysPlan(o, w, h, g) {
   const lay = mysLayout(o, w / h);
@@ -3709,19 +3718,20 @@ function mysNumbers(st) {
 }
 
 function mysLegend(lay, pal, o, pen) {
-  const p = lay.pal, k = Math.max(1, pal.length), rh = Math.min(14, p.h / k);
-  const sh = Math.max(4, rh - 5), sx = p.x + 7.5, sw = p.w - 7.5;
+  const p = lay.pal, rows = Math.max(1, p.rows || pal.length), cw = o.legW, ch = o.legH;
+  const cell = (i) => [p.x + Math.floor(i / rows) * cw, p.y + (i % rows) * ch];
   return pal.map((c, i) => {
-    const y = p.y + i * rh;
+    const [x, y] = cell(i), sx = x + 5.2, sw = 7, sh = ch - 1.5, t = cell(i + 1);
     return {
       n: String(i + 1),
       hex: c.hex,
       rgb: c.rgb,
-      label: String(c.name || '').slice(0, 18),
-      nx: p.x, ny: y + sh / 2 + 1.45,
-      sx, sy: y, sw, sh,
-      lx: sx, ly: y + sh + 2.7,
-      note: i === pen && o.penNote ? String(o.penNote).slice(0, 24) : '',
+      label: String(c.name || '').slice(0, 14),
+      nx: x, ny: y + ch / 2 + 0.9, nf: 3.2,
+      sx, sy: y + 0.5, sw, sh,
+      lx: sx + sw + 1, ly: y + ch / 2 + 0.75, lf: 2.1,
+      note: i === pen && o.penNote ? '= ' + String(o.penNote).slice(0, 22) : '',
+      tx: t[0], ty: t[1] + ch / 2 + 0.75,
     };
   });
 }
@@ -3766,8 +3776,8 @@ function mysSvgLegend(d) {
     mysEsc(s) + '</text>';
   return d.rows.map((r) =>
     '<rect x="' + f(r.sx) + '" y="' + f(r.sy) + '" width="' + f(r.sw) + '" height="' + f(r.sh) +
-    '" fill="' + r.hex + '"/>' + txt(r.nx, r.ny, 4, true, r.n) +
-    txt(r.lx, r.ly, 2.3, false, r.label) + (r.note ? txt(r.lx, r.ly + 2.6, 2.3, true, r.note) : '')
+    '" fill="' + r.hex + '"/>' + txt(r.nx, r.ny, r.nf, true, r.n) +
+    txt(r.lx, r.ly, r.lf, false, r.label) + (r.note ? txt(r.tx, r.ty, r.lf, true, r.note) : '')
   ).join('');
 }
 function mysSvg(d) {
@@ -3818,12 +3828,13 @@ function mysPdfContent(d) {
   d.rows.forEach((r) => {
     const c = r.rgb.map((v) => (v / 255).toFixed(3)).join(' ');
     a.push(c + ' rg ' + f(r.sx) + ' ' + f(r.sy) + ' ' + f(r.sw) + ' ' + f(r.sh) + ' re B 0 g');
-    a.push('BT /F2 4 Tf 1 0 0 -1 ' + f(r.nx) + ' ' + f(r.ny) + ' Tm ' + mysPdfText(r.n) + ' Tj ET');
+    const num = f(r.nx) + ' ' + f(r.ny) + ' Tm ' + mysPdfText(r.n);
+    a.push('BT /F2 ' + f(r.nf) + ' Tf 1 0 0 -1 ' + num + ' Tj ET');
     const lbl = f(r.lx) + ' ' + f(r.ly) + ' Tm ' + mysPdfText(r.label);
-    a.push('BT /F1 2.3 Tf 1 0 0 -1 ' + lbl + ' Tj ET');
+    a.push('BT /F1 ' + f(r.lf) + ' Tf 1 0 0 -1 ' + lbl + ' Tj ET');
     if (r.note) {
-      const at = f(r.lx) + ' ' + f(r.ly + 2.6) + ' Tm ' + mysPdfText(r.note);
-      a.push('BT /F2 2.3 Tf 1 0 0 -1 ' + at + ' Tj ET');
+      const at = f(r.tx) + ' ' + f(r.ty) + ' Tm ' + mysPdfText(r.note);
+      a.push('BT /F2 ' + f(r.lf) + ' Tf 1 0 0 -1 ' + at + ' Tj ET');
     }
   });
   a.push('Q');
@@ -4761,8 +4772,9 @@ function helpStartFR(local) {
   a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'Nouveautés de la version 2.12', `
-    <ul><li><b>Page A4 plus fidèle</b> : la finesse <b>Précis</b> fait beaucoup de petites zones, toutes numérotées ; <b>Vitrail</b> transforme les plombs d’un vitrail ou d’un dessin à contours noirs en zones à colorier avec ton feutre le plus foncé.</li>
+  a.push(['spark', 'Nouveautés de la version 2.13', `
+    <ul><li><b>De 10 à 30 couleurs</b> pour la page A4 (10, 14, 18, 22, 26 ou 30) : plus fidèle avec une grande gamme, ou plus difficile à colorier. La légende, plus compacte, se place là où elle laisse le plus de place au dessin.</li>
+    <li><b>Page A4 plus fidèle</b> : la finesse <b>Précis</b> fait beaucoup de petites zones, toutes numérotées ; <b>Vitrail</b> transforme les plombs d’un vitrail ou d’un dessin à contours noirs en zones à colorier avec ton feutre le plus foncé.</li>
     <li><b>Coloriage mystère</b> : chaque zone est découpée en cellules de 4 à 12 mm ; le dessin n’apparaît qu’une fois colorié.</li>
     <li><b>Redresser la photo</b> : fais glisser les 4 coins sur les bords de l’image, ils sont trouvés tout seuls sur un fond uni.</li>
     <li><b>Page A4 à colorier</b> : dans l’onglet <b>Projets</b>, transforme une photo en page numérotée prête à imprimer (PDF ou SVG), avec les feutres de ta collection. Le calcul se fait sur ton téléphone, hors connexion.</li>
@@ -4866,8 +4878,9 @@ function helpStartEN(local) {
   a.push(['book', 'What is this app for?', `
     <p><b>My markers</b> is your notebook for coloring markers: free, no account, no ads. Each set (GuangNa, Flysea, Languo, Chen Rui…) is stored with all its numbers, shown as dots in the marker’s color.</p>
     <p>For each number, you note how many spares you have <b>in stock</b>, whether it is <b>out of stock</b> (you no longer have it) and whether you want to <b>buy it again</b>. A photo of a coloring page tells you which markers in your collection come closest.</p>${local ? '\n    <p>Your data stays <b>on this device</b>: nothing is sent, nothing is tracked.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'What’s new in version 2.12', `
-    <ul><li><b>A closer A4 page</b>: the <b>Precise</b> level of detail makes many small areas, all numbered; <b>Stained glass</b> turns the leads of a stained glass or of an outlined drawing into areas to color with your darkest marker.</li>
+  a.push(['spark', 'What’s new in version 2.13', `
+    <ul><li><b>10 to 30 colors</b> for the A4 page (10, 14, 18, 22, 26 or 30): closer to the photo with a large range, or harder to color. The legend, more compact, goes where it leaves the most room for the drawing.</li>
+    <li><b>A closer A4 page</b>: the <b>Precise</b> level of detail makes many small areas, all numbered; <b>Stained glass</b> turns the leads of a stained glass or of an outlined drawing into areas to color with your darkest marker.</li>
     <li><b>Mystery coloring</b>: every area is cut into cells of 4 to 12 mm; the picture only shows once colored.</li>
     <li><b>Straighten the photo</b>: drag the 4 corners onto the edges of the picture; they are found by themselves on a plain background.</li>
     <li><b>A4 coloring page</b>: in the <b>Projects</b> tab, turn a photo into a numbered page ready to print (PDF or SVG), using the markers of your collection. It is made on your phone, offline.</li>
@@ -6239,7 +6252,7 @@ Object.assign(IN, {
 
 const PA_OPT = { orient: 'auto', preset: 'normal', colors: 14, stock: true, cell: 0 };
 const PA_CELLS = [4, 6, 8, 10, 12];
-const PA_COLORS = [10, 12, 14, 16, 18, 20];
+const PA_COLORS = [10, 14, 18, 22, 26, 30];
 const PA_MIN_SIDE = 700;
 const paTip = k => ({
   fast: T('Grandes zones, vite colorié.'),

@@ -32,7 +32,7 @@ function mysPresets() {
 function mysOptions(over) {
   const base = {
     preset: 'normal', colors: 14, minColors: 10, minSep: 6, rare: 0.75, minGain: 0.0004,
-    orient: 'auto', margin: 5, gap: 3, palW: 32, palWLand: 40, stroke: 0.25,
+    orient: 'auto', margin: 5, gap: 3, legW: 30, legH: 5.5, stroke: 0.25,
     digitMm: 2.4, digitMinMm: 0, numStroke: 0.22, clearMm: 0.2, minAreaMm2: 7, slackPx: 1.2,
     blurMm: 0, cellMm: 0, bilateral: 1, sigma: 30, modePasses: 2, maxMerge: 5, minWidthMm: 1.6,
     chromaW: 0, vivid: 0, ink: 0, inkZone: 0, penNote: '', inkDotMm2: 0.4, inkLo: 0.7,
