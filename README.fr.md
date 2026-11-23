@@ -39,6 +39,11 @@ Sans compte · Sans publicité · Sans suivi · Fonctionne hors connexion · Fra
 <td align="center"><img src="docs/img/fr/warp.png" width="170" alt="Redresser une photo : quatre coins à faire glisser sur les bords de l’image"><br><sub>Redresser une photo prise de biais</sub></td>
 <td align="center"><img src="docs/img/fr/mystery.png" width="170" alt="Une page mystère : le dessin est découpé en petites cellules numérotées, avec la légende de 20 feutres"><br><sub>Coloriage mystère</sub></td>
 </tr>
+<tr>
+<td align="center"><img src="docs/img/fr/a4-gate-light.png" width="170" alt="Première vérification avant la solution : un singe qui se cache les yeux, « Tu veux vraiment voir la solution ? » et un bouton pour garder la surprise"><br><sub>Solution : d’abord, « tu es sûr ? »</sub></td>
+<td align="center"><img src="docs/img/fr/a4-sum-neon.png" width="170" alt="Seconde vérification, en thème néon : un petit calcul au hasard, 5 + 3, à résoudre avant d’afficher la solution"><br><sub>Puis un petit calcul, pour garder la surprise</sub></td>
+<td align="center"><img src="docs/img/fr/a4-solution-light.png" width="170" alt="La solution : la page de la guitare déjà coloriée avec les feutres de la légende, contours gardés"><br><sub>Le dessin fini, à enregistrer en SVG</sub></td>
+</tr>
 </table>
 
 </div>

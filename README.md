@@ -39,6 +39,11 @@ No account · No ads · No tracking · Works offline · French and English
 <td align="center"><img src="docs/img/en/warp.png" width="170" alt="Straightening a photo: four corners to drag onto the edges of the picture"><br><sub>Straighten a photo taken at an angle</sub></td>
 <td align="center"><img src="docs/img/en/mystery.png" width="170" alt="A mystery page: the picture is cut into small numbered cells, with the legend of 20 markers"><br><sub>Mystery coloring</sub></td>
 </tr>
+<tr>
+<td align="center"><img src="docs/img/en/a4-gate-light.png" width="170" alt="The first check before the solution: a monkey hiding its eyes, « Do you really want to see the solution? » and a button to keep the surprise"><br><sub>Solution: first, « are you sure? »</sub></td>
+<td align="center"><img src="docs/img/en/a4-sum-neon.png" width="170" alt="The second check, in the neon theme: a little random sum, 5 + 3, to answer before the solution is shown"><br><sub>Then a little sum, to keep the surprise</sub></td>
+<td align="center"><img src="docs/img/en/a4-solution-light.png" width="170" alt="The solution: the guitar page already colored with the markers of the legend, outlines kept"><br><sub>The finished picture, to save as SVG</sub></td>
+</tr>
 </table>
 
 </div>
