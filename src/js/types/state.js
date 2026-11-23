@@ -26,10 +26,11 @@
  * @property {number} st - 0 in progress, 1 done
  * @property {number} at - creation time (ms since 1970)
  * @property {string} t - thumbnail (JPEG data URL, up to 480 px on its longest side), may be empty
- * @property {Array<Array>} p - colours read: [hex, chosen marker key or "", x, y] with x, y in 1/1000 of the photo
+ * @property {Array<Array>} p - colours read: [hex, chosen marker key or "", x, y, n] with x, y in 1/1000 of the photo (null for a page project) and n the number printed on the page (page projects only)
  * @property {string} [g] - the kind of marker the project proposes (acrylic, alcohol, gel, other): one kind at a time, never a mix
  * @property {number} [m] - how the colours were read: 0 automatic white balance (also when absent), 1 none, 2 white chosen by hand, 3 exact (screenshot or PDF page)
  * @property {string} [w] - the reference white of reading mode 2, "RRGGBB"
+ * @property {number} [a] - 1 for a project made from a « Page A4 à colorier »: its thumbnail is the blank page, its colours the numbered palette of the page (the page itself, SVG and PDF, is kept on the device in IndexedDB, see page-a4-keep.js)
  * @property {number} [z] - 1 when deleted
  */
 

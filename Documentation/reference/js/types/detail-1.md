@@ -22,10 +22,11 @@ Shape of the saved state S and of the patches that change it.
   - `st` `number` — 0 in progress, 1 done
   - `at` `number` — creation time (ms since 1970)
   - `t` `string` — thumbnail (JPEG data URL, up to 480 px on its longest side), may be empty
-  - `p` `Array<Array>` — colours read: [hex, chosen marker key or "", x, y] with x, y in 1/1000 of the photo
+  - `p` `Array<Array>` — colours read: [hex, chosen marker key or "", x, y, n] with x, y in 1/1000 of the photo (null for a page project) and n the number printed on the page (page projects only)
   - `g` `string` — the kind of marker the project proposes (acrylic, alcohol, gel, other): one kind at a time, never a mix
   - `m` `number` — how the colours were read: 0 automatic white balance (also when absent), 1 none, 2 white chosen by hand, 3 exact (screenshot or PDF page)
   - `w` `string` — the reference white of reading mode 2, "RRGGBB"
+  - `a` `number` — 1 for a project made from a « Page A4 à colorier »: its thumbnail is the blank page, its colours the numbered palette of the page (the page itself, SVG and PDF, is kept on the device in IndexedDB, see page-a4-keep.js)
   - `z` `number` — 1 when deleted
 - **`Patch`** *(type)* — A patch is a partial State: objects are merged into the state, other values replace it. Applied by applyPatch(), reversed by inversePatch().
 

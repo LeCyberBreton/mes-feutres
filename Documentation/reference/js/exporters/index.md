@@ -12,6 +12,6 @@ Files the person takes away: CSV table, printable PDF colour chart and the hand-
 
 - [`sets.js`](detail-1.md) — The sets an export covers.
 - [`csv.js`](detail-1.md) — The CSV table (one line per marker).
-- [`deliver.js`](detail-1.md) — deliver(): hands a file to the person (Claude download, share sheet or plain download).
+- [`deliver.js`](detail-1.md) — deliver(): hands a file to the person (Claude download, plain download or, on an iPhone or an iPad, the share sheet).
 
 [detail-1.md →](detail-1.md)

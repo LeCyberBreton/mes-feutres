@@ -41,6 +41,14 @@ A project proposes markers of **one kind** (`acrylic`, `alcohol`, `gel`, `other`
 - `pjRows()` calls `nearest(hex, { n: 14, kind })`, so the proposals, the second choice, the « Comparer » sheet, the menu « Choisir un autre feutre » and the « à racheter » card are all of that kind. A marker picked by hand in another kind is ignored, not deleted: it comes back when the project returns to that kind.
 - Searching by colour and « Couleurs proches » are not projects: they still look across every set.
 
+## A project made from an A4 page
+
+« Créer un projet » on the sheet « Page A4 à colorier » (`page-a4-proj.js`, `paProject`) makes a project with `a: 1`, the exact reading mode (`m` 3) and one colour per number of the page, `[hex, markerKey, null, null, n]`: the marker is the one printed in the legend, so it counts as chosen by hand, and `n` is the number on the page (`pjRows` gives it as `row.n`, and it survives a removed colour). Its thumbnail is the blank page drawn on a canvas (`paPageThumb`), the photo's when that fails.
+
+The page itself (SVG text and PDF bytes) is too large for the notebook, so `page-a4-keep.js` keeps it in IndexedDB (`feutres-pages`, store `pages`, key = project id): `paKeepPut`, `paKeepGet`, and `paKeepPrune`, which forgets the pages of projects that are gone, each time a new page project is made. Every call resolves, never rejects: without IndexedDB, or on another device, the project shows its thumbnail and says the page is kept on the device that made it.
+
+In the project sheet (`kind.js` → `paProjView`) the page takes the place of the photo (`data-r="ppage"`), with « Enregistrer le PDF » and « Enregistrer le SVG » (`pjpdf`, `pjsvg`); a tap opens it in « pjimg » with `src` set to the page. The card « Lecture des couleurs » becomes `paReadHTML`: the numbered palette of the page, without the photo controls.
+
 ## The enlarged picture
 
 The thumbnail of a project (`.pj-tb`, shown while the photo is not in memory) opens the sheet « pjimg » (`viewer.js`): the stored picture as large as the sheet allows. A tap on it, on the cross or Escape closes it. A project made before version 2.8 has a 150-pixel thumbnail; it opens too, less sharp.
@@ -77,6 +85,7 @@ A poor match in stock is dropped when the ideal marker is only épuisé. The wor
 | markup | `html.js`, `read-html.js`, `photo.js`, `home.js` |
 | sheet kind and handlers | `kind.js`, `actions.js`, `actions-read.js`, `actions-cmp.js`, `viewer.js`, `inputs.js` |
 | start | `load.js`, `start.js` |
+| project of an A4 page | `page-a4-proj.js`, `page-a4-keep.js` |
 | what to buy | `buy-plan.js`, `buy-html.js`, `buy.js` |
 
 ## Rules for changes

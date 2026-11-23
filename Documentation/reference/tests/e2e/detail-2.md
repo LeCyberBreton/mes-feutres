@@ -48,6 +48,13 @@ Rule: a photo taken at an angle can be straightened before the page is made (fou
 - The four handles land within 3 % of the corners of the picture.
 - A drag moves a handle; « Redresser » keeps the new photo; the page is made from it, cut in mystery cells.
 
+### `test_page_a4_project.py`
+
+Rule: a project made from a « Page A4 à colorier » shows the blank page, saves it again and reads its colours from the page legend; a phone downloads the files.
+
+- Where the share sheet cannot save on the device, the PDF and the SVG are downloaded.
+- The project opens on the page (not the photo), with its numbered colours, and saves the PDF and the SVG again.
+
 ### `test_product_kinds.py`
 
 Rule: the kind of a product (acrylic, alcohol, gel) can be changed, and a new product takes it from its name.
@@ -88,5 +95,4 @@ Rule: when a new version of the app is published, the page that is open says so 
 - A second new version, after « Plus tard », does not bring it back.
 - « Recharger » navigates to the same address.
 
-
-[← detail-1.md](detail-1.md)
+[← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)

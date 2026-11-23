@@ -66,7 +66,7 @@ Handlers of the comparison of two markers.
 
 The picture of a project enlarged: the sheet that opens when its thumbnail is touched.
 
-- **`ACT.pjimg(t, L)`** — Opens the thumbnail of the open project, enlarged.
+- **`ACT.pjimg(t, L)`** — Opens the thumbnail of the open project, enlarged (the blank page itself for a page project kept on this device).
 
 ### `buy-html.js`
 

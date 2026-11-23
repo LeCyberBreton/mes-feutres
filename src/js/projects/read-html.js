@@ -42,6 +42,7 @@ function pjReadNote(p, L) {
  * @returns {string}
  */
 function pjReadHTML(p, L) {
+  if (p.a) return paReadHTML(p, L);
   const m = pjMode(p), can = pjCanRead(p), open = can && !!L.props.rdOpen;
   const head = `<button class="pj-rh" data-act="pjrd"${can ? '' : ' disabled'}>${ic('sliders')}<span class="lbl">${T('Lecture des couleurs')}<small>${pjModeNames()[m]}</small></span>${can ? ic('caret') : ''}</button>`;
   if (!open) return `<div class="cardbox pj-read">${head}</div>`;

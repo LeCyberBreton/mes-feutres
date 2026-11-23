@@ -75,4 +75,6 @@ The sheet « pa » (`src/js/projects/page-a4-*.js`) calls the module. The calcul
 Worker: `paWorkerSource()` cuts the module out of the page script (from `function mysPresets(` to the end
 of `mysBuildAsync`), adds a few lines that run the ten stages with a message before each one, and
 starts it from a Blob. If no Worker can be started it runs `mysBuildAsync` on the main thread, one stage
-per task. The stop button ends the Worker at once.
+per task. The stop button ends the Worker at once. The files go through `deliver()`: a plain download, and the
+share sheet first only on an iPhone or an iPad (`dlShareFirst`). « Créer un projet » keeps the page with the project
+(see [projects](projects.md)).

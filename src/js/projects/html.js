@@ -18,7 +18,7 @@ function pjRowHTML(r, hl) {
   const src = r.exact ? T('Couleur exacte lue sur l’image') : T('Couleur lue sur la photo (approximative)');
   const warn = r.conf === 'close' ? `<div class="pj-warn">${ic('alert')}<span>${T('Hésitation : le n° {0} est presque aussi proche.', esc(r.alt.m.num))}</span><button class="pillbtn" data-act="pjcmp" data-i="${r.i}">${T('Comparer')}</button></div>` : '';
   const miss = r.miss ? `<div class="pj-miss"><i class="mini${ccs(r.miss.m.color)}"></i><span>${T('Le plus proche, le n° {0}, est épuisé.', esc(r.miss.m.num))}</span></div>` : '';
-  return `<div class="pjr${hl ? ' hl' : ''}" data-i="${r.i}"><div class="pj-line"><span class="pj-src${ccs(r.hex)}" title="${esc(src)}"></span><span class="pj-ar">${ic('next')}</span><div class="pj-dot">${dot}</div>
+  return `<div class="pjr${hl ? ' hl' : ''}" data-i="${r.i}"><div class="pj-line">${r.n ? `<b class="pj-no">${r.n}</b>` : ''}<span class="pj-src${ccs(r.hex)}" title="${esc(src)}"></span><span class="pj-ar">${ic('next')}</span><div class="pj-dot">${dot}</div>
     <div class="pj-tx"><b>${l1}</b><small>${l2}</small></div>
     <button class="ibtn s" data-act="pjalt" data-i="${r.i}" aria-label="${esc(T('Choisir un autre feutre'))}">${ic('swap')}</button><button class="ibtn s" data-act="pjrm" data-i="${r.i}" aria-label="${esc(T('Retirer cette couleur'))}">${ic('x')}</button></div>${miss}${warn}</div>`;
 }
