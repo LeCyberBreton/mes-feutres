@@ -10,6 +10,7 @@
     "page.js",
     "score.js",
     "run.js",
+    "mystery/",
     "thresholds.json"
   ]
 }

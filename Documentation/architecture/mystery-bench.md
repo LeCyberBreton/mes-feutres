@@ -20,6 +20,19 @@ and lightness steps (`tests/unit/mystery/scene.js`, names `T01`, `T02`, ...).
 | `mystery-async` | Browser driver and Worker reply against a stub canvas. |
 | `mystery-style` | 100 lines and 100 columns, SPDX header, JSDoc, unique `mys` names, no network. |
 
+## Tools (`tools/bench/mystery/`)
+
+- `bench.js`: median time per stage, cold (first run) and warm, statistics, and with `--out DIR`
+  the files of the last run. `--rgb file --w W --h H` reads a raw RGB grid.
+- `verify.py`: independent check of those files (needs rsvg-convert, qpdf, poppler, lxml):
+  well formed SVG, qpdf, 600 dpi raster test that no line enters a number box, square frame
+  corners, SVG and PDF drawing the same picture. Moving the numbers by 1.5 mm makes 20 of 88
+  boxes fail, so the check can fail.
+- `phone.js` (with `phone_page.html`, `phone_style.css` and `phone_*.js`) builds `dist/mystery/phone_benchmark.html`: one file with the module, a demo photo
+  and a synthetic collection. Open it on the phone, pick the quality and the number of passes.
+  It shows the stage times (cold and warm), the page and a text result to paste back.
+- `chrome.js` runs that page in headless Chrome (Node 22 and DevTools protocol).
+
 ## Measures
 
 Machine: 2 vCPU Intel Xeon 2.3 GHz, Node 22, Chrome 153. Photo: 640 x 905 demo photo, grid
@@ -41,7 +54,7 @@ Peak memory above the Node baseline: 35, 62 and 94 MB (fast, normal, fine). PDF 
 **Phone.** Nothing was measured on a phone. Assumption: a core of an entry level phone
 (Helio G85 class) is 3 to 6 times slower than this server, plus 0.4 to 1.2 s to decode and
 scale a 12 MP photo. That gives about 1.5-3 s (fast), 2-4 s (normal) and 2.5-5.5 s (fine).
-Replace these by a measure on the phone (the benchmark page is kept outside the repository for now).
+Replace these by the numbers of `phone_benchmark.html`.
 
 ## Known limits
 

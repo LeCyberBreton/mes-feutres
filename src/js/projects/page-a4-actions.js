@@ -23,11 +23,13 @@ Object.assign(ACT, {
   /** Starts the calculation. */
   pastart(t, L) { if (L.props.img) paRun(L); },
   /** Cancels the calculation. */
-  pacancel(t, L) { L.props.tok++; L.props.step = 'set'; KINDS.pa.update(L); },
+  pacancel(t, L) { paStop(L); L.props.step = 'set'; KINDS.pa.update(L); },
   /** Back to the settings, keeping the photo. */
   paagain(t, L) { L.props.step = 'set'; paFree(L); KINDS.pa.update(L); },
   /** Saves the page as a PDF. */
-  papdf(t, L) { deliver(paFileName('pdf'), 'application/pdf', mysPdf(L.props.res.draw)); },
+  papdf(t, L) { const r = L.props.res; deliver(paFileName('pdf'), 'application/pdf', r.pdf || mysPdf(r.draw)); },
+  /** Puts the markers of the page that are épuisé on the shopping list. */
+  pacart(t, L) { paCart(L); },
   /** Saves the page as an SVG. */
   pasvg(t, L) { deliver(paFileName('svg'), 'image/svg+xml', L.props.res.svg); },
   /** Creates a project from the page. */

@@ -5,11 +5,12 @@ Tous les changements notables de **Mes feutres · My markers**. [English](CHANGE
 ## 2.11 — 2026-11-23
 
 ### Nouveau
-- **Page A4 à colorier.** Dans l’onglet **Projets**, une photo devient une page A4 numérotée à colorier, avec une colonne des feutres à utiliser (nom et couleur). Choisis le type de feutres, l’orientation, la finesse (rapide, normal, fin) et 10 à 14 couleurs, et ne garde si tu veux que les feutres que tu as en réserve. Enregistre la page en **PDF** ou en **SVG**, ou garde-la comme **projet** (la liste des feutres et une miniature). Tout est calculé sur le téléphone, hors connexion : la photo n’est jamais envoyée.
+- **Page A4 à colorier.** Dans l’onglet **Projets**, une photo devient une page A4 numérotée à colorier, avec une colonne des feutres à utiliser (nom et couleur). Choisis le type de feutres, l’orientation, la finesse (rapide, normal, fin) et 10 à 14 couleurs, et ne garde si tu veux que les feutres que tu as en réserve. Enregistre la page en **PDF** ou en **SVG**, ou garde-la comme **projet** (la liste des feutres et une miniature). Les feutres de la page qui sont épuisés se mettent aux **Courses** d’un toucher. Tout est calculé sur le téléphone, hors connexion : la photo n’est jamais envoyée.
 
 ### Dans les coulisses
 - Nouveau : `src/js/mystery/` (le module, 38 fichiers, noms en `mys…`, environ 69 Ko, 22 Ko compressés), `projects/page-a4-*.js` (la feuille « pa »), `css/projects/page-a4.css`, `data/i18n/en/projects-a4.json`, trois pages d’architecture et la référence générée.
-- Le calcul tourne sur le fil principal, une étape à la fois (neuf étapes, une barre de progression et un bouton d’arrêt entre elles). Le passage dans un Worker est prévu.
+- Le calcul tourne dans un Web Worker (le module est découpé dans le script de la page), avec une barre de progression et un bouton d’arrêt qui le coupe aussitôt ; sans Worker, il tourne sur le fil principal, une étape à la fois.
+- `tools/bench/mystery/` : banc Node, page de mesure pour téléphone, lanceur Chrome sans écran.
 - La limite de taille de la page dans `tests/structure/test_build.py` passe de 400 000 à 500 000 octets (la page fait maintenant environ 435 Ko).
 - Tests : 42 tests unitaires du module, un test de bout en bout (photo, page, PDF, SVG, projet, anglais).
 

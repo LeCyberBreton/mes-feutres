@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres
 """Rule: « Page A4 à colorier » turns a photo into a numbered page, which can be saved as a PDF or an SVG and kept as a project."""
+import glob
+import json
 import shutil
 import tempfile
 
@@ -66,3 +68,33 @@ class PageA4(helpers.AppCase):
         page.click('.pj-cl[data-act="pa"]')
         self.assertIn('A4 coloring page', page.inner_text('.sh-title h2'))
         self.assertEqual(page.inner_text('[data-act="pastart"]'), 'Create the page')
+
+    def test_the_calculation_runs_in_a_worker(self):
+        """A Worker is started (the module is rebuilt from the page script) and still gives the page and a PDF."""
+        page = self.open_page()
+        page.evaluate("window.__w = 0; const W = window.Worker; window.Worker = function (u) { window.__w++; return new W(u); }; 0")
+        self.make(page)
+        self.assertEqual(page.evaluate('window.__w'), 1)
+        with page.expect_download() as pdf:
+            page.click('[data-act="papdf"]')
+        with open(pdf.value.path(), 'rb') as fh:
+            self.assertEqual(fh.read(5), b'%PDF-')
+
+    @staticmethod
+    def all_out():
+        """A notebook stock where every marker of the catalogue that has a colour is épuisé."""
+        stock = {}
+        for path in glob.glob(helpers.ROOT + 'src/data/catalog/*/*.json'):
+            with open(path) as fh:
+                one = json.load(fh)
+            stock.update({'%s:%s' % (one['id'], n): [0, 1, 0] for n in one.get('colors', {})})
+        return stock
+
+    def test_markers_out_of_stock_can_go_to_the_shopping_list(self):
+        """With every marker épuisé, one button puts the ones the page uses on the list, then it disappears."""
+        page = self.open_page(nb=helpers.notebook(s=self.all_out()))
+        self.make(page)
+        page.click('[data-act="pacart"]')
+        page.wait_for_selector('[data-act="pacart"]', state='detached')
+        page.wait_for_timeout(2500)                         # the notebook is saved a moment after a change
+        self.assertGreater(page.evaluate("JSON.parse(localStorage.getItem('feutres-v1')).s ? Object.values(JSON.parse(localStorage.getItem('feutres-v1')).s).filter(v => v[2]).length : 0"), 5)
