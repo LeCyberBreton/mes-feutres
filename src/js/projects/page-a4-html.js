@@ -22,11 +22,15 @@ function paSetHTML(p) {
   return '<div class="pa-set">' +
     (ks.length > 1 ? paRow(T('Type de feutres'), pjSeg('pakind', p.kind, ks.map(k => [k, kindLabel(k)]))) : '') +
     paRow(T('Orientation'), pjSeg('paori', p.orient, [['auto', T('Auto')], ['port', T('Portrait')], ['land', T('Paysage')]])) +
-    paRow(T('Finesse'), pjSeg('papre', p.preset, [['fast', T('Rapide')], ['normal', T('Normal')], ['fine', T('Fin')]])) +
-    paRow(T('Nombre de couleurs'), pjSeg('pacol', String(p.colors), [['10', '10'], ['12', '12'], ['14', '14']])) +
+    paRow(T('Finesse'), pjSeg('papre', p.preset, [['fast', T('Rapide')], ['normal', T('Normal')], ['fine', T('Fin')], ['precise', T('Précis')], ['lead', T('Vitrail')]])) +
+    paRow('', `<small class="pa-tip">${paTip(p.preset)}</small>`) +
+    paRow(T('Nombre de couleurs'), pjSeg('pacol', String(p.colors), PA_COLORS.map(n => [String(n), String(n)]))) +
+    paRow(T('Coloriage mystère'), pjSeg('pacell', String(p.cell || 0), [['0', T('Non')]].concat(PA_CELLS.map(n => [String(n), n + ' mm'])))) +
+    (p.cell ? paRow('', `<small class="pa-tip">${T('Chaque zone est découpée en cellules de cette taille : le dessin ne se devine qu’une fois colorié.')}</small>`) : '') +
     `<div class="cardbox"><div class="rowx"><span class="lbl">${T('Seulement mes feutres en réserve')}<small>${T('Sinon, les feutres épuisés peuvent aussi servir')}</small></span>
       <button class="sw" role="switch" aria-checked="${on}" aria-label="${T('Seulement mes feutres en réserve')}" data-act="pastock"></button></div></div>` +
     `<div class="pad"><label class="btn ghost">${ready ? T('Changer de photo') : T('Choisir une photo')}<input type="file" accept="image/*" data-in="pafile" hidden></label></div>` +
+    (ready ? `<div class="pad"><button class="btn ghost" data-act="pawarp">${p.straight ? T('Photo redressée · modifier') : T('Redresser la photo')}</button></div>` : '') +
     `<div class="pad"><button class="btn" data-act="pastart"${ready ? '' : ' disabled'}>${T('Calculer la page')}</button></div>` +
     `<p class="hint2">${T('Le calcul se fait sur ton téléphone : la photo ne quitte pas l’appareil.')}</p></div>`;
 }

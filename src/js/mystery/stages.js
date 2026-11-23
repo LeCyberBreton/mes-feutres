@@ -9,7 +9,8 @@
  * @param {Object} st state
  */
 function mysStSmooth(st) {
-  st.rgb = mysSmooth(st.grid, st.o.bilateral, st.o.sigma).rgb;
+  const g = mysBlur(st.grid, st.o.blurMm / st.plan.s);
+  st.rgb = mysSmooth(g, st.o.bilateral, st.o.sigma).rgb;
 }
 
 /**
@@ -37,6 +38,7 @@ function mysStAssign(st) {
  */
 function mysStMode(st) {
   st.lab = mysMode(st.lab, st.w, st.h, st.o.modePasses);
+  mysInkStamp(st);
 }
 
 /**
@@ -47,6 +49,8 @@ function mysStMerge(st) {
   mysPalDe(st);
   mysMerge(st);
   mysCompact(st);
+  mysInkSettle(st);
+  mysSplit(st);
 }
 
 /**
@@ -54,7 +58,7 @@ function mysStMerge(st) {
  * @param {Object} st state
  */
 function mysStTrace(st) {
-  st.chains = mysChains(mysMasks(st.zones.zid, st.w, st.h));
+  st.chains = mysChains(mysMasks(st.zones.zid, st.w, st.h)).concat(mysInkChains(st));
 }
 
 /**

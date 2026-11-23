@@ -7,6 +7,7 @@ Colour science: Lab conversion, CIEDE2000, catalogue, histogram, palette choice 
 ## Files
 
 - [`lab.js`](detail-1.md) — sRGB → CIE Lab (D65) conversion and hex colour parsing.
+- [`vivid.js`](detail-1.md) — Undo a dull photo: white balance and levels from the brightest and darkest 1 %, then a saturation boost, so the palette sees the colours of the picture rather than of the lamp.
 - [`de00.js`](detail-1.md) — CIEDE2000 colour difference (Sharma, Wu, Dalal 2005), kL = kC = kH = 1.
 - [`catalog.js`](detail-1.md) — Normalise the user's marker collection into the form the colour stages need.
 - [`hist.js`](detail-1.md) — 5-bit-per-channel colour histogram with the mean Lab value of each occupied bin.

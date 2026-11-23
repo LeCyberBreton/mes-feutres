@@ -2,6 +2,53 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
+### `mystery-run.test.js` (continued)
+
+- frame: exact rectangle, chain ends on the frame are exact, no curve leaves it
+- digit clearance: no line enters a number box (plus 0.1 mm)
+- SVG is well formed and contains one <use> per digit
+- PDF: header, objects at their xref offsets, stream length, trailer
+- same input, same output; empty collection is refused
+
+### `mystery-style.test.js`
+
+Repository rules for src/js/mystery: size, header, JSDoc, naming, index.json, offline.
+
+- every file has at most 100 lines and 100 columns
+- SPDX header and @file comment come first
+- only functions at top level, all prefixed mys, all documented, names unique
+- index.json lists every file and folder of its directory, and nothing else
+- no network access and no inline styles in the sources
+
+### `mystery-trace.test.js`
+
+Tracing tests: every shared border once, nothing on the frame, pinned ends, Taubin.
+
+- a vertical split gives one open chain from frame to frame
+- a T junction gives three chains that meet at the junction vertex
+- an island gives one closed loop of 12 vertices
+- on random maps every edge is walked exactly once and none lies on the frame
+- Taubin keeps the ends fixed, keeps a loop size, flattens a zig-zag
+
+### `mystery-warp.test.js`
+
+Straightening a photo: homography, warp, automatic corners.
+
+- homography: the rectangle corners go to the four given corners
+- size: longest opposite sides, capped
+- warp: the corners of the whole photo give the photo back
+- auto corners on a plain wall, then the warp gives a straight red | blue picture
+- auto corners: none when the picture fills the photo
+
+### `mystery-zones.test.js`
+
+Zone clean-up tests: merging, number spots, thin parts, palette compaction.
+
+- a speck is absorbed by its surroundings; big zones stay
+- a number spot exists for a 6 mm zone and not for a 2 mm one
+- thin tails are cut, wide shapes keep their outline
+- compaction renumbers the labels that are still used
+
 ### `projects-buy.test.js`
 
 « Quoi acheter » : the colours of a project that nothing you own covers, and the sets of the catalogue that would.
@@ -47,50 +94,5 @@ Reading modes of a project (automatic, none, white by hand, exact): which colour
 - the first reading of a screenshot is exact, of a photograph is not, of a blank page finds nothing
 - reading again keeps the places and changes the colours with the mode; hand-picked markers keep their key
 - without the picture, reading again returns the colours as they are
-- the paper is told from a colour: by the corrected white in a photo, by the page colour on a screenshot
-
-### `projects-rows.test.js`
-
-The rows of a project: the marker to use for each colour, the one it replaces, and how sure the choice is.
-
-- each colour gets the nearest marker you still have, with its second choice
-- two markers that differ and are almost as close are a hesitation, except for an exact colour read with a finer scale
-- when the ideal marker is épuisé the next one is used and the ideal one is shown as missing
-- a marker chosen by hand is kept and never questioned
-- two colours of the page do not claim the same marker when a close one is free
-- nothing in stock gives a row without a marker; a bad colour is skipped
-
-### `ui-bottombar.test.js`
-
-The bottom bar of the home screen: its four buttons and the handlers behind them.
-
-- the bar has Collection, Scanner, Courses and Menu, in that order
-- Scanner is the large button, and Courses opens the shopping list
-- every button of the bar has a handler
-- the bar is a labelled navigation, and the page it shows is the current one
-- in English the bar speaks English
-
-### `ui-home-tabs.test.js`
-
-The title of the home screen and the switch between the collection and the projects.
-
-- the title is the mark, then « Mes » and « feutres » as two words
-- the switch has two buttons, the shown section is pressed, and each shows its count
-- the switch has a handler, and a search always shows the collection
-- in English the switch and the title speak English
-- the counters keep their three buttons
-
-### `ui-update.test.js`
-
-The « new version available » banner: when it is offered, only once, and what its two buttons do.
-
-- the page knows the build it was made with, and says nothing when it has none
-- a service worker of another build makes the banner appear, with its two buttons
-- the same build, an empty message or a page without a build do not bother anyone
-- the banner is shown once per visit, even if the worker speaks again
-- « Plus tard » takes the banner off, « Recharger » reloads the page
-- the app looks for a new version each time it comes back to the screen, never while hidden
-- a failing update check is ignored
-
 
 [← detail-5.md](detail-5.md) · [detail-7.md →](detail-7.md)

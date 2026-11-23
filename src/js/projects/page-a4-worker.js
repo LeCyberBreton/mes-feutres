@@ -4,7 +4,7 @@
  * @file « Page A4 à colorier » : the calculation in a Web Worker, built from the module's own source text.
  */
 
-/** What the Worker runs after the module: nine stages, a message before each one, then the result and the PDF. */
+/** What the Worker runs after the module: every stage, a message before each one, then the result and the PDF. */
 const PA_GLUE = `
 onmessage = e => {
   const m = e.data, st = mysStart(m.grid, m.items, m.over), names = mysStages();

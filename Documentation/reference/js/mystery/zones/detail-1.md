@@ -30,7 +30,15 @@ Where a zone number fits: exact box test on the distance map, with clearance.
   - `z` `Object` — zones from mysFlood
   - `i` `number` — zone id
   - `q` `number[]` — [cx, cy, halfWidth, halfHeight, clearance] in grid pixels
-- **`mysSpots(st, z, pk)`** → `Int32Array` — Number position of every zone: the pole when a circle fits, else the first of nine nearby centres where the exact box fits, else -1 (the zone is too small or too thin).
+- **`mysScales(o)`** → `number[]` — Number scales tried, largest first: 1, then down to digitMinMm / digitMm in two steps.
+  - `o` `Object` — options (digitMm, digitMinMm)
+- **`mysSpotAt(st, z, pk, i, k)`** → `number` — Where a number of scale k fits in zone i: the pole when a circle fits, else the first of nine nearby centres where the exact box fits, else -1.
+  - `st` `Object` — state (o, plan, w, dist)
+  - `z` `Object` — zones
+  - `pk` `{r: Float32Array, at: Int32Array}` — poles
+  - `i` `number` — zone
+  - `k` `number` — digit scale
+- **`mysSpots(st, z, pk)`** → `Int32Array` — Number position of every zone, trying smaller digits (mysScales) when the full size fits nowhere.
   - `st` `Object` — state (o, plan, w, dist)
   - `z` `Object` — zones from mysFlood
   - `pk` `{r: Float32Array, at: Int32Array}` — poles from mysPeaks
@@ -72,5 +80,14 @@ Palette bookkeeping around the merge step.
 - **`mysCompact(st)`** — Drop the palette colours that no zone uses any more and renumber the labels.
   - `st` `Object` — state (lab, zones, pal)
 
+### `cells.js`
 
-[← index.md](index.md)
+Mystery cut, the cells: a jittered Voronoi tiling and the zones it makes with the colour zones (each cell keeps the colour of the zone it comes from).
+
+- **`mysCells(w, h, c, seed)`** → `{cell: Int32Array, n: number}` — Voronoi cells of seeds on a jittered square grid (spacing c pixels, fixed pseudo-random seed, so the same photo always gives the same page), measured in a gently waved plane so that the cell borders curve like the colour borders and cannot be told apart from them.
+  - `w` `number` — width
+  - `h` `number` — height
+  - `c` `number` — spacing in pixels
+  - `seed` `number` — another tiling for another seed (0 by default)
+
+[← index.md](index.md) · [detail-2.md →](detail-2.md)

@@ -15,7 +15,8 @@ function mysSmall(z, spots, st) {
   const out = [];
   if (z.Z < 2) return out;
   for (let i = 0; i < z.Z; i++) {
-    if (z.area[i] < st.plan.minArea || (spots && spots[i] < 0)) out.push(i);
+    const tiny = z.area[i] < st.plan.minArea || (spots && spots[i] < 0);
+    if (z.lab[i] !== mysInk() && tiny) out.push(i);
   }
   return out.sort((a, b) => z.area[a] - z.area[b]);
 }

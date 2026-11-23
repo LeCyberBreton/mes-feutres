@@ -15,6 +15,7 @@
     "test_delete_set.py",
     "test_kinds.py",
     "test_page_a4.py",
+    "test_page_a4_warp.py",
     "test_product_kinds.py",
     "test_range.py",
     "test_projects.py",

@@ -19,12 +19,12 @@ Folders of the module: `color` (Lab, CIEDE2000, palette choice), `grid` (smoothi
 filter, zones, distance map), `zones` (merging, number spots, thin parts), `trace` (edge graph,
 Taubin smoothing, Bézier fit), `out` (numbers, legend, SVG, PDF). Top level files: `config.js`
 (options), `layout.js` (page and grid size), `stages.js` and `run.js` (driver), `dom.js` (browser).
-Details of each stage: `mystery-pipeline.md`. Tests and measures: `mystery-bench.md`.
+Details of each stage: `mystery-pipeline.md`; precise and stained-glass modes, straightening: `mystery-ink.md`. Tests and measures: `mystery-bench.md`.
 
 ## Public functions
 
 - `mysBuildAsync(src, items, over, hook)`: browser entry. `src` is an ImageBitmap, an image or a
-  canvas. It scales the photo, runs the 9 stages and yields to the UI between them.
+  canvas. It scales the photo, runs the 10 stages and yields to the UI between them.
   `hook(stage, i, count)` drives a progress bar.
 - `mysBuild(grid, items, over, hook)`: the same, synchronous, on a grid `{w, h, rgb}` that is
   already scaled (`mysPlan` gives the grid size, `mysImageToGrid` fills it).
@@ -73,6 +73,6 @@ count, the number of numbered zones, the SVG size and the time of each stage.
 
 The sheet « pa » (`src/js/projects/page-a4-*.js`) calls the module. The calculation runs in a Web
 Worker: `paWorkerSource()` cuts the module out of the page script (from `function mysPresets(` to the end
-of `mysBuildAsync`), adds a few lines that run the nine stages with a message before each one, and
+of `mysBuildAsync`), adds a few lines that run the ten stages with a message before each one, and
 starts it from a Blob. If no Worker can be started it runs `mysBuildAsync` on the main thread, one stage
 per task. The stop button ends the Worker at once.

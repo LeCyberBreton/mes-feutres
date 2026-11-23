@@ -12,6 +12,7 @@ Options, quality presets and number sizes of the photo → A4 mystery page. Leng
 - **`mysNeed(o, digits)`** → `{w: number, h: number, r: number}` — Size of a zone number and the free radius needed around its centre. The digit box is 6 x 10 font units wide/high with a 1 unit gap between digits.
   - `o` `Object` — options
   - `digits` `number` — number of digits (1 or 2)
+- **`mysInk()`** → `number` — Label of the ink in the label map (never a palette index).
 
 ### `layout.js`
 
@@ -89,10 +90,5 @@ Browser glue: decode a photo, scale it to the working grid, run the pipeline in 
   - `w` `number` — grid width
   - `h` `number` — grid height
 - **`mysYield()`** → `Promise<void>` — Let the browser paint and handle input between two stages.
-- **`mysBuildAsync(src, items, over, hook)`** → `Promise<Object>` — Full conversion from an image, yielding to the UI between stages.
-  - `src` `*` — decoded image
-  - `items` `Array` — owned markers
-  - `over` `Object` — option overrides
-  - `hook` `function(string, number, number)` — progress callback (stage, index, count)
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

@@ -2,6 +2,53 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
+### `projects-mode.test.js` (continued)
+
+- the paper is told from a colour: by the corrected white in a photo, by the page colour on a screenshot
+
+### `projects-rows.test.js`
+
+The rows of a project: the marker to use for each colour, the one it replaces, and how sure the choice is.
+
+- each colour gets the nearest marker you still have, with its second choice
+- two markers that differ and are almost as close are a hesitation, except for an exact colour read with a finer scale
+- when the ideal marker is épuisé the next one is used and the ideal one is shown as missing
+- a marker chosen by hand is kept and never questioned
+- two colours of the page do not claim the same marker when a close one is free
+- nothing in stock gives a row without a marker; a bad colour is skipped
+
+### `ui-bottombar.test.js`
+
+The bottom bar of the home screen: its four buttons and the handlers behind them.
+
+- the bar has Collection, Scanner, Courses and Menu, in that order
+- Scanner is the large button, and Courses opens the shopping list
+- every button of the bar has a handler
+- the bar is a labelled navigation, and the page it shows is the current one
+- in English the bar speaks English
+
+### `ui-home-tabs.test.js`
+
+The title of the home screen and the switch between the collection and the projects.
+
+- the title is the mark, then « Mes » and « feutres » as two words
+- the switch has two buttons, the shown section is pressed, and each shows its count
+- the switch has a handler, and a search always shows the collection
+- in English the switch and the title speak English
+- the counters keep their three buttons
+
+### `ui-update.test.js`
+
+The « new version available » banner: when it is offered, only once, and what its two buttons do.
+
+- the page knows the build it was made with, and says nothing when it has none
+- a service worker of another build makes the banner appear, with its two buttons
+- the same build, an empty message or a page without a build do not bother anyone
+- the banner is shown once per visit, even if the worker speaks again
+- « Plus tard » takes the banner off, « Recharger » reloads the page
+- the app looks for a new version each time it comes back to the screen, never while hidden
+- a failing update check is ignored
+
 ### `util.test.js`
 
 Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, ids, URLs and dates.

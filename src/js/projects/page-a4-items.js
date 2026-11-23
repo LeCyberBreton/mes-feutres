@@ -5,10 +5,28 @@
  */
 
 /** The settings a new « Page A4 » sheet starts with (the mystery module's own names). */
-const PA_OPT = { orient: 'auto', preset: 'normal', colors: 14, stock: true };
+const PA_OPT = { orient: 'auto', preset: 'normal', colors: 14, stock: true, cell: 0 };
+
+/** Cell sizes of the mystery cut (mm): small cells hide the picture best. */
+const PA_CELLS = [4, 6, 8, 10, 12];
+
+/** The numbers of colours offered: more colours, closer to the photo with a large range. */
+const PA_COLORS = [10, 12, 14, 16, 18, 20];
 
 /** A photo whose shortest side is below this many pixels gives a rough page: the person is warned. */
 const PA_MIN_SIDE = 700;
+
+/**
+ * What a level of detail is for (shown under the switch).
+ * @param {string} k - the preset
+ * @returns {string}
+ */
+const paTip = k => ({
+  fast: T('Grandes zones, vite colorié.'),
+  fine: T('Plus de zones, pour une photo nette.'),
+  precise: T('Zones petites et nombreuses : le plus fidèle à la photo.'),
+  lead: T('Vitraux et dessins à contours noirs : les traits deviennent des zones à colorier en foncé.')
+})[k] || T('Un bon équilibre pour la plupart des photos.');
 
 /** The fewest markers the module needs to build a page. */
 const PA_MIN_ITEMS = 3;
@@ -33,9 +51,9 @@ function paItems(kind, stock) {
 /**
  * The options given to the module from the settings of the sheet.
  * @param {Object} p - the props of the sheet
- * @returns {{preset: string, orient: string, colors: number}}
+ * @returns {{preset: string, orient: string, colors: number, cellMm: number, penNote: string}}
  */
-const paOptions = p => ({ preset: p.preset, orient: p.orient, colors: p.colors });
+const paOptions = p => ({ preset: p.preset, orient: p.orient, colors: p.colors, cellMm: p.cell || 0, penNote: T('zones sans numéro') });
 
 /**
  * A file name for the page: the language and today's date.

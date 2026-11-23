@@ -31,7 +31,7 @@ function mysLayout(o, aspect) {
  * @param {number} w source width in pixels
  * @param {number} h source height in pixels
  * @param {{w: number, h: number}} [g] grid already built
- * @returns {Object} {lay, gw, gh, s (mm per grid pixel), minArea (grid pixels)}
+ * @returns {Object} {lay, gw, gh, s (mm per grid pixel), minArea, swallow (grid pixels)}
  */
 function mysPlan(o, w, h, g) {
   const lay = mysLayout(o, w / h);
@@ -39,7 +39,7 @@ function mysPlan(o, w, h, g) {
   const gh = g ? g.h : Math.max(16, Math.round((gw * h) / w));
   const s = lay.box.w / gw;
   lay.box.h = gh * s;
-  return { lay, gw, gh, s, minArea: o.minAreaMm2 / (s * s) };
+  return { lay, gw, gh, s, minArea: o.minAreaMm2 / (s * s), swallow: o.inkSwallowMm2 / (s * s) };
 }
 
 /**

@@ -34,17 +34,18 @@ Single-stroke digit font for the zone numbers (no font file, identical on every 
 
 Zone numbers: one per zone, at the spot found by the merge step.
 
-- **`mysNumbers(st)`** → `{list: Array<{x: number, y: number, s: string, zone: number}>, miss: number}` — Place the number of every zone that has a spot. The merge step already removed the zones that are too small; zones still without a spot (merge pass limit reached) are counted in `miss` rather than given an illegible number.
+- **`mysNumbers(st)`** → `{list: Array<{x: number, y: number, k: number, s: string, zone: number}>, miss: number}` — Place the number of every zone that has a spot. The merge step already removed the zones that are too small; zones still without a spot (merge pass limit reached) are counted in `miss` rather than given an illegible number.
   - `st` `Object` — state (zones, spots, plan, o, w)
 
 ### `legend.js`
 
 Palette column geometry: number, colour swatch and marker name, one row per colour.
 
-- **`mysLegend(lay, pal, o)`** → `Array<Object>` — Lay the palette rows out in the column beside the picture (all values in mm).
+- **`mysLegend(lay, pal, o, pen)`** → `Array<Object>` — Lay the palette rows out in the column beside the picture (all values in mm).
   - `lay` `Object` — page layout from mysLayout
   - `pal` `Array<{hex: string, rgb: number[], name: string}>` — palette, number = index + 1
-  - `o` `Object` — options (unused for now, kept for sizing options)
+  - `o` `Object` — options (penNote)
+  - `pen` `number` — palette index of the lead colour: its row also shows o.penNote
 
 ### `draw.js`
 

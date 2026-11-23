@@ -42,7 +42,7 @@ test('mysBuildAsync plans the grid, reports progress in order, and matches the s
   const seen = [];
   const r = await m.mysBuildAsync({ width: 330, height: 450 }, collection(), over, (n, i, c) => seen.push([n, i, c]));
   assert.deepStrictEqual(seen.map((s) => s[0]), m.mysStages());
-  assert.ok(seen.every((s) => s[2] === 9));
+  assert.ok(seen.every((s) => s[2] === m.mysStages().length));
   assert.deepStrictEqual([FakeCanvas.last.w, FakeCanvas.last.h], [r.w, r.h]);
   const sync = m.mysBuild(scene(r.w, r.h, 3), collection(), over);
   assert.strictEqual(r.svg, sync.svg);

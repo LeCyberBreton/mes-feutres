@@ -41,6 +41,13 @@ Rule: « Page A4 à colorier » turns a photo into a numbered page, which can be
 - A Worker is started (the module is rebuilt from the page script) and still gives the page and a PDF.
 - With every marker épuisé, one button puts the ones the page uses on the list, then it disappears.
 
+### `test_page_a4_warp.py`
+
+Rule: a photo taken at an angle can be straightened before the page is made (four corners, found by themselves on a plain background).
+
+- The four handles land within 3 % of the corners of the picture.
+- A drag moves a handle; « Redresser » keeps the new photo; the page is made from it, cut in mystery cells.
+
 ### `test_product_kinds.py`
 
 Rule: the kind of a product (acrylic, alcohol, gel) can be changed, and a new product takes it from its name.

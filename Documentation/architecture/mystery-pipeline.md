@@ -5,6 +5,12 @@
 Nine stages run in this order (`mysStages()`); each one reads and writes the state `st`, so the
 driver can pause between them. Lengths are millimetres, `s` is the size of a grid pixel in mm.
 
+## Ink (optional, `lead` preset)
+
+0. **ink** (`ink/`, `color/vivid.js`): off by default. The `precise` and `lead` presets (smaller
+   numbers, leads as zones, vivid colours) and the straightening are described in
+   `mystery-ink.md`.
+
 ## Colours
 
 1. **smooth** (`grid/smooth.js`): 5 x 5 bilateral filter on the RGB grid (range sigma 30, one
@@ -13,7 +19,9 @@ driver can pause between them. Lengths are millimetres, `s` is the size of a gri
    (at most `maxBins`, the most populated first) with their mean Lab value. A real CIEDE2000
    matrix compares every cell with every owned marker. Markers are added one by one (greedy
    facility location): each time the one that lowers the weighted colour error most, where a
-   cell weighs `count^0.75` so that small but distinct colours still count. Two chosen markers
+   cell weighs `count^0.75` so that small but distinct colours still count, times
+   `1 + chroma / chromaW` when `chromaW` is set (20 in `lead`: a small red window beats one more
+   grey). Two chosen markers
    stay at least `minSep` apart. A swap pass (as in k-medoids) then improves the choice. The
    palette stops at `colors`, or earlier when the gain falls under `minGain`, never under
    `minColors`. Palette numbers follow lightness: 1 is the lightest.
@@ -35,6 +43,8 @@ driver can pause between them. Lengths are millimetres, `s` is the size of a gri
 pole of a zone, the centre of the plateau where the distance is nearly maximal. If the number
 box (1 digit: 0.6 x 1.0 digit heights, 2 digits: 1.3 x 1.0) with `clearMm` plus a smoothing
 allowance of 1.2 pixels fits at the pole, that is the spot; else nine nearby centres are tried.
+With `digitMinMm` (1.1 mm in `lead`, digits 1.6 mm) the same test is repeated at two smaller
+sizes before the zone counts as having no spot; the SVG draws such a number with a `matrix`.
 The test looks at every pixel of the box: no foreign pixel, no border closer than the clearance.
 A zone with no spot is merged away. The loop ends when every zone has a spot, or after
 `maxMerge` full passes; `stats.unnumbered` counts the zones left without a number (none in

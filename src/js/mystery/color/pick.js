@@ -18,7 +18,10 @@ function mysPick(h, cat, o) {
     .sort((a, b) => h.cnt[b] - h.cnt[a])
     .slice(0, m);
   const w = new Float64Array(m), D = new Float32Array(n * m);
-  for (let i = 0; i < m; i++) w[i] = Math.pow(h.cnt[ord[i]], o.rare);
+  for (let i = 0; i < m; i++) {
+    const b = 3 * ord[i], ch = Math.hypot(h.lab[b + 1], h.lab[b + 2]);
+    w[i] = Math.pow(h.cnt[ord[i]], o.rare) * (o.chromaW ? 1 + ch / o.chromaW : 1);
+  }
   for (let j = 0; j < n; j++) {
     const c = cat[j].lab;
     for (let i = 0; i < m; i++) {

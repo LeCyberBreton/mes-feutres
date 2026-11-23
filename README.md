@@ -74,10 +74,27 @@ Sets of 120, 238 or 360 numbered markers are easy to buy and hard to keep track 
 - Long press on a dot for a quick menu, keyboard shortcuts on a computer, and shortcuts on the installed app icon.
 - A one-minute guided tour on your first visit, which you can replay any time from ⋯ › Guided tour.
 
+**Make a coloring page**
+- **A4 page to color.** In **Projects**, turn a photo into a numbered page ready to print (PDF or SVG), with a legend of the markers you own: one number per area, each number a marker, 10 to 20 colors.
+- **Level of detail**, from *Fast* (large areas) to *Precise* (many small areas, all numbered, the closest to the photo). *Stained glass* is for stained glass and drawings with black outlines: the lines become narrow areas to color with your darkest marker.
+- **Mystery coloring**: every area is cut into cells of 4 to 12 mm; neighbouring cells often share a number, so the picture only shows once colored.
+- **Straighten the photo** taken at an angle: drag its four corners onto the edges of the picture; on a plain background they are found by themselves.
+
 **Private by design**
 - No account, no analytics, no network request: the app only loads its own files. Your data stays in your browser and your photos never leave your phone.
 - Back up to a file and restore it. Opening someone else's backup shows what it would change, and lets you add only what is missing or let the backup win, with Undo.
 - Works offline after the first visit and installs on the home screen. A banner tells you when a new version is ready, and reloads it when you choose.
+
+## From a photo to a coloring page
+
+Two photos turned into A4 pages, and one of them as a mystery coloring, with the *Precise* level of detail and 20 colors chosen in a range of 360 markers. The colored version is a simulation: each numbered area filled with the color of its marker.
+
+<table>
+<tr><th>Photo</th><th>Page to color</th><th>Colored</th></tr>
+<tr><td align="center"><img src="docs/img/examples/guitar-photo.jpg" width="110" alt="A black electric guitar lying on a wooden floor"></td><td align="center"><img src="docs/img/examples/guitar-page.png" width="160" alt="The page to color: the outlines of the guitar and of the floor, with numbers and a legend of 20 markers"></td><td align="center"><img src="docs/img/examples/guitar-colored.png" width="160" alt="The same page with every area filled with the color of its marker"></td></tr>
+<tr><td align="center"><img src="docs/img/examples/speaker-photo.jpg" width="250" alt="A black speaker with a woven cream grille on a wooden shelf"></td><td align="center"><img src="docs/img/examples/speaker-page.png" width="250" alt="The page to color: the outlines of the speaker, with numbers and a legend of 19 markers"></td><td align="center"><img src="docs/img/examples/speaker-colored.png" width="250" alt="The same page with every area filled with the color of its marker"></td></tr>
+<tr><td align="center"><sub><i>Mystery coloring</i>, cells of 6 mm: the picture only shows once colored</sub></td><td align="center"><img src="docs/img/examples/guitar-mystery-page.png" width="160" alt="The mystery page: the guitar is cut into small numbered cells of 6 mm and cannot be seen"></td><td align="center"><img src="docs/img/examples/guitar-mystery-colored.png" width="160" alt="The mystery page colored: the guitar appears"></td></tr>
+</table>
 
 ## Get started
 

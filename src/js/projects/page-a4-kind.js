@@ -23,7 +23,8 @@ KINDS.pa = {
   },
   update(L) {
     const p = L.props;
-    setR(L.el, 'body', p.step === 'busy' ? paBusyHTML(p) : p.step === 'done' ? paDoneHTML(p) : paSetHTML(p));
+    setR(L.el, 'body', p.step === 'busy' ? paBusyHTML(p) : p.step === 'done' ? paDoneHTML(p) : p.step === 'warp' ? paWarpHTML(p) : paSetHTML(p));
+    if (p.step === 'warp') paWarpWire(L);
   },
   close(L) { paStop(L); paFree(L); }
 };

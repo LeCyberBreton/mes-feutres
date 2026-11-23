@@ -16,8 +16,20 @@ Object.assign(ACT, {
   paori(t, L) { L.props.orient = t.dataset.v; KINDS.pa.update(L); },
   /** Chooses the fineness of the drawing. */
   papre(t, L) { L.props.preset = t.dataset.v; KINDS.pa.update(L); },
+  /** Opens the straightening of the photo (four corners to drag). */
+  pawarp(t, L) { L.props.step = 'warp'; KINDS.pa.update(L); },
+  /** Proposes the corners of the picture found on its background. */
+  pawauto(t, L) { L.props.quad = paAutoQuad(paSmall(L.props.orig, 600)); KINDS.pa.update(L); },
+  /** Takes the whole photo (corners at the corners). */
+  pawfull(t, L) { L.props.quad = [0, 0, 1, 0, 1, 1, 0, 1]; KINDS.pa.update(L); },
+  /** Straightens the photo with the chosen corners. */
+  pawok(t, L) { paWarpApply(L); KINDS.pa.update(L); toast(T('Photo redressée')); },
+  /** Back to the settings without straightening. */
+  pawback(t, L) { L.props.step = 'set'; KINDS.pa.update(L); },
   /** Chooses the number of colours. */
   pacol(t, L) { L.props.colors = +t.dataset.v; KINDS.pa.update(L); },
+  /** Chooses the cell size of the mystery cut (0 = no cut). */
+  pacell(t, L) { L.props.cell = +t.dataset.v; KINDS.pa.update(L); },
   /** Switches « only the markers I have in stock ». */
   pastock(t, L) { L.props.stock = !L.props.stock; KINDS.pa.update(L); },
   /** Starts the calculation. */

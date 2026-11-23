@@ -44,22 +44,26 @@ Unit tests (node:test): the application files are loaded in Node and single func
 - [`model-spec.test.js`](detail-4.md) — Number lists of a set ("1-10, 12, A3"): ranges, padding, duplicates, errors and limits.
 - [`model-wish.test.js`](detail-4.md) — Sets to buy: the shopping list takes whole sets, its badge and its text, and how a set leaves the list.
 - [`mystery-async.test.js`](detail-5.md) — Browser glue test with a stubbed canvas: same result as the synchronous path.
+- [`mystery-cells.test.js`](detail-5.md) — Mystery cut: cells of about cellMm, same colours, every cell numbered, same page twice.
 - [`mystery-color.test.js`](detail-5.md) — Colour stage tests: Lab, CIEDE2000 against scikit-image, catalogue, palette choice.
 - [`mystery-fit.test.js`](detail-5.md) — Curve fitting tests: Douglas-Peucker, Bezier error bound, corners, closed loops.
 - [`mystery-grid.test.js`](detail-5.md) — Grid stage tests: bilateral smoothing, majority filter, zones, distance transform, poles.
+- [`mystery-ink.test.js`](detail-5.md) — Ink stage tests: lead detection, walled zones, centre lines, chains, preset, options.
+- [`mystery-lead.test.js`](detail-5.md) — Stained glass and precise modes: vivid colours, leads as zones, smaller numbers.
 - [`mystery-out.test.js`](detail-5.md) — Output tests: number formatting, relative path data, digit font, XML escaping.
 - [`mystery-run.test.js`](detail-5.md) — End-to-end tests: size, exact frame, digit clearance, SVG/PDF validity, async path.
-- [`mystery-style.test.js`](detail-5.md) — Repository rules for src/js/mystery: size, header, JSDoc, naming, index.json, offline.
-- [`mystery-trace.test.js`](detail-5.md) — Tracing tests: every shared border once, nothing on the frame, pinned ends, Taubin.
-- [`mystery-zones.test.js`](detail-5.md) — Zone clean-up tests: merging, number spots, thin parts, palette compaction.
+- [`mystery-style.test.js`](detail-6.md) — Repository rules for src/js/mystery: size, header, JSDoc, naming, index.json, offline.
+- [`mystery-trace.test.js`](detail-6.md) — Tracing tests: every shared border once, nothing on the frame, pinned ends, Taubin.
+- [`mystery-warp.test.js`](detail-6.md) — Straightening a photo: homography, warp, automatic corners.
+- [`mystery-zones.test.js`](detail-6.md) — Zone clean-up tests: merging, number spots, thin parts, palette compaction.
 - [`projects-buy.test.js`](detail-6.md) — « Quoi acheter » : the colours of a project that nothing you own covers, and the sets of the catalogue that would.
 - [`projects-confidence.test.js`](detail-6.md) — How sure a proposal is: second choice, hesitation between two markers that differ, and the words for the distance.
 - [`projects-group.test.js`](detail-6.md) — The kind of markers of a project: which one it starts with, and that its proposals never mix two kinds.
 - [`projects-mode.test.js`](detail-6.md) — Reading modes of a project (automatic, none, white by hand, exact): which colour each one keeps, and reading again.
-- [`projects-rows.test.js`](detail-6.md) — The rows of a project: the marker to use for each colour, the one it replaces, and how sure the choice is.
-- [`ui-bottombar.test.js`](detail-6.md) — The bottom bar of the home screen: its four buttons and the handlers behind them.
-- [`ui-home-tabs.test.js`](detail-6.md) — The title of the home screen and the switch between the collection and the projects.
-- [`ui-update.test.js`](detail-6.md) — The « new version available » banner: when it is offered, only once, and what its two buttons do.
+- [`projects-rows.test.js`](detail-7.md) — The rows of a project: the marker to use for each colour, the one it replaces, and how sure the choice is.
+- [`ui-bottombar.test.js`](detail-7.md) — The bottom bar of the home screen: its four buttons and the handlers behind them.
+- [`ui-home-tabs.test.js`](detail-7.md) — The title of the home screen and the switch between the collection and the projects.
+- [`ui-update.test.js`](detail-7.md) — The « new version available » banner: when it is offered, only once, and what its two buttons do.
 - [`util.test.js`](detail-7.md) — Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, ids, URLs and dates.
 
 [detail-1.md →](detail-1.md)

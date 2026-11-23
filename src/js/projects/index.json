@@ -26,6 +26,7 @@
     "inputs.js",
     "page-a4-items.js",
     "page-a4-html.js",
+    "page-a4-warp.js",
     "page-a4-kind.js",
     "page-a4-worker.js",
     "page-a4-run.js",
