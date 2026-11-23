@@ -19,6 +19,7 @@ End-to-end tests: the public site is built, served on a local port and driven in
 - [`test_backup.py`](detail-2.md) — Rule: a backup saved from one notebook restores the same stock into another one.
 - [`test_delete_set.py`](detail-2.md) — Rule: a set leaves the collection only after two deliberate steps, and comes back from the list of deleted sets.
 - [`test_kinds.py`](detail-2.md) — Rule: a project proposes one kind of markers (acrylic, alcohol, gel) and never a mix; the kind of a product can be changed.
+- [`test_page_a4.py`](detail-2.md) — Rule: « Page A4 à colorier » turns a photo into a numbered page, which can be saved as a PDF or an SVG and kept as a project.
 - [`test_product_kinds.py`](detail-2.md) — Rule: the kind of a product (acrylic, alcohol, gel) can be changed, and a new product takes it from its name.
 - [`test_range.py`](detail-2.md) — Rule: « Par gamme » shows the closest marker of every range, whether you own it or could buy it.
 - [`test_projects.py`](detail-2.md) — Rule: a page scanned from the bottom bar is read the right way (exact for a screenshot, white balance for a photo), and the reading can be changed and undone.

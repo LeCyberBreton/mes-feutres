@@ -5,6 +5,6 @@
 English text of every French sentence of the application (the French sentence is the key). One file per theme; the order does not matter.
 
 
-Data files: `i18n.json`, `color.json`, `data.json`, `data-backup.json`, `model.json`, `model-cart.json`, `exporters.json`, `exporters-pdf.json`, `ui-core.json`, `ui-shared.json`, `ui-home.json`, `ui-product.json`, `ui-marker.json`, `ui-photo.json`, `ui-editor.json`, `ui-find.json`, `ui-quick.json`, `ui-lists.json`, `ui-cart.json`, `ui-help.json`, `ui-update.json`, `ui-menu.json`, `ui-forms.json`, `ui-sets.json`, `ui-export.json`, `ui-backup.json`, `ui-actions.json`, `projects.json`, `tour.json`, `calibrate.json`, `dynamic.json`, `catalog.json`
+Data files: `i18n.json`, `color.json`, `data.json`, `data-backup.json`, `model.json`, `model-cart.json`, `exporters.json`, `exporters-pdf.json`, `ui-core.json`, `ui-shared.json`, `ui-home.json`, `ui-product.json`, `ui-marker.json`, `ui-photo.json`, `ui-editor.json`, `ui-find.json`, `ui-quick.json`, `ui-lists.json`, `ui-cart.json`, `ui-help.json`, `ui-update.json`, `ui-menu.json`, `ui-forms.json`, `ui-sets.json`, `ui-export.json`, `ui-backup.json`, `ui-actions.json`, `projects.json`, `projects-a4.json`, `tour.json`, `calibrate.json`, `dynamic.json`, `catalog.json`
 
 [detail-1.md →](detail-1.md)

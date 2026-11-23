@@ -23,6 +23,11 @@
     "viewer.js",
     "buy-html.js",
     "buy.js",
-    "inputs.js"
+    "inputs.js",
+    "page-a4-items.js",
+    "page-a4-html.js",
+    "page-a4-kind.js",
+    "page-a4-run.js",
+    "page-a4-actions.js"
   ]
 }

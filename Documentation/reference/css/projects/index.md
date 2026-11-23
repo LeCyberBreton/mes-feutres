@@ -13,5 +13,6 @@ Projects built from a photo, and the calibration of your own markers (« Mesurer
 - `viewer.css` — The thumbnail of a project as a button, and the sheet that shows it enlarged.
 - `buy.css` — « Quoi acheter » : the cards of the sets to buy and the colours nothing covers.
 - `calibrate.css` — « Mesurer ma gamme » : the instructions, the photo with its pins, the rows of the check and the foot.
+- `page-a4.css` — « Page A4 à colorier »: settings, progress and the page picture.
 
 [detail-1.md →](detail-1.md)

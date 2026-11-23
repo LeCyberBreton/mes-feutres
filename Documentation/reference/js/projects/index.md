@@ -29,5 +29,10 @@ Projects: a photo of a printed colour chart becomes a list of the closest marker
 - [`buy-html.js`](detail-3.md) — Markup of « Quoi acheter » : the card of the project, the sets to buy and the colours nothing covers.
 - [`buy.js`](detail-3.md) — Layer kind « pjbuy » : the sets of the catalogue to buy to cover a project.
 - [`inputs.js`](detail-3.md) — Input handlers of the project sheet.
+- [`page-a4-items.js`](detail-4.md) — « Page A4 à colorier » : the default settings and the markers given to the mystery module.
+- [`page-a4-html.js`](detail-4.md) — « Page A4 à colorier » : what the sheet shows at each step (settings, calculation, result).
+- [`page-a4-kind.js`](detail-4.md) — Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered colouring page).
+- [`page-a4-run.js`](detail-4.md) — « Page A4 à colorier » : loading the photo and running the calculation.
+- [`page-a4-actions.js`](detail-4.md) — « Page A4 à colorier » : the handlers of the sheet and of the entry buttons.
 
 [detail-1.md →](detail-1.md)

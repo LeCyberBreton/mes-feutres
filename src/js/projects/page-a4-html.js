@@ -1,0 +1,54 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file « Page A4 à colorier » : what the sheet shows at each step (settings, calculation, result).
+ */
+
+/**
+ * One line of settings: a label and a switch between choices.
+ * @param {string} label - the setting
+ * @param {string} seg - the switch (HTML)
+ * @returns {string}
+ */
+const paRow = (label, seg) => `<div class="pa-row"><b>${label}</b>${seg}</div>`;
+
+/**
+ * The settings step: kind, orientation, fineness, number of colours, stock, photo, start.
+ * @param {Object} p - the props of the sheet
+ * @returns {string}
+ */
+function paSetHTML(p) {
+  const ks = pjKinds(), on = p.stock ? 'true' : 'false', ready = !!p.img;
+  return '<div class="pa-set">' +
+    (ks.length > 1 ? paRow(T('Type de feutres'), pjSeg('pakind', p.kind, ks.map(k => [k, kindLabel(k)]))) : '') +
+    paRow(T('Orientation'), pjSeg('paori', p.orient, [['auto', T('Auto')], ['port', T('Portrait')], ['land', T('Paysage')]])) +
+    paRow(T('Finesse'), pjSeg('papre', p.preset, [['fast', T('Rapide')], ['normal', T('Normal')], ['fine', T('Fin')]])) +
+    paRow(T('Nombre de couleurs'), pjSeg('pacol', String(p.colors), [['10', '10'], ['12', '12'], ['14', '14']])) +
+    `<div class="cardbox"><div class="rowx"><span class="lbl">${T('Seulement mes feutres en réserve')}<small>${T('Sinon, les feutres épuisés peuvent aussi servir')}</small></span>
+      <button class="sw" role="switch" aria-checked="${on}" aria-label="${T('Seulement mes feutres en réserve')}" data-act="pastock"></button></div></div>` +
+    `<div class="pad"><label class="btn ghost">${ready ? T('Changer de photo') : T('Choisir une photo')}<input type="file" accept="image/*" data-in="pafile" hidden></label></div>` +
+    `<div class="pad"><button class="btn" data-act="pastart"${ready ? '' : ' disabled'}>${T('Calculer la page')}</button></div>` +
+    `<p class="hint2">${T('Le calcul se fait sur ton téléphone : la photo ne quitte pas l’appareil.')}</p></div>`;
+}
+
+/**
+ * The calculation step: a progress bar and a cancel button.
+ * @param {Object} p - the props of the sheet
+ * @returns {string}
+ */
+const paBusyHTML = p => `<div class="pa-busy"><p>${T('Calcul en cours · étape {0} sur {1}', p.n || 1, p.of || 9)}</p><progress max="${p.of || 9}" value="${p.n || 1}"></progress></div><div class="pad"><button class="btn ghost" data-act="pacancel">${T('Interrompre le calcul')}</button></div>`;
+
+/**
+ * The result step: the page, what it contains and the actions.
+ * @param {Object} p - the props of the sheet
+ * @returns {string}
+ */
+function paDoneHTML(p) {
+  const s = p.res.stats;
+  return `<div class="pa-done"><img class="pa-pg" src="${esc(p.url)}" alt="${T('Page A4 à colorier')}">
+    <p class="hint2">${plural(s.colors, T('couleur'), T('couleurs'))} · ${plural(s.zones, T('zone'), T('zones'))}</p></div>
+    <div class="pad"><button class="btn" data-act="papdf">${T('Enregistrer le PDF')}</button></div>
+    <div class="pad"><button class="btn ghost" data-act="pasvg">${T('Enregistrer le SVG')}</button></div>
+    <div class="pad"><button class="btn ghost" data-act="paproj"${p.saved ? ' disabled' : ''}>${p.saved ? T('Projet créé') : T('Créer un projet')}</button></div>
+    <div class="pad"><button class="btn ghost" data-act="paagain">${T('Autres réglages')}</button></div>`;
+}

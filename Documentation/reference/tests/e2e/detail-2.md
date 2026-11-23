@@ -31,6 +31,14 @@ Rule: a project proposes one kind of markers (acrylic, alcohol, gel) and never a
 - After a reload the project is still on its kind; the next project starts on it.
 - No kind in the project: the proposals are acrylic, and the switch is there.
 
+### `test_page_a4.py`
+
+Rule: « Page A4 à colorier » turns a photo into a numbered page, which can be saved as a PDF or an SVG and kept as a project.
+
+- The page shows, then the PDF and the SVG download as real files.
+- « Créer un projet » adds a project to the strip; Échap closes the sheet.
+- The title and the start button are translated.
+
 ### `test_product_kinds.py`
 
 Rule: the kind of a product (acrylic, alcohol, gel) can be changed, and a new product takes it from its name.
