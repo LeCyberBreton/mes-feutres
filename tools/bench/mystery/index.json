@@ -1,0 +1,16 @@
+{
+  "about": "Benchmarks of the photo to A4 mystery page: Node bench, phone page, headless Chrome run.",
+  "order": [
+    "bench.js",
+    "chrome.js",
+    "verify.py",
+    "phone.js",
+    "phone_page.html",
+    "phone_style.css",
+    "phone_util.js",
+    "phone_view.js",
+    "phone_save.js",
+    "phone_page.js",
+    "demo/"
+  ]
+}

@@ -25,5 +25,5 @@ KINDS.pa = {
     const p = L.props;
     setR(L.el, 'body', p.step === 'busy' ? paBusyHTML(p) : p.step === 'done' ? paDoneHTML(p) : paSetHTML(p));
   },
-  close(L) { L.props.tok++; paFree(L); }
+  close(L) { paStop(L); paFree(L); }
 };

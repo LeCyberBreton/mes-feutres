@@ -13,6 +13,7 @@ writes a vector SVG (millimetres) and a hand written PDF.
 |---|---|
 | `src/js/mystery/` | The module: 38 files, about 1,900 lines, 69 KB (22 KB gzipped). |
 | `tests/unit/mystery-*.test.js` | 42 unit tests; helpers in `tests/unit/mystery/`. |
+| `tools/bench/mystery/` | Node bench, phone benchmark page, headless Chrome runner. |
 
 Folders of the module: `color` (Lab, CIEDE2000, palette choice), `grid` (smoothing, majority
 filter, zones, distance map), `zones` (merging, number spots, thin parts), `trace` (edge graph,
@@ -55,7 +56,7 @@ count, the number of numbered zones, the SVG size and the time of each stage.
 
 ## Integration checklist
 
-1. Add `"mystery"` to `order` in `src/js/index.json`; list the three pages in `Documentation/architecture/index.md` (done).
+1. Add `"mystery"` to `order` in `src/js/index.json`; list the three pages in `Documentation/architecture/index.md` and the folder `mystery` in `tools/bench/index.json` (done).
 2. Map the marker set of the project to `items`; keep the set of the project, never the whole
    collection.
 3. Add the action in the project screen. All user texts go through `T('…')` in the UI code: the
@@ -67,3 +68,11 @@ count, the number of numbered zones, the SVG size and the time of each stage.
 5. Save with the existing export path (`downloads` capability in the artifact). SVG is text, PDF
    is bytes. Nothing else leaves the device.
 6. Run `node --test tests/unit/mystery-*.test.js`, then the repository suites.
+
+## In the application
+
+The sheet « pa » (`src/js/projects/page-a4-*.js`) calls the module. The calculation runs in a Web
+Worker: `paWorkerSource()` cuts the module out of the page script (from `function mysPresets(` to the end
+of `mysBuildAsync`), adds a few lines that run the nine stages with a message before each one, and
+starts it from a Blob. If no Worker can be started it runs `mysBuildAsync` on the main thread, one stage
+per task. The stop button ends the Worker at once.

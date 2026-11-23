@@ -4,6 +4,10 @@
 
 The bench: the photo reader tried on charts photographed in many conditions (simulated), with the right answer known, to measure how well it reads and to catch regressions.
 
+## Sub-folders
+
+- [`mystery/`](mystery/index.md) — Benchmarks of the photo to A4 mystery page: Node bench, phone page, headless Chrome run. *(10 files, 53 items)*
+
 ## Files
 
 - [`geometry.js`](detail-1.md) — Bench: where a flat page lands in the picture (margin, tilt, perspective) and the way back from a pixel to the page.

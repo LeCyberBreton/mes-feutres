@@ -32,7 +32,9 @@ Projects: a photo of a printed colour chart becomes a list of the closest marker
 - [`page-a4-items.js`](detail-4.md) — « Page A4 à colorier » : the default settings and the markers given to the mystery module.
 - [`page-a4-html.js`](detail-4.md) — « Page A4 à colorier » : what the sheet shows at each step (settings, calculation, result).
 - [`page-a4-kind.js`](detail-4.md) — Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered colouring page).
+- [`page-a4-worker.js`](detail-4.md) — « Page A4 à colorier » : the calculation in a Web Worker, built from the module's own source text.
 - [`page-a4-run.js`](detail-4.md) — « Page A4 à colorier » : loading the photo and running the calculation.
+- [`page-a4-cart.js`](detail-4.md) — « Page A4 à colorier » : the épuisé markers of the page and the shopping list.
 - [`page-a4-actions.js`](detail-4.md) — « Page A4 à colorier » : the handlers of the sheet and of the entry buttons.
 
 [detail-1.md →](detail-1.md)

@@ -38,6 +38,8 @@ Rule: « Page A4 à colorier » turns a photo into a numbered page, which can be
 - The page shows, then the PDF and the SVG download as real files.
 - « Créer un projet » adds a project to the strip; Échap closes the sheet.
 - The title and the start button are translated.
+- A Worker is started (the module is rebuilt from the page script) and still gives the page and a PDF.
+- With every marker épuisé, one button puts the ones the page uses on the list, then it disappears.
 
 ### `test_product_kinds.py`
 

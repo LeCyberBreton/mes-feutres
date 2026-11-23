@@ -44,6 +44,19 @@ Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered co
 - **`paFree(L)`** — Frees what a result holds (the address of the page picture).
   - `L` `Layer` — the sheet
 
+### `page-a4-worker.js`
+
+« Page A4 à colorier » : the calculation in a Web Worker, built from the module's own source text.
+
+- **`PA_GLUE`** — What the Worker runs after the module: nine stages, a message before each one, then the result and the PDF.
+- **`paWorkerSource()`** → `string` — The source text of the module as found in the page script (from its first function to the end of its last one) followed by the Worker code; "" when the page does not hold it in that form.
+- **`paStop(L)`** — Stops the calculation of a sheet: a new token and the Worker, if any, ended at once.
+  - `L` `Layer` — the sheet
+- **`paWorker(L, items, tok)`** → `boolean` — Starts the calculation in a Worker.
+  - `L` `Layer` — the sheet
+  - `items` `Array` — the markers
+  - `tok` `number` — the token of the run
+
 ### `page-a4-run.js`
 
 « Page A4 à colorier » : loading the photo and running the calculation.
@@ -51,9 +64,28 @@ Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered co
 - **`paLoad(file, L)`** — Loads a photo for the page: decodes it, keeps a small thumbnail and warns when it is small.
   - `L` `Layer` — the sheet
   - `file` `File` — the image
-- **`paRun(L)`** — Runs the nine stages of the module on the chosen photo, one task at a time; a new token or a cancel stops it at the next stage.
+- **`paDone(L, tok, res)`** — Shows the result of a calculation (from the Worker or from the main thread), unless it was cancelled.
+  - `L` `Layer` — the sheet
+  - `tok` `number` — the token of the run
+  - `res` `Object` — svg, stats, palette and either pdf (bytes) or draw
+- **`paRunMain(L, items, tok)`** — Runs the nine stages on the main thread, one task at a time (the fallback when no Worker can be used).
+  - `L` `Layer` — the sheet
+  - `items` `Array` — the markers
+  - `tok` `number` — the token of the run
+- **`paRun(L)`** — Runs the calculation: in a Worker when the browser allows it (the screen stays smooth and it can be stopped at once), otherwise on the main thread.
   - `L` `Layer` — the sheet
 - **`paProject(L)`** — Creates a project from the page: the markers it uses, in the kind of the page.
+  - `L` `Layer` — the sheet
+
+### `page-a4-cart.js`
+
+« Page A4 à colorier » : the épuisé markers of the page and the shopping list.
+
+- **`paMissing(p)`** → `Marker[]` — The markers of the page that are épuisé and not yet on the shopping list.
+  - `p` `Object` — the props of the sheet
+- **`paCartHTML(p)`** → `string` — The button that puts the missing markers on the shopping list; nothing when none is missing.
+  - `p` `Object` — the props of the sheet
+- **`paCart(L)`** — Puts the épuisé markers of the page on the shopping list, in one change that can be undone.
   - `L` `Layer` — the sheet
 
 ### `page-a4-actions.js`
@@ -62,17 +94,5 @@ Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered co
 
 - **`ACT.pa()`** — Opens the sheet « Page A4 à colorier » (needs markers of a known colour).
 - **`ACT.pakind(t, L)`** — Chooses the kind of markers.
-- **`ACT.paori(t, L)`** — Chooses the orientation of the page.
-- **`ACT.papre(t, L)`** — Chooses the fineness of the drawing.
-- **`ACT.pacol(t, L)`** — Chooses the number of colours.
-- **`ACT.pastock(t, L)`** — Switches « only the markers I have in stock ».
-- **`ACT.pastart(t, L)`** — Starts the calculation.
-- **`ACT.pacancel(t, L)`** — Cancels the calculation.
-- **`ACT.paagain(t, L)`** — Back to the settings, keeping the photo.
-- **`ACT.papdf(t, L)`** — Saves the page as a PDF.
-- **`ACT.pasvg(t, L)`** — Saves the page as an SVG.
-- **`ACT.paproj(t, L)`** — Creates a project from the page.
-- **`IN.pafile(el)`** — A photo chosen for the page.
 
-
-[← detail-3.md](detail-3.md)
+[← detail-3.md](detail-3.md) · [detail-5.md →](detail-5.md)

@@ -49,6 +49,7 @@ function paDoneHTML(p) {
     <p class="hint2">${plural(s.colors, T('couleur'), T('couleurs'))} · ${plural(s.zones, T('zone'), T('zones'))}</p></div>
     <div class="pad"><button class="btn" data-act="papdf">${T('Enregistrer le PDF')}</button></div>
     <div class="pad"><button class="btn ghost" data-act="pasvg">${T('Enregistrer le SVG')}</button></div>
+    ${paCartHTML(p)}
     <div class="pad"><button class="btn ghost" data-act="paproj"${p.saved ? ' disabled' : ''}>${p.saved ? T('Projet créé') : T('Créer un projet')}</button></div>
     <div class="pad"><button class="btn ghost" data-act="paagain">${T('Autres réglages')}</button></div>`;
 }

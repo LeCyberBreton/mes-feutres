@@ -21,26 +21,47 @@ function paLoad(file, L) {
 }
 
 /**
- * Runs the nine stages of the module on the chosen photo, one task at a time; a new token or a
- * cancel stops it at the next stage.
+ * Shows the result of a calculation (from the Worker or from the main thread), unless it was cancelled.
  * @param {Layer} L - the sheet
+ * @param {number} tok - the token of the run
+ * @param {Object} res - svg, stats, palette and either pdf (bytes) or draw
  */
-function paRun(L) {
-  const p = L.props, items = paItems(p.kind, p.stock), tok = ++p.tok;
-  if (items.length < PA_MIN_ITEMS) { toast(T('Il faut au moins 3 feutres de ce type avec une couleur connue')); return; }
-  Object.assign(p, { step: 'busy', n: 1, of: 9 }); paFree(L); KINDS.pa.update(L);
+function paDone(L, tok, res) {
+  const p = L.props;
+  if (p.tok !== tok || !L.el.isConnected) return;
+  Object.assign(p, { res, saved: false, step: 'done', url: URL.createObjectURL(new Blob([res.svg], { type: 'image/svg+xml' })) });
+  KINDS.pa.update(L);
+}
+
+/**
+ * Runs the nine stages on the main thread, one task at a time (the fallback when no Worker can be used).
+ * @param {Layer} L - the sheet
+ * @param {Array} items - the markers
+ * @param {number} tok - the token of the run
+ */
+function paRunMain(L, items, tok) {
+  const p = L.props;
   const hook = (stage, i, n) => {
     if (p.tok !== tok) throw new Error('cancel');
     p.n = i + 1; p.of = n; KINDS.pa.update(L);
   };
-  mysBuildAsync(p.img, items, paOptions(p), hook).then(res => {
-    if (p.tok !== tok || !L.el.isConnected) return;
-    Object.assign(p, { res, saved: false, step: 'done', url: URL.createObjectURL(new Blob([res.svg], { type: 'image/svg+xml' })) });
-    KINDS.pa.update(L);
-  }).catch(e => {
+  mysBuildAsync(p.img, items, paOptions(p), hook).then(res => paDone(L, tok, res)).catch(e => {
     if (p.tok !== tok || !L.el.isConnected || (e && e.message === 'cancel')) return;
     p.step = 'set'; KINDS.pa.update(L); toast(T('Calcul impossible avec cette photo'));
   });
+}
+
+/**
+ * Runs the calculation: in a Worker when the browser allows it (the screen stays smooth and it can be
+ * stopped at once), otherwise on the main thread.
+ * @param {Layer} L - the sheet
+ */
+function paRun(L) {
+  const p = L.props, items = paItems(p.kind, p.stock);
+  if (items.length < PA_MIN_ITEMS) { toast(T('Il faut au moins 3 feutres de ce type avec une couleur connue')); return; }
+  paStop(L); const tok = ++p.tok;
+  Object.assign(p, { step: 'busy', n: 1, of: 9 }); paFree(L); KINDS.pa.update(L);
+  if (!paWorker(L, items, tok)) paRunMain(L, items, tok);
 }
 
 /**
