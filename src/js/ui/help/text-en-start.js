@@ -14,8 +14,11 @@ function helpStartEN(local) {
   a.push(['book', 'What is this app for?', `
     <p><b>My markers</b> is your notebook for coloring markers: free, no account, no ads. Each set (GuangNa, Flysea, Languo, Chen Rui…) is stored with all its numbers, shown as dots in the marker’s color.</p>
     <p>For each number, you note how many spares you have <b>in stock</b>, whether it is <b>out of stock</b> (you no longer have it) and whether you want to <b>buy it again</b>. A photo of a coloring page tells you which markers in your collection come closest.</p>${local ? '\n    <p>Your data stays <b>on this device</b>: nothing is sent, nothing is tracked.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'What’s new in version 2.11', `
-    <ul><li><b>A4 coloring page</b>: in the <b>Projects</b> tab, turn a photo into a numbered page ready to print (PDF or SVG), using the markers of your collection. It is made on your phone, offline.</li>
+  a.push(['spark', 'What’s new in version 2.12', `
+    <ul><li><b>A closer A4 page</b>: the <b>Precise</b> level of detail makes many small areas, all numbered; <b>Stained glass</b> turns the leads of a stained glass or of an outlined drawing into areas to color with your darkest marker.</li>
+    <li><b>Mystery coloring</b>: every area is cut into cells of 4 to 12 mm; the picture only shows once colored.</li>
+    <li><b>Straighten the photo</b>: drag the 4 corners onto the edges of the picture; they are found by themselves on a plain background.</li>
+    <li><b>A4 coloring page</b>: in the <b>Projects</b> tab, turn a photo into a numbered page ready to print (PDF or SVG), using the markers of your collection. It is made on your phone, offline.</li>
     <li>Choose the orientation, the level of detail, the number of colors, and keep only the markers you have in stock.</li>
     <li><b>Create a project</b> keeps the list of markers used.</li></ul>`]);
   a.push(['search', 'Finding a marker', `

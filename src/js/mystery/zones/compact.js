@@ -25,12 +25,13 @@ function mysPalDe(st) {
  */
 function mysCompact(st) {
   const k = st.pal.length, z = st.zones, used = new Uint8Array(k);
-  for (let i = 0; i < z.Z; i++) used[z.lab[i]] = 1;
+  for (let i = 0; i < z.Z; i++) if (z.lab[i] !== mysInk()) used[z.lab[i]] = 1;
   const map = new Uint8Array(k), pal = [];
   for (let c = 0; c < k; c++) {
     if (used[c]) { map[c] = pal.length; pal.push(st.pal[c]); }
   }
-  for (let i = 0; i < st.lab.length; i++) st.lab[i] = map[st.lab[i]];
-  for (let i = 0; i < z.Z; i++) z.lab[i] = map[z.lab[i]];
+  const ink = mysInk();
+  for (let i = 0; i < st.lab.length; i++) if (st.lab[i] !== ink) st.lab[i] = map[st.lab[i]];
+  for (let i = 0; i < z.Z; i++) if (z.lab[i] !== mysInk()) z.lab[i] = map[z.lab[i]];
   st.pal = pal;
 }

@@ -2,6 +2,14 @@
 
 [Reference](../../../index.md) › [js](../../index.md) › [mystery](../index.md) › [grid](index.md)
 
+### `blur.js`
+
+Light Gaussian blur before the edge-preserving filter: a fine texture (a woven grille, a fabric, wood grain) would otherwise be kept as edges and split into blotches.
+
+- **`mysBlur(g, sigma)`** → `{w: number, h: number, rgb: Uint8ClampedArray}` — Separable Gaussian blur of an RGB grid (edges clamped).
+  - `g` `{w: number, h: number, rgb: Uint8ClampedArray}` — grid
+  - `sigma` `number` — standard deviation in pixels (0 = no blur)
+
 ### `smooth.js`
 
 Edge-preserving smoothing (small bilateral filter) of the RGB grid.

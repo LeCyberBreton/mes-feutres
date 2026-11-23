@@ -75,3 +75,17 @@ test('minSep keeps near-identical markers apart; assignment follows the nearest 
   const lab = m.mysAssign(h, rgb, n, [twin[0], twin[2]]);
   assert.ok(lab.slice(0, 400).every((v) => v === 0) && lab.slice(400).every((v) => v === 1));
 });
+test('precise uses every colour asked for (up to 20) when the photo and the range allow it', () => {
+  const w = 120, h = 80, rgb = new Uint8ClampedArray(w * h * 3);
+  for (let i = 0; i < w * h; i++) {
+    const x = i % w, y = Math.floor(i / w), k = Math.floor(x / 10) + 12 * Math.floor(y / 40);
+    rgb.set([(k * 53) % 256, (k * 97 + 40) % 256, (k * 31 + 90) % 256], i * 3);
+  }
+  const pal = (o) => {
+    const st = m.mysStart({ w, h, rgb }, collection(), o);
+    ['ink', 'smooth', 'palette'].forEach((n) => m.mysRun(st, n));
+    return st.pal.length;
+  };
+  assert.strictEqual(pal({ preset: 'precise', colors: 20 }), 20);
+  assert.ok(pal({ preset: 'precise', colors: 14 }) === 14);
+});

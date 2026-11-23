@@ -12,5 +12,7 @@ Zone clean-up: merge zones too small or too thin for a number, cut thin parts, c
 - [`thin.js`](detail-1.md) — Remove the parts of zones that are too thin to colour (morphological opening).
 - [`merge.js`](detail-1.md) — Remove the zones that cannot carry a number: too small or too thin.
 - [`compact.js`](detail-1.md) — Palette bookkeeping around the merge step.
+- [`cells.js`](detail-1.md) — Mystery cut, the cells: a jittered Voronoi tiling and the zones it makes with the colour zones (each cell keeps the colour of the zone it comes from).
+- [`split.js`](detail-2.md) — Mystery cut: every colour zone is cut into cells of about `cellMm`, so the outlines no longer show the picture; neighbouring cells often carry the same number.
 
 [detail-1.md →](detail-1.md)

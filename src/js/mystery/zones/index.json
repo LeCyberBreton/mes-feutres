@@ -1,4 +1,4 @@
 {
   "about": "Zone clean-up: merge zones too small or too thin for a number, cut thin parts, compact the palette.",
-  "order": ["adjacent.js", "apply.js", "spots.js", "thin.js", "merge.js", "compact.js"]
+  "order": ["adjacent.js", "apply.js", "spots.js", "thin.js", "merge.js", "compact.js", "cells.js", "split.js"]
 }

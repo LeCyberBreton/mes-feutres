@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Mes feutres 2.11 — carnet de feutres de coloriage · coloring-marker notebook
+  Mes feutres 2.12 — carnet de feutres de coloriage · coloring-marker notebook
   Copyright (C) 2026 LeCyberBreton
   Free software under the GNU Affero General Public License v3 (AGPL-3.0-only), without any warranty.
   Source code and license text: https://github.com/LeCyberBreton/mes-feutres
@@ -34,9 +34,9 @@
 <meta name="twitter:description" content="Carnet gratuit de feutres de coloriage : réserve, épuisés, courses, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.">
 <meta name="twitter:image" content="https://lecyberbreton.github.io/mes-feutres/preview.png">
 <meta name="twitter:image:alt" content="Mes feutres — My markers : une grille de pastilles de couleur numérotées, néon sur fond noir / a grid of numbered neon color dots on black.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mes feutres", "alternateName": "My markers", "softwareVersion": "2.11", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser, installable)", "description": "Carnet gratuit de feutres de coloriage : réserve, épuisés, courses, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.", "url": "https://lecyberbreton.github.io/mes-feutres/", "image": "https://lecyberbreton.github.io/mes-feutres/preview.png", "inLanguage": ["fr", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/agpl-3.0.html", "sameAs": "https://github.com/LeCyberBreton/mes-feutres", "author": {"@type": "Person", "name": "LeCyberBreton", "url": "https://github.com/LeCyberBreton"}, "featureList": ["Stock, out-of-stock and shopping list per marker", "Photo of a coloring page palette to closest markers (CIEDE2000)", "Find markers by color", "Notes and favorites", "PDF color chart and CSV export", "Backup and merge", "Works offline", "Neon and light themes", "French and English"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mes feutres", "alternateName": "My markers", "softwareVersion": "2.12", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser, installable)", "description": "Carnet gratuit de feutres de coloriage : réserve, épuisés, courses, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.", "url": "https://lecyberbreton.github.io/mes-feutres/", "image": "https://lecyberbreton.github.io/mes-feutres/preview.png", "inLanguage": ["fr", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/agpl-3.0.html", "sameAs": "https://github.com/LeCyberBreton/mes-feutres", "author": {"@type": "Person", "name": "LeCyberBreton", "url": "https://github.com/LeCyberBreton"}, "featureList": ["Stock, out-of-stock and shopping list per marker", "Photo of a coloring page palette to closest markers (CIEDE2000)", "Find markers by color", "Notes and favorites", "PDF color chart and CSV export", "Backup and merge", "Works offline", "Neon and light themes", "French and English"]}</script>
 <meta name="theme-color" content="#FBF6F1">
-<meta name="build" content="3dc44c24">
+<meta name="build" content="c77aa10c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mes feutres">
@@ -830,6 +830,12 @@ a.chipb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline
 .pa-done .hint2{padding:8px 0 0;text-align:center}
 .pj-btns{display:flex;gap:8px}
 .pj-cl[data-act=pa]{width:100%;text-align:left}
+.pa-tip{display:block;color:var(--mute);font-size:12.5px;line-height:1.35}
+.pa-wbox{position:relative;margin:10px 0 0;touch-action:none;user-select:none}
+.pa-wbox img{display:block;width:100%;height:auto;border-radius:6px}
+.pa-wbox svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pa-wbox polygon{fill:rgba(255,255,255,.12);stroke:var(--find);stroke-width:.6;vector-effect:non-scaling-stroke}
+.pa-h{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid var(--find);background:rgba(255,255,255,.35);box-shadow:0 1px 4px rgba(0,0,0,.4);touch-action:none;cursor:grab}
 body{background:transparent}
 :root:not([data-theme="light"]) body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 844' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23B77DFF' stroke-opacity='0.34' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='350' cy='120' r='230'/%3E%3Ccircle cx='350' cy='120' r='197.8'/%3E%3Ccircle cx='350' cy='120' r='142.6'/%3E%3Ccircle cx='350' cy='120' r='96.6'/%3E%3Ccircle cx='350' cy='120' r='50.6'/%3E%3Ccircle cx='350' cy='120' r='20.7'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(0 350 120)' fill='%23FF6B3D' fill-opacity='0.3'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(30 350 120)' fill='%23FF6B3D' fill-opacity='0.3'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(60 350 120)'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(90 350 120)'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(120 350 120)'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(150 350 120)'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(180 350 120)'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(210 350 120)'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(240 350 120)' fill='%23B77DFF' fill-opacity='0.3'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(270 350 120)'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(300 350 120)'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(330 350 120)' fill='%2319E3FF' fill-opacity='0.3'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(7.5 350 120)' fill='%2319E3FF' fill-opacity='0.3'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(22.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(37.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(52.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(67.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(82.5 350 120)' fill='%23FF6B3D' fill-opacity='0.3'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(97.5 350 120)' fill='%23FF2E93' fill-opacity='0.3'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(112.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(127.5 350 120)' fill='%23FF6B3D' fill-opacity='0.3'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(142.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(157.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(172.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(187.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(202.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(217.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(232.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(247.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(262.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(277.5 350 120)' fill='%2319E3FF' fill-opacity='0.3'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(292.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(307.5 350 120)' fill='%23B77DFF' fill-opacity='0.3'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(322.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(337.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(352.5 350 120)'/%3E%3Ccircle cx='350' cy='-93.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='387.1' cy='-90.7' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='423.2' cy='-81' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='456.9' cy='-65.2' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='487.5' cy='-43.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='513.9' cy='-17.5' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='535.2' cy='13' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='551' cy='46.8' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='560.7' cy='82.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='563.9' cy='120' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='560.7' cy='157.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='551' cy='193.2' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='535.2' cy='226.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='513.9' cy='257.5' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='487.5' cy='283.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='456.9' cy='305.2' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='423.2' cy='321' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='387.1' cy='330.7' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='350' cy='333.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='312.9' cy='330.7' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='276.8' cy='321' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='243' cy='305.2' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='212.5' cy='283.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='186.1' cy='257.5' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='164.8' cy='227' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='149' cy='193.2' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='139.3' cy='157.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='136.1' cy='120' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='139.3' cy='82.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='149' cy='46.8' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='164.8' cy='13' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='186.1' cy='-17.5' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='212.5' cy='-43.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='243' cy='-65.2' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='276.8' cy='-81' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='312.9' cy='-90.7' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='10' cy='740' r='170'/%3E%3Ccircle cx='10' cy='740' r='146.2'/%3E%3Ccircle cx='10' cy='740' r='105.4'/%3E%3Ccircle cx='10' cy='740' r='71.4'/%3E%3Ccircle cx='10' cy='740' r='37.4'/%3E%3Ccircle cx='10' cy='740' r='15.3'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(0 10 740)' fill='%23B77DFF' fill-opacity='0.3'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(30 10 740)' fill='%23FF2E93' fill-opacity='0.3'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(60 10 740)' fill='%2319E3FF' fill-opacity='0.3'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(90 10 740)'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(120 10 740)'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(150 10 740)' fill='%23FF2E93' fill-opacity='0.3'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(180 10 740)'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(210 10 740)'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(240 10 740)'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(270 10 740)' fill='%23B77DFF' fill-opacity='0.3'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(300 10 740)' fill='%2319E3FF' fill-opacity='0.3'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(330 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(7.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(22.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(37.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(52.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(67.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(82.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(97.5 10 740)' fill='%23FF2E93' fill-opacity='0.3'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(112.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(127.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(142.5 10 740)' fill='%23FF2E93' fill-opacity='0.3'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(157.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(172.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(187.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(202.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(217.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(232.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(247.5 10 740)' fill='%23FF2E93' fill-opacity='0.3'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(262.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(277.5 10 740)' fill='%2319E3FF' fill-opacity='0.3'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(292.5 10 740)' fill='%23FF6B3D' fill-opacity='0.3'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(307.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(322.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(337.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(352.5 10 740)'/%3E%3Ccircle cx='10' cy='581.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='37.5' cy='584.3' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='64.1' cy='591.4' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='89' cy='603.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='111.6' cy='618.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='131.1' cy='638.4' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='146.9' cy='661' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='158.6' cy='685.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='165.7' cy='712.5' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='168.1' cy='740' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='165.7' cy='767.5' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='158.6' cy='794.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='146.9' cy='819' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='131.1' cy='841.6' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='111.6' cy='861.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='89' cy='876.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='64.1' cy='888.6' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='37.5' cy='895.7' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='10' cy='898.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-17.5' cy='895.7' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-44.1' cy='888.6' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-69.1' cy='876.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-91.6' cy='861.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-111.1' cy='841.6' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-126.9' cy='819.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-138.6' cy='794.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-145.7' cy='767.5' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-148.1' cy='740' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-145.7' cy='712.5' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-138.6' cy='685.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-126.9' cy='661' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-111.1' cy='638.4' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-91.6' cy='618.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-69.1' cy='603.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-44.1' cy='591.4' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-17.5' cy='584.3' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat}
 :root[data-theme="light"] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 844' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%238A6F5E' stroke-opacity='0.34' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M-10 860Q20 700 70 560'/%3E%3Cpath d='M-2.2 820.3Q-1.2 792.9 -39.6 776.3Q-29.4 816.9 -2.2 820.3Z' fill='%23D4857A' fill-opacity='0.34'/%3E%3Cpath d='M-2.2 820.3L-32.1 785.1' opacity='.7'/%3E%3Cpath d='M-2.2 820.3Q24.1 827.9 49.6 794.7Q7.7 794.8 -2.2 820.3Z' fill='%239B84C9' fill-opacity='0.34'/%3E%3Cpath d='M-2.2 820.3L39.2 799.8' opacity='.7'/%3E%3Cpath d='M6.2 781.2Q7.6 755.9 -27.6 739.9Q-18.8 777.6 6.2 781.2Z'/%3E%3Cpath d='M6.2 781.2L-20.8 748.1' opacity='.7'/%3E%3Cpath d='M6.2 781.2Q30.5 788.7 54.6 758.4Q15.9 757.8 6.2 781.2Z'/%3E%3Cpath d='M6.2 781.2L44.9 763' opacity='.7'/%3E%3Cpath d='M15.3 742.8Q17 719.5 -15.1 704.1Q-7.7 739 15.3 742.8Z' fill='%23E9B949' fill-opacity='0.34'/%3E%3Cpath d='M15.3 742.8L-9 711.9' opacity='.7'/%3E%3Cpath d='M15.3 742.8Q37.5 750.1 60.2 722.7Q24.6 721.4 15.3 742.8Z' fill='%23D4857A' fill-opacity='0.34'/%3E%3Cpath d='M15.3 742.8L51.2 726.7' opacity='.7'/%3E%3Cpath d='M25 705Q27 683.8 -2.1 669.1Q4 701.1 25 705Z'/%3E%3Cpath d='M25 705L3.3 676.3' opacity='.7'/%3E%3Cpath d='M25 705Q45.1 712.1 66.4 687.4Q33.8 685.6 25 705Z' fill='%237FAE8A' fill-opacity='0.34'/%3E%3Cpath d='M25 705L58.1 690.9' opacity='.7'/%3E%3Cpath d='M35.3 667.8Q37.5 648.6 11.4 634.9Q16.4 663.9 35.3 667.8Z'/%3E%3Cpath d='M35.3 667.8L16.2 641.5' opacity='.7'/%3E%3Cpath d='M35.3 667.8Q53.4 674.6 73.1 652.6Q43.7 650.4 35.3 667.8Z' fill='%239B84C9' fill-opacity='0.34'/%3E%3Cpath d='M35.3 667.8L65.5 655.7' opacity='.7'/%3E%3Cpath d='M46.2 631.2Q48.6 614.1 25.5 601.3Q29.4 627.4 46.2 631.2Z' fill='%23E9B949' fill-opacity='0.34'/%3E%3Cpath d='M46.2 631.2L29.6 607.3' opacity='.7'/%3E%3Cpath d='M46.2 631.2Q62.3 637.6 80.3 618.3Q54 615.8 46.2 631.2Z'/%3E%3Cpath d='M46.2 631.2L73.5 620.9' opacity='.7'/%3E%3Cpath d='M57.8 595.3Q60.2 580.2 40 568.5Q43 591.6 57.8 595.3Z' fill='%235E93A1' fill-opacity='0.34'/%3E%3Cpath d='M57.8 595.3L43.6 573.9' opacity='.7'/%3E%3Cpath d='M57.8 595.3Q71.9 601.2 88.1 584.5Q65 581.8 57.8 595.3Z' fill='%23D4857A' fill-opacity='0.34'/%3E%3Cpath d='M57.8 595.3L82.1 586.7' opacity='.7'/%3E%3Cpath d='M40 870Q70 760 190 640'/%3E%3Cpath d='M50.4 838.4Q55.1 815.2 24.8 795.7Q27.8 831.6 50.4 838.4Z'/%3E%3Cpath d='M50.4 838.4L29.9 804.2' opacity='.7'/%3E%3Cpath d='M50.4 838.4Q71.7 848.5 98 823.9Q62.4 818.1 50.4 838.4Z'/%3E%3Cpath d='M50.4 838.4L88.5 826.8' opacity='.7'/%3E%3Cpath d='M64.5 806.3Q70.7 785.7 44.7 765.3Q44.5 798.3 64.5 806.3Z' fill='%23D4857A' fill-opacity='0.34'/%3E%3Cpath d='M64.5 806.3L48.7 773.5' opacity='.7'/%3E%3Cpath d='M64.5 806.3Q83 817.3 109.1 797.1Q77.1 788.8 64.5 806.3Z' fill='%23E9B949' fill-opacity='0.34'/%3E%3Cpath d='M64.5 806.3L100.1 798.9' opacity='.7'/%3E%3Cpath d='M82.2 773.9Q89.4 755.7 67.4 735.4Q64.7 765.1 82.2 773.9Z'/%3E%3Cpath d='M82.2 773.9L70.4 743.1' opacity='.7'/%3E%3Cpath d='M82.2 773.9Q98.2 785.2 123.2 768.8Q95 759 82.2 773.9Z'/%3E%3Cpath d='M82.2 773.9L115 769.8' opacity='.7'/%3E%3Cpath d='M103.7 741Q111.3 725.2 92.9 705.6Q88.6 732.1 103.7 741Z' fill='%237FAE8A' fill-opacity='0.34'/%3E%3Cpath d='M103.7 741L95.1 712.7' opacity='.7'/%3E%3Cpath d='M103.7 741Q117.2 752.2 140.7 739.2Q116 728.5 103.7 741Z' fill='%23D4857A' fill-opacity='0.34'/%3E%3Cpath d='M103.7 741L133.3 739.5' opacity='.7'/%3E%3Cpath d='M128.8 707.8Q136.4 694.2 121.3 675.8Q115.9 699 128.8 707.8Z'/%3E%3Cpath d='M128.8 707.8L122.8 682.2' opacity='.7'/%3E%3Cpath d='M128.8 707.8Q140.1 718.4 161.6 708.2Q140.4 697.4 128.8 707.8Z' fill='%239B84C9' fill-opacity='0.34'/%3E%3Cpath d='M128.8 707.8L155 708.1' opacity='.7'/%3E%3Cpath d='M157.6 674.1Q164.8 662.7 152.6 646Q146.8 665.8 157.6 674.1Z'/%3E%3Cpath d='M157.6 674.1L153.6 651.6' opacity='.7'/%3E%3Cpath d='M157.6 674.1Q166.9 683.9 186 676.1Q168.2 665.7 157.6 674.1Z'/%3E%3Cpath d='M157.6 674.1L180.3 675.7' opacity='.7'/%3E%3Cpath d='M400 -10Q390 120 300 250'/%3E%3Cpath d='M396.2 22.5Q396.7 50.8 437.1 65.9Q424.4 24.6 396.2 22.5Z' fill='%237FAE8A' fill-opacity='0.34'/%3E%3Cpath d='M396.2 22.5L428.9 57.2' opacity='.7'/%3E%3Cpath d='M396.2 22.5Q368.7 16.1 344.3 51.6Q387.4 49.3 396.2 22.5Z' fill='%237FAE8A' fill-opacity='0.34'/%3E%3Cpath d='M396.2 22.5L354.7 45.8' opacity='.7'/%3E%3Cpath d='M390 55Q388.4 81.1 424.7 97.9Q415.9 58.9 390 55Z'/%3E%3Cpath d='M390 55L417.8 89.3' opacity='.7'/%3E%3Cpath d='M390 55Q365 47.2 340 78.3Q380 79.2 390 55Z'/%3E%3Cpath d='M390 55L350 73.7' opacity='.7'/%3E%3Cpath d='M381.2 87.5Q378.1 111.4 410.3 129.2Q404.8 92.8 381.2 87.5Z'/%3E%3Cpath d='M381.2 87.5L404.5 120.8' opacity='.7'/%3E%3Cpath d='M381.2 87.5Q358.8 78.7 333.8 105.6Q370.4 109 381.2 87.5Z'/%3E%3Cpath d='M381.2 87.5L343.3 102' opacity='.7'/%3E%3Cpath d='M370 120Q365.6 141.6 393.9 159.8Q391.1 126.3 370 120Z'/%3E%3Cpath d='M370 120L389.1 151.8' opacity='.7'/%3E%3Cpath d='M370 120Q350.1 110.5 325.6 133.5Q358.8 138.9 370 120Z'/%3E%3Cpath d='M370 120L334.5 130.8' opacity='.7'/%3E%3Cpath d='M356.2 152.5Q351 171.7 375.5 189.8Q374.9 159.4 356.2 152.5Z' fill='%239B84C9' fill-opacity='0.34'/%3E%3Cpath d='M356.2 152.5L371.6 182.4' opacity='.7'/%3E%3Cpath d='M356.2 152.5Q338.9 142.8 315.4 162.1Q345 168.9 356.2 152.5Z'/%3E%3Cpath d='M356.2 152.5L323.5 160.2' opacity='.7'/%3E%3Cpath d='M340 185Q334.3 201.9 355.1 219.4Q356.3 192.2 340 185Z'/%3E%3Cpath d='M340 185L352.1 212.5' opacity='.7'/%3E%3Cpath d='M340 185Q325 175.4 302.9 191.3Q329.1 199.1 340 185Z' fill='%23E9B949' fill-opacity='0.34'/%3E%3Cpath d='M340 185L310.3 190.1' opacity='.7'/%3E%3Cpath d='M321.2 217.5Q315.3 232.1 332.8 248.6Q335.3 224.7 321.2 217.5Z' fill='%23E9B949' fill-opacity='0.34'/%3E%3Cpath d='M321.2 217.5L330.5 242.4' opacity='.7'/%3E%3Cpath d='M321.2 217.5Q308.5 208.2 288.3 221.2Q310.9 229.4 321.2 217.5Z'/%3E%3Cpath d='M321.2 217.5L294.9 220.5' opacity='.7'/%3E%3Cpath d='M330 -10Q300 30 200 130'/%3E%3Cpath d='M318.1 5Q307.2 23.6 327.6 49.4Q335.6 17.5 318.1 5Z' fill='%23D4857A' fill-opacity='0.34'/%3E%3Cpath d='M318.1 5L325.7 40.5' opacity='.7'/%3E%3Cpath d='M318.1 5Q302.6 -10 272.7 3.6Q301.7 19 318.1 5Z'/%3E%3Cpath d='M318.1 5L281.7 3.9' opacity='.7'/%3E%3Cpath d='M302.2 23.3Q291.9 39.7 309.6 63.5Q317.6 35 302.2 23.3Z'/%3E%3Cpath d='M302.2 23.3L308.1 55.5' opacity='.7'/%3E%3Cpath d='M302.2 23.3Q288.8 9.4 261.5 20.7Q287.1 35.5 302.2 23.3Z' fill='%23D4857A' fill-opacity='0.34'/%3E%3Cpath d='M302.2 23.3L269.6 21.3' opacity='.7'/%3E%3Cpath d='M282.5 45Q273.1 59.4 288.2 80.8Q296 55.7 282.5 45Z'/%3E%3Cpath d='M282.5 45L287.1 73.6' opacity='.7'/%3E%3Cpath d='M282.5 45Q270.8 32.4 246.4 41.9Q268.9 55.5 282.5 45Z'/%3E%3Cpath d='M282.5 45L253.6 42.5' opacity='.7'/%3E%3Cpath d='M258.9 70Q250.4 82.4 263.4 101.3Q270.5 79.5 258.9 70Z'/%3E%3Cpath d='M258.9 70L262.5 95.1' opacity='.7'/%3E%3Cpath d='M258.9 70Q248.9 58.8 227.4 66.8Q246.8 79 258.9 70Z'/%3E%3Cpath d='M258.9 70L233.7 67.4' opacity='.7'/%3E%3Cpath d='M231.4 98.3Q224 108.9 234.9 125.2Q241.2 106.6 231.4 98.3Z' fill='%237FAE8A' fill-opacity='0.34'/%3E%3Cpath d='M231.4 98.3L234.2 119.8' opacity='.7'/%3E%3Cpath d='M231.4 98.3Q222.9 88.7 204.5 95.3Q221 105.9 231.4 98.3Z' fill='%23E9B949' fill-opacity='0.34'/%3E%3Cpath d='M231.4 98.3L209.9 95.9' opacity='.7'/%3E%3Cpath d='M405 520Q390 610 330 700'/%3E%3Cpath d='M398.8 550Q397.1 570.6 425.6 584.4Q419.1 553.4 398.8 550Z'/%3E%3Cpath d='M398.8 550L420.2 577.5' opacity='.7'/%3E%3Cpath d='M398.8 550Q379.1 543.4 358.9 567.7Q390.5 568.9 398.8 550Z'/%3E%3Cpath d='M398.8 550L366.9 564.2' opacity='.7'/%3E%3Cpath d='M390 580Q387.1 598.4 411.7 612.7Q408 584.5 390 580Z'/%3E%3Cpath d='M390 580L407.3 606.1' opacity='.7'/%3E%3Cpath d='M390 580Q372.9 572.8 353.1 593.1Q381.3 596.4 390 580Z'/%3E%3Cpath d='M390 580L360.5 590.5' opacity='.7'/%3E%3Cpath d='M378.8 610Q375 626.1 395.8 640.3Q394.4 615.2 378.8 610Z'/%3E%3Cpath d='M378.8 610L392.4 634.3' opacity='.7'/%3E%3Cpath d='M378.8 610Q364.1 602.5 345.2 619.2Q370 624 378.8 610Z'/%3E%3Cpath d='M378.8 610L351.9 617.4' opacity='.7'/%3E%3Cpath d='M365 640Q360.8 653.8 378.1 667.5Q378.4 645.4 365 640Z' fill='%239B84C9' fill-opacity='0.34'/%3E%3Cpath d='M365 640L375.4 662' opacity='.7'/%3E%3Cpath d='M365 640Q352.6 632.6 335.2 646Q356.5 651.6 365 640Z'/%3E%3Cpath d='M365 640L341.2 644.8' opacity='.7'/%3E%3Cpath d='M348.8 670Q344.4 681.5 358.4 694.2Q359.8 675.4 348.8 670Z' fill='%23D4857A' fill-opacity='0.34'/%3E%3Cpath d='M348.8 670L356.5 689.3' opacity='.7'/%3E%3Cpath d='M348.8 670Q338.6 663 323 673.5Q340.9 679.5 348.8 670Z'/%3E%3Cpath d='M348.8 670L328.1 672.8' opacity='.7'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat}
@@ -945,7 +951,7 @@ function detectLang() {
   return s;
 }
 LANG = detectLang();
-const EN = {"Mes feutres": "My markers", "Noir": "Black", "Blanc": "White", "Gris très clair": "Very light gray", "Gris clair": "Light gray", "Gris": "Gray", "Gris foncé": "Dark gray", "Rouge": "Red", "Rose": "Pink", "Bordeaux": "Burgundy", "Orange": "Orange", "Marron": "Brown", "Pêche": "Peach", "Beige": "Beige", "Jaune": "Yellow", "Olive": "Olive", "Crème": "Cream", "Vert anis": "Lime green", "Vert": "Green", "Turquoise": "Turquoise", "Bleu": "Blue", "Violet": "Purple", "Lilas": "Lilac", "Prune": "Plum", "Magenta": "Magenta", "Beige · pêche": "Beige · peach", "Chargement…": "Loading…", "✓ Enregistré dans ton compte": "✓ Saved to your account", "Enregistrement…": "Saving…", "Hors connexion — modifications gardées, nouvel essai…": "Offline — changes kept, retrying…", "Synchronisation lente — tes modifications sont gardées": "Slow sync — your changes are kept", "Non enregistré": "Not saved", "✓ Enregistré sur ce téléphone": "✓ Saved on this phone", "Mode local — gardé sur cet appareil seulement": "Local mode — kept on this device only", "Aperçu — rien n’est conservé après fermeture": "Preview — nothing is kept after closing", "Synchronisation interrompue — recharge la page": "Sync interrupted — reload the page", "Annulé": "Undone", "Patiente, chargement en cours…": "Please wait, still loading…", "épuisé": "out of stock", "épuisés": "out of stock", "{0} en réserve": "{0} in stock", "dernière sauvegarde le {0}": "last backup on {0}", "jamais sauvegardé": "never backed up", "projet": "project", "projets": "projects", "couleur perso": "custom color", "couleurs perso": "custom colors", "coffret modifié": "edited set", "coffrets modifiés": "edited sets", "favori": "favorite", "favoris": "favorites", "note": "note", "notes": "notes", "Produit": "Product", "Coffret": "Set", "Quasi identique": "Almost identical", "Très proche": "Very close", "Proche": "Close", "À peu près": "Roughly", "Différent": "Different", "Acryliques": "Acrylic", "Alcool": "Alcohol", "Gel": "Gel", "feutre": "marker", "feutres": "markers", "Rien à racheter.": "Nothing to buy.", "À racheter :": "Shopping list:", "Coffrets à acheter :": "Sets to buy:", "En réserve": "In stock", "À acheter": "Buy later", "Épuisé": "Out of stock", "Marque": "Brand", "Fichier enregistré": "File saved", "Note": "Note", "Favori": "Favorite", "oui": "yes", "non": "no", "Numéro": "Number", "Couleur (code)": "Color (code)", "Nom de la couleur": "Color name", "Téléchargement impossible ici": "Download not possible here", "Fichier envoyé ✓": "File sent ✓", "Téléchargement indisponible ici": "Download unavailable here", "Mon nuancier": "My color chart", "= feutre épuisé": "= out of stock", "suite": "continued", "Fermer": "Close", "Annuler": "Undo", "réserve {0}": "{0} in stock", "à acheter": "buy later", "avec une note": "with a note", "Notice d’utilisation": "User guide", "À racheter": "Shopping list", "Menu": "Menu", "Rechercher coffrets et feutres": "Search sets and markers", "Ajouter un coffret": "Add a set", "Aucun coffret": "No sets", "coul.": "colors", "{0} coffrets": "{0} sets", "Autres": "Other", "résultat": "result", "résultats": "results", "Voir les {0} résultats ›": "See all {0} results ›", "Feutres": "Markers", "Aucun résultat.": "No results.", "Épuisés": "Out of stock", " · {0} pièces": " · {0} pieces", "Aucun produit. Touche + pour en ajouter.": "No products. Tap + to add one.", "Pense à sauvegarder": "Remember to back up", "Dernière sauvegarde il y a {0}.": "Last backup {0} ago.", "Aucune sauvegarde pour l’instant.": "No backup yet.", "Tes données sont sur ce téléphone seulement.": "Your data is on this phone only.", "Sauvegarder": "Back up", "jour": "day", "jours": "days", "Trouver par couleur": "Find by color", "Barre du bas": "Bottom bar", "Collection": "Collection", "Scanner": "Scan", "Courses": "Shopping", "Mes": "My", "Projets": "Projects", "Affichage": "View", "Tous": "All", "Sans couleur": "No color", "Teinte": "Hue", "Ce produit n’a pas encore de coffret.": "This product has no set yet.", "Aucun numéro dans ce coffret.": "No numbers in this set.", "Non reconnus : ": "Not recognized: ", "Définir les numéros": "Set the numbers", "{0} / {1} couleurs connues": "{0} / {1} colors known", "Les autres pastilles sont grises.": "The other dots are gray.", "Les pastilles sont grises pour l’instant.": "The dots are gray for now.", "Définir": "Set colors", "Aucun feutre ne correspond.": "No marker matches.", "{0} (modifiable via ⋯ › Modifier le coffret)": "{0} (change it via ⋯ › Edit this set)", "numéro masqué": "hidden number", "numéros masqués": "hidden numbers", "Plus d’actions": "More actions", "Numéro sur le capuchon ou couleur": "Number on the cap or color", "coffret": "set", "coffrets": "sets", "Aucun coffret.": "No sets.", "Couleur": "Color", "Favoris": "Favorites", "Avec note": "With note", "Modifiée par toi": "Edited by you", "Couleur estimée — à vérifier": "Estimated color — please check", "Non définie — touche pour choisir": "Not set — tap to choose", "Dans le coffret {0}": "In set {0}", "n° {0} sur {1}": "#{0} of {1}", "Retirer un feutre de la réserve": "Remove one marker from stock", "Ajouter un feutre à la réserve": "Add one marker to stock", "Acheter plus tard": "Buy later", "Je l’ai de nouveau": "I have it again", "Je ne l’ai plus": "I’ve run out", "Précédent": "Previous", "Retirer du coffret": "Remove from set", "Suivant": "Next", "Épuisé : tes remplaçants": "Out of stock: your replacements", "Aucune couleur proche en stock.": "No similar color in stock.", "Couleurs proches": "Similar colors", "Ex. : parfait pour les ciels, à racheter chez…": "E.g. perfect for skies, buy again at…", "Chercher plus large ›": "Search wider ›", "Couleur relevée à l’écran (approx.)": "Color read from the screen (approx.)", "Équivalents par gamme ›": "Equivalents by range ›", "Choisir une photo": "Choose a photo", "Astuce : lumière du jour, sans flash, appareil bien à plat. La couleur d’une photo reste approximative.": "Tip: daylight, no flash, camera held flat. A photo’s color is only approximate.", "Zoom arrière": "Zoom out", "Zoom avant": "Zoom in", "Autre photo": "Another photo", "Touche la couleur voulue. Fais glisser pour te déplacer ; zoome pour viser précisément.": "Tap the color you want. Drag to move around; zoom in to aim precisely.", "Prends en photo la planche de couleurs de ton coffret (ou fais une capture d’écran d’un nuancier), puis touche la couleur voulue sur l’image.": "Take a photo of your set’s color chart (or a screenshot of one), then tap the color you want on the image.", "Touche une couleur : elle est enregistrée et on passe au numéro suivant.": "Tap a color: it is saved and we move on to the next number.", "Touche la couleur la plus proche, puis ajuste-la dans « Réglage fin ».": "Tap the closest color, then adjust it in “Fine tuning”.", "{0} : moins": "{0}: less", "{0} : plus": "{0}: more", "Code couleur hexadécimal": "Hexadecimal color code", "Palette": "Palette", "Réglage fin": "Fine tuning", "Photo": "Photo", "Intensité": "Saturation", "Luminosité": "Lightness", "Glisse le curseur, ou touche − / + (maintiens pour aller plus vite) pour ajuster d’un cran.": "Drag the slider, or tap − / + (hold to go faster) to adjust one step at a time.", "Valider et passer au suivant": "Confirm and go to the next", "Passer": "Skip", "Terminer": "Done", "Enregistrer cette couleur": "Save this color", "Revenir à la couleur d’origine": "Back to the original color", "Effacer la couleur": "Clear the color", "Aucune couleur pour l’instant.": "No color yet.", "Couleur d’avant": "Previous color", "Couleur du n° {0}": "Color of #{0}", "Touche une couleur, ajuste-la ou prends une photo : les feutres les plus proches s’affichent plus haut.": "Tap a color, fine-tune it or use a photo: the closest markers show up above.", "Choisis une couleur plus bas (palette, réglage fin ou photo) : les feutres les plus proches s’afficheront ici.": "Pick a color below (palette, fine tuning or photo): the closest markers will show up here.", "Les plus proches": "Closest matches", "Seulement ceux que j’ai": "Only the ones I have", "Aucun feutre à proposer.": "No marker to suggest.", "Voir plus de feutres ›": "Show more markers ›", "Les feutres de ta collection les plus proches d’une couleur": "The markers in your collection closest to a color", "Plus": "More", "Par gamme": "By range", "Identique": "Identical", "Large": "Wide", "Tout": "All", "Que j’ai": "Only mine", "Tous types": "All kinds", "Aucun feutre aussi proche dans cette sélection. Essaie « Large » ou « Tout ».": "No marker that close in this selection. Try “Wide” or “All”.", "Définir les couleurs": "Set colors", "Numéro précédent": "Previous number", "n° {0}": "#{0}", "{0} sur {1}": "{0} of {1}", "pas de couleur": "no color", "Numéro suivant": "Next number", "Aller au n°": "Go to #", "Aller au numéro": "Go to number", "Toutes les couleurs sont définies ✓": "All colors are set ✓", "feutre épuisé": "marker out of stock", "feutres épuisés": "markers out of stock", "{0} · {1} de rechange": "{0} · {1} spare", "Aucun feutre épuisé.": "No marker is out of stock.", "Rien en réserve pour l’instant.": "Nothing in stock yet.", "référence": "number", "références": "numbers", "pièce": "piece", "pièces": "pieces", "Feutres avec une note": "Markers with a note", "feutre favori": "favorite marker", "feutres favoris": "favorite markers", "feutre avec une note": "marker with a note", "feutres avec une note": "markers with a note", "Aucun favori pour l’instant. Touche « Favori » sur la fiche d’un feutre.": "No favorites yet. Turn on “Favorite” on a marker’s card.", "Aucune note pour l’instant. Tu peux en écrire une sur la fiche d’un feutre.": "No notes yet. You can write one on a marker’s card.", "Liste vide": "Empty list", "Plus tard": "Later", "Retirer de la liste": "Remove from list", "Acheté": "Bought", "Rien à racheter pour l’instant.<br>Les feutres « Je ne l’ai plus » et « Acheter plus tard » apparaissent ici.": "Nothing to buy for now.<br>Markers marked “I’ve run out” or “Buy later” show up here.", "Copier la liste": "Copy the list", "Acheter un de moins": "Buy one less", "Acheter un de plus": "Buy one more", "{0} le feutre": "{0} each", "Prix et lien": "Price and link", "Tout acheté": "All bought", "Total estimé": "Estimated total", "hors {0} sans prix": "excluding {0} without a price", "Partager": "Share", "Copier": "Copy", "Modifier le lien": "Edit the link", "Retirer": "Remove", "Coffrets à acheter": "Sets to buy", "Un feutre : la pastille a sa couleur et son numéro.": "A marker: the dot shows its color and its number.", "Le rond bleu indique combien d’exemplaires tu as <b>en réserve<\/b>.": "The blue circle shows how many copies you have <b>in stock<\/b>.", "Pastille pâle avec une croix : le feutre est <b>épuisé<\/b>.": "Pale dot with a cross: the marker is <b>out of stock<\/b>.", "Pastille grise en pointillés : sa <b>couleur n’est pas encore définie<\/b>.": "Dashed gray dot: its <b>color is not set yet<\/b>.", "Petit sac : à <b>racheter plus tard<\/b>.": "Small bag: <b>buy later<\/b>.", "Mes feutres — mode d’emploi": "My markers — how to use it", "Mes feutres · version {0}": "My markers · version {0}", "Visite guidée": "Guided tour", "Découvre l’appli pas à pas, en une minute.": "Discover the app step by step, in a minute.", "À propos et licence": "About and license", "À propos": "About", "Mes feutres est un logiciel libre et gratuit : tu peux l’utiliser, l’étudier, le modifier et le partager, selon les termes de la licence GNU AGPL v3. Il est fourni sans aucune garantie.": "My markers is free software: you can use, study, modify and share it under the terms of the GNU AGPL v3 license. It comes with no warranty at all.", "Code source": "Source code", "Texte de la licence": "License text", "Pas de compte, pas de suivi, aucun service tiers : tes données restent sur cet appareil.": "No account, no tracking, no third-party service: your data stays on this device.", "Tes données sont enregistrées dans ton espace Claude.": "Your data is saved in your Claude space.", "Les marques citées (GuangNa, Flysea, Languo, Chen Rui…) appartiennent à leurs propriétaires. Ce projet est indépendant : il n’a aucun lien avec elles.": "The brands mentioned (GuangNa, Flysea, Languo, Chen Rui…) belong to their owners. This project is independent and has no connection with them.", "Nouvelle version disponible": "New version available", "Recharger": "Reload", "Marqué comme épuisé": "Marked as out of stock", "Noté : tu l’as de nouveau": "Noted: you have it again", "Retiré de la liste": "Removed from the list", "Automatique (comme le téléphone)": "Automatic (like the phone)", "Clair": "Light", "Thème": "Theme", "Ajouter 1 en réserve": "Add 1 to stock", "En réserve : {0}": "In stock: {0}", "Réserve : {0}": "In stock: {0}", "Retirer 1 de la réserve": "Take 1 out of stock", "Retirer de la liste de courses": "Remove from the shopping list", "Ajouté à la liste de courses": "Added to the shopping list", "Retirer des favoris": "Remove from favorites", "Ajouter aux favoris": "Add to favorites", "Ouvrir la fiche": "Open the card", "Néon : noir et couleurs fluo": "Neon: black and glowing colors", "Équivalences entre gammes": "Equivalents between ranges", "Le feutre le plus proche dans chaque gamme": "The closest marker in every range", "Enregistrer": "Save", "Exemples : <b>1-120<\/b> · <b>600-959<\/b> · <b>001-010, 013-166<\/b> · <b>5, 8, 12<\/b> · <b>BG101, BG102<\/b>": "Examples: <b>1-120<\/b> · <b>600-959<\/b> · <b>001-010, 013-166<\/b> · <b>5, 8, 12<\/b> · <b>BG101, BG102<\/b>", "Ex. GuangNa": "E.g. GuangNa", "Ex. Marqueurs acryliques": "E.g. Acrylic markers", "Nom du coffret": "Set name", "Ex. 120 couleurs": "E.g. 120 colors", "Numéros sur les capuchons": "Numbers on the caps", "Nouveau coffret": "New set", "Une marque, un produit et son coffret.": "A brand, a product and its set.", "Ajouter": "Add", "Indique la marque et le produit.": "Enter the brand and the product.", "Donne un nom au coffret.": "Give the set a name.", "Numéros non reconnus : ": "Numbers not recognized: ", "Indique au moins un numéro (ex. 1-120).": "Enter at least one number (e.g. 1-120).", "Coffret ajouté": "Set added", "Modifier le coffret": "Edit set", "Réafficher {0}": "Show {0} again", "Supprimer ce coffret": "Delete this set", "Coffret enregistré": "Set saved", "Modifier le produit": "Edit the product", "Type de feutres": "Marker type", "Le nom du produit est vide.": "The product name is empty.", "Produit modifié": "Product updated", "Supprimer ce coffret ?": "Delete this set?", "Il quitte l’accueil, les listes, les recherches et les propositions des projets.": "It leaves the home screen, the lists, the searches and the suggestions of your projects.", "Tes réserves, épuisés, favoris et notes sont gardés de côté : ils reviennent avec le coffret.": "Your spares, épuisés, favourites and notes are kept aside: they come back with the set.", "Projets concernés : {0}. Le feutre choisi dans ce coffret y sera à rechoisir.": "Projects concerned: {0}. The marker picked from this set will have to be picked again.", "C’est le dernier coffret de « {0} » : le produit disparaît aussi.": "This is the last set of “{0}”: the product goes too.", "Tu pourras le remettre depuis le menu, dans « Coffrets supprimés ».": "You can put it back from the menu, under “Deleted sets”.", "Je confirme : je veux supprimer ce coffret.": "I confirm: I want to delete this set.", "Garder le coffret": "Keep the set", "Coffret supprimé : {0}": "Set deleted: {0}", "Coffrets supprimés": "Deleted sets", "Aucun coffret supprimé.": "No deleted set.", "Remettre": "Put back", "Remettre un coffret supprimé": "Put back a deleted set", "Coffret remis : {0}": "Set put back: {0}", "Un coffret remis retrouve ses réserves, ses épuisés, ses favoris et ses notes.": "A set you put back gets its spares, épuisés, favourites and notes again.", "Les coffrets que tu supprimes arrivent ici : tu peux les remettre à tout moment.": "The sets you delete end up here: you can put them back at any time.", "Coffret retiré de la liste : {0}": "Set taken off the list: {0}", "Ajouter à la liste de courses": "Add to the shopping list", "Coffret ajouté à la liste : {0}": "Set added to the list: {0}", "Je l’ai : le remettre dans ma collection": "I have it: put it back in my collection", "Coffret acheté : {0}": "Set bought: {0}", "L’adresse de la page où tu achètes ce coffret.": "The address of the page where you buy this set.", "Lien enregistré": "Link saved", "Exporter le nuancier": "Export the color chart", "Ce coffret": "This set", "Tous les coffrets": "All sets", "Barrer les feutres épuisés": "Cross out the markers out of stock", "Sur le PDF": "On the PDF", "Créer le PDF à imprimer": "Create the PDF to print", "Créer le fichier CSV (tableur)": "Create the CSV file (spreadsheet)", "Le PDF montre chaque coffret en pastilles de couleur numérotées. Le CSV liste chaque feutre avec sa couleur, sa réserve, son état, son favori et sa note.": "The PDF shows each set as numbered color dots. The CSV lists every marker with its color, stock, status, favorite and note.", "Sauvegarde": "Backup", "{0} sur {1} feutres": "{0} out of {1} markers", "Exporter": "Export", "Enregistrer ou partager la sauvegarde": "Save or share the backup", "Télécharger la sauvegarde (.json)": "Download the backup (.json)", "Copier la sauvegarde": "Copy the backup", "Afficher le texte de la sauvegarde": "Show the backup text", "Restaurer": "Restore", "Choisir un fichier .json": "Choose a .json file", "…ou colle ici le texte d’une sauvegarde": "…or paste the text of a backup here", "Vérifier": "Check", "couleur connue": "color known", "couleurs connues": "colors known", "Sauvegarde reconnue : {0}.": "Backup recognized: {0}.", "Remplacer mes données": "Replace my data", "couleur": "color", "couleurs": "colors", "réglage de courses": "shopping setting", "réglages de courses": "shopping settings", "à racheter": "to buy", "rien": "nothing", "et {0} autres…": "and {0} more…", "ici : {0}": "here: {0}", "sauvegarde : {0}": "backup: {0}", "Rien de nouveau : tout est déjà dans tes données.": "Nothing new: everything is already in your data.", "Nouveautés": "New items", "Valeurs différentes": "Different values", "Ajouter ce qui manque": "Add what is missing", "Tes données ne changent pas : seules les nouveautés sont ajoutées.": "Your data stays as it is: only the new items are added.", "Fusionner : la sauvegarde l’emporte": "Merge: the backup wins", "Ajoute les nouveautés et remplace les valeurs différentes par celles de la sauvegarde.": "Adds the new items and replaces the different values with the backup’s.", "Voir les différences": "See the differences", "Tout est remplacé : ce qui n’est pas dans la sauvegarde disparaît.": "Everything is replaced: whatever is not in the backup disappears.", "Rien à fusionner": "Nothing to merge", "favori ou note": "favorite or note", "favoris ou notes": "favorites or notes", "Copié": "Copied", "Ajouter un coffret ou un produit": "Add a set or a product", "Sauvegarde et restauration": "Backup and restore", "Modifier ce coffret": "Edit this set", "Ajouter un coffret à ce produit": "Add a set to this product", "N° {0} retiré du coffret": "#{0} removed from the set", "Choisis d’abord une couleur": "Choose a color first", "Couleur enregistrée": "Color saved", "Couleur réinitialisée": "Color reset", "Noté comme acheté": "Marked as bought", "Liste copiée": "List copied", "Copie impossible ici": "Copy not possible here", "Numéros réaffichés": "Numbers shown again", "Toucher encore pour confirmer": "Tap again to confirm", "Sauvegarde copiée": "Backup copied", "Copie impossible — sélectionne le texte": "Copy failed — select the text", "Téléchargement impossible — utilise « Copier »": "Download failed — use “Copy”", "Sauvegarde Mes feutres": "My markers backup", "Sauvegarde envoyée ✓": "Backup sent ✓", "Téléchargement indisponible ici — utilise « Copier »": "Download unavailable here — use “Copy”", "Ce texte n’est pas une sauvegarde valide.": "This text is not a valid backup.", "Sauvegarde restaurée": "Backup restored", "Non reconnu : ": "Not recognized: ", "= {0} (de {1} à {2})": "= {0} (from {1} to {2})", "Chargement de la photo…": "Loading the photo…", "Photo illisible : essaie une autre image": "Photo unreadable: try another image", "Photo prête : touche une couleur": "Photo ready: tap a color", "Lecture du fichier impossible": "Could not read the file", "Numéro introuvable dans ce coffret": "Number not found in this set", "Photo d’un nuancier : trouver les feutres": "Photo of a color chart: find the markers", "Achats notés : {0}": "Marked as bought: {0}", "Prix d’un feutre": "Price of one marker", "Sert à calculer le total de la liste. Laisse vide pour ne rien calculer.": "Used to work out the total of the list. Leave empty to skip it.", "Devise": "Currency", "La même pour tous les coffrets.": "The same for all sets.", "Lien d’achat": "Shop link", "L’adresse de la page où tu rachètes ce coffret.": "The address of the page where you buy this set.", "Ouvrir le lien": "Open the link", "Effacer le prix et le lien": "Clear price and link", "Prix non reconnu (ex. {0})": "Price not recognized (e.g. {0})", "Lien non reconnu : il doit ressembler à https://…": "Link not recognized: it should look like https://…", "Prix et lien enregistrés": "Price and link saved", "Prix et lien effacés": "Price and link cleared", "Liste de courses": "Shopping list", "Sauvegarde ajoutée à tes données": "Backup added to your data", "Sauvegarde fusionnée": "Backup merged", "Toutes les couleurs": "All colors", "Filtrer par couleur": "Filter by color", "Mes favoris": "My favorites", "Exporter le nuancier (PDF, CSV)": "Export the color chart (PDF, CSV)", "Exporter ce coffret (PDF, CSV)": "Export this set (PDF, CSV)", "Thème : néon ou clair": "Theme: neon or light", "Une minute pour découvrir l’appli": "A minute to discover the app", "Projet": "Project", "Trouver les feutres d’un coloriage": "Find the markers for a coloring page", "Prends en photo la palette de couleurs imprimée sur la page : l’appli cherche les feutres les plus proches dans tous tes coffrets.": "Take a photo of the color palette printed on the page: the app finds the closest markers across all your sets.", "Terminé": "Done", "Mes projets": "My projects", "Nouveau": "New", "Projet du {0}": "Project of {0}", "couleur repérée": "color found", "couleurs repérées": "colors found", "Aucune pastille repérée : touche la photo pour en ajouter": "No color dots found: tap the photo to add some", "Aucun feutre assez proche": "No marker close enough", "Rien en stock qui ressemble à cette couleur.": "Nothing in stock looks like this color.", "Le plus proche, le n° {0}, est épuisé.": "The closest one, no. {0}, is out of stock.", "Choisir un autre feutre": "Pick another marker", "Retirer cette couleur": "Remove this color", "Tout est en stock": "Everything is in stock", "Tu as de quoi colorier cette page.": "You have what you need to color this page.", "À racheter pour ce projet": "To buy for this project", "{0} · déjà dans ta liste de courses": "{0} · already on your shopping list", "Ouvrir ma liste de courses": "Open my shopping list", "Analyse de la photo…": "Analyzing the photo…", "Je repère les pastilles de couleur.": "Looking for the color dots.", "Nom du projet": "Project name", "Feutres proposés": "Suggested markers", "Notes": "Notes", "Pour quel dessin, quelle technique…": "Which drawing, which technique…", "Supprimer ce projet": "Delete this project", "{0} à racheter": "{0} to buy", "En cours": "In progress", "Aucune pastille repérée. Touche la photo, sur une pastille, pour en ajouter.": "No color dots found. Tap a dot on the photo to add it.", "Aucune couleur dans ce projet.": "No colors in this project.", "À racheter pour « {0} » :": "To buy for “{0}”:", "Feutres pour « {0} » :": "Markers for “{0}”:", "Couleur retirée": "Color removed", "Choix automatique": "Automatic choice", "Le plus proche que tu as en stock": "The closest one you have in stock", "Couleur ajoutée": "Color added", "Copier tous les feutres du projet": "Copy all the project’s markers", "Projet supprimé": "Project deleted", "Voir la photo": "Show the photo", "Masquer la photo": "Hide the photo", "Touche la photo pour ajouter une couleur, ✕ pour en retirer.": "Tap the photo to add a color, ✕ to remove one.", "Ici, c’est le papier : touche une pastille de couleur.": "That’s just paper: tap a color dot.", "couleurs exactes": "exact colors", "Couleur exacte lue sur l’image": "Exact color read from the picture", "Couleur lue sur la photo (approximative)": "Color read from the photo (approximate)", "Hésitation : le n° {0} est presque aussi proche.": "Hesitation: no. {0} is almost as close.", "Comparer": "Compare", "Photo · balance des blancs automatique": "Photo · automatic white balance", "Photo · sans correction": "Photo · no correction", "Photo · blanc choisi à la main": "Photo · white picked by hand", "Capture d’écran ou PDF · couleurs exactes": "Screenshot or PDF · exact colors", "Touche une zone blanche de la photo.": "Tap something white on the photo.", "Le papier sert de blanc : la lampe et les ombres sont corrigées.": "The paper is taken as white: the lamp and the shadows are corrected.", "Le blanc que tu as touché sert de référence.": "The white you tapped is the reference.", "Changer de blanc": "Change the white", "Couleurs telles que l’appareil les a vues, sans aucune correction.": "Colors as the camera saw them, with no correction at all.", "Les couleurs sont lues telles quelles : elles sont exactes.": "Colors are read as they are: they are exact.", "Lecture des couleurs": "Color reading", "Capture d’écran": "Screenshot", "Balance des blancs": "White balance", "Auto": "Auto", "Manuelle": "Manual", "Aucune": "None", "Source de l’image": "Source of the picture", "Écart {0}": "Gap {0}", "Choisi": "Chosen", "Choisir ce feutre": "Choose this marker", "Couleur exacte": "Exact color", "Couleur lue": "Color read", "Plus l’écart est petit, plus le feutre ressemble à la couleur lue. Sous 3, la différence se voit à peine.": "The smaller the gap, the closer the marker is to the color read. Under 3, the difference is barely visible.", "Comparer deux feutres": "Compare two markers", "Relancer la détection des pastilles": "Detect the dots again", "Remplace les couleurs de la liste": "Replaces the colors of the list", "Lecture modifiée": "Reading changed", "Trop sombre pour être du blanc : touche une zone blanche.": "Too dark to be white: tap something white.", "Détection relancée": "Detection run again", "Un seul type de feutres par coloriage, sans mélange.": "One type of marker per coloring page, never mixed.", "Type de feutres modifié": "Marker type changed", "Agrandir la photo": "Enlarge the photo", "Quoi acheter ?": "What to buy?", "{0} sans feutre assez proche dans ta collection": "{0} without a close enough marker in your collection", "Voir les coffrets qui aident": "See the sets that help", "Couvre {0} sur {1}": "Covers {0} of {1}", "Sur ma liste de courses": "On my shopping list", "Je l’ai": "I have it", "Chaque couleur de ce coloriage a un feutre assez proche dans ta collection : rien à acheter pour le couvrir.": "Every color of this coloring page has a close enough marker in your collection: nothing to buy to cover it.", "Je n’ai aucun coffret à te proposer : le catalogue ne contient que des coffrets déjà dans ta collection. Si tu n’en as pas certains, supprime-les (⋯ › Supprimer ce coffret) : ils seront proposés ici.": "I have no set to suggest: the catalogue only holds sets that are already in your collection. If you do not own some of them, delete them (⋯ › Delete this set) and they will be suggested here.", "Aucun coffret du catalogue ne couvre ces couleurs.": "No set of the catalogue covers these colors.", "Sans solution dans le catalogue": "No answer in the catalogue", "Un feutre est compté quand il est « proche » de la couleur lue (« très proche » pour une couleur exacte).": "A marker counts when it is “close” to the color read (“very close” for an exact color).", "{0} à couvrir": "{0} to cover", "tout est couvert": "everything is covered", "{0} sans feutre très proche dans ta collection": "{0} without a very close marker in your collection", "Page A4 à colorier": "A4 coloring page", "Page A4": "A4 page", "Transforme une photo en page numérotée à colorier, avec les feutres que tu as.": "Turns a photo into a numbered page to color, with the markers you own.", "Ajoute d’abord des feutres avec une couleur connue": "First add markers with a known color", "Orientation": "Orientation", "Portrait": "Portrait", "Paysage": "Landscape", "Finesse": "Detail", "Rapide": "Fast", "Normal": "Normal", "Fin": "Fine", "Nombre de couleurs": "Number of colors", "Seulement mes feutres en réserve": "Only the markers I have in stock", "Sinon, les feutres épuisés peuvent aussi servir": "Otherwise, markers that are out of stock can be used too", "Changer de photo": "Change photo", "Calculer la page": "Create the page", "Le calcul se fait sur ton téléphone : la photo ne quitte pas l’appareil.": "The page is made on your phone: the photo never leaves the device.", "Calcul en cours · étape {0} sur {1}": "Working · step {0} of {1}", "Interrompre le calcul": "Stop", "zone": "area", "zones": "areas", "Enregistrer le PDF": "Save the PDF", "Enregistrer le SVG": "Save the SVG", "Créer un projet": "Create a project", "Projet créé": "Project created", "Autres réglages": "Other settings", "Photo petite : la page sera moins nette": "Small photo: the page will be less sharp", "Il faut au moins 3 feutres de ce type avec une couleur connue": "At least 3 markers of this type with a known color are needed", "Calcul impossible avec cette photo": "This photo could not be turned into a page", "Page A4 du {0}": "A4 page of {0}", "Ajouter {0} aux Courses": "Add {0} to Shopping", "feutre aux Courses": "marker added to Shopping", "feutres aux Courses": "markers added to Shopping", "Commencer": "Start", "Bienvenue dans Mes feutres": "Welcome to My markers", "Retrouve un feutre": "Find a marker", "Ton stock d’un coup d’œil": "Your stock at a glance", "Un produit, ses coffrets": "A product, its sets", "Touche une carte pour voir toutes les pastilles de ses coffrets. La visite en ouvre une pour toi.": "Tap a card to see all the dots of its sets. The tour opens one for you.", "Une pastille, un feutre": "One dot, one marker", "Elle porte la couleur et le numéro du capuchon. Le rond chiffré compte tes exemplaires en réserve, la croix signale un feutre épuisé, le sac un achat prévu et l’étoile un favori.": "It shows the cap’s color and number. The numbered circle counts your spares, the cross flags a marker that is out of stock, the bag a planned purchase and the star a favorite.", "Note ton stock": "Keep track of your stock", "Une note par feutre": "A note for each marker", "Ta liste de courses": "Your shopping list", "Passer la visite": "Skip the tour", "Une minute pour découvrir les fonctions de l’appli, pas à pas.": "A minute to discover the app’s features, step by step.", "Non merci": "No thanks", "Lancer la visite": "Start the tour", "Ton carnet de feutres de coloriage : numéros, couleurs, réserve et courses. Cette visite dure une minute et ne modifie rien.": "Your notebook for coloring markers: numbers, colors, stock and shopping. This tour takes a minute and changes nothing.", "Tape un numéro, une couleur (« bleu ») ou un mot de tes notes : la recherche parcourt tous tes coffrets. La palette, à droite, classe tes feutres selon une couleur choisie ou photographiée.": "Type a number, a color (“blue”) or a word from your notes: the search covers all your sets. The palette on the right ranks your markers by closeness to a color you pick or photograph.", "Épuisés, en réserve, à racheter : ces trois pastilles comptent tous tes coffrets. Touches-en une pour voir la liste.": "Out of stock, in stock, to buy: these three pills count across all your sets. Tap one to see the list.", "Avec − et +, compte tes exemplaires en réserve. « Acheter plus tard » l’ajoute à tes courses, « Favori » lui met une étoile, « Couleur » corrige sa teinte.": "With − and +, count how many you keep in stock. “Buy later” adds it to your shopping list, “Favorite” gives it a star, “Color” corrects its shade.", "Plus un seul feutre ?": "Run out of one?", "« Je ne l’ai plus » le marque épuisé et l’ajoute à ta liste de courses. L’appli propose aussitôt des remplaçants proches que tu as encore.": "“I’ve run out” marks it as out of stock and adds it to your shopping list. The app immediately suggests close replacements you still have.", "Écris ce que tu veux : elle s’enregistre toute seule et la recherche la retrouve. Dessous, « Couleurs proches » montre ses voisins dans tous tes coffrets.": "Write anything: it saves by itself and the search finds it. Below, “Similar colors” shows its neighbors in all your sets.", "Les feutres épuisés et ceux à racheter s’y retrouvent, avec quantité, prix et lien. « Acheté » remet ta réserve à jour, et tu peux partager la liste.": "Markers that are out of stock or to buy end up here, with quantity, price and link. “Bought” updates your stock, and you can share the list.", "Exporter ton nuancier en PDF ou CSV, sauvegarder tes données, changer de thème ou de langue, relancer cette visite. Le bouton ? ouvre la notice complète.": "Export your color chart as PDF or CSV, back up your data, change the theme or language, replay this tour. The ? button opens the full guide.", "Sans compte : tes données restent sur ton appareil.": "No account: your data stays on your device.", "Visite guidée : relance-la depuis le menu ⋯": "Guided tour: replay it from the ⋯ menu", "Nouveau : la visite guidée": "New: the guided tour", "Scanner un coloriage": "Scan a coloring page", "Photographie la palette imprimée sur ta page, ou choisis une capture d’écran ou un PDF. L’appli corrige la lumière toute seule, lit les couleurs et cherche les feutres les plus proches dans tous tes coffrets.": "Photograph the palette printed on your page, or pick a screenshot or a PDF. The app corrects the lighting by itself, reads the colors and looks for the closest markers in all your sets.", "Le reste se trouve dans Menu": "The rest is in Menu", "Mesurer ma gamme": "Measure my range", "La vraie couleur de l’encre, sur une photo": "The real color of the ink, from a photo", "Mesurer les couleurs avec une photo": "Measure the colors with a photo", "Aucun numéro valide : écris par exemple 1-12.": "No valid number: write for example 1-12.", "pas dans ce coffret : {0}": "not in this set: {0}", "{0} ont déjà une couleur à toi : la mesure la remplace (tu pourras annuler).": "{0} already have a color of your own: the measurement replaces it (you can undo).", "Quels feutres ?": "Which markers?", "Numéros à mesurer": "Numbers to measure", "Comment faire": "How to do it", "Sur du papier blanc, colorie un petit aplat d’environ 1 × 3 cm avec chaque feutre, dans l’ordre des numéros, en colonne de haut en bas.": "On white paper, color a small patch of about 1 × 3 cm with each marker, in the order of the numbers, in a column from top to bottom.", "Laisse 1 cm entre deux aplats. Une seule couche, comme tu colories d’habitude.": "Leave 1 cm between two patches. A single layer, the way you normally color.", "Photographie la feuille d’en haut, bien droite, en pleine lumière, sans ombre ni reflet.": "Photograph the sheet from above, straight on, in good light, with no shadow or glare.", "Je corrige la lumière avec le papier et je lis la couleur de l’encre. Tu vérifies avant d’enregistrer.": "I correct the light using the paper and read the color of the ink. You check before saving.", "Le blanc et les encres très pâles ne se mesurent pas sur du papier blanc.": "White and very pale inks cannot be measured on white paper.", "Choisir la photo": "Choose the photo", "Je repère les aplats et je lis leur couleur.": "I am finding the patches and reading their color.", "Photo des aplats": "Photo of the patches", "Touche une ligne pour échanger deux aplats, sauter un feutre ou écarter un aplat.": "Touch a row to swap two patches, skip a marker or discard a patch.", "Touche la ligne avec laquelle échanger": "Touch the row to swap with", "(ou la même ligne pour annuler).": "(or the same row to cancel).", "aplat": "patch", "aplats": "patches", "Par rapport à l’actuelle : {0}": "Compared with the current one: {0}", "Pas de couleur avant": "No color before", "Aplat en trop": "Extra patch", "Pas d’aplat": "No patch", "Cet aplat ressemble plus au n° {0}.": "This patch looks more like no. {0}.", "Échanger": "Swap", "Garder": "Keep", "Enregistrer {0}": "Save {0}", "Rien à enregistrer": "Nothing to save", "Refaire la photo": "Retake the photo", "Aucun aplat repéré : papier blanc, aplats d’au moins 1 × 3 cm, bien éclairés.": "No patch found: white paper, patches of at least 1 × 3 cm, well lit.", "Échanger avec une autre ligne": "Swap with another row", "Pas d’aplat pour ce feutre": "No patch for this marker", "Les aplats suivants descendent d’une ligne": "The next patches move down one row", "Écarter cet aplat": "Discard this patch", "Les aplats suivants remontent d’une ligne": "The next patches move up one row", "Feutre {0}": "Marker {0}", "{0} mesurées : {1}": "{0} measured: {1}", "Ajoute d’abord un coffret.": "Add a set first.", "{0} avec une couleur à toi": "{0} with a color of your own", "Quel coffret mesurer ?": "Which set to measure?", "{0} lus pour {1}": "{0} read for {1}", "tout est en face.": "everything lines up.", "feutre sans aplat": "marker without a patch", "feutres sans aplat": "markers without a patch", "aplat en trop": "extra patch", "aplats en trop": "extra patches", "Vérifie les numéros sur la photo.": "Check the numbers on the photo.", "espace plein": "storage full", "accès refusé": "access denied", "échec": "failed", "Mes feutres — carnet gratuit de feutres de coloriage": "My markers — free coloring marker notebook", "Marqueurs acryliques": "Acrylic markers", "Marqueurs fins 0,7–1 mm (ZX-1805)": "Fine markers 0.7–1 mm (ZX-1805)", "Marqueurs 238 couleurs": "238-color markers", "Stylos gel 1 mm": "Gel pens 1 mm", "Feutres à alcool": "Alcohol markers", "360 couleurs": "360 colors", "120 couleurs": "120 colors", "164 couleurs": "164 colors", "238 couleurs": "238 colors", "144 couleurs": "144 colors", "72 couleurs": "72 colors", "80 couleurs": "80 colors", "Glitter color (pailleté) · SG": "Glitter color · SG", "Couleur relevée sur le nuancier (approx.)": "Color read from the swatch chart (approx.)", "Couleur relevée sur la photo (approx.)": "Color read from the photo (approx.)"};
+const EN = {"Mes feutres": "My markers", "Noir": "Black", "Blanc": "White", "Gris très clair": "Very light gray", "Gris clair": "Light gray", "Gris": "Gray", "Gris foncé": "Dark gray", "Rouge": "Red", "Rose": "Pink", "Bordeaux": "Burgundy", "Orange": "Orange", "Marron": "Brown", "Pêche": "Peach", "Beige": "Beige", "Jaune": "Yellow", "Olive": "Olive", "Crème": "Cream", "Vert anis": "Lime green", "Vert": "Green", "Turquoise": "Turquoise", "Bleu": "Blue", "Violet": "Purple", "Lilas": "Lilac", "Prune": "Plum", "Magenta": "Magenta", "Beige · pêche": "Beige · peach", "Chargement…": "Loading…", "✓ Enregistré dans ton compte": "✓ Saved to your account", "Enregistrement…": "Saving…", "Hors connexion — modifications gardées, nouvel essai…": "Offline — changes kept, retrying…", "Synchronisation lente — tes modifications sont gardées": "Slow sync — your changes are kept", "Non enregistré": "Not saved", "✓ Enregistré sur ce téléphone": "✓ Saved on this phone", "Mode local — gardé sur cet appareil seulement": "Local mode — kept on this device only", "Aperçu — rien n’est conservé après fermeture": "Preview — nothing is kept after closing", "Synchronisation interrompue — recharge la page": "Sync interrupted — reload the page", "Annulé": "Undone", "Patiente, chargement en cours…": "Please wait, still loading…", "épuisé": "out of stock", "épuisés": "out of stock", "{0} en réserve": "{0} in stock", "dernière sauvegarde le {0}": "last backup on {0}", "jamais sauvegardé": "never backed up", "projet": "project", "projets": "projects", "couleur perso": "custom color", "couleurs perso": "custom colors", "coffret modifié": "edited set", "coffrets modifiés": "edited sets", "favori": "favorite", "favoris": "favorites", "note": "note", "notes": "notes", "Produit": "Product", "Coffret": "Set", "Quasi identique": "Almost identical", "Très proche": "Very close", "Proche": "Close", "À peu près": "Roughly", "Différent": "Different", "Acryliques": "Acrylic", "Alcool": "Alcohol", "Gel": "Gel", "feutre": "marker", "feutres": "markers", "Rien à racheter.": "Nothing to buy.", "À racheter :": "Shopping list:", "Coffrets à acheter :": "Sets to buy:", "En réserve": "In stock", "À acheter": "Buy later", "Épuisé": "Out of stock", "Marque": "Brand", "Fichier enregistré": "File saved", "Note": "Note", "Favori": "Favorite", "oui": "yes", "non": "no", "Numéro": "Number", "Couleur (code)": "Color (code)", "Nom de la couleur": "Color name", "Téléchargement impossible ici": "Download not possible here", "Fichier envoyé ✓": "File sent ✓", "Téléchargement indisponible ici": "Download unavailable here", "Mon nuancier": "My color chart", "= feutre épuisé": "= out of stock", "suite": "continued", "Fermer": "Close", "Annuler": "Undo", "réserve {0}": "{0} in stock", "à acheter": "buy later", "avec une note": "with a note", "Notice d’utilisation": "User guide", "À racheter": "Shopping list", "Menu": "Menu", "Rechercher coffrets et feutres": "Search sets and markers", "Ajouter un coffret": "Add a set", "Aucun coffret": "No sets", "coul.": "colors", "{0} coffrets": "{0} sets", "Autres": "Other", "résultat": "result", "résultats": "results", "Voir les {0} résultats ›": "See all {0} results ›", "Feutres": "Markers", "Aucun résultat.": "No results.", "Épuisés": "Out of stock", " · {0} pièces": " · {0} pieces", "Aucun produit. Touche + pour en ajouter.": "No products. Tap + to add one.", "Pense à sauvegarder": "Remember to back up", "Dernière sauvegarde il y a {0}.": "Last backup {0} ago.", "Aucune sauvegarde pour l’instant.": "No backup yet.", "Tes données sont sur ce téléphone seulement.": "Your data is on this phone only.", "Sauvegarder": "Back up", "jour": "day", "jours": "days", "Trouver par couleur": "Find by color", "Barre du bas": "Bottom bar", "Collection": "Collection", "Scanner": "Scan", "Courses": "Shopping", "Mes": "My", "Projets": "Projects", "Affichage": "View", "Tous": "All", "Sans couleur": "No color", "Teinte": "Hue", "Ce produit n’a pas encore de coffret.": "This product has no set yet.", "Aucun numéro dans ce coffret.": "No numbers in this set.", "Non reconnus : ": "Not recognized: ", "Définir les numéros": "Set the numbers", "{0} / {1} couleurs connues": "{0} / {1} colors known", "Les autres pastilles sont grises.": "The other dots are gray.", "Les pastilles sont grises pour l’instant.": "The dots are gray for now.", "Définir": "Set colors", "Aucun feutre ne correspond.": "No marker matches.", "{0} (modifiable via ⋯ › Modifier le coffret)": "{0} (change it via ⋯ › Edit this set)", "numéro masqué": "hidden number", "numéros masqués": "hidden numbers", "Plus d’actions": "More actions", "Numéro sur le capuchon ou couleur": "Number on the cap or color", "coffret": "set", "coffrets": "sets", "Aucun coffret.": "No sets.", "Couleur": "Color", "Favoris": "Favorites", "Avec note": "With note", "Modifiée par toi": "Edited by you", "Couleur estimée — à vérifier": "Estimated color — please check", "Non définie — touche pour choisir": "Not set — tap to choose", "Dans le coffret {0}": "In set {0}", "n° {0} sur {1}": "#{0} of {1}", "Retirer un feutre de la réserve": "Remove one marker from stock", "Ajouter un feutre à la réserve": "Add one marker to stock", "Acheter plus tard": "Buy later", "Je l’ai de nouveau": "I have it again", "Je ne l’ai plus": "I’ve run out", "Précédent": "Previous", "Retirer du coffret": "Remove from set", "Suivant": "Next", "Épuisé : tes remplaçants": "Out of stock: your replacements", "Aucune couleur proche en stock.": "No similar color in stock.", "Couleurs proches": "Similar colors", "Ex. : parfait pour les ciels, à racheter chez…": "E.g. perfect for skies, buy again at…", "Chercher plus large ›": "Search wider ›", "Couleur relevée à l’écran (approx.)": "Color read from the screen (approx.)", "Équivalents par gamme ›": "Equivalents by range ›", "Choisir une photo": "Choose a photo", "Astuce : lumière du jour, sans flash, appareil bien à plat. La couleur d’une photo reste approximative.": "Tip: daylight, no flash, camera held flat. A photo’s color is only approximate.", "Zoom arrière": "Zoom out", "Zoom avant": "Zoom in", "Autre photo": "Another photo", "Touche la couleur voulue. Fais glisser pour te déplacer ; zoome pour viser précisément.": "Tap the color you want. Drag to move around; zoom in to aim precisely.", "Prends en photo la planche de couleurs de ton coffret (ou fais une capture d’écran d’un nuancier), puis touche la couleur voulue sur l’image.": "Take a photo of your set’s color chart (or a screenshot of one), then tap the color you want on the image.", "Touche une couleur : elle est enregistrée et on passe au numéro suivant.": "Tap a color: it is saved and we move on to the next number.", "Touche la couleur la plus proche, puis ajuste-la dans « Réglage fin ».": "Tap the closest color, then adjust it in “Fine tuning”.", "{0} : moins": "{0}: less", "{0} : plus": "{0}: more", "Code couleur hexadécimal": "Hexadecimal color code", "Palette": "Palette", "Réglage fin": "Fine tuning", "Photo": "Photo", "Intensité": "Saturation", "Luminosité": "Lightness", "Glisse le curseur, ou touche − / + (maintiens pour aller plus vite) pour ajuster d’un cran.": "Drag the slider, or tap − / + (hold to go faster) to adjust one step at a time.", "Valider et passer au suivant": "Confirm and go to the next", "Passer": "Skip", "Terminer": "Done", "Enregistrer cette couleur": "Save this color", "Revenir à la couleur d’origine": "Back to the original color", "Effacer la couleur": "Clear the color", "Aucune couleur pour l’instant.": "No color yet.", "Couleur d’avant": "Previous color", "Couleur du n° {0}": "Color of #{0}", "Touche une couleur, ajuste-la ou prends une photo : les feutres les plus proches s’affichent plus haut.": "Tap a color, fine-tune it or use a photo: the closest markers show up above.", "Choisis une couleur plus bas (palette, réglage fin ou photo) : les feutres les plus proches s’afficheront ici.": "Pick a color below (palette, fine tuning or photo): the closest markers will show up here.", "Les plus proches": "Closest matches", "Seulement ceux que j’ai": "Only the ones I have", "Aucun feutre à proposer.": "No marker to suggest.", "Voir plus de feutres ›": "Show more markers ›", "Les feutres de ta collection les plus proches d’une couleur": "The markers in your collection closest to a color", "Plus": "More", "Par gamme": "By range", "Identique": "Identical", "Large": "Wide", "Tout": "All", "Que j’ai": "Only mine", "Tous types": "All kinds", "Aucun feutre aussi proche dans cette sélection. Essaie « Large » ou « Tout ».": "No marker that close in this selection. Try “Wide” or “All”.", "Définir les couleurs": "Set colors", "Numéro précédent": "Previous number", "n° {0}": "#{0}", "{0} sur {1}": "{0} of {1}", "pas de couleur": "no color", "Numéro suivant": "Next number", "Aller au n°": "Go to #", "Aller au numéro": "Go to number", "Toutes les couleurs sont définies ✓": "All colors are set ✓", "feutre épuisé": "marker out of stock", "feutres épuisés": "markers out of stock", "{0} · {1} de rechange": "{0} · {1} spare", "Aucun feutre épuisé.": "No marker is out of stock.", "Rien en réserve pour l’instant.": "Nothing in stock yet.", "référence": "number", "références": "numbers", "pièce": "piece", "pièces": "pieces", "Feutres avec une note": "Markers with a note", "feutre favori": "favorite marker", "feutres favoris": "favorite markers", "feutre avec une note": "marker with a note", "feutres avec une note": "markers with a note", "Aucun favori pour l’instant. Touche « Favori » sur la fiche d’un feutre.": "No favorites yet. Turn on “Favorite” on a marker’s card.", "Aucune note pour l’instant. Tu peux en écrire une sur la fiche d’un feutre.": "No notes yet. You can write one on a marker’s card.", "Liste vide": "Empty list", "Plus tard": "Later", "Retirer de la liste": "Remove from list", "Acheté": "Bought", "Rien à racheter pour l’instant.<br>Les feutres « Je ne l’ai plus » et « Acheter plus tard » apparaissent ici.": "Nothing to buy for now.<br>Markers marked “I’ve run out” or “Buy later” show up here.", "Copier la liste": "Copy the list", "Acheter un de moins": "Buy one less", "Acheter un de plus": "Buy one more", "{0} le feutre": "{0} each", "Prix et lien": "Price and link", "Tout acheté": "All bought", "Total estimé": "Estimated total", "hors {0} sans prix": "excluding {0} without a price", "Partager": "Share", "Copier": "Copy", "Modifier le lien": "Edit the link", "Retirer": "Remove", "Coffrets à acheter": "Sets to buy", "Un feutre : la pastille a sa couleur et son numéro.": "A marker: the dot shows its color and its number.", "Le rond bleu indique combien d’exemplaires tu as <b>en réserve<\/b>.": "The blue circle shows how many copies you have <b>in stock<\/b>.", "Pastille pâle avec une croix : le feutre est <b>épuisé<\/b>.": "Pale dot with a cross: the marker is <b>out of stock<\/b>.", "Pastille grise en pointillés : sa <b>couleur n’est pas encore définie<\/b>.": "Dashed gray dot: its <b>color is not set yet<\/b>.", "Petit sac : à <b>racheter plus tard<\/b>.": "Small bag: <b>buy later<\/b>.", "Mes feutres — mode d’emploi": "My markers — how to use it", "Mes feutres · version {0}": "My markers · version {0}", "Visite guidée": "Guided tour", "Découvre l’appli pas à pas, en une minute.": "Discover the app step by step, in a minute.", "À propos et licence": "About and license", "À propos": "About", "Mes feutres est un logiciel libre et gratuit : tu peux l’utiliser, l’étudier, le modifier et le partager, selon les termes de la licence GNU AGPL v3. Il est fourni sans aucune garantie.": "My markers is free software: you can use, study, modify and share it under the terms of the GNU AGPL v3 license. It comes with no warranty at all.", "Code source": "Source code", "Texte de la licence": "License text", "Pas de compte, pas de suivi, aucun service tiers : tes données restent sur cet appareil.": "No account, no tracking, no third-party service: your data stays on this device.", "Tes données sont enregistrées dans ton espace Claude.": "Your data is saved in your Claude space.", "Les marques citées (GuangNa, Flysea, Languo, Chen Rui…) appartiennent à leurs propriétaires. Ce projet est indépendant : il n’a aucun lien avec elles.": "The brands mentioned (GuangNa, Flysea, Languo, Chen Rui…) belong to their owners. This project is independent and has no connection with them.", "Nouvelle version disponible": "New version available", "Recharger": "Reload", "Marqué comme épuisé": "Marked as out of stock", "Noté : tu l’as de nouveau": "Noted: you have it again", "Retiré de la liste": "Removed from the list", "Automatique (comme le téléphone)": "Automatic (like the phone)", "Clair": "Light", "Thème": "Theme", "Ajouter 1 en réserve": "Add 1 to stock", "En réserve : {0}": "In stock: {0}", "Réserve : {0}": "In stock: {0}", "Retirer 1 de la réserve": "Take 1 out of stock", "Retirer de la liste de courses": "Remove from the shopping list", "Ajouté à la liste de courses": "Added to the shopping list", "Retirer des favoris": "Remove from favorites", "Ajouter aux favoris": "Add to favorites", "Ouvrir la fiche": "Open the card", "Néon : noir et couleurs fluo": "Neon: black and glowing colors", "Équivalences entre gammes": "Equivalents between ranges", "Le feutre le plus proche dans chaque gamme": "The closest marker in every range", "Enregistrer": "Save", "Exemples : <b>1-120<\/b> · <b>600-959<\/b> · <b>001-010, 013-166<\/b> · <b>5, 8, 12<\/b> · <b>BG101, BG102<\/b>": "Examples: <b>1-120<\/b> · <b>600-959<\/b> · <b>001-010, 013-166<\/b> · <b>5, 8, 12<\/b> · <b>BG101, BG102<\/b>", "Ex. GuangNa": "E.g. GuangNa", "Ex. Marqueurs acryliques": "E.g. Acrylic markers", "Nom du coffret": "Set name", "Ex. 120 couleurs": "E.g. 120 colors", "Numéros sur les capuchons": "Numbers on the caps", "Nouveau coffret": "New set", "Une marque, un produit et son coffret.": "A brand, a product and its set.", "Ajouter": "Add", "Indique la marque et le produit.": "Enter the brand and the product.", "Donne un nom au coffret.": "Give the set a name.", "Numéros non reconnus : ": "Numbers not recognized: ", "Indique au moins un numéro (ex. 1-120).": "Enter at least one number (e.g. 1-120).", "Coffret ajouté": "Set added", "Modifier le coffret": "Edit set", "Réafficher {0}": "Show {0} again", "Supprimer ce coffret": "Delete this set", "Coffret enregistré": "Set saved", "Modifier le produit": "Edit the product", "Type de feutres": "Marker type", "Le nom du produit est vide.": "The product name is empty.", "Produit modifié": "Product updated", "Supprimer ce coffret ?": "Delete this set?", "Il quitte l’accueil, les listes, les recherches et les propositions des projets.": "It leaves the home screen, the lists, the searches and the suggestions of your projects.", "Tes réserves, épuisés, favoris et notes sont gardés de côté : ils reviennent avec le coffret.": "Your spares, épuisés, favourites and notes are kept aside: they come back with the set.", "Projets concernés : {0}. Le feutre choisi dans ce coffret y sera à rechoisir.": "Projects concerned: {0}. The marker picked from this set will have to be picked again.", "C’est le dernier coffret de « {0} » : le produit disparaît aussi.": "This is the last set of “{0}”: the product goes too.", "Tu pourras le remettre depuis le menu, dans « Coffrets supprimés ».": "You can put it back from the menu, under “Deleted sets”.", "Je confirme : je veux supprimer ce coffret.": "I confirm: I want to delete this set.", "Garder le coffret": "Keep the set", "Coffret supprimé : {0}": "Set deleted: {0}", "Coffrets supprimés": "Deleted sets", "Aucun coffret supprimé.": "No deleted set.", "Remettre": "Put back", "Remettre un coffret supprimé": "Put back a deleted set", "Coffret remis : {0}": "Set put back: {0}", "Un coffret remis retrouve ses réserves, ses épuisés, ses favoris et ses notes.": "A set you put back gets its spares, épuisés, favourites and notes again.", "Les coffrets que tu supprimes arrivent ici : tu peux les remettre à tout moment.": "The sets you delete end up here: you can put them back at any time.", "Coffret retiré de la liste : {0}": "Set taken off the list: {0}", "Ajouter à la liste de courses": "Add to the shopping list", "Coffret ajouté à la liste : {0}": "Set added to the list: {0}", "Je l’ai : le remettre dans ma collection": "I have it: put it back in my collection", "Coffret acheté : {0}": "Set bought: {0}", "L’adresse de la page où tu achètes ce coffret.": "The address of the page where you buy this set.", "Lien enregistré": "Link saved", "Exporter le nuancier": "Export the color chart", "Ce coffret": "This set", "Tous les coffrets": "All sets", "Barrer les feutres épuisés": "Cross out the markers out of stock", "Sur le PDF": "On the PDF", "Créer le PDF à imprimer": "Create the PDF to print", "Créer le fichier CSV (tableur)": "Create the CSV file (spreadsheet)", "Le PDF montre chaque coffret en pastilles de couleur numérotées. Le CSV liste chaque feutre avec sa couleur, sa réserve, son état, son favori et sa note.": "The PDF shows each set as numbered color dots. The CSV lists every marker with its color, stock, status, favorite and note.", "Sauvegarde": "Backup", "{0} sur {1} feutres": "{0} out of {1} markers", "Exporter": "Export", "Enregistrer ou partager la sauvegarde": "Save or share the backup", "Télécharger la sauvegarde (.json)": "Download the backup (.json)", "Copier la sauvegarde": "Copy the backup", "Afficher le texte de la sauvegarde": "Show the backup text", "Restaurer": "Restore", "Choisir un fichier .json": "Choose a .json file", "…ou colle ici le texte d’une sauvegarde": "…or paste the text of a backup here", "Vérifier": "Check", "couleur connue": "color known", "couleurs connues": "colors known", "Sauvegarde reconnue : {0}.": "Backup recognized: {0}.", "Remplacer mes données": "Replace my data", "couleur": "color", "couleurs": "colors", "réglage de courses": "shopping setting", "réglages de courses": "shopping settings", "à racheter": "to buy", "rien": "nothing", "et {0} autres…": "and {0} more…", "ici : {0}": "here: {0}", "sauvegarde : {0}": "backup: {0}", "Rien de nouveau : tout est déjà dans tes données.": "Nothing new: everything is already in your data.", "Nouveautés": "New items", "Valeurs différentes": "Different values", "Ajouter ce qui manque": "Add what is missing", "Tes données ne changent pas : seules les nouveautés sont ajoutées.": "Your data stays as it is: only the new items are added.", "Fusionner : la sauvegarde l’emporte": "Merge: the backup wins", "Ajoute les nouveautés et remplace les valeurs différentes par celles de la sauvegarde.": "Adds the new items and replaces the different values with the backup’s.", "Voir les différences": "See the differences", "Tout est remplacé : ce qui n’est pas dans la sauvegarde disparaît.": "Everything is replaced: whatever is not in the backup disappears.", "Rien à fusionner": "Nothing to merge", "favori ou note": "favorite or note", "favoris ou notes": "favorites or notes", "Copié": "Copied", "Ajouter un coffret ou un produit": "Add a set or a product", "Sauvegarde et restauration": "Backup and restore", "Modifier ce coffret": "Edit this set", "Ajouter un coffret à ce produit": "Add a set to this product", "N° {0} retiré du coffret": "#{0} removed from the set", "Choisis d’abord une couleur": "Choose a color first", "Couleur enregistrée": "Color saved", "Couleur réinitialisée": "Color reset", "Noté comme acheté": "Marked as bought", "Liste copiée": "List copied", "Copie impossible ici": "Copy not possible here", "Numéros réaffichés": "Numbers shown again", "Toucher encore pour confirmer": "Tap again to confirm", "Sauvegarde copiée": "Backup copied", "Copie impossible — sélectionne le texte": "Copy failed — select the text", "Téléchargement impossible — utilise « Copier »": "Download failed — use “Copy”", "Sauvegarde Mes feutres": "My markers backup", "Sauvegarde envoyée ✓": "Backup sent ✓", "Téléchargement indisponible ici — utilise « Copier »": "Download unavailable here — use “Copy”", "Ce texte n’est pas une sauvegarde valide.": "This text is not a valid backup.", "Sauvegarde restaurée": "Backup restored", "Non reconnu : ": "Not recognized: ", "= {0} (de {1} à {2})": "= {0} (from {1} to {2})", "Chargement de la photo…": "Loading the photo…", "Photo illisible : essaie une autre image": "Photo unreadable: try another image", "Photo prête : touche une couleur": "Photo ready: tap a color", "Lecture du fichier impossible": "Could not read the file", "Numéro introuvable dans ce coffret": "Number not found in this set", "Photo d’un nuancier : trouver les feutres": "Photo of a color chart: find the markers", "Achats notés : {0}": "Marked as bought: {0}", "Prix d’un feutre": "Price of one marker", "Sert à calculer le total de la liste. Laisse vide pour ne rien calculer.": "Used to work out the total of the list. Leave empty to skip it.", "Devise": "Currency", "La même pour tous les coffrets.": "The same for all sets.", "Lien d’achat": "Shop link", "L’adresse de la page où tu rachètes ce coffret.": "The address of the page where you buy this set.", "Ouvrir le lien": "Open the link", "Effacer le prix et le lien": "Clear price and link", "Prix non reconnu (ex. {0})": "Price not recognized (e.g. {0})", "Lien non reconnu : il doit ressembler à https://…": "Link not recognized: it should look like https://…", "Prix et lien enregistrés": "Price and link saved", "Prix et lien effacés": "Price and link cleared", "Liste de courses": "Shopping list", "Sauvegarde ajoutée à tes données": "Backup added to your data", "Sauvegarde fusionnée": "Backup merged", "Toutes les couleurs": "All colors", "Filtrer par couleur": "Filter by color", "Mes favoris": "My favorites", "Exporter le nuancier (PDF, CSV)": "Export the color chart (PDF, CSV)", "Exporter ce coffret (PDF, CSV)": "Export this set (PDF, CSV)", "Thème : néon ou clair": "Theme: neon or light", "Une minute pour découvrir l’appli": "A minute to discover the app", "Projet": "Project", "Trouver les feutres d’un coloriage": "Find the markers for a coloring page", "Prends en photo la palette de couleurs imprimée sur la page : l’appli cherche les feutres les plus proches dans tous tes coffrets.": "Take a photo of the color palette printed on the page: the app finds the closest markers across all your sets.", "Terminé": "Done", "Mes projets": "My projects", "Nouveau": "New", "Projet du {0}": "Project of {0}", "couleur repérée": "color found", "couleurs repérées": "colors found", "Aucune pastille repérée : touche la photo pour en ajouter": "No color dots found: tap the photo to add some", "Aucun feutre assez proche": "No marker close enough", "Rien en stock qui ressemble à cette couleur.": "Nothing in stock looks like this color.", "Le plus proche, le n° {0}, est épuisé.": "The closest one, no. {0}, is out of stock.", "Choisir un autre feutre": "Pick another marker", "Retirer cette couleur": "Remove this color", "Tout est en stock": "Everything is in stock", "Tu as de quoi colorier cette page.": "You have what you need to color this page.", "À racheter pour ce projet": "To buy for this project", "{0} · déjà dans ta liste de courses": "{0} · already on your shopping list", "Ouvrir ma liste de courses": "Open my shopping list", "Analyse de la photo…": "Analyzing the photo…", "Je repère les pastilles de couleur.": "Looking for the color dots.", "Nom du projet": "Project name", "Feutres proposés": "Suggested markers", "Notes": "Notes", "Pour quel dessin, quelle technique…": "Which drawing, which technique…", "Supprimer ce projet": "Delete this project", "{0} à racheter": "{0} to buy", "En cours": "In progress", "Aucune pastille repérée. Touche la photo, sur une pastille, pour en ajouter.": "No color dots found. Tap a dot on the photo to add it.", "Aucune couleur dans ce projet.": "No colors in this project.", "À racheter pour « {0} » :": "To buy for “{0}”:", "Feutres pour « {0} » :": "Markers for “{0}”:", "Couleur retirée": "Color removed", "Choix automatique": "Automatic choice", "Le plus proche que tu as en stock": "The closest one you have in stock", "Couleur ajoutée": "Color added", "Copier tous les feutres du projet": "Copy all the project’s markers", "Projet supprimé": "Project deleted", "Voir la photo": "Show the photo", "Masquer la photo": "Hide the photo", "Touche la photo pour ajouter une couleur, ✕ pour en retirer.": "Tap the photo to add a color, ✕ to remove one.", "Ici, c’est le papier : touche une pastille de couleur.": "That’s just paper: tap a color dot.", "couleurs exactes": "exact colors", "Couleur exacte lue sur l’image": "Exact color read from the picture", "Couleur lue sur la photo (approximative)": "Color read from the photo (approximate)", "Hésitation : le n° {0} est presque aussi proche.": "Hesitation: no. {0} is almost as close.", "Comparer": "Compare", "Photo · balance des blancs automatique": "Photo · automatic white balance", "Photo · sans correction": "Photo · no correction", "Photo · blanc choisi à la main": "Photo · white picked by hand", "Capture d’écran ou PDF · couleurs exactes": "Screenshot or PDF · exact colors", "Touche une zone blanche de la photo.": "Tap something white on the photo.", "Le papier sert de blanc : la lampe et les ombres sont corrigées.": "The paper is taken as white: the lamp and the shadows are corrected.", "Le blanc que tu as touché sert de référence.": "The white you tapped is the reference.", "Changer de blanc": "Change the white", "Couleurs telles que l’appareil les a vues, sans aucune correction.": "Colors as the camera saw them, with no correction at all.", "Les couleurs sont lues telles quelles : elles sont exactes.": "Colors are read as they are: they are exact.", "Lecture des couleurs": "Color reading", "Capture d’écran": "Screenshot", "Balance des blancs": "White balance", "Auto": "Auto", "Manuelle": "Manual", "Aucune": "None", "Source de l’image": "Source of the picture", "Écart {0}": "Gap {0}", "Choisi": "Chosen", "Choisir ce feutre": "Choose this marker", "Couleur exacte": "Exact color", "Couleur lue": "Color read", "Plus l’écart est petit, plus le feutre ressemble à la couleur lue. Sous 3, la différence se voit à peine.": "The smaller the gap, the closer the marker is to the color read. Under 3, the difference is barely visible.", "Comparer deux feutres": "Compare two markers", "Relancer la détection des pastilles": "Detect the dots again", "Remplace les couleurs de la liste": "Replaces the colors of the list", "Lecture modifiée": "Reading changed", "Trop sombre pour être du blanc : touche une zone blanche.": "Too dark to be white: tap something white.", "Détection relancée": "Detection run again", "Un seul type de feutres par coloriage, sans mélange.": "One type of marker per coloring page, never mixed.", "Type de feutres modifié": "Marker type changed", "Agrandir la photo": "Enlarge the photo", "Quoi acheter ?": "What to buy?", "{0} sans feutre assez proche dans ta collection": "{0} without a close enough marker in your collection", "Voir les coffrets qui aident": "See the sets that help", "Couvre {0} sur {1}": "Covers {0} of {1}", "Sur ma liste de courses": "On my shopping list", "Je l’ai": "I have it", "Chaque couleur de ce coloriage a un feutre assez proche dans ta collection : rien à acheter pour le couvrir.": "Every color of this coloring page has a close enough marker in your collection: nothing to buy to cover it.", "Je n’ai aucun coffret à te proposer : le catalogue ne contient que des coffrets déjà dans ta collection. Si tu n’en as pas certains, supprime-les (⋯ › Supprimer ce coffret) : ils seront proposés ici.": "I have no set to suggest: the catalogue only holds sets that are already in your collection. If you do not own some of them, delete them (⋯ › Delete this set) and they will be suggested here.", "Aucun coffret du catalogue ne couvre ces couleurs.": "No set of the catalogue covers these colors.", "Sans solution dans le catalogue": "No answer in the catalogue", "Un feutre est compté quand il est « proche » de la couleur lue (« très proche » pour une couleur exacte).": "A marker counts when it is “close” to the color read (“very close” for an exact color).", "{0} à couvrir": "{0} to cover", "tout est couvert": "everything is covered", "{0} sans feutre très proche dans ta collection": "{0} without a very close marker in your collection", "Page A4 à colorier": "A4 coloring page", "Page A4": "A4 page", "Transforme une photo en page numérotée à colorier, avec les feutres que tu as.": "Turns a photo into a numbered page to color, with the markers you own.", "Ajoute d’abord des feutres avec une couleur connue": "First add markers with a known color", "Orientation": "Orientation", "Portrait": "Portrait", "Paysage": "Landscape", "Finesse": "Detail", "Rapide": "Fast", "Normal": "Normal", "Fin": "Fine", "Vitrail": "Stained glass", "Nombre de couleurs": "Number of colors", "Seulement mes feutres en réserve": "Only the markers I have in stock", "Sinon, les feutres épuisés peuvent aussi servir": "Otherwise, markers that are out of stock can be used too", "Changer de photo": "Change photo", "Calculer la page": "Create the page", "Le calcul se fait sur ton téléphone : la photo ne quitte pas l’appareil.": "The page is made on your phone: the photo never leaves the device.", "Calcul en cours · étape {0} sur {1}": "Working · step {0} of {1}", "Interrompre le calcul": "Stop", "zone": "area", "zones": "areas", "Enregistrer le PDF": "Save the PDF", "Enregistrer le SVG": "Save the SVG", "Créer un projet": "Create a project", "Projet créé": "Project created", "Autres réglages": "Other settings", "Photo petite : la page sera moins nette": "Small photo: the page will be less sharp", "Il faut au moins 3 feutres de ce type avec une couleur connue": "At least 3 markers of this type with a known color are needed", "Calcul impossible avec cette photo": "This photo could not be turned into a page", "Page A4 du {0}": "A4 page of {0}", "Ajouter {0} aux Courses": "Add {0} to Shopping", "feutre aux Courses": "marker added to Shopping", "feutres aux Courses": "markers added to Shopping", "Précis": "Precise", "Redresser la photo": "Straighten the photo", "Photo redressée · modifier": "Photo straightened · change", "Fais glisser les 4 coins sur les bords de l’image.": "Drag the 4 corners onto the edges of the picture.", "Détecter les bords": "Find the edges", "Photo entière": "Whole photo", "Redresser": "Straighten", "Retour": "Back", "Photo redressée": "Photo straightened", "zones sans numéro": "areas with no number", "Grandes zones, vite colorié.": "Large areas, quick to color.", "Un bon équilibre pour la plupart des photos.": "A good balance for most photos.", "Plus de zones, pour une photo nette.": "More areas, for a sharp photo.", "Zones petites et nombreuses : le plus fidèle à la photo.": "Many small areas: the closest to the photo.", "Vitraux et dessins à contours noirs : les traits deviennent des zones à colorier en foncé.": "Stained glass and drawings with black outlines: the lines become areas to color dark.", "Non": "No", "Chaque zone est découpée en cellules de cette taille : le dessin ne se devine qu’une fois colorié.": "Each area is cut into cells of this size: the picture only shows once colored.", "Coloriage mystère (cellules en mm)": "Mystery coloring (cells in mm)", "Commencer": "Start", "Bienvenue dans Mes feutres": "Welcome to My markers", "Retrouve un feutre": "Find a marker", "Ton stock d’un coup d’œil": "Your stock at a glance", "Un produit, ses coffrets": "A product, its sets", "Touche une carte pour voir toutes les pastilles de ses coffrets. La visite en ouvre une pour toi.": "Tap a card to see all the dots of its sets. The tour opens one for you.", "Une pastille, un feutre": "One dot, one marker", "Elle porte la couleur et le numéro du capuchon. Le rond chiffré compte tes exemplaires en réserve, la croix signale un feutre épuisé, le sac un achat prévu et l’étoile un favori.": "It shows the cap’s color and number. The numbered circle counts your spares, the cross flags a marker that is out of stock, the bag a planned purchase and the star a favorite.", "Note ton stock": "Keep track of your stock", "Une note par feutre": "A note for each marker", "Ta liste de courses": "Your shopping list", "Passer la visite": "Skip the tour", "Une minute pour découvrir les fonctions de l’appli, pas à pas.": "A minute to discover the app’s features, step by step.", "Non merci": "No thanks", "Lancer la visite": "Start the tour", "Ton carnet de feutres de coloriage : numéros, couleurs, réserve et courses. Cette visite dure une minute et ne modifie rien.": "Your notebook for coloring markers: numbers, colors, stock and shopping. This tour takes a minute and changes nothing.", "Tape un numéro, une couleur (« bleu ») ou un mot de tes notes : la recherche parcourt tous tes coffrets. La palette, à droite, classe tes feutres selon une couleur choisie ou photographiée.": "Type a number, a color (“blue”) or a word from your notes: the search covers all your sets. The palette on the right ranks your markers by closeness to a color you pick or photograph.", "Épuisés, en réserve, à racheter : ces trois pastilles comptent tous tes coffrets. Touches-en une pour voir la liste.": "Out of stock, in stock, to buy: these three pills count across all your sets. Tap one to see the list.", "Avec − et +, compte tes exemplaires en réserve. « Acheter plus tard » l’ajoute à tes courses, « Favori » lui met une étoile, « Couleur » corrige sa teinte.": "With − and +, count how many you keep in stock. “Buy later” adds it to your shopping list, “Favorite” gives it a star, “Color” corrects its shade.", "Plus un seul feutre ?": "Run out of one?", "« Je ne l’ai plus » le marque épuisé et l’ajoute à ta liste de courses. L’appli propose aussitôt des remplaçants proches que tu as encore.": "“I’ve run out” marks it as out of stock and adds it to your shopping list. The app immediately suggests close replacements you still have.", "Écris ce que tu veux : elle s’enregistre toute seule et la recherche la retrouve. Dessous, « Couleurs proches » montre ses voisins dans tous tes coffrets.": "Write anything: it saves by itself and the search finds it. Below, “Similar colors” shows its neighbors in all your sets.", "Les feutres épuisés et ceux à racheter s’y retrouvent, avec quantité, prix et lien. « Acheté » remet ta réserve à jour, et tu peux partager la liste.": "Markers that are out of stock or to buy end up here, with quantity, price and link. “Bought” updates your stock, and you can share the list.", "Exporter ton nuancier en PDF ou CSV, sauvegarder tes données, changer de thème ou de langue, relancer cette visite. Le bouton ? ouvre la notice complète.": "Export your color chart as PDF or CSV, back up your data, change the theme or language, replay this tour. The ? button opens the full guide.", "Sans compte : tes données restent sur ton appareil.": "No account: your data stays on your device.", "Visite guidée : relance-la depuis le menu ⋯": "Guided tour: replay it from the ⋯ menu", "Nouveau : la visite guidée": "New: the guided tour", "Scanner un coloriage": "Scan a coloring page", "Photographie la palette imprimée sur ta page, ou choisis une capture d’écran ou un PDF. L’appli corrige la lumière toute seule, lit les couleurs et cherche les feutres les plus proches dans tous tes coffrets.": "Photograph the palette printed on your page, or pick a screenshot or a PDF. The app corrects the lighting by itself, reads the colors and looks for the closest markers in all your sets.", "Le reste se trouve dans Menu": "The rest is in Menu", "Mesurer ma gamme": "Measure my range", "La vraie couleur de l’encre, sur une photo": "The real color of the ink, from a photo", "Mesurer les couleurs avec une photo": "Measure the colors with a photo", "Aucun numéro valide : écris par exemple 1-12.": "No valid number: write for example 1-12.", "pas dans ce coffret : {0}": "not in this set: {0}", "{0} ont déjà une couleur à toi : la mesure la remplace (tu pourras annuler).": "{0} already have a color of your own: the measurement replaces it (you can undo).", "Quels feutres ?": "Which markers?", "Numéros à mesurer": "Numbers to measure", "Comment faire": "How to do it", "Sur du papier blanc, colorie un petit aplat d’environ 1 × 3 cm avec chaque feutre, dans l’ordre des numéros, en colonne de haut en bas.": "On white paper, color a small patch of about 1 × 3 cm with each marker, in the order of the numbers, in a column from top to bottom.", "Laisse 1 cm entre deux aplats. Une seule couche, comme tu colories d’habitude.": "Leave 1 cm between two patches. A single layer, the way you normally color.", "Photographie la feuille d’en haut, bien droite, en pleine lumière, sans ombre ni reflet.": "Photograph the sheet from above, straight on, in good light, with no shadow or glare.", "Je corrige la lumière avec le papier et je lis la couleur de l’encre. Tu vérifies avant d’enregistrer.": "I correct the light using the paper and read the color of the ink. You check before saving.", "Le blanc et les encres très pâles ne se mesurent pas sur du papier blanc.": "White and very pale inks cannot be measured on white paper.", "Choisir la photo": "Choose the photo", "Je repère les aplats et je lis leur couleur.": "I am finding the patches and reading their color.", "Photo des aplats": "Photo of the patches", "Touche une ligne pour échanger deux aplats, sauter un feutre ou écarter un aplat.": "Touch a row to swap two patches, skip a marker or discard a patch.", "Touche la ligne avec laquelle échanger": "Touch the row to swap with", "(ou la même ligne pour annuler).": "(or the same row to cancel).", "aplat": "patch", "aplats": "patches", "Par rapport à l’actuelle : {0}": "Compared with the current one: {0}", "Pas de couleur avant": "No color before", "Aplat en trop": "Extra patch", "Pas d’aplat": "No patch", "Cet aplat ressemble plus au n° {0}.": "This patch looks more like no. {0}.", "Échanger": "Swap", "Garder": "Keep", "Enregistrer {0}": "Save {0}", "Rien à enregistrer": "Nothing to save", "Refaire la photo": "Retake the photo", "Aucun aplat repéré : papier blanc, aplats d’au moins 1 × 3 cm, bien éclairés.": "No patch found: white paper, patches of at least 1 × 3 cm, well lit.", "Échanger avec une autre ligne": "Swap with another row", "Pas d’aplat pour ce feutre": "No patch for this marker", "Les aplats suivants descendent d’une ligne": "The next patches move down one row", "Écarter cet aplat": "Discard this patch", "Les aplats suivants remontent d’une ligne": "The next patches move up one row", "Feutre {0}": "Marker {0}", "{0} mesurées : {1}": "{0} measured: {1}", "Ajoute d’abord un coffret.": "Add a set first.", "{0} avec une couleur à toi": "{0} with a color of your own", "Quel coffret mesurer ?": "Which set to measure?", "{0} lus pour {1}": "{0} read for {1}", "tout est en face.": "everything lines up.", "feutre sans aplat": "marker without a patch", "feutres sans aplat": "markers without a patch", "aplat en trop": "extra patch", "aplats en trop": "extra patches", "Vérifie les numéros sur la photo.": "Check the numbers on the photo.", "espace plein": "storage full", "accès refusé": "access denied", "échec": "failed", "Mes feutres — carnet gratuit de feutres de coloriage": "My markers — free coloring marker notebook", "Marqueurs acryliques": "Acrylic markers", "Marqueurs fins 0,7–1 mm (ZX-1805)": "Fine markers 0.7–1 mm (ZX-1805)", "Marqueurs 238 couleurs": "238-color markers", "Stylos gel 1 mm": "Gel pens 1 mm", "Feutres à alcool": "Alcohol markers", "360 couleurs": "360 colors", "120 couleurs": "120 colors", "164 couleurs": "164 colors", "238 couleurs": "238 colors", "144 couleurs": "144 colors", "72 couleurs": "72 colors", "80 couleurs": "80 colors", "Glitter color (pailleté) · SG": "Glitter color · SG", "Couleur relevée sur le nuancier (approx.)": "Color read from the swatch chart (approx.)", "Couleur relevée sur la photo (approx.)": "Color read from the photo (approx.)"};
 
 function T(k, ...a) {
   const s = LANG === 'en' && Object.prototype.hasOwnProperty.call(EN, k) ? EN[k] : k;
@@ -1567,7 +1573,7 @@ const LS = 'feutres-v1';
 const DOC = 'inv/state';
 const STANDALONE = /*STANDALONE*/true;
 const SEED = /*SEED*/null;
-const APP_VER = '2.11';
+const APP_VER = '2.12';
 
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } };
@@ -2211,18 +2217,27 @@ async function deliver(name, mime, data) {
 }
 
 function mysPresets() {
+  const precise = {
+    pxPerMm: 5, taubin: 18, maxBins: 1400, fitTol: 0.45, minAreaMm2: 2, minWidthMm: 0.6,
+    modePasses: 1, digitMm: 1.6, digitMinMm: 1.1, clearMm: 0.12, chromaW: 40, blurMm: 0.6,
+    minGain: 0,
+  };
   return {
     fast: { pxPerMm: 2.2, taubin: 10, maxBins: 700, fitTol: 0.5 },
     normal: { pxPerMm: 3, taubin: 16, maxBins: 1000, fitTol: 0.5 },
     fine: { pxPerMm: 4, taubin: 22, maxBins: 1400, fitTol: 0.45 },
+    precise,
+    lead: Object.assign({}, precise, { ink: 1, inkZone: 1, vivid: 1.4, chromaW: 20 }),
   };
 }
 function mysOptions(over) {
   const base = {
     preset: 'normal', colors: 14, minColors: 10, minSep: 6, rare: 0.75, minGain: 0.0004,
     orient: 'auto', margin: 5, gap: 3, palW: 32, palWLand: 40, stroke: 0.25,
-    digitMm: 2.4, numStroke: 0.22, clearMm: 0.2, minAreaMm2: 7, slackPx: 1.2,
-    bilateral: 1, sigma: 30, modePasses: 2, maxMerge: 5, minWidthMm: 1.6,
+    digitMm: 2.4, digitMinMm: 0, numStroke: 0.22, clearMm: 0.2, minAreaMm2: 7, slackPx: 1.2,
+    blurMm: 0, cellMm: 0, bilateral: 1, sigma: 30, modePasses: 2, maxMerge: 5, minWidthMm: 1.6,
+    chromaW: 0, vivid: 0, ink: 0, inkZone: 0, penNote: '', inkDotMm2: 0.4, inkLo: 0.7,
+    inkHi: 0.83, inkFine: 32, inkMinMm2: 0.25, inkLenMm: 1.2, inkSwallowMm2: 0.5, inkShare: 0.3,
   };
   const name = (over && over.preset) || base.preset;
   return Object.assign(base, mysPresets()[name] || {}, over || {});
@@ -2232,6 +2247,9 @@ function mysNeed(o, digits) {
   const w = (digits * 6 + (digits - 1)) * u;
   const h = 10 * u;
   return { w, h, r: Math.hypot(w / 2, h / 2) + o.clearMm };
+}
+function mysInk() {
+  return 255;
 }
 
 function mysLayout(o, aspect) {
@@ -2254,7 +2272,7 @@ function mysPlan(o, w, h, g) {
   const gh = g ? g.h : Math.max(16, Math.round((gw * h) / w));
   const s = lay.box.w / gw;
   lay.box.h = gh * s;
-  return { lay, gw, gh, s, minArea: o.minAreaMm2 / (s * s) };
+  return { lay, gw, gh, s, minArea: o.minAreaMm2 / (s * s), swallow: o.inkSwallowMm2 / (s * s) };
 }
 function mysNeedPx(plan, o, digits) {
   return mysNeed(o, digits).r / plan.s + o.slackPx;
@@ -2278,6 +2296,44 @@ function mysHexRgb(hex) {
   if (s.length === 3) s = s.replace(/./g, (c) => c + c);
   if (!/^[0-9a-fA-F]{6}$/.test(s)) return null;
   return [parseInt(s.slice(0, 2), 16), parseInt(s.slice(2, 4), 16), parseInt(s.slice(4, 6), 16)];
+}
+
+function mysEnd(rgb, y, top) {
+  const hist = new Uint32Array(256);
+  for (let i = 0; i < y.length; i++) hist[Math.min(255, Math.round(y[i]))]++;
+  let acc = 0, v = top ? 255 : 0;
+  const need = Math.max(1, y.length * 0.01);
+  while (acc < need && v >= 0 && v <= 255) acc += hist[top ? v-- : v++];
+  const s = [0, 0, 0];
+  let n = 0;
+  for (let i = 0; i < y.length; i++) {
+    if (top ? y[i] <= v : y[i] >= v) continue;
+    s[0] += rgb[3 * i];
+    s[1] += rgb[3 * i + 1];
+    s[2] += rgb[3 * i + 2];
+    n++;
+  }
+  return s.map((t) => t / Math.max(1, n));
+}
+function mysVivid(rgb, k) {
+  const n = rgb.length / 3, y = new Float32Array(n), out = new Uint8ClampedArray(rgb.length);
+  if (!k) {
+    out.set(rgb);
+    return out;
+  }
+  for (let i = 0; i < n; i++) {
+    y[i] = 0.299 * rgb[3 * i] + 0.587 * rgb[3 * i + 1] + 0.114 * rgb[3 * i + 2];
+  }
+  const hi = mysEnd(rgb, y, true), lo = mysEnd(rgb, y, false);
+  const g = hi.map((v, c) => 255 / Math.max(40, v - lo[c]));
+  for (let i = 0; i < n; i++) {
+    const p = 3 * i, r = (rgb[p] - lo[0]) * g[0], gg = (rgb[p + 1] - lo[1]) * g[1];
+    const b = (rgb[p + 2] - lo[2]) * g[2], l = 0.299 * r + 0.587 * gg + 0.114 * b;
+    out[p] = l + k * (r - l);
+    out[p + 1] = l + k * (gg - l);
+    out[p + 2] = l + k * (b - l);
+  }
+  return out;
 }
 
 function mysDe00(L1, a1, b1, L2, a2, b2) {
@@ -2361,7 +2417,10 @@ function mysPick(h, cat, o) {
     .sort((a, b) => h.cnt[b] - h.cnt[a])
     .slice(0, m);
   const w = new Float64Array(m), D = new Float32Array(n * m);
-  for (let i = 0; i < m; i++) w[i] = Math.pow(h.cnt[ord[i]], o.rare);
+  for (let i = 0; i < m; i++) {
+    const b = 3 * ord[i], ch = Math.hypot(h.lab[b + 1], h.lab[b + 2]);
+    w[i] = Math.pow(h.cnt[ord[i]], o.rare) * (o.chromaW ? 1 + ch / o.chromaW : 1);
+  }
   for (let j = 0; j < n; j++) {
     const c = cat[j].lab;
     for (let i = 0; i < m; i++) {
@@ -2447,6 +2506,41 @@ function mysAssign(h, rgb, n, pal) {
     lab[i] = near[h.slot[k]];
   }
   return lab;
+}
+
+function mysBlur(g, sigma) {
+  if (!(sigma > 0)) return g;
+  const r = Math.ceil(sigma * 2.5), k = new Float32Array(2 * r + 1), w = g.w, h = g.h;
+  let sum = 0;
+  for (let i = -r; i <= r; i++) {
+    k[i + r] = Math.exp((-i * i) / (2 * sigma * sigma));
+    sum += k[i + r];
+  }
+  for (let i = 0; i < k.length; i++) k[i] /= sum;
+  const tmp = new Float32Array(w * h * 3), out = new Uint8ClampedArray(w * h * 3);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      for (let c = 0; c < 3; c++) {
+        let a = 0;
+        for (let i = -r; i <= r; i++) {
+          a += k[i + r] * g.rgb[(y * w + Math.min(w - 1, Math.max(0, x + i))) * 3 + c];
+        }
+        tmp[(y * w + x) * 3 + c] = a;
+      }
+    }
+  }
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      for (let c = 0; c < 3; c++) {
+        let a = 0;
+        for (let i = -r; i <= r; i++) {
+          a += k[i + r] * tmp[(Math.min(h - 1, Math.max(0, y + i)) * w + x) * 3 + c];
+        }
+        out[(y * w + x) * 3 + c] = a;
+      }
+    }
+  }
+  return { w, h, rgb: out };
 }
 
 function mysSmooth(g, passes, sigma) {
@@ -2654,9 +2748,16 @@ function mysApplyMerge(st, z, todo) {
     if (locked[a] || !list.length) continue;
     let tot = 0, best = -1, bc = Infinity;
     for (const e of list) tot += e[1];
-    for (const [b, len] of list) {
-      const c = st.pde[zl[a] * k + zl[b]] / (0.25 + len / tot);
-      if (c < bc) { bc = c; best = b; }
+    for (let pass = st.ink ? 0 : 1; pass < 2 && best < 0; pass++) {
+      for (const [b, len] of list) {
+        if (zl[b] === mysInk() || (!pass && len / tot < st.o.inkShare)) continue;
+        const c = st.pde[zl[a] * k + zl[b]] / (0.25 + len / tot);
+        if (c < bc) { bc = c; best = b; }
+      }
+    }
+    if (best < 0) {
+      if (st.ink || z.area[a] < st.plan.swallow) { zl[a] = mysInk(); moved++; }
+      continue;
     }
     zl[a] = zl[best];
     locked[best] = 1;
@@ -2678,23 +2779,35 @@ function mysBoxOk(st, z, i, q) {
   }
   return true;
 }
-function mysSpots(st, z, pk) {
-  const o = st.o, s = st.plan.s, W = st.w, out = new Int32Array(z.Z).fill(-1);
-  const c = o.clearMm / s + o.slackPx;
+function mysScales(o) {
+  const lo = Math.min(1, (o.digitMinMm || o.digitMm) / o.digitMm);
+  return lo >= 1 ? [1] : [1, (1 + lo) / 2, lo];
+}
+function mysSpotAt(st, z, pk, i, k) {
+  const o = st.o, s = st.plan.s, W = st.w, c = o.clearMm / s + o.slackPx;
   const shifts = [0, 0, -1, 0, 1, 0, 0, -1, 0, 1, -1, -1, 1, -1, -1, 1, 1, 1];
+  const nd = mysNeed(o, String(z.lab[i] + 1).length), hw = (k * nd.w) / 2 / s;
+  const hh = (k * nd.h) / 2 / s;
+  if (pk.r[i] < hh + c) return -1;
+  const p = pk.at[i], cx = p % W, cy = Math.floor(p / W);
+  if (st.dist[p] + 0.5 >= Math.hypot(hw, hh) + c) return p;
+  for (let t = 0; t < shifts.length; t += 2) {
+    const x = cx + (shifts[t] * hw) / 2, y = cy + (shifts[t + 1] * hh) / 2;
+    if (mysBoxOk(st, z, i, [x, y, hw, hh, c])) return Math.round(y) * W + Math.round(x);
+  }
+  return -1;
+}
+function mysSpots(st, z, pk) {
+  const out = new Int32Array(z.Z).fill(-1), ks = new Float32Array(z.Z).fill(1);
+  const sc = mysScales(st.o);
   for (let i = 0; i < z.Z; i++) {
-    const nd = mysNeed(o, String(z.lab[i] + 1).length), hw = nd.w / 2 / s, hh = nd.h / 2 / s;
-    if (pk.r[i] < hh + c) continue;
-    const p = pk.at[i], cx = p % W, cy = Math.floor(p / W);
-    if (st.dist[p] + 0.5 >= Math.hypot(hw, hh) + c) { out[i] = p; continue; }
-    for (let k = 0; k < shifts.length; k += 2) {
-      const x = cx + (shifts[k] * hw) / 2, y = cy + (shifts[k + 1] * hh) / 2;
-      if (mysBoxOk(st, z, i, [x, y, hw, hh, c])) {
-        out[i] = Math.round(y) * W + Math.round(x);
-        break;
-      }
+    if (z.lab[i] === mysInk()) continue;
+    for (const k of sc) {
+      const p = mysSpotAt(st, z, pk, i, k);
+      if (p >= 0) { out[i] = p; ks[i] = k; break; }
     }
   }
+  out.k = ks;
   return out;
 }
 
@@ -2724,8 +2837,9 @@ function mysThin(st) {
   if (!core || rt < 1) return false;
   const near = mysEdt2(f, w, h), known = new Uint8Array(n);
   let cut = 0;
+  const ink = mysInk();
   for (let i = 0; i < n; i++) {
-    if (near[i] <= rt + 0.25) known[i] = 1;
+    if (near[i] <= rt + 0.25 || st.lab[i] === ink) known[i] = 1;
     else cut++;
   }
   if (cut) mysFill(st.lab, known, w, h);
@@ -2736,7 +2850,8 @@ function mysSmall(z, spots, st) {
   const out = [];
   if (z.Z < 2) return out;
   for (let i = 0; i < z.Z; i++) {
-    if (z.area[i] < st.plan.minArea || (spots && spots[i] < 0)) out.push(i);
+    const tiny = z.area[i] < st.plan.minArea || (spots && spots[i] < 0);
+    if (z.lab[i] !== mysInk() && tiny) out.push(i);
   }
   return out.sort((a, b) => z.area[a] - z.area[b]);
 }
@@ -2780,14 +2895,508 @@ function mysPalDe(st) {
 }
 function mysCompact(st) {
   const k = st.pal.length, z = st.zones, used = new Uint8Array(k);
-  for (let i = 0; i < z.Z; i++) used[z.lab[i]] = 1;
+  for (let i = 0; i < z.Z; i++) if (z.lab[i] !== mysInk()) used[z.lab[i]] = 1;
   const map = new Uint8Array(k), pal = [];
   for (let c = 0; c < k; c++) {
     if (used[c]) { map[c] = pal.length; pal.push(st.pal[c]); }
   }
-  for (let i = 0; i < st.lab.length; i++) st.lab[i] = map[st.lab[i]];
-  for (let i = 0; i < z.Z; i++) z.lab[i] = map[z.lab[i]];
+  const ink = mysInk();
+  for (let i = 0; i < st.lab.length; i++) if (st.lab[i] !== ink) st.lab[i] = map[st.lab[i]];
+  for (let i = 0; i < z.Z; i++) if (z.lab[i] !== mysInk()) z.lab[i] = map[z.lab[i]];
   st.pal = pal;
+}
+
+function mysCells(w, h, c, seed) {
+  const gx = Math.ceil(w / c) + 1, gy = Math.ceil(h / c) + 1, sx = [], sy = [];
+  let r = 0x9e3779b9 ^ (seed || 0);
+  const rnd = () => {
+    r ^= r << 13; r ^= r >>> 17; r ^= r << 5;
+    return (r >>> 0) / 4294967296;
+  };
+  for (let j = 0; j < gy; j++) {
+    for (let i = 0; i < gx; i++) {
+      sx.push((i + 0.5 + 0.8 * (rnd() - 0.5)) * c);
+      sy.push((j + 0.5 + 0.8 * (rnd() - 0.5)) * c);
+    }
+  }
+  const cell = new Int32Array(w * h), a = 0.22 * c, f1 = 2.1 / c, f2 = 1.3 / c;
+  for (let yy = 0; yy < h; yy++) {
+    for (let xx = 0; xx < w; xx++) {
+      const x = xx + a * (Math.sin(yy * f1 + 1.7) + Math.sin(xx * f2 + yy * f2 * 0.6));
+      const y = yy + a * (Math.sin(xx * f1 + 0.4) + Math.sin(yy * f2 - xx * f2 * 0.7));
+      const i0 = Math.floor(x / c), j0 = Math.floor(y / c);
+      let best = 0, bd = Infinity;
+      for (let dj = -1; dj <= 1; dj++) {
+        const j = j0 + dj;
+        if (j < 0 || j >= gy) continue;
+        for (let di = -1; di <= 1; di++) {
+          const i = i0 + di;
+          if (i < 0 || i >= gx) continue;
+          const k = j * gx + i, d = (sx[k] - x) ** 2 + (sy[k] - y) ** 2;
+          if (d < bd) { bd = d; best = k; }
+        }
+      }
+      cell[yy * w + xx] = best;
+    }
+  }
+  return { cell, n: gx * gy };
+}
+function mysSubZones(key, parent, plab, w, h) {
+  const f = mysFlood(key, w, h), up = new Int32Array(f.Z), lab = new Uint8Array(f.Z);
+  for (let i = 0; i < key.length; i++) up[f.zid[i]] = parent[i];
+  for (let k = 0; k < f.Z; k++) lab[k] = plab[up[k]];
+  return { zid: f.zid, Z: f.Z, area: f.area, lab, up };
+}
+
+function mysSplit(st) {
+  if (!st.o.cellMm) return;
+  const z0 = st.zones, w = st.w, h = st.h, n = w * h, ink = mysInk();
+  const { cell, n: nc } = mysCells(w, h, st.o.cellMm / st.plan.s), key = new Int32Array(n);
+  for (let i = 0; i < n; i++) {
+    key[i] = z0.zid[i] * nc + (z0.lab[z0.zid[i]] === ink ? 0 : cell[i]);
+  }
+  let z = mysSubZones(key, z0.zid, z0.lab, w, h);
+  z = mysSplitBig(z, key, z0, w, h, st.o.cellMm / st.plan.s);
+  let spots = mysSpots(st, z, mysPoles(st, z));
+  for (let pass = 0; pass < 8; pass++) {
+    const to = mysSplitTargets(z, spots, w, h);
+    if (!to) break;
+    for (let i = 0; i < n; i++) {
+      let k = z.zid[i];
+      while (to[k] >= 0) k = to[k];
+      key[i] = k;
+    }
+    z = mysSubZones(key, z0.zid, z0.lab, w, h);
+    spots = mysSpots(st, z, mysPoles(st, z));
+  }
+  st.zones = { zid: z.zid, Z: z.Z, area: z.area, lab: z.lab };
+  st.spots = spots;
+}
+function mysSplitTargets(z, spots, w, h) {
+  const bad = new Map();
+  for (let k = 0; k < z.Z; k++) if (spots[k] < 0 && z.lab[k] !== mysInk()) bad.set(k, new Map());
+  if (!bad.size) return null;
+  const add = (a, b) => {
+    if (a === b || z.up[a] !== z.up[b] || !bad.has(a)) return;
+    const m = bad.get(a);
+    m.set(b, (m.get(b) || 0) + 1);
+  };
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x, a = z.zid[i];
+      if (x + 1 < w) { add(a, z.zid[i + 1]); add(z.zid[i + 1], a); }
+      if (y + 1 < h) { add(a, z.zid[i + w]); add(z.zid[i + w], a); }
+    }
+  }
+  const to = new Int32Array(z.Z).fill(-1);
+  let moved = 0;
+  for (const [a, m] of bad) {
+    let best = -1, bs = Infinity;
+    for (const [b, len] of m) {
+      const score = len < 2 ? Infinity : z.area[b] / len;
+      if (score < bs || best < 0) { bs = score; best = b; }
+    }
+    const big = z.area[best] > z.area[a] || (z.area[best] === z.area[a] && best > a);
+    const up = !bad.has(best) || big;
+    if (best >= 0 && up) { to[a] = best; moved++; }
+  }
+  return moved ? to : null;
+}
+function mysSplitBig(z, key, z0, w, h, c) {
+  const cap = 1.5 * c * c, fine = mysCells(w, h, c * 0.6, 7);
+  let big = 0;
+  for (let k = 0; k < z.Z; k++) if (z.area[k] > cap && z.lab[k] !== mysInk()) big++;
+  if (!big) return z;
+  for (let i = 0; i < key.length; i++) {
+    const k = z.zid[i];
+    key[i] = k * fine.n + (z.area[k] > cap && z.lab[k] !== mysInk() ? fine.cell[i] : 0);
+  }
+  return mysSubZones(key, z0.zid, z0.lab, w, h);
+}
+
+function mysHomog(q, W, H) {
+  const src = [0, 0, W, 0, W, H, 0, H], A = [];
+  for (let i = 0; i < 4; i++) {
+    const u = src[2 * i], v = src[2 * i + 1], x = q[2 * i], y = q[2 * i + 1];
+    A.push([u, v, 1, 0, 0, 0, -u * x, -v * x, x]);
+    A.push([0, 0, 0, u, v, 1, -u * y, -v * y, y]);
+  }
+  for (let c = 0; c < 8; c++) {
+    let p = c;
+    for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+    [A[c], A[p]] = [A[p], A[c]];
+    if (Math.abs(A[c][c]) < 1e-12) throw new Error('mystery: the four corners are aligned');
+    for (let r = 0; r < 8; r++) {
+      if (r === c) continue;
+      const f = A[r][c] / A[c][c];
+      for (let k = c; k < 9; k++) A[r][k] -= f * A[c][k];
+    }
+  }
+  return A.map((row, i) => row[8] / A[i][i]).concat([1]);
+}
+function mysWarpSize(q, cap) {
+  const d = (a, b) => Math.hypot(q[2 * a] - q[2 * b], q[2 * a + 1] - q[2 * b + 1]);
+  const w = Math.max(d(0, 1), d(3, 2)), h = Math.max(d(0, 3), d(1, 2));
+  const k = Math.min(1, cap / Math.max(w, h, 1));
+  return { w: Math.max(8, Math.round(w * k)), h: Math.max(8, Math.round(h * k)) };
+}
+function mysWarp(g, q, w, h) {
+  const m = mysHomog(q, w, h), out = new Uint8ClampedArray(w * h * 3), W = g.w, s = g.rgb;
+  for (let v = 0; v < h; v++) {
+    for (let u = 0; u < w; u++) {
+      const U = u + 0.5, V = v + 0.5, z = m[6] * U + m[7] * V + 1;
+      const x = Math.min(W - 1.001, Math.max(0, (m[0] * U + m[1] * V + m[2]) / z - 0.5));
+      const y = Math.min(g.h - 1.001, Math.max(0, (m[3] * U + m[4] * V + m[5]) / z - 0.5));
+      const x0 = Math.floor(x), y0 = Math.floor(y), ax = x - x0, ay = y - y0;
+      const p = (y0 * W + x0) * 3, o = (v * w + u) * 3;
+      for (let c = 0; c < 3; c++) {
+        const t = s[p + c] + ax * (s[p + 3 + c] - s[p + c]);
+        const b = s[p + 3 * W + c] + ax * (s[p + 3 * W + 3 + c] - s[p + 3 * W + c]);
+        out[o + c] = t + ay * (b - t);
+      }
+    }
+  }
+  return { w, h, rgb: out };
+}
+
+function mysRing(g) {
+  const b = Math.max(1, Math.round(Math.min(g.w, g.h) * 0.03)), cnt = new Uint32Array(4096);
+  const sum = new Float64Array(4096 * 3);
+  for (let y = 0; y < g.h; y++) {
+    for (let x = 0; x < g.w; x++) {
+      if (x >= b && y >= b && x < g.w - b && y < g.h - b) continue;
+      const i = (y * g.w + x) * 3, r = g.rgb[i], gg = g.rgb[i + 1], bb = g.rgb[i + 2];
+      const k = ((r >> 4) << 8) | ((gg >> 4) << 4) | (bb >> 4);
+      cnt[k]++;
+      sum[3 * k] += r;
+      sum[3 * k + 1] += gg;
+      sum[3 * k + 2] += bb;
+    }
+  }
+  let k = 0;
+  for (let j = 1; j < 4096; j++) if (cnt[j] > cnt[k]) k = j;
+  return [0, 1, 2].map((c) => sum[3 * k + c] / Math.max(1, cnt[k]));
+}
+function mysEdges(b, w, h) {
+  let t = 0, bo = 0, l = 0, r = 0;
+  for (let x = 0; x < w; x++) { t += b[x]; bo += b[(h - 1) * w + x]; }
+  for (let y = 0; y < h; y++) { l += b[y * w]; r += b[y * w + w - 1]; }
+  return [t > w / 3, bo > w / 3, l > h / 3, r > h / 3].filter(Boolean).length;
+}
+function mysAutoQuad(g) {
+  const w = g.w, h = g.h, n = w * h, bg = mysRing(g), m = new Uint8Array(n);
+  for (let i = 0; i < n; i++) {
+    const d = Math.hypot(g.rgb[3 * i] - bg[0], g.rgb[3 * i + 1] - bg[1], g.rgb[3 * i + 2] - bg[2]);
+    m[i] = d > 40 ? 1 : 0;
+  }
+  const f = Float32Array.from(m), r = Math.max(1, Math.round(Math.min(w, h) / 150));
+  const cl = mysSpread(mysSpread(f, w, h, r, true), w, h, r, false);
+  const op = mysSpread(mysSpread(cl, w, h, r, false), w, h, r, true);
+  const blob = mysKeepBig(Uint8Array.from(op, (v) => (v > 0 ? 1 : 0)), w, h, Math.round(n * 0.2));
+  let cnt = 0;
+  const best = [[Infinity], [-Infinity], [-Infinity], [-Infinity]];
+  const score = [(x, y) => x + y, (x, y) => x - y, (x, y) => x + y, (x, y) => y - x];
+  for (let i = 0; i < n; i++) {
+    if (!blob[i]) continue;
+    cnt++;
+    const x = i % w, y = (i - x) / w;
+    for (let k = 0; k < 4; k++) {
+      const s = score[k](x, y);
+      if (k === 0 ? s < best[0][0] : s > best[k][0]) {
+        best[k] = [s, x + (k === 1 || k === 2 ? 1 : 0), y + (k > 1 ? 1 : 0)];
+      }
+    }
+  }
+  if (!cnt || cnt > n * 0.97 || mysEdges(blob, w, h) >= 3) return null;
+  return [].concat(...best.map((b) => [b[1], b[2]]));
+}
+
+function mysLuma(g) {
+  const w = g.w, h = g.h, n = w * h, y = new Float32Array(n), t = new Float32Array(n);
+  for (let i = 0, j = 0; i < n; i++, j += 3) {
+    y[i] = 0.299 * g.rgb[j] + 0.587 * g.rgb[j + 1] + 0.114 * g.rgb[j + 2];
+  }
+  for (let r = 0; r < h; r++) {
+    for (let x = 0; x < w; x++) {
+      const i = r * w + x;
+      t[i] = (y[i - (x > 0 ? 1 : 0)] + y[i] + y[i + (x < w - 1 ? 1 : 0)]) / 3;
+    }
+  }
+  for (let r = 0; r < h; r++) {
+    for (let x = 0; x < w; x++) {
+      const i = r * w + x;
+      y[i] = (t[i - (r > 0 ? w : 0)] + t[i] + t[i + (r < h - 1 ? w : 0)]) / 3;
+    }
+  }
+  return y;
+}
+function mysSpread(a, w, h, r, max) {
+  const t = new Float32Array(a.length), o = new Float32Array(a.length), s = max ? 1 : -1;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      let v = -Infinity;
+      const k1 = Math.min(w - 1, x + r);
+      for (let k = Math.max(0, x - r); k <= k1; k++) v = Math.max(v, s * a[y * w + k]);
+      t[y * w + x] = v;
+    }
+  }
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      let v = -Infinity;
+      const k1 = Math.min(h - 1, y + r);
+      for (let k = Math.max(0, y - r); k <= k1; k++) v = Math.max(v, t[k * w + x]);
+      o[y * w + x] = s * v;
+    }
+  }
+  return o;
+}
+function mysLevels(y, w, h, B, rb, max) {
+  const bw = Math.ceil(w / B), bh = Math.ceil(h / B);
+  const a = new Float32Array(bw * bh).fill(max ? -1 : 1e9);
+  for (let i = 0; i < y.length; i++) {
+    const b = Math.floor(i / w / B) * bw + Math.floor((i % w) / B);
+    a[b] = max ? Math.max(a[b], y[i]) : Math.min(a[b], y[i]);
+  }
+  const s = mysSpread(a, bw, bh, rb, max), out = new Float32Array(y.length);
+  for (let py = 0; py < h; py++) {
+    const v = Math.min(bh - 1.001, Math.max(0, (py + 0.5) / B - 0.5));
+    const v0 = Math.floor(v), fy = v - v0;
+    for (let px = 0; px < w; px++) {
+      const u = Math.min(bw - 1.001, Math.max(0, (px + 0.5) / B - 0.5));
+      const u0 = Math.floor(u), fx = u - u0, p = v0 * bw + u0;
+      const top = s[p] * (1 - fx) + s[p + 1] * fx, bot = s[p + bw] * (1 - fx) + s[p + bw + 1] * fx;
+      out[py * w + px] = top * (1 - fy) + bot * fy;
+    }
+  }
+  return out;
+}
+
+function mysFloor(y) {
+  const hist = new Uint32Array(256);
+  for (let i = 0; i < y.length; i++) hist[Math.min(255, Math.max(0, Math.round(y[i])))]++;
+  let acc = 0, v = 0;
+  while (v < 255 && acc + hist[v] < y.length * 0.02) acc += hist[v++];
+  return v;
+}
+
+function mysKeepBig(m, w, h, minPx) {
+  const n = w * h, out = new Uint8Array(n), seen = new Uint8Array(n), q = new Int32Array(n);
+  for (let s = 0; s < n; s++) {
+    if (!m[s] || seen[s]) continue;
+    let head = 0, tail = 0;
+    q[tail++] = s;
+    seen[s] = 1;
+    while (head < tail) {
+      const i = q[head++], x = i % w, y = (i - x) / w;
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          const xx = x + dx, yy = y + dy, j = yy * w + xx;
+          if (xx < 0 || yy < 0 || xx >= w || yy >= h || !m[j] || seen[j]) continue;
+          seen[j] = 1;
+          q[tail++] = j;
+        }
+      }
+    }
+    if (tail >= minPx) for (let k = 0; k < tail; k++) out[q[k]] = 1;
+  }
+  return out;
+}
+function mysHyst(sc, w, h, lo, hi) {
+  const n = w * h, m = new Uint8Array(n), q = new Int32Array(n);
+  let top = 0;
+  for (let i = 0; i < n; i++) if (sc[i] >= hi) { m[i] = 1; q[top++] = i; }
+  while (top) {
+    const i = q[--top], x = i % w, y = (i - x) / w;
+    for (let dy = -1; dy <= 1; dy++) {
+      for (let dx = -1; dx <= 1; dx++) {
+        const xx = x + dx, yy = y + dy, j = yy * w + xx;
+        if (xx < 0 || yy < 0 || xx >= w || yy >= h || m[j] || sc[j] < lo) continue;
+        m[j] = 1;
+        q[top++] = j;
+      }
+    }
+  }
+  return m;
+}
+function mysInkMask(g, o, s) {
+  const w = g.w, h = g.h, y = mysLuma(g), B = Math.max(4, Math.round(1.6 / s));
+  const bl = mysLevels(y, w, h, B, 2, false), wh = mysLevels(y, w, h, B, 2, true);
+  const sc = new Float32Array(y.length), fl = mysFloor(y) + 40;
+  for (let i = 0; i < sc.length; i++) {
+    const b = Math.min(bl[i], fl);
+    sc[i] = 1 - (y[i] - b) / Math.max(wh[i] - b, 60);
+  }
+  const strong = mysHyst(sc, w, h, o.inkLo, o.inkHi), r = Math.max(1, Math.round(0.45 / s));
+  const close = mysSpread(mysSpread(y, w, h, r, true), w, h, r, false);
+  const fine = new Uint8Array(y.length);
+  for (let i = 0; i < y.length; i++) fine[i] = close[i] - y[i] > o.inkFine ? 1 : 0;
+  const keep = mysKeepBig(fine, w, h, Math.round(o.inkLenMm / s));
+  for (let i = 0; i < keep.length; i++) strong[i] |= keep[i];
+  const big = mysKeepBig(strong, w, h, Math.max(2, Math.round(o.inkMinMm2 / (s * s))));
+  const seal = mysSpread(mysSpread(Float32Array.from(big), w, h, 1, true), w, h, 1, false);
+  return Uint8Array.from(seal, (v) => (v > 0 ? 1 : 0));
+}
+
+function mysZsPass(s, w, h, k) {
+  const del = [];
+  for (let y = 1; y < h - 1; y++) {
+    for (let x = 1; x < w - 1; x++) {
+      const i = y * w + x;
+      if (!s[i]) continue;
+      const p = [s[i - w], s[i - w + 1], s[i + 1], s[i + w + 1]];
+      p.push(s[i + w], s[i + w - 1], s[i - 1], s[i - w - 1]);
+      const b = p.reduce((a, v) => a + v, 0);
+      let a = 0;
+      for (let j = 0; j < 8; j++) if (!p[j] && p[(j + 1) % 8]) a++;
+      if (b < 2 || b > 6 || a !== 1) continue;
+      const c1 = k ? p[0] * p[2] * p[6] : p[0] * p[2] * p[4];
+      const c2 = k ? p[0] * p[4] * p[6] : p[2] * p[4] * p[6];
+      if (!c1 && !c2) del.push(i);
+    }
+  }
+  for (const i of del) s[i] = 0;
+  return del.length > 0;
+}
+function mysSkelCorners(s, w, h) {
+  for (let y = 1; y < h - 1; y++) {
+    for (let x = 1; x < w - 1; x++) {
+      const i = y * w + x;
+      if (!s[i]) continue;
+      const v = s[i - w] + s[i + w], hz = s[i - 1] + s[i + 1];
+      if (v === 1 && hz === 1 && s[i - w - 1] + s[i - w + 1] + s[i + w - 1] + s[i + w + 1] <= 2) {
+        const dx = s[i - 1] ? -1 : 1, dy = s[i - w] ? -1 : 1;
+        if (s[i + dy * w + dx]) s[i] = 0;
+      }
+    }
+  }
+}
+function mysSkeleton(mask, w, h) {
+  const s = Uint8Array.from(mask);
+  for (let x = 0; x < w; x++) s[x] = s[(h - 1) * w + x] = 0;
+  for (let y = 0; y < h; y++) s[y * w] = s[y * w + w - 1] = 0;
+  let go = true;
+  for (let it = 0; go && it < 200; it++) go = mysZsPass(s, w, h, 0) | mysZsPass(s, w, h, 1);
+  mysSkelCorners(s, w, h);
+  return s;
+}
+
+function mysSkelNb(s, i, w, h) {
+  const x = i % w, y = (i - x) / w, out = [];
+  for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) {
+    const xx = x + dx, yy = y + dy;
+    if (xx >= 0 && yy >= 0 && xx < w && yy < h && s[yy * w + xx]) out.push(yy * w + xx);
+  }
+  return out;
+}
+function mysSkelFollow(s, seen, a, w, h) {
+  const run = [a];
+  seen[a] = 1;
+  for (let cur = a, go = true; go;) {
+    const nb = mysSkelNb(s, cur, w, h), free = nb.filter((j) => !seen[j]);
+    if (free.length) {
+      cur = free[0];
+      seen[cur] = 1;
+      run.push(cur);
+    } else {
+      const join = nb.find((j) => j !== run[run.length - 2] && j !== cur);
+      if (join !== undefined && run.length > 2) run.push(join);
+      go = false;
+    }
+  }
+  return run;
+}
+function mysSkelChains(s, w, h) {
+  const seen = new Uint8Array(s.length), out = [];
+  const emit = (run) => {
+    if (run.length < 2) return;
+    const f = new Float32Array(run.length * 2);
+    run.forEach((p, k) => { f[2 * k] = (p % w) + 0.5; f[2 * k + 1] = Math.floor(p / w) + 0.5; });
+    out.push({ pts: f, closed: false });
+  };
+  for (let pass = 0; pass < 2; pass++) {
+    for (let i = 0; i < s.length; i++) {
+      if (!s[i] || seen[i] || (pass === 0 && mysSkelNb(s, i, w, h).length !== 1)) continue;
+      const run = mysSkelFollow(s, seen, i, w, h);
+      if (pass === 1 && run.length > 1) {
+        const back = mysSkelFollow(s, seen, i, w, h).slice(1);
+        emit(back.reverse().concat(run));
+      } else emit(run);
+    }
+  }
+  return out;
+}
+
+function mysPen(cat) {
+  let best = 0;
+  for (let j = 1; j < cat.length; j++) if (cat[j].lab[0] < cat[best].lab[0]) best = j;
+  return best;
+}
+function mysPenZones(st) {
+  const z = st.zones, ink = mysInk(), pen = st.cat[mysPen(st.cat)];
+  let k = st.pal.indexOf(pen);
+  if (k < 0) {
+    k = st.pal.length;
+    st.pal.push(pen);
+  }
+  for (let i = 0; i < z.Z; i++) if (z.lab[i] === ink) z.lab[i] = k;
+  for (let i = 0; i < st.lab.length; i++) if (st.lab[i] === ink) st.lab[i] = k;
+  st.pen = k;
+  st.spots = mysSpots(st, z, mysPoles(st, z));
+}
+
+function mysStInk(st) {
+  if (st.o.vivid) st.grid = { w: st.w, h: st.h, rgb: mysVivid(st.grid.rgb, st.o.vivid) };
+  if (!st.o.ink) return;
+  const w = st.w, h = st.h, n = w * h, ink = mysInkMask(st.grid, st.o, st.plan.s);
+  const known = new Uint8Array(n), src = new Int32Array(n).map((v, i) => i);
+  const wide = mysSpread(Float32Array.from(ink), w, h, 1, true);
+  for (let i = 0; i < n; i++) known[i] = wide[i] ? 0 : 1;
+  mysFill(src, known, w, h);
+  const rgb = new Uint8ClampedArray(n * 3);
+  for (let i = 0; i < n; i++) rgb.set(st.grid.rgb.subarray(src[i] * 3, src[i] * 3 + 3), i * 3);
+  st.ink = ink;
+  st.grid = { w, h, rgb };
+}
+function mysInkStamp(st) {
+  if (!st.ink) return;
+  const ink = mysInk();
+  for (let i = 0; i < st.lab.length; i++) if (st.ink[i]) st.lab[i] = ink;
+}
+function mysInkSettle(st) {
+  if (!st.ink) return;
+  const z = st.zones, n = st.w * st.h, known = new Uint8Array(n);
+  const ink = mysInk();
+  for (let i = 0; i < n; i++) known[i] = st.lab[i] === ink ? 0 : 1;
+  if (st.o.inkZone) {
+    const dot = Math.round(st.o.inkDotMm2 / (st.plan.s * st.plan.s));
+    const keep = mysKeepBig(Uint8Array.from(known, (v) => 1 - v), st.w, st.h, dot);
+    for (let i = 0; i < n; i++) if (keep[i]) known[i] = 1;
+  }
+  mysFill(z.zid, Uint8Array.from(known), st.w, st.h);
+  mysFill(st.lab, known, st.w, st.h);
+  z.area.fill(0);
+  for (let i = 0; i < n; i++) z.area[z.zid[i]]++;
+  if (st.o.inkZone) mysPenZones(st);
+}
+function mysInkChains(st) {
+  if (!st.ink || st.o.inkZone) return [];
+  const w = st.w, h = st.h, zid = st.zones.zid, sk = mysSkeleton(st.ink, w, h);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      if (!sk[i]) continue;
+      for (let dy = -2; dy <= 2 && sk[i]; dy++) {
+        for (let dx = -2; dx <= 2; dx++) {
+          const xx = x + dx, yy = y + dy;
+          if (xx < 0 || yy < 0 || xx >= w || yy >= h || zid[yy * w + xx] === zid[i]) continue;
+          sk[i] = 0;
+          break;
+        }
+      }
+    }
+  }
+  const minLen = st.o.inkLenMm / st.plan.s;
+  return mysSkelChains(sk, w, h).filter((c) => c.pts.length / 2 >= minLen);
 }
 
 function mysMasks(zid, w, h) {
@@ -3083,12 +3692,15 @@ function mysNumbers(st) {
   const z = st.zones, plan = st.plan, b = plan.lay.box, list = [];
   let miss = 0;
   for (let i = 0; i < z.Z; i++) {
-    const p = st.spots[i], text = String(z.lab[i] + 1), nd = mysNeed(st.o, text.length);
+    const p = st.spots[i], text = String(z.lab[i] + 1), k = st.spots.k ? st.spots.k[i] : 1;
+    const nd = mysNeed(st.o, text.length);
+    if (z.lab[i] === mysInk() || (p < 0 && z.lab[i] === st.pen)) continue;
     if (p < 0) { miss++; continue; }
     const cx = (p % st.w) + 0.5, cy = Math.floor(p / st.w) + 0.5;
     list.push({
-      x: b.x + cx * plan.s - nd.w / 2,
-      y: b.y + cy * plan.s - nd.h / 2,
+      x: b.x + cx * plan.s - (k * nd.w) / 2,
+      y: b.y + cy * plan.s - (k * nd.h) / 2,
+      k,
       s: text,
       zone: i,
     });
@@ -3096,7 +3708,7 @@ function mysNumbers(st) {
   return { list, miss };
 }
 
-function mysLegend(lay, pal, o) {
+function mysLegend(lay, pal, o, pen) {
   const p = lay.pal, k = Math.max(1, pal.length), rh = Math.min(14, p.h / k);
   const sh = Math.max(4, rh - 5), sx = p.x + 7.5, sw = p.w - 7.5;
   return pal.map((c, i) => {
@@ -3109,20 +3721,22 @@ function mysLegend(lay, pal, o) {
       nx: p.x, ny: y + sh / 2 + 1.45,
       sx, sy: y, sw, sh,
       lx: sx, ly: y + sh + 2.7,
+      note: i === pen && o.penNote ? String(o.penNote).slice(0, 24) : '',
     };
   });
 }
 
 function mysDraw(st) {
   const plan = st.plan, b = plan.lay.box, s = plan.s;
-  const curves = st.curves.map((cv) => {
+  const page = (cv) => {
     const c = new Float32Array(cv.c.length);
     for (let i = 0; i < c.length; i += 2) {
       c[i] = b.x + cv.c[i] * s;
       c[i + 1] = b.y + cv.c[i + 1] * s;
     }
     return { c, closed: cv.closed };
-  });
+  };
+  const curves = st.curves.map(page);
   const nums = mysNumbers(st);
   return {
     page: { w: plan.lay.pw, h: plan.lay.ph },
@@ -3132,15 +3746,18 @@ function mysDraw(st) {
     nums: nums.list,
     unnumbered: nums.miss,
     glyphs: mysGlyphs(st.o.digitMm / 10),
-    rows: mysLegend(plan.lay, st.pal, st.o),
+    rows: mysLegend(plan.lay, st.pal, st.o, st.pen),
   };
 }
 
 function mysSvgNums(d) {
   const f = (v) => mysFmt(Math.round(v * 100));
-  return d.nums.map((n) => n.s.split('').map((ch, i) =>
-    '<use xlink:href="#d' + ch + '" x="' + f(n.x + i * d.glyphs.adv) + '" y="' + f(n.y) + '"/>'
-  ).join('')).join('');
+  return d.nums.map((n) => n.s.split('').map((ch, i) => {
+    const k = n.k || 1, x = f(n.x + i * k * d.glyphs.adv), y = f(n.y);
+    const at = k === 1 ? '" x="' + x + '" y="' + y : '" transform="matrix(' +
+      f(k) + ' 0 0 ' + f(k) + ' ' + x + ' ' + y + ')';
+    return '<use xlink:href="#d' + ch + at + '"/>';
+  }).join('')).join('');
 }
 function mysSvgLegend(d) {
   const f = (v) => mysFmt(Math.round(v * 100));
@@ -3150,7 +3767,7 @@ function mysSvgLegend(d) {
   return d.rows.map((r) =>
     '<rect x="' + f(r.sx) + '" y="' + f(r.sy) + '" width="' + f(r.sw) + '" height="' + f(r.sh) +
     '" fill="' + r.hex + '"/>' + txt(r.nx, r.ny, 4, true, r.n) +
-    txt(r.lx, r.ly, 2.3, false, r.label)
+    txt(r.lx, r.ly, 2.3, false, r.label) + (r.note ? txt(r.lx, r.ly + 2.6, 2.3, true, r.note) : '')
   ).join('');
 }
 function mysSvg(d) {
@@ -3188,7 +3805,8 @@ function mysPdfText(s) {
 function mysPdfContent(d) {
   const k = 72 / 25.4, f = (v) => mysFmt(Math.round(v * 100)), b = d.box, a = [];
   const dig = (n, adv) => n.s.split('').map((ch, i) => d.glyphs.polys[ch].map((l) => l.map((p, j) =>
-    f(n.x + i * adv + p[0]) + ' ' + f(n.y + p[1]) + (j ? ' l' : ' m')).join(' ') + ' S').join(' ')
+    f(n.x + (n.k || 1) * (i * adv + p[0])) + ' ' + f(n.y + (n.k || 1) * p[1]) +
+    (j ? ' l' : ' m')).join(' ') + ' S').join(' ')
   ).join(' ');
   a.push('q ' + k.toFixed(6) + ' 0 0 -' + k.toFixed(6) + ' 0 ' + (d.page.h * k).toFixed(3) + ' cm');
   a.push('0 G 0 g 1 J 1 j ' + d.o.stroke + ' w 0 j');
@@ -3203,6 +3821,10 @@ function mysPdfContent(d) {
     a.push('BT /F2 4 Tf 1 0 0 -1 ' + f(r.nx) + ' ' + f(r.ny) + ' Tm ' + mysPdfText(r.n) + ' Tj ET');
     const lbl = f(r.lx) + ' ' + f(r.ly) + ' Tm ' + mysPdfText(r.label);
     a.push('BT /F1 2.3 Tf 1 0 0 -1 ' + lbl + ' Tj ET');
+    if (r.note) {
+      const at = f(r.lx) + ' ' + f(r.ly + 2.6) + ' Tm ' + mysPdfText(r.note);
+      a.push('BT /F2 2.3 Tf 1 0 0 -1 ' + at + ' Tj ET');
+    }
   });
   a.push('Q');
   return a.join('\n');
@@ -3249,7 +3871,8 @@ function mysPreview(lab, w, h, pal) {
 }
 
 function mysStSmooth(st) {
-  st.rgb = mysSmooth(st.grid, st.o.bilateral, st.o.sigma).rgb;
+  const g = mysBlur(st.grid, st.o.blurMm / st.plan.s);
+  st.rgb = mysSmooth(g, st.o.bilateral, st.o.sigma).rgb;
 }
 function mysStPalette(st) {
   st.hist = mysHist(st.rgb, st.w * st.h);
@@ -3262,14 +3885,17 @@ function mysStAssign(st) {
 }
 function mysStMode(st) {
   st.lab = mysMode(st.lab, st.w, st.h, st.o.modePasses);
+  mysInkStamp(st);
 }
 function mysStMerge(st) {
   mysPalDe(st);
   mysMerge(st);
   mysCompact(st);
+  mysInkSettle(st);
+  mysSplit(st);
 }
 function mysStTrace(st) {
-  st.chains = mysChains(mysMasks(st.zones.zid, st.w, st.h));
+  st.chains = mysChains(mysMasks(st.zones.zid, st.w, st.h)).concat(mysInkChains(st));
 }
 function mysStFit(st) {
   st.curves = st.chains.map((ch) => {
@@ -3288,7 +3914,7 @@ function mysNow() {
   return typeof performance !== 'undefined' ? performance.now() : Date.now();
 }
 function mysStages() {
-  return ['smooth', 'palette', 'assign', 'mode', 'merge', 'trace', 'fit', 'draw', 'svg'];
+  return ['ink', 'smooth', 'palette', 'assign', 'mode', 'merge', 'trace', 'fit', 'draw', 'svg'];
 }
 function mysStart(grid, items, over) {
   const o = mysOptions(over), cat = mysCatalog(items);
@@ -3297,7 +3923,7 @@ function mysStart(grid, items, over) {
 }
 function mysRun(st, name) {
   const f = {
-    smooth: mysStSmooth, palette: mysStPalette, assign: mysStAssign, mode: mysStMode,
+    ink: mysStInk, smooth: mysStSmooth, palette: mysStPalette, assign: mysStAssign, mode: mysStMode,
     merge: mysStMerge, trace: mysStTrace, fit: mysStFit, draw: mysStDraw, svg: mysStSvg,
   };
   const t0 = mysNow();
@@ -3307,8 +3933,9 @@ function mysRun(st, name) {
 function mysResult(st) {
   const d = st.draw, ms = Object.values(st.t).reduce((a, b) => a + b, 0);
   const segments = st.curves.reduce((s, c) => s + (c.c.length - 2) / 6, 0);
+  const inkZones = st.zones.lab.reduce((n, l) => n + (l === mysInk() ? 1 : 0), 0);
   const stats = {
-    w: st.w, h: st.h, colors: st.pal.length, zones: st.zones.Z, numbered: d.nums.length,
+    w: st.w, h: st.h, colors: st.pal.length, zones: st.zones.Z - inkZones, numbered: d.nums.length,
     unnumbered: d.unnumbered, chains: st.curves.length, segments, svgBytes: st.svg.length,
     mergePasses: st.passes, ms: st.t, total: Math.round(ms),
   };
@@ -4134,8 +4761,11 @@ function helpStartFR(local) {
   a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'Nouveautés de la version 2.11', `
-    <ul><li><b>Page A4 à colorier</b> : dans l’onglet <b>Projets</b>, transforme une photo en page numérotée prête à imprimer (PDF ou SVG), avec les feutres de ta collection. Le calcul se fait sur ton téléphone, hors connexion.</li>
+  a.push(['spark', 'Nouveautés de la version 2.12', `
+    <ul><li><b>Page A4 plus fidèle</b> : la finesse <b>Précis</b> fait beaucoup de petites zones, toutes numérotées ; <b>Vitrail</b> transforme les plombs d’un vitrail ou d’un dessin à contours noirs en zones à colorier avec ton feutre le plus foncé.</li>
+    <li><b>Coloriage mystère</b> : chaque zone est découpée en cellules de 4 à 12 mm ; le dessin n’apparaît qu’une fois colorié.</li>
+    <li><b>Redresser la photo</b> : fais glisser les 4 coins sur les bords de l’image, ils sont trouvés tout seuls sur un fond uni.</li>
+    <li><b>Page A4 à colorier</b> : dans l’onglet <b>Projets</b>, transforme une photo en page numérotée prête à imprimer (PDF ou SVG), avec les feutres de ta collection. Le calcul se fait sur ton téléphone, hors connexion.</li>
     <li>Tu peux choisir l’orientation, la finesse, le nombre de couleurs, et ne garder que les feutres que tu as en réserve.</li>
     <li><b>Créer un projet</b> garde la liste des feutres utilisés.</li></ul>`]);
   a.push(['search', 'Retrouver un feutre', `
@@ -4236,8 +4866,11 @@ function helpStartEN(local) {
   a.push(['book', 'What is this app for?', `
     <p><b>My markers</b> is your notebook for coloring markers: free, no account, no ads. Each set (GuangNa, Flysea, Languo, Chen Rui…) is stored with all its numbers, shown as dots in the marker’s color.</p>
     <p>For each number, you note how many spares you have <b>in stock</b>, whether it is <b>out of stock</b> (you no longer have it) and whether you want to <b>buy it again</b>. A photo of a coloring page tells you which markers in your collection come closest.</p>${local ? '\n    <p>Your data stays <b>on this device</b>: nothing is sent, nothing is tracked.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'What’s new in version 2.11', `
-    <ul><li><b>A4 coloring page</b>: in the <b>Projects</b> tab, turn a photo into a numbered page ready to print (PDF or SVG), using the markers of your collection. It is made on your phone, offline.</li>
+  a.push(['spark', 'What’s new in version 2.12', `
+    <ul><li><b>A closer A4 page</b>: the <b>Precise</b> level of detail makes many small areas, all numbered; <b>Stained glass</b> turns the leads of a stained glass or of an outlined drawing into areas to color with your darkest marker.</li>
+    <li><b>Mystery coloring</b>: every area is cut into cells of 4 to 12 mm; the picture only shows once colored.</li>
+    <li><b>Straighten the photo</b>: drag the 4 corners onto the edges of the picture; they are found by themselves on a plain background.</li>
+    <li><b>A4 coloring page</b>: in the <b>Projects</b> tab, turn a photo into a numbered page ready to print (PDF or SVG), using the markers of your collection. It is made on your phone, offline.</li>
     <li>Choose the orientation, the level of detail, the number of colors, and keep only the markers you have in stock.</li>
     <li><b>Create a project</b> keeps the list of markers used.</li></ul>`]);
   a.push(['search', 'Finding a marker', `
@@ -5604,8 +6237,16 @@ Object.assign(IN, {
   pjnotes(el) { const L = layerOf(el), p = L && pjGet(L.props.id); if (!p) return; const v = el.value.slice(0, 2000); if (v !== (p.no || '')) change({ j: { [p.id]: { no: v } } }); }
 });
 
-const PA_OPT = { orient: 'auto', preset: 'normal', colors: 14, stock: true };
+const PA_OPT = { orient: 'auto', preset: 'normal', colors: 14, stock: true, cell: 0 };
+const PA_CELLS = [4, 6, 8, 10, 12];
+const PA_COLORS = [10, 12, 14, 16, 18, 20];
 const PA_MIN_SIDE = 700;
+const paTip = k => ({
+  fast: T('Grandes zones, vite colorié.'),
+  fine: T('Plus de zones, pour une photo nette.'),
+  precise: T('Zones petites et nombreuses : le plus fidèle à la photo.'),
+  lead: T('Vitraux et dessins à contours noirs : les traits deviennent des zones à colorier en foncé.')
+})[k] || T('Un bon équilibre pour la plupart des photos.');
 const PA_MIN_ITEMS = 3;
 function paItems(kind, stock) {
   const out = [];
@@ -5616,7 +6257,7 @@ function paItems(kind, stock) {
   }
   return out;
 }
-const paOptions = p => ({ preset: p.preset, orient: p.orient, colors: p.colors });
+const paOptions = p => ({ preset: p.preset, orient: p.orient, colors: p.colors, cellMm: p.cell || 0, penNote: T('zones sans numéro') });
 const paFileName = ext => (LANG === 'en' ? 'coloring-page-a4-' : 'page-a4-coloriage-') + stamp() + '.' + ext;
 
 const paRow = (label, seg) => `<div class="pa-row"><b>${label}</b>${seg}</div>`;
@@ -5625,11 +6266,15 @@ function paSetHTML(p) {
   return '<div class="pa-set">' +
     (ks.length > 1 ? paRow(T('Type de feutres'), pjSeg('pakind', p.kind, ks.map(k => [k, kindLabel(k)]))) : '') +
     paRow(T('Orientation'), pjSeg('paori', p.orient, [['auto', T('Auto')], ['port', T('Portrait')], ['land', T('Paysage')]])) +
-    paRow(T('Finesse'), pjSeg('papre', p.preset, [['fast', T('Rapide')], ['normal', T('Normal')], ['fine', T('Fin')]])) +
-    paRow(T('Nombre de couleurs'), pjSeg('pacol', String(p.colors), [['10', '10'], ['12', '12'], ['14', '14']])) +
+    paRow(T('Finesse'), pjSeg('papre', p.preset, [['fast', T('Rapide')], ['normal', T('Normal')], ['fine', T('Fin')], ['precise', T('Précis')], ['lead', T('Vitrail')]])) +
+    paRow('', `<small class="pa-tip">${paTip(p.preset)}</small>`) +
+    paRow(T('Nombre de couleurs'), pjSeg('pacol', String(p.colors), PA_COLORS.map(n => [String(n), String(n)]))) +
+    paRow(T('Coloriage mystère (cellules en mm)'), pjSeg('pacell', String(p.cell || 0), [['0', T('Non')]].concat(PA_CELLS.map(n => [String(n), String(n)])))) +
+    (p.cell ? paRow('', `<small class="pa-tip">${T('Chaque zone est découpée en cellules de cette taille : le dessin ne se devine qu’une fois colorié.')}</small>`) : '') +
     `<div class="cardbox"><div class="rowx"><span class="lbl">${T('Seulement mes feutres en réserve')}<small>${T('Sinon, les feutres épuisés peuvent aussi servir')}</small></span>
       <button class="sw" role="switch" aria-checked="${on}" aria-label="${T('Seulement mes feutres en réserve')}" data-act="pastock"></button></div></div>` +
     `<div class="pad"><label class="btn ghost">${ready ? T('Changer de photo') : T('Choisir une photo')}<input type="file" accept="image/*" data-in="pafile" hidden></label></div>` +
+    (ready ? `<div class="pad"><button class="btn ghost" data-act="pawarp">${p.straight ? T('Photo redressée · modifier') : T('Redresser la photo')}</button></div>` : '') +
     `<div class="pad"><button class="btn" data-act="pastart"${ready ? '' : ' disabled'}>${T('Calculer la page')}</button></div>` +
     `<p class="hint2">${T('Le calcul se fait sur ton téléphone : la photo ne quitte pas l’appareil.')}</p></div>`;
 }
@@ -5645,6 +6290,60 @@ function paDoneHTML(p) {
     <div class="pad"><button class="btn ghost" data-act="paagain">${T('Autres réglages')}</button></div>`;
 }
 
+const PA_WARP = { read: 2400, out: 2000, view: 900 };
+function paSmall(src, side) {
+  const [w, h] = mysSrcSize(src), k = Math.min(1, side / Math.max(w, h)), c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+  const cx = c.getContext('2d'); cx.imageSmoothingQuality = 'high'; cx.drawImage(src, 0, 0, c.width, c.height);
+  return c;
+}
+function paAutoQuad(cv) {
+  const g = mysImageToGrid(cv, cv.width, cv.height), q = mysAutoQuad(g);
+  if (q) return q.map((v, i) => v / (i % 2 ? cv.height : cv.width));
+  return [0.04, 0.04, 0.96, 0.04, 0.96, 0.96, 0.04, 0.96];
+}
+function paWarpHTML(p) {
+  const q = p.quad, pts = [0, 1, 2, 3].map(i => `${q[2 * i] * 100},${q[2 * i + 1] * 100}`).join(' ');
+  const hs = [0, 1, 2, 3].map(i => `<i class="pa-h" data-h="${i}"></i>`).join('');
+  return `<div class="pa-set"><p class="hint2">${T('Fais glisser les 4 coins sur les bords de l’image.')}</p>
+    <div class="pa-wbox" data-r="wbox"><img src="${p.view}" alt="" draggable="false">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${pts}"/></svg>${hs}</div>
+    <div class="pad pj-btns"><button class="btn ghost" data-act="pawauto">${T('Détecter les bords')}</button>
+    <button class="btn ghost" data-act="pawfull">${T('Photo entière')}</button></div>
+    <div class="pad"><button class="btn" data-act="pawok">${T('Redresser')}</button></div>
+    <div class="pad"><button class="btn ghost" data-act="pawback">${T('Retour')}</button></div></div>`;
+}
+const paWarpPlace = (p, i) => dynSet('.pa-h[data-h="' + i + '"]', { left: p.quad[2 * i] * 100 + '%', top: p.quad[2 * i + 1] * 100 + '%' });
+function paWarpWire(L) {
+  const box = $('[data-r="wbox"]', L.el);
+  if (!box) return;
+  const p = L.props, poly = $('polygon', box);
+  box.querySelectorAll('.pa-h').forEach(h => {
+    const i = +h.dataset.h;
+    paWarpPlace(p, i);
+    h.addEventListener('pointerdown', e => { e.preventDefault(); h.setPointerCapture(e.pointerId); });
+    h.addEventListener('pointermove', e => {
+      if (!h.hasPointerCapture(e.pointerId)) return;
+      const r = box.getBoundingClientRect();
+      p.quad[2 * i] = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      p.quad[2 * i + 1] = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+      paWarpPlace(p, i);
+      poly.setAttribute('points', [0, 1, 2, 3].map(k => `${p.quad[2 * k] * 100},${p.quad[2 * k + 1] * 100}`).join(' '));
+    });
+  });
+}
+function paWarpApply(L) {
+  const p = L.props, [w, h] = mysSrcSize(p.orig), k = Math.min(1, PA_WARP.read / Math.max(w, h));
+  const g = mysImageToGrid(p.orig, Math.round(w * k), Math.round(h * k));
+  const q = p.quad.map((v, i) => v * (i % 2 ? g.h : g.w)), sz = mysWarpSize(q, PA_WARP.out);
+  const r = mysWarp(g, q, sz.w, sz.h), cv = document.createElement('canvas'), d = new ImageData(sz.w, sz.h);
+  for (let i = 0, j = 0; i < r.rgb.length; i += 3, j += 4) {
+    d.data[j] = r.rgb[i]; d.data[j + 1] = r.rgb[i + 1]; d.data[j + 2] = r.rgb[i + 2]; d.data[j + 3] = 255;
+  }
+  cv.width = sz.w; cv.height = sz.h; cv.getContext('2d').putImageData(d, 0, 0);
+  Object.assign(p, { img: cv, thumb: pjThumb(cv), straight: true, step: 'set' });
+}
+
 function paFree(L) {
   if (L.props.url) URL.revokeObjectURL(L.props.url);
   L.props.url = '';
@@ -5658,7 +6357,8 @@ KINDS.pa = {
   },
   update(L) {
     const p = L.props;
-    setR(L.el, 'body', p.step === 'busy' ? paBusyHTML(p) : p.step === 'done' ? paDoneHTML(p) : paSetHTML(p));
+    setR(L.el, 'body', p.step === 'busy' ? paBusyHTML(p) : p.step === 'done' ? paDoneHTML(p) : p.step === 'warp' ? paWarpHTML(p) : paSetHTML(p));
+    if (p.step === 'warp') paWarpWire(L);
   },
   close(L) { paStop(L); paFree(L); }
 };
@@ -5705,7 +6405,8 @@ function paLoad(file, L) {
     if (!L.el.isConnected) return;
     const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, cv = document.createElement('canvas');
     cv.width = w; cv.height = h; cv.getContext('2d').drawImage(img, 0, 0);
-    Object.assign(L.props, { img, thumb: pjThumb(cv), step: 'set' });
+    const small = paSmall(img, PA_WARP.view);
+    Object.assign(L.props, { img, orig: img, thumb: pjThumb(cv), step: 'set', straight: false, view: small.toDataURL('image/jpeg', 0.85), quad: paAutoQuad(small) });
     if (Math.min(w, h) < PA_MIN_SIDE) toast(T('Photo petite : la page sera moins nette'));
     KINDS.pa.update(L);
   }).catch(() => toast(T('Photo illisible : essaie une autre image')));
@@ -5731,7 +6432,7 @@ function paRun(L) {
   const p = L.props, items = paItems(p.kind, p.stock);
   if (items.length < PA_MIN_ITEMS) { toast(T('Il faut au moins 3 feutres de ce type avec une couleur connue')); return; }
   paStop(L); const tok = ++p.tok;
-  Object.assign(p, { step: 'busy', n: 1, of: 9 }); paFree(L); KINDS.pa.update(L);
+  Object.assign(p, { step: 'busy', n: 1, of: mysStages().length }); paFree(L); KINDS.pa.update(L);
   if (!paWorker(L, items, tok)) paRunMain(L, items, tok);
 }
 function paProject(L) {
@@ -5757,7 +6458,13 @@ Object.assign(ACT, {
   pakind(t, L) { L.props.kind = t.dataset.v; KINDS.pa.update(L); },
   paori(t, L) { L.props.orient = t.dataset.v; KINDS.pa.update(L); },
   papre(t, L) { L.props.preset = t.dataset.v; KINDS.pa.update(L); },
+  pawarp(t, L) { L.props.step = 'warp'; KINDS.pa.update(L); },
+  pawauto(t, L) { L.props.quad = paAutoQuad(paSmall(L.props.orig, 600)); KINDS.pa.update(L); },
+  pawfull(t, L) { L.props.quad = [0, 0, 1, 0, 1, 1, 0, 1]; KINDS.pa.update(L); },
+  pawok(t, L) { paWarpApply(L); KINDS.pa.update(L); toast(T('Photo redressée')); },
+  pawback(t, L) { L.props.step = 'set'; KINDS.pa.update(L); },
   pacol(t, L) { L.props.colors = +t.dataset.v; KINDS.pa.update(L); },
+  pacell(t, L) { L.props.cell = +t.dataset.v; KINDS.pa.update(L); },
   pastock(t, L) { L.props.stock = !L.props.stock; KINDS.pa.update(L); },
   pastart(t, L) { if (L.props.img) paRun(L); },
   pacancel(t, L) { paStop(L); L.props.step = 'set'; KINDS.pa.update(L); },

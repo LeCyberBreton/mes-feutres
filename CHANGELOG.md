@@ -2,6 +2,21 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.12 — 2026-11-23
+
+### New
+- **Precise mode** for the A4 page (*Precise* in the level of detail), for any photo: many small areas (down to 2 mm²), smaller numbers in small areas (down to 1.1 mm), every area numbered, and bright colours get a better chance in the palette. A fine texture (a woven grille, a fabric) no longer breaks into blotches. On test photos the colored page is closer to the photo, with two to four times more areas than *Fine*.
+- **Stained glass mode** (*Stained glass*): the dark leads of a stained glass or of a drawing with black outlines are detected and drawn as areas of their own, between two lines, to color with your darkest marker (the legend says so: « areas with no number »). Every glass cell is its own area. Nothing is printed in black. The colors of a dull photo are restored (white balance, levels, saturation).
+- **Straighten the photo**: after choosing a photo, drag its 4 corners onto the edges of the picture (they are found by themselves on a plain background), and the page is made from the straightened picture.
+- **Mystery coloring**: *Mystery coloring* cuts every area into cells of 4, 6, 8, 10 or 12 mm. Neighbouring cells often carry the same number, so the outlines no longer show the picture: it only appears once colored. The colors stay exactly the same.
+- **Up to 20 colors** (10 to 20, by steps of 2). In *Precise* and *Stained glass* every color asked for is used when the range allows it: with a large range, more colors bring the page closer to the photo.
+- A short line under the level of detail says what each one is for.
+- The README shows two examples: photo, page to color, colored page.
+
+### Under the hood
+- `src/js/mystery/`: new stage `ink` (`ink/`), `warp/` (homography, warp, automatic corners), `color/vivid.js`, `ink/pen.js`; presets `precise` and `lead`; options `ink*`, `inkZone`, `penNote`, `vivid`, `chromaW`, `digitMinMm`, `blurMm` (`grid/blur.js`), `cellMm` (`zones/cells.js`, `zones/split.js`) (all off in the other presets); 10 stages. Screen: `projects/page-a4-warp.js`.
+- Tests: `mystery-ink`, `mystery-lead`, `mystery-warp`, `mystery-cells` (unit), `test_page_a4_warp` (end to end, with a drawn photo). Docs: `Documentation/architecture/mystery-ink.md`.
+
 ## 2.11 — 2026-11-23
 
 ### New

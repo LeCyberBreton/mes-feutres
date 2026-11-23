@@ -1,0 +1,4 @@
+{
+  "about": "Ink stage: find the dark lead lines of a photo, wall the zones with them, draw the lines no border covers.",
+  "order": ["filter.js", "floor.js", "detect.js", "skel.js", "walk.js", "pen.js", "stage.js"]
+}

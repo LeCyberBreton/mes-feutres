@@ -2,6 +2,21 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.12 — 2026-11-23
+
+### Nouveau
+- **Mode Précis** pour la page A4 (*Précis* dans la finesse), pour toute photo : beaucoup de petites zones (jusqu’à 2 mm²), des numéros plus petits dans les petites zones (jusqu’à 1,1 mm), chaque zone numérotée, et les couleurs vives ont plus de chances d’entrer dans la palette. Une texture fine (une grille tissée, un tissu) ne se morcelle plus en taches. Sur des photos de test, la page coloriée ressemble davantage à la photo, avec deux à quatre fois plus de zones qu’en *Fin*.
+- **Mode Vitrail** (*Vitrail*) : les plombs sombres d’un vitrail ou d’un dessin à contours noirs sont détectés et dessinés comme des zones à part, entre deux traits, à colorier avec ton feutre le plus foncé (la légende l’indique : « zones sans numéro »). Chaque verre est une zone. Rien n’est imprimé en noir. Les couleurs d’une photo terne sont ravivées (balance des blancs, niveaux, saturation).
+- **Redresser la photo** : après avoir choisi une photo, fais glisser ses 4 coins sur les bords de l’image (ils sont trouvés tout seuls sur un fond uni) ; la page est faite à partir de l’image redressée.
+- **Coloriage mystère** : *Coloriage mystère* découpe chaque zone en cellules de 4, 6, 8, 10 ou 12 mm. Des cellules voisines portent souvent le même numéro : les contours ne laissent plus deviner le dessin, qui n’apparaît qu’une fois colorié. Les couleurs restent exactement les mêmes.
+- **Jusqu’à 20 couleurs** (de 10 à 20, de 2 en 2). En *Précis* et *Vitrail*, toutes les couleurs demandées sont utilisées quand la gamme le permet : avec une grande gamme, plus de couleurs rapprochent la page de la photo.
+- Une petite phrase sous la finesse dit à quoi sert chaque réglage.
+- Le README montre deux exemples : photo, page à colorier, page coloriée.
+
+### Dans les coulisses
+- `src/js/mystery/` : nouvelle étape `ink` (`ink/`), `warp/` (homographie, redressement, coins automatiques), `color/vivid.js`, `ink/pen.js` ; préréglages `precise` et `lead` ; options `ink*`, `inkZone`, `penNote`, `vivid`, `chromaW`, `digitMinMm`, `blurMm` (`grid/blur.js`), `cellMm` (`zones/cells.js`, `zones/split.js`) (toutes éteintes dans les autres préréglages) ; 10 étapes. Écran : `projects/page-a4-warp.js`.
+- Tests : `mystery-ink`, `mystery-lead`, `mystery-warp`, `mystery-cells` (unitaires), `test_page_a4_warp` (de bout en bout, avec une photo dessinée). Docs : `Documentation/architecture/mystery-ink.md`.
+
 ## 2.11 — 2026-11-23
 
 ### Nouveau

@@ -37,7 +37,8 @@ function mysPdfText(s) {
 function mysPdfContent(d) {
   const k = 72 / 25.4, f = (v) => mysFmt(Math.round(v * 100)), b = d.box, a = [];
   const dig = (n, adv) => n.s.split('').map((ch, i) => d.glyphs.polys[ch].map((l) => l.map((p, j) =>
-    f(n.x + i * adv + p[0]) + ' ' + f(n.y + p[1]) + (j ? ' l' : ' m')).join(' ') + ' S').join(' ')
+    f(n.x + (n.k || 1) * (i * adv + p[0])) + ' ' + f(n.y + (n.k || 1) * p[1]) +
+    (j ? ' l' : ' m')).join(' ') + ' S').join(' ')
   ).join(' ');
   a.push('q ' + k.toFixed(6) + ' 0 0 -' + k.toFixed(6) + ' 0 ' + (d.page.h * k).toFixed(3) + ' cm');
   a.push('0 G 0 g 1 J 1 j ' + d.o.stroke + ' w 0 j');
@@ -52,6 +53,10 @@ function mysPdfContent(d) {
     a.push('BT /F2 4 Tf 1 0 0 -1 ' + f(r.nx) + ' ' + f(r.ny) + ' Tm ' + mysPdfText(r.n) + ' Tj ET');
     const lbl = f(r.lx) + ' ' + f(r.ly) + ' Tm ' + mysPdfText(r.label);
     a.push('BT /F1 2.3 Tf 1 0 0 -1 ' + lbl + ' Tj ET');
+    if (r.note) {
+      const at = f(r.lx) + ' ' + f(r.ly + 2.6) + ' Tm ' + mysPdfText(r.note);
+      a.push('BT /F2 2.3 Tf 1 0 0 -1 ' + at + ' Tj ET');
+    }
   });
   a.push('Q');
   return a.join('\n');

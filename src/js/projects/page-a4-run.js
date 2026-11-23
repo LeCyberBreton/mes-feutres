@@ -14,7 +14,8 @@ function paLoad(file, L) {
     if (!L.el.isConnected) return;
     const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, cv = document.createElement('canvas');
     cv.width = w; cv.height = h; cv.getContext('2d').drawImage(img, 0, 0);
-    Object.assign(L.props, { img, thumb: pjThumb(cv), step: 'set' });
+    const small = paSmall(img, PA_WARP.view);
+    Object.assign(L.props, { img, orig: img, thumb: pjThumb(cv), step: 'set', straight: false, view: small.toDataURL('image/jpeg', 0.85), quad: paAutoQuad(small) });
     if (Math.min(w, h) < PA_MIN_SIDE) toast(T('Photo petite : la page sera moins nette'));
     KINDS.pa.update(L);
   }).catch(() => toast(T('Photo illisible : essaie une autre image')));
@@ -34,7 +35,7 @@ function paDone(L, tok, res) {
 }
 
 /**
- * Runs the nine stages on the main thread, one task at a time (the fallback when no Worker can be used).
+ * Runs the stages on the main thread, one task at a time (the fallback when no Worker can be used).
  * @param {Layer} L - the sheet
  * @param {Array} items - the markers
  * @param {number} tok - the token of the run
@@ -60,7 +61,7 @@ function paRun(L) {
   const p = L.props, items = paItems(p.kind, p.stock);
   if (items.length < PA_MIN_ITEMS) { toast(T('Il faut au moins 3 feutres de ce type avec une couleur connue')); return; }
   paStop(L); const tok = ++p.tok;
-  Object.assign(p, { step: 'busy', n: 1, of: 9 }); paFree(L); KINDS.pa.update(L);
+  Object.assign(p, { step: 'busy', n: 1, of: mysStages().length }); paFree(L); KINDS.pa.update(L);
   if (!paWorker(L, items, tok)) paRunMain(L, items, tok);
 }
 

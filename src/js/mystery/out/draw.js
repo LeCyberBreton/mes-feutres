@@ -11,14 +11,15 @@
  */
 function mysDraw(st) {
   const plan = st.plan, b = plan.lay.box, s = plan.s;
-  const curves = st.curves.map((cv) => {
+  const page = (cv) => {
     const c = new Float32Array(cv.c.length);
     for (let i = 0; i < c.length; i += 2) {
       c[i] = b.x + cv.c[i] * s;
       c[i + 1] = b.y + cv.c[i + 1] * s;
     }
     return { c, closed: cv.closed };
-  });
+  };
+  const curves = st.curves.map(page);
   const nums = mysNumbers(st);
   return {
     page: { w: plan.lay.pw, h: plan.lay.ph },
@@ -28,6 +29,6 @@ function mysDraw(st) {
     nums: nums.list,
     unnumbered: nums.miss,
     glyphs: mysGlyphs(st.o.digitMm / 10),
-    rows: mysLegend(plan.lay, st.pal, st.o),
+    rows: mysLegend(plan.lay, st.pal, st.o, st.pen),
   };
 }

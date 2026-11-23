@@ -6,6 +6,7 @@ Pixel-grid stages: bilateral smoothing, majority filter, connected zones, distan
 
 ## Files
 
+- [`blur.js`](detail-1.md) — Light Gaussian blur before the edge-preserving filter: a fine texture (a woven grille, a fabric, wood grain) would otherwise be kept as edges and split into blotches.
 - [`smooth.js`](detail-1.md) — Edge-preserving smoothing (small bilateral filter) of the RGB grid.
 - [`mode.js`](detail-1.md) — 3 x 3 majority filter on a label map (removes isolated pixels and 1 px lines).
 - [`flood.js`](detail-1.md) — Connected zones (4-connectivity) of equal labels, by union-find labelling.

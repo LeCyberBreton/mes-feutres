@@ -10,10 +10,17 @@
  * @returns {Object<string, Object>} preset name → option overrides
  */
 function mysPresets() {
+  const precise = {
+    pxPerMm: 5, taubin: 18, maxBins: 1400, fitTol: 0.45, minAreaMm2: 2, minWidthMm: 0.6,
+    modePasses: 1, digitMm: 1.6, digitMinMm: 1.1, clearMm: 0.12, chromaW: 40, blurMm: 0.6,
+    minGain: 0,
+  };
   return {
     fast: { pxPerMm: 2.2, taubin: 10, maxBins: 700, fitTol: 0.5 },
     normal: { pxPerMm: 3, taubin: 16, maxBins: 1000, fitTol: 0.5 },
     fine: { pxPerMm: 4, taubin: 22, maxBins: 1400, fitTol: 0.45 },
+    precise,
+    lead: Object.assign({}, precise, { ink: 1, inkZone: 1, vivid: 1.4, chromaW: 20 }),
   };
 }
 
@@ -26,8 +33,10 @@ function mysOptions(over) {
   const base = {
     preset: 'normal', colors: 14, minColors: 10, minSep: 6, rare: 0.75, minGain: 0.0004,
     orient: 'auto', margin: 5, gap: 3, palW: 32, palWLand: 40, stroke: 0.25,
-    digitMm: 2.4, numStroke: 0.22, clearMm: 0.2, minAreaMm2: 7, slackPx: 1.2,
-    bilateral: 1, sigma: 30, modePasses: 2, maxMerge: 5, minWidthMm: 1.6,
+    digitMm: 2.4, digitMinMm: 0, numStroke: 0.22, clearMm: 0.2, minAreaMm2: 7, slackPx: 1.2,
+    blurMm: 0, cellMm: 0, bilateral: 1, sigma: 30, modePasses: 2, maxMerge: 5, minWidthMm: 1.6,
+    chromaW: 0, vivid: 0, ink: 0, inkZone: 0, penNote: '', inkDotMm2: 0.4, inkLo: 0.7,
+    inkHi: 0.83, inkFine: 32, inkMinMm2: 0.25, inkLenMm: 1.2, inkSwallowMm2: 0.5, inkShare: 0.3,
   };
   const name = (over && over.preset) || base.preset;
   return Object.assign(base, mysPresets()[name] || {}, over || {});
@@ -45,4 +54,12 @@ function mysNeed(o, digits) {
   const w = (digits * 6 + (digits - 1)) * u;
   const h = 10 * u;
   return { w, h, r: Math.hypot(w / 2, h / 2) + o.clearMm };
+}
+
+/**
+ * Label of the ink in the label map (never a palette index).
+ * @returns {number} 255
+ */
+function mysInk() {
+  return 255;
 }

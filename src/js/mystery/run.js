@@ -17,7 +17,7 @@ function mysNow() {
  * @returns {string[]} stage names
  */
 function mysStages() {
-  return ['smooth', 'palette', 'assign', 'mode', 'merge', 'trace', 'fit', 'draw', 'svg'];
+  return ['ink', 'smooth', 'palette', 'assign', 'mode', 'merge', 'trace', 'fit', 'draw', 'svg'];
 }
 
 /**
@@ -40,7 +40,7 @@ function mysStart(grid, items, over) {
  */
 function mysRun(st, name) {
   const f = {
-    smooth: mysStSmooth, palette: mysStPalette, assign: mysStAssign, mode: mysStMode,
+    ink: mysStInk, smooth: mysStSmooth, palette: mysStPalette, assign: mysStAssign, mode: mysStMode,
     merge: mysStMerge, trace: mysStTrace, fit: mysStFit, draw: mysStDraw, svg: mysStSvg,
   };
   const t0 = mysNow();
@@ -56,8 +56,9 @@ function mysRun(st, name) {
 function mysResult(st) {
   const d = st.draw, ms = Object.values(st.t).reduce((a, b) => a + b, 0);
   const segments = st.curves.reduce((s, c) => s + (c.c.length - 2) / 6, 0);
+  const inkZones = st.zones.lab.reduce((n, l) => n + (l === mysInk() ? 1 : 0), 0);
   const stats = {
-    w: st.w, h: st.h, colors: st.pal.length, zones: st.zones.Z, numbered: d.nums.length,
+    w: st.w, h: st.h, colors: st.pal.length, zones: st.zones.Z - inkZones, numbered: d.nums.length,
     unnumbered: d.unnumbered, chains: st.curves.length, segments, svgBytes: st.svg.length,
     mergePasses: st.passes, ms: st.t, total: Math.round(ms),
   };

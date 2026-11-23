@@ -27,29 +27,58 @@ function mysBoxOk(st, z, i, q) {
 }
 
 /**
- * Number position of every zone: the pole when a circle fits, else the first of nine nearby
- * centres where the exact box fits, else -1 (the zone is too small or too thin).
+ * Number scales tried, largest first: 1, then down to digitMinMm / digitMm in two steps.
+ * @param {Object} o options (digitMm, digitMinMm)
+ * @returns {number[]} scale factors of the digit size
+ */
+function mysScales(o) {
+  const lo = Math.min(1, (o.digitMinMm || o.digitMm) / o.digitMm);
+  return lo >= 1 ? [1] : [1, (1 + lo) / 2, lo];
+}
+
+/**
+ * Where a number of scale k fits in zone i: the pole when a circle fits, else the first of nine
+ * nearby centres where the exact box fits, else -1.
+ * @param {Object} st state (o, plan, w, dist)
+ * @param {Object} z zones
+ * @param {{r: Float32Array, at: Int32Array}} pk poles
+ * @param {number} i zone
+ * @param {number} k digit scale
+ * @returns {number} pixel index or -1
+ */
+function mysSpotAt(st, z, pk, i, k) {
+  const o = st.o, s = st.plan.s, W = st.w, c = o.clearMm / s + o.slackPx;
+  const shifts = [0, 0, -1, 0, 1, 0, 0, -1, 0, 1, -1, -1, 1, -1, -1, 1, 1, 1];
+  const nd = mysNeed(o, String(z.lab[i] + 1).length), hw = (k * nd.w) / 2 / s;
+  const hh = (k * nd.h) / 2 / s;
+  if (pk.r[i] < hh + c) return -1;
+  const p = pk.at[i], cx = p % W, cy = Math.floor(p / W);
+  if (st.dist[p] + 0.5 >= Math.hypot(hw, hh) + c) return p;
+  for (let t = 0; t < shifts.length; t += 2) {
+    const x = cx + (shifts[t] * hw) / 2, y = cy + (shifts[t + 1] * hh) / 2;
+    if (mysBoxOk(st, z, i, [x, y, hw, hh, c])) return Math.round(y) * W + Math.round(x);
+  }
+  return -1;
+}
+
+/**
+ * Number position of every zone, trying smaller digits (mysScales) when the full size fits nowhere.
  * @param {Object} st state (o, plan, w, dist)
  * @param {Object} z zones from mysFlood
  * @param {{r: Float32Array, at: Int32Array}} pk poles from mysPeaks
- * @returns {Int32Array} pixel index of the number centre per zone, or -1
+ * @returns {Int32Array} pixel index of the number centre per zone, or -1; its `k` property holds
+ *   the digit scale per zone
  */
 function mysSpots(st, z, pk) {
-  const o = st.o, s = st.plan.s, W = st.w, out = new Int32Array(z.Z).fill(-1);
-  const c = o.clearMm / s + o.slackPx;
-  const shifts = [0, 0, -1, 0, 1, 0, 0, -1, 0, 1, -1, -1, 1, -1, -1, 1, 1, 1];
+  const out = new Int32Array(z.Z).fill(-1), ks = new Float32Array(z.Z).fill(1);
+  const sc = mysScales(st.o);
   for (let i = 0; i < z.Z; i++) {
-    const nd = mysNeed(o, String(z.lab[i] + 1).length), hw = nd.w / 2 / s, hh = nd.h / 2 / s;
-    if (pk.r[i] < hh + c) continue;
-    const p = pk.at[i], cx = p % W, cy = Math.floor(p / W);
-    if (st.dist[p] + 0.5 >= Math.hypot(hw, hh) + c) { out[i] = p; continue; }
-    for (let k = 0; k < shifts.length; k += 2) {
-      const x = cx + (shifts[k] * hw) / 2, y = cy + (shifts[k + 1] * hh) / 2;
-      if (mysBoxOk(st, z, i, [x, y, hw, hh, c])) {
-        out[i] = Math.round(y) * W + Math.round(x);
-        break;
-      }
+    if (z.lab[i] === mysInk()) continue;
+    for (const k of sc) {
+      const p = mysSpotAt(st, z, pk, i, k);
+      if (p >= 0) { out[i] = p; ks[i] = k; break; }
     }
   }
+  out.k = ks;
   return out;
 }

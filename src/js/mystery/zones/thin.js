@@ -45,8 +45,9 @@ function mysThin(st) {
   if (!core || rt < 1) return false;
   const near = mysEdt2(f, w, h), known = new Uint8Array(n);
   let cut = 0;
+  const ink = mysInk();
   for (let i = 0; i < n; i++) {
-    if (near[i] <= rt + 0.25) known[i] = 1;
+    if (near[i] <= rt + 0.25 || st.lab[i] === ink) known[i] = 1;
     else cut++;
   }
   if (cut) mysFill(st.lab, known, w, h);

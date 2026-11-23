@@ -36,7 +36,7 @@ and lightness steps (`tests/unit/mystery/scene.js`, names `T01`, `T02`, ...).
 ## Measures
 
 Machine: 2 vCPU Intel Xeon 2.3 GHz, Node 22, Chrome 153. Photo: 640 x 905 demo photo, grid
-sized by the preset. Figures vary by about 25 % between runs. Time is the sum of the nine stages.
+sized by the preset. Figures vary by about 25 % between runs. Time is the sum of the ten stages.
 
 | Preset | Grid | Node warm | Node cold | Chrome warm | Chrome cold | Zones | SVG |
 |---|---|---|---|---|---|---|---|

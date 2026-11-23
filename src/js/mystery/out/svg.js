@@ -11,9 +11,12 @@
  */
 function mysSvgNums(d) {
   const f = (v) => mysFmt(Math.round(v * 100));
-  return d.nums.map((n) => n.s.split('').map((ch, i) =>
-    '<use xlink:href="#d' + ch + '" x="' + f(n.x + i * d.glyphs.adv) + '" y="' + f(n.y) + '"/>'
-  ).join('')).join('');
+  return d.nums.map((n) => n.s.split('').map((ch, i) => {
+    const k = n.k || 1, x = f(n.x + i * k * d.glyphs.adv), y = f(n.y);
+    const at = k === 1 ? '" x="' + x + '" y="' + y : '" transform="matrix(' +
+      f(k) + ' 0 0 ' + f(k) + ' ' + x + ' ' + y + ')';
+    return '<use xlink:href="#d' + ch + at + '"/>';
+  }).join('')).join('');
 }
 
 /**
@@ -29,7 +32,7 @@ function mysSvgLegend(d) {
   return d.rows.map((r) =>
     '<rect x="' + f(r.sx) + '" y="' + f(r.sy) + '" width="' + f(r.sw) + '" height="' + f(r.sh) +
     '" fill="' + r.hex + '"/>' + txt(r.nx, r.ny, 4, true, r.n) +
-    txt(r.lx, r.ly, 2.3, false, r.label)
+    txt(r.lx, r.ly, 2.3, false, r.label) + (r.note ? txt(r.lx, r.ly + 2.6, 2.3, true, r.note) : '')
   ).join('');
 }
 

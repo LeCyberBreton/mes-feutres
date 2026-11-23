@@ -13,6 +13,18 @@ sRGB → CIE Lab (D65) conversion and hex colour parsing.
 - **`mysHexRgb(hex)`** → `number[]|null` — Parse "#rrggbb" or "#rgb" into bytes.
   - `hex` `string` — colour text
 
+### `vivid.js`
+
+Undo a dull photo: white balance and levels from the brightest and darkest 1 %, then a saturation boost, so the palette sees the colours of the picture rather than of the lamp.
+
+- **`mysEnd(rgb, y, top)`** → `number[]` — Mean colour of the pixels whose luminance is in the top (or bottom) 1 %.
+  - `rgb` `Uint8ClampedArray` — pixels
+  - `y` `Float32Array` — luminance per pixel
+  - `top` `boolean` — true for the brightest pixels
+- **`mysVivid(rgb, k)`** → `Uint8ClampedArray` — Stretch each channel between the dark and bright ends, then push colours away from grey.
+  - `rgb` `Uint8ClampedArray` — pixels (3 per pixel)
+  - `k` `number` — saturation factor (1 = levels only, 0 = leave the photo as it is)
+
 ### `de00.js`
 
 CIEDE2000 colour difference (Sharma, Wu, Dalal 2005), kL = kC = kH = 1.

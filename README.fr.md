@@ -5,7 +5,7 @@
 # Mes feutres · My markers
 
 **Le carnet gratuit de tes feutres de coloriage.**<br>
-Sache ce que tu possèdes, ne tombe plus en panne d’un numéro sans le voir venir, et trouve les bons feutres pour n’importe quel coloriage, à partir d’une photo.
+Sache ce que tu possèdes, ne tombe plus en panne d’un numéro sans le voir venir, trouve les bons feutres pour n’importe quel coloriage à partir d’une photo, et transforme tes propres photos en coloriages numérotés ou mystère.
 
 Sans compte · Sans publicité · Sans suivi · Fonctionne hors connexion · Français et anglais
 
@@ -33,6 +33,11 @@ Sans compte · Sans publicité · Sans suivi · Fonctionne hors connexion · Fra
 <td align="center"><img src="docs/img/fr/cart.png" width="170" alt="Liste de courses avec quantités, prix et total estimé"><br><sub>Liste de courses avec total</sub></td>
 <td align="center"><img src="docs/img/fr/tour.png" width="170" alt="La visite guidée montre une pastille"><br><sub>Visite guidée d’une minute</sub></td>
 <td align="center"><img src="docs/img/fr/light.png" width="170" alt="L’accueil en thème clair, avec un fond de feuillages"><br><sub>Thème clair ou néon</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/img/fr/pagea4.png" width="170" alt="Les réglages de la page A4 : finesse Précis, 20 couleurs et cellules mystère de 6 mm"><br><sub>Page A4 à colorier, jusqu’à 20 couleurs</sub></td>
+<td align="center"><img src="docs/img/fr/warp.png" width="170" alt="Redresser une photo : quatre coins à faire glisser sur les bords de l’image"><br><sub>Redresser une photo prise de biais</sub></td>
+<td align="center"><img src="docs/img/fr/mystery.png" width="170" alt="Une page mystère : le dessin est découpé en petites cellules numérotées, avec la légende de 20 feutres"><br><sub>Coloriage mystère</sub></td>
 </tr>
 </table>
 
@@ -74,10 +79,27 @@ Des coffrets de 120, 238 ou 360 feutres numérotés, c’est facile à acheter e
 - Appui long sur une pastille pour un menu rapide, raccourcis clavier sur ordinateur, raccourcis sur l’icône de l’appli installée.
 - Une visite guidée d’une minute à la première visite, à relancer quand tu veux depuis ⋯ › Visite guidée.
 
+**Faire une page à colorier**
+- **Page A4 à colorier.** Dans **Projets**, transforme une photo en page numérotée prête à imprimer (PDF ou SVG), avec la légende de tes feutres : un numéro par zone, un feutre par numéro, de 10 à 20 couleurs.
+- **Finesse**, de *Rapide* (grandes zones) à *Précis* (beaucoup de petites zones, toutes numérotées, le plus fidèle à la photo). *Vitrail* est fait pour les vitraux et les dessins à contours noirs : les traits deviennent des zones étroites à colorier avec ton feutre le plus foncé.
+- **Coloriage mystère** : chaque zone est découpée en cellules de 4 à 12 mm ; des cellules voisines partagent souvent le même numéro, et le dessin n’apparaît qu’une fois colorié.
+- **Redresser la photo** prise de biais : fais glisser ses quatre coins sur les bords de l’image ; sur un fond uni, ils sont trouvés tout seuls.
+
 **Respectueux par conception**
 - Sans compte, sans statistiques, sans requête réseau : l’appli ne charge que ses propres fichiers. Tes données restent dans ton navigateur et tes photos ne quittent jamais ton téléphone.
 - Sauvegarde dans un fichier et restauration. Ouvrir la sauvegarde d’une autre personne montre ce qu’elle changerait et permet d’ajouter seulement ce qui manque ou de laisser la sauvegarde l’emporter, avec « Annuler ».
 - Fonctionne hors connexion dès la première visite et s’installe sur l’écran d’accueil. Un bandeau te prévient quand une nouvelle version est prête et la recharge quand tu le décides.
+
+## De la photo à la page à colorier
+
+Deux photos transformées en pages A4, et l’une d’elles en coloriage mystère, avec la finesse *Précis* et 20 couleurs choisies dans une gamme de 360 feutres. La version coloriée est une simulation : chaque zone numérotée remplie de la couleur de son feutre.
+
+<table>
+<tr><th>Photo</th><th>Page à colorier</th><th>Coloriée</th></tr>
+<tr><td align="center"><img src="docs/img/examples/guitar-photo.jpg" width="110" alt="Une guitare électrique noire posée sur un parquet"></td><td align="center"><img src="docs/img/examples/guitar-page.png" width="160" alt="La page à colorier : les contours de la guitare et du parquet, avec les numéros et la légende de 20 feutres"></td><td align="center"><img src="docs/img/examples/guitar-colored.png" width="160" alt="La même page, chaque zone remplie de la couleur de son feutre"></td></tr>
+<tr><td align="center"><img src="docs/img/examples/speaker-photo.jpg" width="250" alt="Une enceinte noire à grille tissée crème posée sur un meuble en bois"></td><td align="center"><img src="docs/img/examples/speaker-page.png" width="250" alt="La page à colorier : les contours de l’enceinte, avec les numéros et la légende de 19 feutres"></td><td align="center"><img src="docs/img/examples/speaker-colored.png" width="250" alt="La même page, chaque zone remplie de la couleur de son feutre"></td></tr>
+<tr><td align="center"><sub><i>Coloriage mystère</i>, cellules de 6 mm : le dessin n’apparaît qu’une fois colorié</sub></td><td align="center"><img src="docs/img/examples/guitar-mystery-page.png" width="160" alt="La page mystère : la guitare est découpée en petites cellules numérotées de 6 mm et ne se voit pas"></td><td align="center"><img src="docs/img/examples/guitar-mystery-colored.png" width="160" alt="La page mystère coloriée : la guitare apparaît"></td></tr>
+</table>
 
 ## Pour commencer
 

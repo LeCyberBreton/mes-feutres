@@ -6,6 +6,8 @@
     "color/",
     "grid/",
     "zones/",
+    "warp/",
+    "ink/",
     "trace/",
     "out/",
     "stages.js",

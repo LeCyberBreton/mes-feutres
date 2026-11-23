@@ -70,3 +70,15 @@ test('pole of a rectangle is its centre and its radius is half the short side', 
   assert.ok(Math.abs((p % w) - 15) <= 2 && Math.abs(Math.floor(p / w) - 10) <= 1);
   assert.ok(Math.abs(pk.r[inner] - 6.5) < 1, 'radius ' + pk.r[inner]);
 });
+test('blur: 0 keeps the grid, a fine stripe texture fades, a flat colour stays flat', () => {
+  const w = 40, h = 20, rgb = new Uint8ClampedArray(w * h * 3);
+  for (let i = 0; i < w * h; i++) rgb.fill(i % 2 ? 200 : 60, i * 3, i * 3 + 3);
+  const g = { w, h, rgb };
+  assert.strictEqual(m.mysBlur(g, 0), g);
+  const b = m.mysBlur(g, 1.5).rgb, mid = (10 * w + 20) * 3;
+  assert.ok(Math.abs(b[mid] - 130) < 8 && Math.abs(b[mid + 3] - 130) < 8, 'stripes averaged');
+  const flat = m.mysBlur({ w, h, rgb: new Uint8ClampedArray(w * h * 3).fill(77) }, 2).rgb;
+  assert.ok(flat.every((v) => v === 77));
+  assert.strictEqual(m.mysOptions({ preset: 'precise' }).blurMm, 0.6);
+  assert.strictEqual(m.mysOptions({}).blurMm, 0);
+});
