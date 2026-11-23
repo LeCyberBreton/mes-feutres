@@ -52,5 +52,10 @@
   "Coloriage mystère (cellules en mm)": "Mystery coloring (cells in mm)",
   "Papier": "Paper",
   "laisser en blanc": "leave white",
-  "Le plus fidèle à la photo : petites zones, traits fins gardés. Calcul plus long.": "The closest to the photo: small areas, thin lines kept. Takes longer."
+  "Le plus fidèle à la photo : petites zones, traits fins gardés. Calcul plus long.": "The closest to the photo: small areas, thin lines kept. Takes longer.",
+  "Agrandir le coloriage": "Enlarge the coloring page",
+  "Coloriage à imprimer": "Coloring page to print",
+  "Le coloriage complet est gardé seulement sur l’appareil qui l’a créé.": "The full coloring page is kept only on the device that made it.",
+  "Palette du coloriage · {0}": "Coloring page palette · {0}",
+  "Les couleurs sont celles de la légende du coloriage : à chaque numéro de la page, son feutre.": "The colors are those of the page legend: each number on the page has its marker."
 }

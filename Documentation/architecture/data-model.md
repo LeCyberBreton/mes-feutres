@@ -26,7 +26,7 @@ A backup can bring over `s c e p j k m`; `f` stays on the device.
 
 `{ n name, no notes, st (0 in progress, 1 done), at creation time, t thumbnail (JPEG data URL, up to 480 px), g kind of marker, p colours, m reading mode, w reference white, z deleted }`
 
-`p` is a list of `[hex, markerKey, x, y]`: the colour read, the marker chosen (or `""`) and the place on the photo, in thousandths of its width and height. `m` is 0 for the automatic white balance (also when absent), 1 none, 2 white chosen by hand, 3 exact (screenshot or PDF page). See [projects](projects.md).
+`p` is a list of `[hex, markerKey, x, y]`: the colour read, the marker chosen (or `""`) and the place on the photo, in thousandths of its width and height. A project made from an A4 page has `a: 1` and a fifth value `n`, the number printed on the page; its page (SVG and PDF) is kept apart, on the device, in IndexedDB (see [projects](projects.md)). `m` is 0 for the automatic white balance (also when absent), 1 none, 2 white chosen by hand, 3 exact (screenshot or PDF page). See [projects](projects.md).
 
 ### Kinds of marker
 

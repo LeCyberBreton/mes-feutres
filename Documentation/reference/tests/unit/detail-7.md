@@ -26,6 +26,15 @@ Reading modes of a project (automatic, none, white by hand, exact): which colour
 - without the picture, reading again returns the colours as they are
 - the paper is told from a colour: by the corrected white in a photo, by the page colour on a screenshot
 
+### `projects-page.test.js`
+
+A project made from a « Page A4 à colorier »: its numbered palette, its « Lecture des couleurs » card, and how files reach a phone.
+
+- the colours of a page keep their number, also with the "#rrggbb" written by version 2.14 and earlier
+- a removed colour does not renumber the others
+- the « Lecture des couleurs » card of a page shows its numbered palette, never the photo controls
+- only an iPhone or an iPad puts the share sheet before the download
+
 ### `projects-rows.test.js`
 
 The rows of a project: the marker to use for each colour, the one it replaces, and how sure the choice is.

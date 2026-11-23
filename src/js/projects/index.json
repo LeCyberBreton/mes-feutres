@@ -31,6 +31,8 @@
     "page-a4-worker.js",
     "page-a4-run.js",
     "page-a4-cart.js",
+    "page-a4-keep.js",
+    "page-a4-proj.js",
     "page-a4-actions.js"
   ]
 }

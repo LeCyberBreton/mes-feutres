@@ -53,6 +53,7 @@
     "projects-confidence.test.js",
     "projects-group.test.js",
     "projects-mode.test.js",
+    "projects-page.test.js",
     "projects-rows.test.js",
     "ui-bottombar.test.js",
     "ui-home-tabs.test.js",

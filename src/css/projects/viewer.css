@@ -10,5 +10,5 @@
 }
 .pj-big{display:block;width:100%;padding:6px 14px 18px}
 .pj-big img{
-  display:block;width:100%;height:auto;max-height:calc(94vh - 110px);max-height:calc(94dvh - 110px);object-fit:contain
+  display:block;width:100%;height:auto;background:#fff;max-height:calc(94vh - 110px);max-height:calc(94dvh - 110px);object-fit:contain
 }

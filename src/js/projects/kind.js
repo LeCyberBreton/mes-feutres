@@ -16,7 +16,7 @@ KINDS.proj = {
     L.sheet.innerHTML = `<div class="grab"></div><div class="sh-head"><div class="sh-title"><div class="tt"><h2 data-r="ptitle"></h2><p data-r="sub"></p></div>
       <button class="ibtn s" data-act="pjmenu" aria-label="${esc(T('Plus d’actions'))}">${ic('more')}</button>${closeBtn}</div></div>
       <div class="pj-fix" data-r="pphoto"></div>
-      <div class="sh-scroll"><div class="pj-top"><span class="pj-tn" data-r="pthumb"></span><div class="pj-nm"><input type="text" class="pj-in" data-in="pjname" maxlength="80" autocomplete="off" aria-label="${esc(T('Nom du projet'))}" placeholder="${esc(T('Nom du projet'))}"><div class="seg" data-r="pst"></div></div></div>
+      <div class="sh-scroll"><div data-r="ppage"></div><div class="pj-top"><span class="pj-tn" data-r="pthumb"></span><div class="pj-nm"><input type="text" class="pj-in" data-in="pjname" maxlength="80" autocomplete="off" aria-label="${esc(T('Nom du projet'))}" placeholder="${esc(T('Nom du projet'))}"><div class="seg" data-r="pst"></div></div></div>
         <div class="pj-sp" data-r="pread"></div>
         <h4 class="sec">${T('Feutres proposés')}</h4><div class="pj-fam" data-r="pfam"></div><p class="hint tight" data-r="phint"></p><div data-r="prows"></div>
         <div class="pj-sp" data-r="pcart"></div>
@@ -32,17 +32,18 @@ KINDS.proj = {
     const rows = pjRows(p), needs = pjNeeds(rows), hasPhoto = pjCanRead(p);
     setR(L.el, 'ptitle', esc(pjName(p)));
     setR(L.el, 'sub', plural(rows.length, T('couleur'), T('couleurs')) + (needs.length ? ' · ' + T('{0} à racheter', needs.length) : ''));
-    setR(L.el, 'pthumb', hasPhoto || !p.t ? '' : `<button class="pj-tb" data-act="pjimg" aria-label="${esc(T('Agrandir la photo'))}"><img src="${esc(p.t)}" alt="">${ic('expand')}</button>`);
+    setR(L.el, 'pthumb', hasPhoto || !p.t || p.a ? '' : `<button class="pj-tb" data-act="pjimg" aria-label="${esc(T('Agrandir la photo'))}"><img src="${esc(p.t)}" alt="">${ic('expand')}</button>`);
     setR(L.el, 'pfam', pjGroupHTML(p));
     setR(L.el, 'pst', [[0, T('En cours')], [1, T('Terminé')]].map(([v, l]) => `<button class="${(p.st | 0) === v ? 'on' : ''}" data-act="pjst" data-v="${v}">${l}</button>`).join(''));
     setR(L.el, 'pread', pjReadHTML(p, L));
     setR(L.el, 'phint', hasPhoto && !L.props.phHide ? esc(T('Touche la photo pour ajouter une couleur, ✕ pour en retirer.')) : '');
     setR(L.el, 'prows', rows.length ? rows.map(r => pjRowHTML(r, L.props.hl === r.i)).join('') : `<p class="empty">${hasPhoto ? T('Aucune pastille repérée. Touche la photo, sur une pastille, pour en ajouter.') : T('Aucune couleur dans ce projet.')}</p>`);
     setR(L.el, 'pcart', pjCartHTML(rows));
-    pjPhoto(L, rows);
+    if (p.a) paProjView(L, p); else pjPhoto(L, rows);
     const nm = $('[data-in="pjname"]', L.el); if (nm && document.activeElement !== nm && nm.value !== (p.n || '')) nm.value = p.n || '';
   },
   close(L) {                                              /* keep what was typed even if the field never lost focus */
+    if (L.props.pg && L.props.pg.url) URL.revokeObjectURL(L.props.pg.url);
     const p = pjGet(L.props.id); if (!p) return;
     const n = $('[data-in="pjname"]', L.el), o = $('[data-in="pjnotes"]', L.el), patch = {};
     if (n && n.value.trim() !== (p.n || '')) patch.n = n.value.trim().slice(0, 80);

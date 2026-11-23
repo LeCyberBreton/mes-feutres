@@ -36,6 +36,8 @@ Projects: a photo of a printed colour chart becomes a list of the closest marker
 - [`page-a4-worker.js`](detail-4.md) — « Page A4 à colorier » : the calculation in a Web Worker, built from the module's own source text.
 - [`page-a4-run.js`](detail-4.md) — « Page A4 à colorier » : loading the photo and running the calculation.
 - [`page-a4-cart.js`](detail-5.md) — « Page A4 à colorier » : the épuisé markers of the page and the shopping list.
+- [`page-a4-keep.js`](detail-5.md) — « Page A4 à colorier » : the blank page of a project (SVG and PDF), kept on this device. The notebook (S) stays small and is shared by backups and devices; the page is too large for it, so it lives in IndexedDB, under the id of its project. Everything resolves (never rejects): without IndexedDB the project simply has no page to show.
+- [`page-a4-proj.js`](detail-5.md) — « Page A4 à colorier » : the project made from a page (its thumbnail is the blank page, its colours are the numbered palette of the page) and what the project sheet shows of it.
 - [`page-a4-actions.js`](detail-5.md) — « Page A4 à colorier » : the handlers of the sheet and of the entry buttons.
 
 [detail-1.md →](detail-1.md)

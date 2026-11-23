@@ -4,16 +4,16 @@
  * @file The picture of a project enlarged: the sheet that opens when its thumbnail is touched.
  */
 
-/** Layer kind "pjimg": the picture kept with a project, as large as the sheet allows (props: id). Touching it closes the sheet. */
+/** Layer kind "pjimg": the picture kept with a project, as large as the sheet allows (props: id, src: a picture to show instead of the thumbnail). Touching it closes the sheet. */
 KINDS.pjimg = {
   draw(L) {
-    const p = pjGet(L.props.id); if (!p || !p.t) { closeLayer(L); return; }
-    L.sheet.innerHTML = head(esc(pjName(p)), null) + `<button class="pj-big" data-act="close" aria-label="${esc(T('Fermer'))}"><img src="${esc(p.t)}" alt="${esc(pjName(p))}"></button>`;
+    const p = pjGet(L.props.id), src = L.props.src || (p && p.t); if (!p || !src) { closeLayer(L); return; }
+    L.sheet.innerHTML = head(esc(pjName(p)), null) + `<button class="pj-big" data-act="close" aria-label="${esc(T('Fermer'))}"><img src="${esc(src)}" alt="${esc(pjName(p))}"></button>`;
   },
-  update(L) { const p = pjGet(L.props.id); if (!p || !p.t) closeLayer(L); }
+  update(L) { const p = pjGet(L.props.id); if (!p || !(L.props.src || p.t)) closeLayer(L); }
 };
 
 Object.assign(ACT, {
-  /** Opens the thumbnail of the open project, enlarged. */
-  pjimg(t, L) { openLayer('pjimg', { id: L.props.id }); }
+  /** Opens the thumbnail of the open project, enlarged (the blank page itself for a page project kept on this device). */
+  pjimg(t, L) { const pg = L.props.pg; openLayer('pjimg', { id: L.props.id, src: (pg && pg.url) || '' }); }
 });

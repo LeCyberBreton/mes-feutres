@@ -2,6 +2,19 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.15 — 2026-11-23
+
+### Fixed
+- **Saving the A4 page on a phone**: the PDF and the SVG are now downloaded to the phone. Before, an Android phone opened the share sheet, which often has no way to save the file, and the SVG could not be shared at all. On an iPhone or an iPad the share sheet still comes first, as it offers « Save to Files ». The message now says the download has started instead of claiming the file was saved.
+- **The project of an A4 page showed no colors**: its palette was written in a form the list did not read. Projects made with earlier versions show their colors again.
+
+### Changed
+- **A project made from an A4 page opens on the blank page**, not on the photo: the page is shown large (tap to enlarge), with « Save the PDF » and « Save the SVG » to get it again. Its thumbnail in *My projects* is the page itself. The page is kept on the device that made it.
+- **« Color reading » of an A4 page project reads the page legend**: it shows the numbered palette of the page, and each marker of the list shows its number on the page. The photo controls (white balance, source) only belong to projects made from a photo.
+
+### Under the hood
+- `exporters/deliver.js`: `dlShareFirst(navigator)`; a plain download first except on iOS. `projects/page-a4-keep.js`: the blank page (SVG, PDF) in IndexedDB `feutres-pages`, under the project id, pruned when the project is gone. `projects/page-a4-proj.js`: `paProject` (moved from `page-a4-run.js`), `paPageThumb`, `paProjView`, `paReadHTML`, `pjpdf`, `pjsvg`. A project gets `a: 1` and colors `[hex, key, null, null, n]`; `pjRows` accepts `#rrggbb` and gives `n`. Tests: `projects-page`, e2e `test_page_a4_project`.
+
 ## 2.14 — 2026-11-23
 
 ### Changed

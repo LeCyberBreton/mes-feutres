@@ -65,13 +65,3 @@ function paRun(L) {
   if (!paWorker(L, items, tok)) paRunMain(L, items, tok);
 }
 
-/**
- * Creates a project from the page: the markers it uses, in the kind of the page.
- * @param {Layer} L - the sheet
- */
-function paProject(L) {
-  const p = L.props, id = rid(), when = new Date().toLocaleDateString(LANG === 'en' ? 'en-US' : 'fr-FR', { day: 'numeric', month: 'long' });
-  const room = JSON.stringify(S).length + p.thumb.length < 800000;       /* the stored data must stay small */
-  change({ j: { [id]: { n: T('Page A4 du {0}', when), no: '', st: 0, at: Date.now(), t: room ? p.thumb : '', g: p.kind, m: PJ_MODE.AUTO, w: '', p: p.res.palette.map(e => [e.hex, e.id, null, null]) } } });
-  p.saved = true; KINDS.pa.update(L); toast(T('Projet créé'));
-}

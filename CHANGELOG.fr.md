@@ -2,6 +2,19 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.15 — 2026-11-23
+
+### Corrigé
+- **Enregistrer la page A4 sur un téléphone** : le PDF et le SVG sont maintenant téléchargés sur le téléphone. Avant, un téléphone Android ouvrait le menu de partage, qui ne propose souvent pas d’enregistrer le fichier, et le SVG ne pouvait pas du tout être partagé. Sur iPhone et iPad, le menu de partage reste proposé d’abord, car il offre « Enregistrer dans Fichiers ». Le message dit maintenant que le téléchargement est lancé au lieu d’affirmer que le fichier est enregistré.
+- **Le projet d’une page A4 n’affichait aucune couleur** : sa palette était écrite sous une forme que la liste ne lisait pas. Les projets faits avec les versions précédentes retrouvent leurs couleurs.
+
+### Modifié
+- **Un projet fait depuis une page A4 s’ouvre sur le coloriage vide**, plus sur la photo : la page s’affiche en grand (touche-la pour l’agrandir), avec « Enregistrer le PDF » et « Enregistrer le SVG » pour la récupérer. Sa vignette dans *Mes projets* est la page elle-même. La page est gardée sur l’appareil qui l’a créée.
+- **« Lecture des couleurs » d’un projet de page A4 lit la légende du coloriage** : elle montre la palette numérotée de la page, et chaque feutre de la liste porte son numéro sur la page. Les réglages de la photo (balance des blancs, source) ne concernent que les projets faits depuis une photo.
+
+### Sous le capot
+- `exporters/deliver.js` : `dlShareFirst(navigator)` ; un vrai téléchargement d’abord, sauf sur iOS. `projects/page-a4-keep.js` : la page vide (SVG, PDF) dans IndexedDB `feutres-pages`, sous l’id du projet, effacée quand le projet n’existe plus. `projects/page-a4-proj.js` : `paProject` (venu de `page-a4-run.js`), `paPageThumb`, `paProjView`, `paReadHTML`, `pjpdf`, `pjsvg`. Un projet reçoit `a: 1` et des couleurs `[hex, clé, null, null, n]` ; `pjRows` accepte `#rrggbb` et donne `n`. Tests : `projects-page`, e2e `test_page_a4_project`.
+
 ## 2.14 — 2026-11-23
 
 ### Modifié

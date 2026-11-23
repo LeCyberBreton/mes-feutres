@@ -13,5 +13,6 @@
   "Nom de la couleur": "Color name",
   "Téléchargement impossible ici": "Download not possible here",
   "Fichier envoyé ✓": "File sent ✓",
-  "Téléchargement indisponible ici": "Download unavailable here"
+  "Téléchargement indisponible ici": "Download unavailable here",
+  "Téléchargement lancé : {0}": "Download started: {0}"
 }
