@@ -2,6 +2,14 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.16 — 2026-11-23
+
+### Nouveau
+- **Voir la solution d’une page A4** : « Voir la solution » montre la page telle qu’elle sera une fois coloriée (chaque zone remplie avec son feutre, contours gardés, numéros cachés), et on peut l’enregistrer en SVG. Pour garder la surprise, elle est protégée deux fois : « Tu veux vraiment voir la solution ? », puis un petit calcul tiré au hasard (comme 2 + 7 = ?) ; une mauvaise réponse en propose un autre. Elle est proposée sur la page terminée et dans le projet créé depuis elle (pour les pages faites à partir de cette version).
+
+### Sous le capot
+- `mystery/out/solution.js` (`mysSolution`) : la carte des zones peinte avec les couleurs de la légende et placée sur la page ; `mysResult` donne `k` (millimètres par pixel de la grille) ; le Worker l’envoie avec le PDF. `projects/page-a4-sol.js` (`paSolSvg`, `paSolMark`, `paSolQuiz`, `paSolRight`, `paSolOpen`, `paSolOf`) et `page-a4-sol-kind.js` (feuilles `pasol`, `pasolbig`). Le projet garde le SVG de la solution dans IndexedDB (`sol`). Tests : `projects-solution`, e2e `test_page_a4_solution`.
+
 ## 2.15 — 2026-11-23
 
 ### Corrigé

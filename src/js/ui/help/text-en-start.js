@@ -14,8 +14,9 @@ function helpStartEN(local) {
   a.push(['book', 'What is this app for?', `
     <p><b>My markers</b> is your notebook for coloring markers: free, no account, no ads. Each set (GuangNa, Flysea, Languo, Chen Rui…) is stored with all its numbers, shown as dots in the marker’s color.</p>
     <p>For each number, you note how many spares you have <b>in stock</b>, whether it is <b>out of stock</b> (you no longer have it) and whether you want to <b>buy it again</b>. A photo of a coloring page tells you which markers in your collection come closest.</p>${local ? '\n    <p>Your data stays <b>on this device</b>: nothing is sent, nothing is tracked.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'What’s new in version 2.15', `
-    <ul><li><b>Save on your phone</b>: the PDF and the SVG of the A4 page are downloaded to the phone (on an iPhone, choose « Save to Files »).</li>
+  a.push(['spark', 'What’s new in version 2.16', `
+    <ul><li><b>See the solution</b> of an A4 page: the picture already colored, guarded by a question and a little sum so the surprise is not spoiled.</li>
+    <li><b>Save on your phone</b>: the PDF and the SVG of the A4 page are downloaded to the phone (on an iPhone, choose « Save to Files »).</li>
     <li><b>An A4 page project opens on the blank page</b>, to enlarge or save again; <b>Color reading</b> shows the numbered palette of the page.</li>
     <li><b>A more faithful Precise</b>: thin light lines (a binding, frets) are kept as areas to leave white, and corners stay sharp. It takes a little longer.</li>
     <li><b>10 to 30 colors</b> for the A4 page (10, 14, 18, 22, 26 or 30): closer to the photo with a large range, or harder to color. The legend, more compact, goes where it leaves the most room for the drawing.</li>

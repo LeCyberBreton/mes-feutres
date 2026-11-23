@@ -51,7 +51,7 @@ function mysRun(st, name) {
 /**
  * Collect the outputs of a finished run.
  * @param {Object} st state after the last stage
- * @returns {Object} {svg, draw, stats, palette, labels, w, h}
+ * @returns {Object} {svg, draw, stats, palette, labels, w, h, k} (k: millimetres per grid pixel)
  */
 function mysResult(st) {
   const d = st.draw, ms = Object.values(st.t).reduce((a, b) => a + b, 0);
@@ -63,7 +63,7 @@ function mysResult(st) {
     mergePasses: st.passes, ms: st.t, total: Math.round(ms),
   };
   const palette = st.pal.map((c, i) => ({ n: i + 1, id: c.id, name: c.name, hex: c.hex }));
-  return { svg: st.svg, draw: d, stats, palette, labels: st.lab, w: st.w, h: st.h };
+  return { svg: st.svg, draw: d, stats, palette, labels: st.lab, w: st.w, h: st.h, k: st.plan.s };
 }
 
 /**

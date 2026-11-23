@@ -25,12 +25,13 @@ function paLoad(file, L) {
  * Shows the result of a calculation (from the Worker or from the main thread), unless it was cancelled.
  * @param {Layer} L - the sheet
  * @param {number} tok - the token of the run
- * @param {Object} res - svg, stats, palette and either pdf (bytes) or draw
+ * @param {Object} res - svg, stats, palette, sol (from the Worker) and either pdf (bytes) or draw
  */
 function paDone(L, tok, res) {
   const p = L.props;
   if (p.tok !== tok || !L.el.isConnected) return;
-  Object.assign(p, { res, saved: false, step: 'done', url: URL.createObjectURL(new Blob([res.svg], { type: 'image/svg+xml' })) });
+  if (!res.sol && res.labels && res.draw) res.sol = mysSolution(res);       /* computed on the main thread */
+  Object.assign(p, { res, solSvg: '', saved: false, step: 'done', url: URL.createObjectURL(new Blob([res.svg], { type: 'image/svg+xml' })) });
   KINDS.pa.update(L);
 }
 

@@ -55,6 +55,13 @@ Rule: a project made from a « Page A4 à colorier » shows the blank page, save
 - Where the share sheet cannot save on the device, the PDF and the SVG are downloaded.
 - The project opens on the page (not the photo), with its numbered colours, and saves the PDF and the SVG again.
 
+### `test_page_a4_solution.py`
+
+Rule: the solution of a page (the picture already coloured) is shown only after « are you sure? » and a right sum, from the page and from its project.
+
+- « Non » closes the gate; a wrong sum asks another one; the right sum shows the coloured page with no numbers.
+- The project of the page opens the same gate and shows the solution.
+
 ### `test_product_kinds.py`
 
 Rule: the kind of a product (acrylic, alcohol, gel) can be changed, and a new product takes it from its name.
@@ -87,12 +94,5 @@ Rule: the thumbnail of a project opens enlarged when it is touched, and one tap 
 - The enlarged picture fills the sheet; a tap, the cross and Escape all bring the project back.
 - A 150-pixel thumbnail still opens (it is only less sharp).
 
-### `test_update.py`
-
-Rule: when a new version of the app is published, the page that is open says so once, and offers to reload.
-
-- The banner has its text and two buttons; « Plus tard » takes it away.
-- A second new version, after « Plus tard », does not bring it back.
-- « Recharger » navigates to the same address.
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)

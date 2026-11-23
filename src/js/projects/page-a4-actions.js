@@ -44,6 +44,8 @@ Object.assign(ACT, {
   pacart(t, L) { paCart(L); },
   /** Saves the page as an SVG. */
   pasvg(t, L) { deliver(paFileName('svg'), 'image/svg+xml', L.props.res.svg); },
+  /** Opens the solution of the page, behind its two checks. */
+  pasol(t, L) { paSolOpen(paSolOf(L.props), T('Page A4 à colorier')); },
   /** Creates a project from the page. */
   paproj(t, L) { if (!L.props.saved) paProject(L); }
 });

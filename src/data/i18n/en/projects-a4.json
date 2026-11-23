@@ -57,5 +57,21 @@
   "Coloriage à imprimer": "Coloring page to print",
   "Le coloriage complet est gardé seulement sur l’appareil qui l’a créé.": "The full coloring page is kept only on the device that made it.",
   "Palette du coloriage · {0}": "Coloring page palette · {0}",
-  "Les couleurs sont celles de la légende du coloriage : à chaque numéro de la page, son feutre.": "The colors are those of the page legend: each number on the page has its marker."
+  "Les couleurs sont celles de la légende du coloriage : à chaque numéro de la page, son feutre.": "The colors are those of the page legend: each number on the page has its marker.",
+  "Voir la solution": "See the solution",
+  "Pas de solution pour cette page": "No solution for this page",
+  "Solution": "Solution",
+  "Solution du coloriage": "Solution of the coloring page",
+  "Agrandir la solution": "Enlarge the solution",
+  "Enregistrer la solution (SVG)": "Save the solution (SVG)",
+  "Cacher la solution": "Hide the solution",
+  "Dernière chance de garder la surprise !": "Last chance to keep the surprise!",
+  "Presque ! Essaie celle-ci :": "Almost! Try this one:",
+  "Pour prouver que tu le veux vraiment, un petit calcul :": "To prove you really mean it, a little sum:",
+  "Ta réponse": "Your answer",
+  "Finalement, je garde la surprise": "Actually, I’ll keep the surprise",
+  "Tu veux vraiment voir la solution ?": "Do you really want to see the solution?",
+  "Elle montre le dessin déjà colorié. Le plus beau, c’est de le voir apparaître sous tes feutres, zone après zone…": "It shows the picture already colored. The best part is watching it appear under your markers, area after area…",
+  "Non, je garde la surprise": "No, I’ll keep the surprise",
+  "Oui, je veux voir": "Yes, show me"
 }

@@ -64,6 +64,7 @@ Unit tests (node:test): the application files are loaded in Node and single func
 - [`projects-mode.test.js`](detail-7.md) — Reading modes of a project (automatic, none, white by hand, exact): which colour each one keeps, and reading again.
 - [`projects-page.test.js`](detail-7.md) — A project made from a « Page A4 à colorier »: its numbered palette, its « Lecture des couleurs » card, and how files reach a phone.
 - [`projects-rows.test.js`](detail-7.md) — The rows of a project: the marker to use for each colour, the one it replaces, and how sure the choice is.
+- [`projects-solution.test.js`](detail-7.md) — The solution of a page: the painted label map, its place on the page, and the small sum that guards it.
 - [`ui-bottombar.test.js`](detail-7.md) — The bottom bar of the home screen: its four buttons and the handlers behind them.
 - [`ui-home-tabs.test.js`](detail-7.md) — The title of the home screen and the switch between the collection and the projects.
 - [`ui-update.test.js`](detail-7.md) — The « new version available » banner: when it is offered, only once, and what its two buttons do.

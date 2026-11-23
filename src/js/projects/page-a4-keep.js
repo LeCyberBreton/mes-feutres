@@ -49,15 +49,15 @@ function paKeepRun(mode, fn) {
 /**
  * Keeps the page of a project.
  * @param {string} id - project id
- * @param {{svg: string, pdf: Uint8Array}} page - the blank page
+ * @param {{svg: string, pdf: Uint8Array, sol?: string}} page - the blank page and its solution (SVG)
  * @returns {Promise<boolean>} true when it was written
  */
-const paKeepPut = (id, page) => paKeepRun('readwrite', st => st.put({ svg: page.svg, pdf: page.pdf, at: Date.now() }, id)).then(r => !!r);
+const paKeepPut = (id, page) => paKeepRun('readwrite', st => st.put({ svg: page.svg, pdf: page.pdf, sol: page.sol || '', at: Date.now() }, id)).then(r => !!r);
 
 /**
  * The page kept for a project.
  * @param {string} id - project id
- * @returns {Promise<?{svg: string, pdf: Uint8Array}>} null when this device has none
+ * @returns {Promise<?{svg: string, pdf: Uint8Array, sol: string}>} null when this device has none (sol: "" for a page kept before 2.16)
  */
 const paKeepGet = id => paKeepRun('readonly', st => st.get(id)).then(r => (r && typeof r.svg === 'string' ? r : null));
 

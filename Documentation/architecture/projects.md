@@ -47,7 +47,7 @@ A project proposes markers of **one kind** (`acrylic`, `alcohol`, `gel`, `other`
 
 The page itself (SVG text and PDF bytes) is too large for the notebook, so `page-a4-keep.js` keeps it in IndexedDB (`feutres-pages`, store `pages`, key = project id): `paKeepPut`, `paKeepGet`, and `paKeepPrune`, which forgets the pages of projects that are gone, each time a new page project is made. Every call resolves, never rejects: without IndexedDB, or on another device, the project shows its thumbnail and says the page is kept on the device that made it.
 
-In the project sheet (`kind.js` → `paProjView`) the page takes the place of the photo (`data-r="ppage"`), with « Enregistrer le PDF » and « Enregistrer le SVG » (`pjpdf`, `pjsvg`); a tap opens it in « pjimg » with `src` set to the page. The card « Lecture des couleurs » becomes `paReadHTML`: the numbered palette of the page, without the photo controls.
+In the project sheet (`kind.js` → `paProjView`) the page takes the place of the photo (`data-r="ppage"`), with « Enregistrer le PDF » and « Enregistrer le SVG » (`pjpdf`, `pjsvg`) and, when the page was kept with its solution (`sol`, from 2.16), « Voir la solution » (`pjsol`, see [mystery](mystery.md)); a tap opens it in « pjimg » with `src` set to the page. The card « Lecture des couleurs » becomes `paReadHTML`: the numbered palette of the page, without the photo controls.
 
 ## The enlarged picture
 

@@ -77,4 +77,5 @@ of `mysBuildAsync`), adds a few lines that run the ten stages with a message bef
 starts it from a Blob. If no Worker can be started it runs `mysBuildAsync` on the main thread, one stage
 per task. The stop button ends the Worker at once. The files go through `deliver()`: a plain download, and the
 share sheet first only on an iPhone or an iPad (`dlShareFirst`). « Créer un projet » keeps the page with the project
-(see [projects](projects.md)).
+(see [projects](projects.md)). « Voir la solution » paints the label map with the legend colours (`mysSolution`, sent
+by the Worker) under the outlines, without the numbers (`page-a4-sol.js`), behind « sure? » and a random sum.
