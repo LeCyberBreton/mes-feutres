@@ -2,7 +2,17 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `mystery-run.test.js` (continued)
+### `mystery-out.test.js` (continued)
+
+- mysFmt writes short decimals from hundredths
+- path data reads back to the rounded input, with no drift along the path
+- digit font: ten digits, strokes inside the 6 x 10 box, definitions for <use>
+- XML escaping and PDF text escaping
+- layout: the legend goes where it leaves the largest picture, never over it
+
+### `mystery-run.test.js`
+
+End-to-end tests: size, exact frame, digit clearance, SVG/PDF validity, async path.
 
 - result: every zone numbered, palette consistent, SVG far below 300 KB
 - frame: exact rectangle, chain ends on the frame are exact, no curve leaves it
@@ -10,6 +20,15 @@
 - SVG is well formed and contains one <use> per digit
 - PDF: header, objects at their xref offsets, stream length, trailer
 - same input, same output; empty collection is refused
+
+### `mystery-smooth.test.js`
+
+Border noise: the vote filter on labels and the Gaussian smoothing of chains.
+
+- vote: a rippled straight border becomes straight, a large shape stays, r < 1 changes nothing
+- gauss: ends stay, a straight chain stays straight, a noisy one gets calmer
+- gauss: a small loop keeps most of its size (sigma capped at a twelfth of its length)
+- the whole run: shorter borders, every zone numbered, the page still valid
 
 ### `mystery-style.test.js`
 
@@ -74,25 +93,5 @@ How sure a proposal is: second choice, hesitation between two markers that diffe
 - the same marker is never its own second choice, and a nearer one is not a second choice
 - the words for a distance: generous for a photo, the usual scale for an exact colour
 
-### `projects-group.test.js`
-
-The kind of markers of a project: which one it starts with, and that its proposals never mix two kinds.
-
-- a new project starts with the kind of the latest project, else with the kind of which you have the most
-- a project keeps its kind while you have markers of it; otherwise its first hand pick, then the biggest kind
-- without any marker that has a colour there is no kind, and nothing restricts the proposals
-- the proposals of a project are all of its kind: the colour of an alcohol marker gets an acrylic one in an acrylic project
-- the exact marker of another kind is not proposed, but is when the project is on that kind
-- a marker picked by hand in another kind is left out while the project is on a kind, and comes back with it
-- what is épuisé in the kind shows as the missing ideal one, never a marker of another kind
-
-### `projects-mode.test.js`
-
-Reading modes of a project (automatic, none, white by hand, exact): which colour each one keeps, and reading again.
-
-- a project without a mode was read with the automatic white balance; bad values count as automatic
-- each mode keeps its own colour: corrected, as photographed, white by hand, exact
-- the picture can be read again only while it is in memory and belongs to the project
-- the first reading of a screenshot is exact, of a photograph is not, of a blank page finds nothing
 
 [← detail-5.md](detail-5.md) · [detail-7.md →](detail-7.md)

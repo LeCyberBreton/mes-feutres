@@ -2,6 +2,18 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.14 — 2026-11-23
+
+### Changed
+- **A sharper and more faithful *Precise* page**:
+  - **Thin light lines are kept**: a white or silver binding, frets, a light seam were too narrow for a number and vanished. They are now areas to leave white; the legend shows a « Paper » row that says so.
+  - **Corners stay sharp**: rectangles (inlays, fret cells, windows) keep their corners.
+  - **Finer work grid** (8 points per mm instead of 5), so 1 mm details are seen. The page takes longer to make (about 10 s on a computer, more on a phone).
+  - Only fine textures (a woven grille, a fabric) are softened; frets, seams and outlines stay sharp; outlines are smoothed lightly.
+
+### Under the hood
+- `ink/light.js` (`lineLight`, `lineHat`, `lineLenMm`): white top-hat, out of textures, at least 3 mm long; kept as zones through the merge and given the paper (`mysPaper`). `trace/corner.js` (`cornerMm` 0.8): chains cut at turns over 60° before smoothing. `grid/texture.js` (`mysTexture`, `mysDetex`): blur only in balanced textures. `trace/gauss.js` (`curveMm` 0.3). `grid/vote.js` (`voteMm`, off): tried and left off. Tests: `mystery-lines`, `mystery-smooth`.
+
 ## 2.13 — 2026-11-23
 
 ### Changed

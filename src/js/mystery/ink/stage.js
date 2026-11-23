@@ -13,8 +13,13 @@
  */
 function mysStInk(st) {
   if (st.o.vivid) st.grid = { w: st.w, h: st.h, rgb: mysVivid(st.grid.rgb, st.o.vivid) };
-  if (!st.o.ink) return;
-  const w = st.w, h = st.h, n = w * h, ink = mysInkMask(st.grid, st.o, st.plan.s);
+  if (!st.o.ink && !st.o.lineLight) return;
+  const w = st.w, h = st.h, n = w * h, s = st.plan.s;
+  const ink = st.o.ink ? mysInkMask(st.grid, st.o, s) : new Uint8Array(n);
+  if (st.o.lineLight) {
+    st.light = mysLightMask(st.grid, st.o, s);
+    for (let i = 0; i < n; i++) ink[i] |= st.light[i];
+  }
   const known = new Uint8Array(n), src = new Int32Array(n).map((v, i) => i);
   const wide = mysSpread(Float32Array.from(ink), w, h, 1, true);
   for (let i = 0; i < n; i++) known[i] = wide[i] ? 0 : 1;

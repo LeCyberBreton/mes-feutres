@@ -10,6 +10,18 @@ Light Gaussian blur before the edge-preserving filter: a fine texture (a woven g
   - `g` `{w: number, h: number, rgb: Uint8ClampedArray}` — grid
   - `sigma` `number` — standard deviation in pixels (0 = no blur)
 
+### `texture.js`
+
+Fine textures (a woven grille, a fabric): where they are, and a blur only there, so thin lines between plain areas (frets, seams) stay sharp.
+
+- **`mysTexture(g, win)`** → `Float32Array` — How much each pixel lies in a fine texture (a woven grille, a fabric, grain), 0 to 1: more than a fifth to two fifths of the pixels around (window `win`) are on a luminance step, and light and dark share them about evenly (share above the local mean 0.8 to 0.95 balanced). A thin line between plain areas (a fret, a seam) is a minority in a plain neighbourhood: weight 0.
+  - `g` `{w: number, h: number, rgb: Uint8ClampedArray}` — grid
+  - `win` `number` — half window, in pixels
+- **`mysDetex(g, sigma, win)`** → `{w: number, h: number, rgb: Uint8ClampedArray}` — Blur only where the photo is a fine texture (mysTexture): the blurred and the sharp photo are mixed by that weight, so frets, seams and outlines stay sharp and a weave turns to one tone.
+  - `g` `{w: number, h: number, rgb: Uint8ClampedArray}` — grid
+  - `sigma` `number` — blur in pixels where the texture is dense (0 = no change)
+  - `win` `number` — half window of the texture test, in pixels
+
 ### `smooth.js`
 
 Edge-preserving smoothing (small bilateral filter) of the RGB grid.
@@ -28,6 +40,22 @@ Edge-preserving smoothing (small bilateral filter) of the RGB grid.
   - `w` `number` — width
   - `h` `number` — height
   - `passes` `number` — number of passes
+
+### `vote.js`
+
+Smooth the colour borders by a vote over a disc about r pixels wide: each colour is blurred as a mask and every pixel takes the colour that covers most of its neighbourhood. The 3 x 3 mode filter only removes single pixels; this removes the 1 mm ripples that photo grain and JPEG blocks leave along a straight edge.
+
+- **`mysBox2(a, t, w, h, r)`** — Box blur (radius r, two passes: close to a Gaussian) of a mask, in place.
+  - `a` `Float32Array` — values, changed
+  - `t` `Float32Array` — scratch of the same size
+  - `w` `number` — width
+  - `h` `number` — height
+  - `r` `number` — radius in pixels
+- **`mysVote(lab, w, h, r)`** → `Uint8Array` — Vote filter on a label grid.
+  - `lab` `Uint8Array` — label per pixel
+  - `w` `number` — width
+  - `h` `number` — height
+  - `r` `number` — radius in pixels (0 = no change)
 
 ### `flood.js`
 
@@ -61,12 +89,5 @@ Exact Euclidean distance transform (Felzenszwalb-Huttenlocher) and zone border d
 
 Free radius and best number position of every zone (pole of inaccessibility).
 
-- **`mysPeaks(zid, d, Z, w, h)`** → `{r: Float32Array, at: Int32Array}` — For each zone, find the widest point: the centre of the plateau of near-maximal distance.
-  - `zid` `Int32Array` — zone id per pixel
-  - `d` `Float32Array` — distance map from mysDist
-  - `Z` `number` — number of zones
-  - `w` `number` — width
-  - `h` `number` — height
 
-
-[← index.md](index.md)
+[← index.md](index.md) · [detail-2.md →](detail-2.md)

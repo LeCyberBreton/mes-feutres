@@ -1,4 +1,4 @@
 {
   "about": "Pixel-grid stages: bilateral smoothing, majority filter, connected zones, distance transform.",
-  "order": ["blur.js", "smooth.js", "mode.js", "flood.js", "edt.js", "peaks.js"]
+  "order": ["blur.js", "texture.js", "smooth.js", "mode.js", "vote.js", "flood.js", "edt.js", "peaks.js"]
 }

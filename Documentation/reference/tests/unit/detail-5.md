@@ -55,6 +55,7 @@ Grid stage tests: bilateral smoothing, majority filter, zones, distance transfor
 - distance map equals brute force distance to the nearest border pixel
 - pole of a rectangle is its centre and its radius is half the short side
 - blur: 0 keeps the grid, a fine stripe texture fades, a flat colour stays flat
+- detex: a balanced weave is blurred, thin lines on a plain board stay sharp
 
 ### `mystery-ink.test.js`
 
@@ -80,19 +81,18 @@ Stained glass and precise modes: vivid colours, leads as zones, smaller numbers.
 - small numbers: a scaled number is drawn with a matrix in the SVG and fits its zone
 - chroma weight: a small saturated area wins a palette slot over one more grey
 
+### `mystery-lines.test.js`
+
+Light lines kept as white zones, texture left alone, corners kept sharp.
+
+- light mask: the frets are found, the weave and the plain areas are not
+- the frets become white "paper" zones without a number, the cells between keep theirs
+- extent filter: a long line stays, a compact speck goes
+- corners: a square is cut at its four corners, a circle is not cut
+
 ### `mystery-out.test.js`
 
 Output tests: number formatting, relative path data, digit font, XML escaping.
-
-- mysFmt writes short decimals from hundredths
-- path data reads back to the rounded input, with no drift along the path
-- digit font: ten digits, strokes inside the 6 x 10 box, definitions for <use>
-- XML escaping and PDF text escaping
-- layout: the legend goes where it leaves the largest picture, never over it
-
-### `mystery-run.test.js`
-
-End-to-end tests: size, exact frame, digit clearance, SVG/PDF validity, async path.
 
 
 [← detail-4.md](detail-4.md) · [detail-6.md →](detail-6.md)

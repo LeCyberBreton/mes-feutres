@@ -82,3 +82,17 @@ test('blur: 0 keeps the grid, a fine stripe texture fades, a flat colour stays f
   assert.strictEqual(m.mysOptions({ preset: 'precise' }).blurMm, 0.6);
   assert.strictEqual(m.mysOptions({}).blurMm, 0);
 });
+test('detex: a balanced weave is blurred, thin lines on a plain board stay sharp', () => {
+  const w = 60, h = 40, rgb = new Uint8ClampedArray(w * h * 3);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const weave = (Math.floor(x / 2) + Math.floor(y / 2)) % 2 ? 220 : 60;
+      const v = x < 30 ? weave : (x % 8 === 0 ? 220 : 40);
+      rgb.fill(v, (y * w + x) * 3, (y * w + x) * 3 + 3);
+    }
+  }
+  const d = m.mysDetex({ w, h, rgb }, 1.5, 4).rgb, at = (x, y) => d[(y * w + x) * 3];
+  assert.ok(Math.abs(at(12, 20) - at(13, 20)) < 30, 'weave averaged');
+  assert.ok(at(48, 20) > 180 && at(45, 20) < 70, 'string and board kept');
+  assert.strictEqual(m.mysDetex({ w, h, rgb }, 0, 4).rgb, rgb);
+});

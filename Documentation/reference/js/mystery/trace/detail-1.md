@@ -46,6 +46,29 @@ Taubin smoothing (lambda | mu): removes the pixel staircase without shrinking sh
   - `closed` `boolean` — true for a loop
   - `iters` `number` — number of lambda + mu pairs (0 returns the input)
 
+### `gauss.js`
+
+Gaussian smoothing of a chain, for the ripples a few pixels long that Taubin keeps. The ends of an open chain stay exactly in place (they are shared with other borders or the frame).
+
+- **`mysGauss(pts, closed, sigma)`** → `Float32Array` — Smooth a polyline with a Gaussian of `sigma` points. An open chain is mirrored through its end points (p[-k] = 2 p[0] - p[k]) so the ends do not move and a straight end stays straight; a closed loop wraps around, with sigma at most a twelfth of its length (a loop then shrinks by 13 % at most) so small loops keep their shape.
+  - `pts` `Float32Array` — x, y pairs
+  - `closed` `boolean` — true for a loop
+  - `sigma` `number` — standard deviation in points (below 0.5: no change)
+
+### `corner.js`
+
+Corners: a chain is cut at its sharp turns before smoothing, so the pieces are smoothed with their ends fixed and a rectangle keeps its corners (an inlay, a fret cell, a window).
+
+- **`mysCorners(pts, closed, k, deg)`** → `number[]` — Indices of the corners of a chain: turning angle between p[i - k] → p[i] and p[i] → p[i + k] above `deg` degrees, the strongest within ±k.
+  - `pts` `Float32Array` — x, y pairs (pixel lattice)
+  - `closed` `boolean` — true for a loop
+  - `k` `number` — arm length in points
+  - `deg` `number` — smallest turn of a corner, in degrees
+- **`mysCutCorners(ch, k, deg)`** → `Array<{pts: Float32Array, closed: boolean}>` — Cut a chain at its corners into open pieces that share their end points.
+  - `ch` `{pts: Float32Array, closed: boolean}` — chain
+  - `k` `number` — arm length in points
+  - `deg` `number` — smallest turn of a corner, in degrees
+
 ### `simplify.js`
 
 Douglas-Peucker simplification of a chain (iterative, open or closed).
@@ -67,32 +90,5 @@ Cubic Bezier segments through the kept vertices of a chain.
   - `s` `Float64Array` — control points (8 numbers per segment)
   - `o` `number` — offset of the segment in s
   - `t` `number` — parameter in 0..1
-- **`mysPack(p, idx, segs, closed)`** → `Float32Array` — Pack segments as [x0, y0, (c1x, c1y, c2x, c2y, x, y) per segment].
-  - `p` `Float32Array` — all vertices
-  - `idx` `number[]` — kept indices
-  - `segs` `Float64Array` — control points from mysCtrl
-  - `closed` `boolean` — true for a loop
-
-### `fit.js`
-
-Fit a chain with as few cubic Beziers as the tolerance allows.
-
-- **`mysCum(p, closed)`** → `Float64Array` — Cumulative chord length along the chain (n + 1 entries; the last one closes a loop).
-  - `p` `Float32Array` — vertices
-  - `closed` `boolean` — true for a loop
-- **`mysWorst(p, idx, segs, closed, tol, cum)`** → `number[]` — Find, for each segment whose curve strays more than tol from the chain, the worst vertex.
-  - `p` `Float32Array` — vertices
-  - `idx` `number[]` — kept indices
-  - `segs` `Float64Array` — control points from mysCtrl
-  - `closed` `boolean` — true for a loop
-  - `tol` `number` — tolerance
-  - `cum` `Float64Array` — cumulative lengths from mysCum
-- **`mysSplitGap(idx, n)`** → `number[]` — Add a vertex in the middle of the largest gap of a loop (a loop needs 4 kept vertices).
-  - `idx` `number[]` — kept indices (ascending)
-  - `n` `number` — number of vertices of the loop
-- **`mysFitChain(p, closed, tol)`** → `Float32Array` — Simplify then fit a chain; segments that stray from the chain are split until within tol.
-  - `p` `Float32Array` — smoothed vertices
-  - `closed` `boolean` — true for a loop
-  - `tol` `number` — tolerance in the unit of p
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

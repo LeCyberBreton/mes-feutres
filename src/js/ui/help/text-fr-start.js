@@ -14,8 +14,9 @@ function helpStartFR(local) {
   a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'Nouveautés de la version 2.13', `
-    <ul><li><b>De 10 à 30 couleurs</b> pour la page A4 (10, 14, 18, 22, 26 ou 30) : plus fidèle avec une grande gamme, ou plus difficile à colorier. La légende, plus compacte, se place là où elle laisse le plus de place au dessin.</li>
+  a.push(['spark', 'Nouveautés de la version 2.14', `
+    <ul><li><b>Précis, plus fidèle</b> : les traits fins et clairs (liseré, frettes) sont gardés comme zones à laisser en blanc, et les angles restent nets. Le calcul est un peu plus long.</li>
+    <li><b>De 10 à 30 couleurs</b> pour la page A4 (10, 14, 18, 22, 26 ou 30) : plus fidèle avec une grande gamme, ou plus difficile à colorier. La légende, plus compacte, se place là où elle laisse le plus de place au dessin.</li>
     <li><b>Page A4 plus fidèle</b> : la finesse <b>Précis</b> fait beaucoup de petites zones, toutes numérotées ; <b>Vitrail</b> transforme les plombs d’un vitrail ou d’un dessin à contours noirs en zones à colorier avec ton feutre le plus foncé.</li>
     <li><b>Coloriage mystère</b> : chaque zone est découpée en cellules de 4 à 12 mm ; le dessin n’apparaît qu’une fois colorié.</li>
     <li><b>Redresser la photo</b> : fais glisser les 4 coins sur les bords de l’image, ils sont trouvés tout seuls sur un fond uni.</li>

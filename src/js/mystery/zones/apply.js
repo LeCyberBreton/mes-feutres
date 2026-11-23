@@ -27,7 +27,7 @@ function mysApplyMerge(st, z, todo) {
     if (locked[a] || !list.length) continue;
     let tot = 0, best = -1, bc = Infinity;
     for (const e of list) tot += e[1];
-    for (let pass = st.ink ? 0 : 1; pass < 2 && best < 0; pass++) {
+    for (let pass = st.o.ink ? 0 : 1; pass < 2 && best < 0; pass++) {
       for (const [b, len] of list) {
         if (zl[b] === mysInk() || (!pass && len / tot < st.o.inkShare)) continue;
         const c = st.pde[zl[a] * k + zl[b]] / (0.25 + len / tot);
@@ -35,7 +35,7 @@ function mysApplyMerge(st, z, todo) {
       }
     }
     if (best < 0) {
-      if (st.ink || z.area[a] < st.plan.swallow) { zl[a] = mysInk(); moved++; }
+      if (st.o.ink || st.o.lineLight || z.area[a] < st.plan.swallow) { zl[a] = mysInk(); moved++; }
       continue;
     }
     zl[a] = zl[best];

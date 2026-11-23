@@ -16,19 +16,40 @@ function mysPen(cat) {
 }
 
 /**
- * Turn the ink zones into ordinary zones of the lead colour (added at the end of the palette when
- * it is not already in it), then place the numbers again, since the ink zones had none.
+ * Turn the ink zones into ordinary zones: mostly light-line pixels → the paper (mysPaper), else
+ * the lead colour (mysPenAt); then place the numbers again, since the ink zones had none.
  * @param {Object} st state after the merge (zones, lab, pal, cat)
  */
 function mysPenZones(st) {
-  const z = st.zones, ink = mysInk(), pen = st.cat[mysPen(st.cat)];
-  let k = st.pal.indexOf(pen);
-  if (k < 0) {
-    k = st.pal.length;
-    st.pal.push(pen);
+  const z = st.zones, ink = mysInk(), lit = new Float32Array(z.Z), all = new Float32Array(z.Z);
+  if (st.light) {
+    for (let i = 0; i < st.lab.length; i++) {
+      if (st.lab[i] !== ink) continue;
+      all[z.zid[i]]++;
+      lit[z.zid[i]] += st.light[i];
+    }
   }
-  for (let i = 0; i < z.Z; i++) if (z.lab[i] === ink) z.lab[i] = k;
-  for (let i = 0; i < st.lab.length; i++) if (st.lab[i] === ink) st.lab[i] = k;
-  st.pen = k;
+  const kind = (zi) => (st.light && lit[zi] > all[zi] / 2 ? mysPaper(st) : mysPenAt(st));
+  const to = new Int32Array(z.Z).fill(-1);
+  for (let i = 0; i < z.Z; i++) if (z.lab[i] === ink) to[i] = kind(i);
+  for (let i = 0; i < z.Z; i++) if (to[i] >= 0) z.lab[i] = to[i];
+  for (let i = 0; i < st.lab.length; i++) if (st.lab[i] === ink) st.lab[i] = z.lab[z.zid[i]];
   st.spots = mysSpots(st, z, mysPoles(st, z));
+}
+
+/**
+ * Palette index of the lead colour (the darkest marker), added to the palette the first time.
+ * @param {Object} st state (pal, cat); sets st.pen
+ * @returns {number} index in st.pal
+ */
+function mysPenAt(st) {
+  if (st.pen == null) {
+    const pen = st.cat[mysPen(st.cat)];
+    st.pen = st.pal.indexOf(pen);
+    if (st.pen < 0) {
+      st.pen = st.pal.length;
+      st.pal.push(pen);
+    }
+  }
+  return st.pen;
 }

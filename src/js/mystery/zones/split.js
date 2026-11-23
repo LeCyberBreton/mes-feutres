@@ -20,7 +20,7 @@ function mysSplit(st) {
   let z = mysSubZones(key, z0.zid, z0.lab, w, h);
   z = mysSplitBig(z, key, z0, w, h, st.o.cellMm / st.plan.s);
   let spots = mysSpots(st, z, mysPoles(st, z));
-  for (let pass = 0; pass < 8; pass++) {
+  for (let pass = 0; pass < 20; pass++) {
     const to = mysSplitTargets(z, spots, w, h);
     if (!to) break;
     for (let i = 0; i < n; i++) {
