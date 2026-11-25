@@ -4,6 +4,7 @@
 
 ### `editor.js` (continued)
 
+- **`ACT.phtap(t, L, e)`** — Reads the colour where the photo was touched.
 - **`ACT.csave(t, L)`** — Saves the editor colour as the colour of the marker.
 - **`ACT.creset(t, L)`** — Removes the personal colour of the marker (catalogue colour or none again).
 - **`ACT.qpick(t, L)`** — Quick mode: picks a palette colour for the current number and moves on.

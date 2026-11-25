@@ -30,6 +30,7 @@ End-to-end tests: the public site is built, served on a local port and driven in
 - [`test_projects.py`](detail-3.md) — Rule: a page scanned from the bottom bar is read the right way (exact for a screenshot, white balance for a photo), and the reading can be changed and undone.
 - [`test_project_size.py`](detail-3.md) — Rule: a project made from a photo can choose its markers by size of area, from a photo of the whole coloring, with a threshold and a size you can correct.
 - [`test_thumbnail.py`](detail-3.md) — Rule: the thumbnail of a project opens enlarged when it is touched, and one tap brings the project back.
+- [`test_tour_themes.py`](detail-3.md) — Rule: besides the discovery, the guided tour has one tour on each theme (A4 page, ranges of a project, suppliers), chosen from the menu, which never changes the data.
 - [`test_update.py`](detail-3.md) — Rule: when a new version of the app is published, the page that is open says so once, and offers to reload.
 
 [detail-1.md →](detail-1.md)

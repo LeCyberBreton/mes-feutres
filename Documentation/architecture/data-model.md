@@ -13,24 +13,26 @@ Eight sections. The keys of the maps are `setId:number` (one marker) unless said
 | `v` | format version | always `1` |
 | `s` | stock of a marker | `[reserve, out, buyLater]` (`out` and `buyLater` are 0 or 1) |
 | `c` | the person's own colour of a marker | `"RRGGBB"` |
-| `e` | sets, new or changed | `{n name, u numbers, x hidden numbers, p product, z deleted}` |
+| `e` | sets, new or changed | `{n name, u numbers, x hidden numbers, p product, t type, z deleted}` |
 | `p` | products, new or changed | `{b brand, n name, k kind of marker, z deleted}` |
 | `f` | flags of this device | `w` welcome seen, `t` tour seen |
 | `j` | projects, by project id | see below |
-| `k` | shopping list | `cu` currency, `q` quantities, `g` per set: `pr` price, `ln` link, `w` sets to buy `{setId: 1}` |
+| `k` | shopping list and prices | `cu` currency, `q` quantities, `g` per set: `pr` price, `ln` link, `w` sets to buy `{setId: 1}`, `f` per marker and `h` per set: `{supplierId: [price, link]}` |
 | `m` | favourites and notes | `{f: 1 for a favourite, n: note}` |
+| `t` | types of set the person added | `{n name, z deleted}` |
+| `u` | suppliers (shops and sites, not brands) | `{n name, w web site, z deleted}` |
 
-A backup can bring over `s c e p j k m`; `f` stays on the device.
+A backup can bring over `s c e p j k m t u`; `f` stays on the device.
 
 ### A project (`S.j[id]`)
 
-`{ n name, no notes, st (0 in progress, 1 done), at creation time, t thumbnail (JPEG data URL, up to 480 px), g kind of marker, p colours, m reading mode, w reference white, z deleted }`
+`{ n name, no notes, st (0 in progress, 1 done), at creation time, t thumbnail (JPEG data URL, up to 480 px), g kind of marker, gr kinds combined, pa glitter option, rp size settings, p colours, m reading mode, w reference white, z deleted }`
 
-`p` is a list of `[hex, markerKey, x, y]`: the colour read, the marker chosen (or `""`) and the place on the photo, in thousandths of its width and height. A project made from an A4 page has `a: 1` and a fifth value `n`, the number printed on the page; its page (SVG and PDF) is kept apart, on the device, in IndexedDB (see [projects](projects.md)). `m` is 0 for the automatic white balance (also when absent), 1 none, 2 white chosen by hand, 3 exact (screenshot or PDF page). See [projects](projects.md).
+`gr` is the list of kinds (ranges) the project combines (absent: only `g`); `pa` is 1 when a marker may be swapped for a glitter one by hand; `rp` is `{ mode: "color" | "size", th: threshold in mm², sm: kind of the small areas, bg: kind of the large ones }`. `p` is a list of `[hex, markerKey, x, y, n, , class, area]` (the last four optional: `n` the number printed on an A4 page, `class` `"s"` or `"b"` set by the person, `area` measured in mm² on a photo of the whole coloring); the first four are the colour read, the marker chosen (or `""`) and the place on the photo. In short, `[hex, markerKey, x, y]`: the colour read, the marker chosen (or `""`) and the place on the photo, in thousandths of its width and height. A project made from an A4 page has `a: 1` and a fifth value `n`, the number printed on the page; its page (SVG and PDF) is kept apart, on the device, in IndexedDB (see [projects](projects.md)). `m` is 0 for the automatic white balance (also when absent), 1 none, 2 white chosen by hand, 3 exact (screenshot or PDF page). See [projects](projects.md).
 
 ### Kinds of marker
 
-A product has a **kind**: `acrylic`, `alcohol`, `gel` or `other` (`MKINDS`, `model/kinds.js`). The catalogue gives it (`kind` in `product.json`); the person can change it (`S.p[id].k`), and a product the person adds takes the kind its name says (`kindGuess`: « alcool », « acrylique », « gel »), otherwise `other`, until they choose one. `buildModel()` resolves it into `Product.kind` (`kindOf`). A project uses one kind at a time: see [projects](projects.md).
+A product has a **kind**: `acrylic`, `alcohol`, `gel` or `other` (`MKINDS`, `model/kinds.js`). The catalogue gives it (`kind` in `product.json`); the person can change it (`S.p[id].k`), and a product the person adds takes the kind its name says (`kindGuess`: « alcool », « acrylique », « gel »), otherwise `other`, until they choose one. `buildModel()` resolves it into `Product.kind` (`kindOf`). A project combines the kinds the person ticks (glitter sets never by themselves): see [projects](projects.md). A set has a **type** (`std`, `glit`, `metal`, `fluo`, `pastel` or one of `S.t`), from the catalogue (`type` in the set file) or the person (`S.e[set].t`); `setTypeOf()`, `model/types.js`.
 
 ## The catalogue
 

@@ -2,6 +2,22 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.18 — 2026-11-25
+
+### Nouveau
+- **Plusieurs gammes sur un même coloriage.** Sur une page A4 et dans un projet, tu coches les gammes à combiner (acryliques, gel pens, alcool…) ; les propositions viennent de toutes, une au moins reste cochée, et ton choix est repris au projet suivant. Le **pailleté** n’est jamais choisi tout seul : avec *Pailleté en touches*, on peut remplacer un feutre par un pailleté à la main, et ce choix est gardé.
+- **Par couleur ou par taille.** *Par couleur* prend le feutre le plus proche parmi toutes les gammes cochées. *Par taille* utilise une gamme pour les petites zones (le gel par défaut) et une autre pour les grandes (l’acrylique), avec un seuil en mm². Sur une page A4 (coloriage mystère compris : une cellule compte pour toute sa forme), le résultat montre le dessin entier avec les petites zones hachurées, et déplacer le seuil met à jour la légende, le PDF et le SVG sans refaire le calcul de la page. Sur un projet classique, tu ajoutes une photo du coloriage en entier : la taille des zones de chaque couleur y est mesurée, et tu peux corriger chaque ligne.
+- **Types de coffret.** Standard, pailleté, métallisé, fluo, pastel, ou un type à toi, dans la fiche d’un coffret. Le catalogue type le coffret de gel pailleté.
+- **Fournisseurs.** *Menu › Fournisseurs* : une liste à toi (une boutique ou un site, pas une marque). Sur chaque feutre, un prix, un lien et un bouton qui l’ouvre par fournisseur, le moins cher signalé ; *Même prix pour tout le coffret* remplit un coffret, et un feutre qui a son propre prix le garde. Les prix et liens de la liste de courses par coffret deviennent un premier fournisseur, « Ma boutique ».
+- **Visites guidées par thème.** *Menu › Visites guidées* : la découverte, la page A4, les gammes et les tailles, les fournisseurs. La visite de découverte évoque les nouveautés.
+
+### Modifié
+- Le test de construction accepte une page de 640 ko (500 ko avant) : l’appli contient maintenant le mode par taille et les fournisseurs.
+
+### Sous le capot
+- Nouvelles sections enregistrées `t` (types) et `u` (fournisseurs), `S.k.f` / `S.k.h` (prix), champs de projet `gr`, `pa`, `rp`, et couleurs `[hex, clé, x, y, n, , classe, aire]` ; sauvegardes et fusions les gèrent.
+- `mystery/size/` (`mysSizeApply`, `mysTwin`, `mysSizePreview`) : le Worker reste ouvert en mode par taille et répond à `{ th }`. `detect/size.js` (`detZoneSizes`). `projects/gammes.js`, `size*.js`, `page-a4-gam.js`, `page-a4-size*.js` ; `model/types.js`, `model/suppliers.js` ; `ui/prices/` ; `tour/steps-*.js`, `tour/choose.js`. Tests : unitaires `projects-gammes`, `mystery-size`, `projects-size`, `model-suppliers` ; e2e `page_a4_size`, `project_size`, `suppliers`, `tour_themes`.
+
 ## 2.17 — 2026-11-23
 
 ### Modifié

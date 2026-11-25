@@ -23,7 +23,7 @@ Everything drawn on screen: layers (sheets), the home screen, each sheet kind, t
 - [`forms/`](forms/index.md) — Generic form sheet and the forms built on it (new set, edit set, rename product). *(5 files, 8 items)*
 - [`export/`](export/index.md) — The export sheet (PDF and CSV). *(1 files, 0 items)*
 - [`backup/`](backup/index.md) — The backup sheet: export, restore and merge. *(3 files, 6 items)*
-- [`actions/`](actions/index.md) — Click handlers (ACT, keyed by data-act) and input handlers (IN, keyed by data-in), grouped by screen. *(12 files, 91 items)*
+- [`actions/`](actions/index.md) — Click handlers (ACT, keyed by data-act) and input handlers (IN, keyed by data-in), grouped by screen. *(12 files, 92 items)*
 - [`sets/`](sets/index.md) — Taking a set out of the collection (a sheet that asks twice), bringing it back, and what to do with a set you do not have. *(5 files, 13 items)*
 - [`prices/`](prices/index.md) — The suppliers (shops and sites, not brands): their list and the forms that edit them, and the price and link of each marker at each of them. *(3 files, 13 items)*
 - [`update/`](update/index.md) — The « new version available » banner of the web and installed builds: it watches the service worker and offers a reload. *(3 files, 9 items)*

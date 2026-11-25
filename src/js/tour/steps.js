@@ -16,11 +16,20 @@ function tourDot() {
 }
 
 /**
- * The steps of the tour: the scene the app must be in, the real control to outline, the title and
- * the text.
+ * The steps of a tour: the scene the app must be in, the real control to outline, the title and the text.
+ * @param {string} [theme] - "a4", "ranges" or "shop" for a tour on one theme; the first discovery otherwise
  * @returns {Array<Object>}
  */
-function tourSteps() {
+function tourSteps(theme) {
+  const by = { a4: tourStepsA4, ranges: tourStepsRanges, shop: tourStepsShop };
+  return by[theme] ? by[theme]() : tourStepsMain();
+}
+
+/**
+ * The steps of the first tour, the discovery of the app (a minute).
+ * @returns {Array<Object>}
+ */
+function tourStepsMain() {
   const local = STANDALONE || mode === 'local';
   const card = tourQ('.pcard'), P = card && M.pmap[card.dataset.pid];
   const hasDot = !!(P && P.sets[0] && P.sets[0].list.length);
@@ -54,11 +63,14 @@ function tourSteps() {
       title: T('Une note par feutre'),
       text: T('Écris ce que tu veux : elle s’enregistre toute seule et la recherche la retrouve. Dessous, « Couleurs proches » montre ses voisins dans tous tes coffrets.') });
   }
+  A.push({ scene: 'home',
+    title: T('Une photo, une page à colorier'),
+    text: T('Dans l’onglet Projets, « Page A4 » transforme une photo en page numérotée prête à imprimer, avec tes feutres : plusieurs gammes sur une page, gel pour les petites zones et acrylique pour les grandes, et une solution cachée derrière un petit calcul. Des visites par thème l’expliquent (menu ⋯ › Visites guidées).') });
   A.push({ scene: 'home', el: () => tourQ('.bbar [data-k="cart"]'),
     title: T('Ta liste de courses'),
     text: T('Les feutres épuisés et ceux à racheter s’y retrouvent, avec quantité, prix et lien. « Acheté » remet ta réserve à jour, et tu peux partager la liste.') });
   A.push({ scene: 'home', el: () => tourQ('.bbar [data-act="hmenu"]'), ok: T('Terminer'),
     title: T('Le reste se trouve dans Menu'),
-    text: T('Exporter ton nuancier en PDF ou CSV, sauvegarder tes données, changer de thème ou de langue, relancer cette visite. Le bouton ? ouvre la notice complète.') + (local ? ' ' + T('Sans compte : tes données restent sur ton appareil.') : '') });
+    text: T('Exporter ton nuancier en PDF ou CSV, tes fournisseurs et leurs prix, sauvegarder tes données, changer de thème ou de langue, relancer les visites guidées. Le bouton ? ouvre la notice complète.') + (local ? ' ' + T('Sans compte : tes données restent sur ton appareil.') : '') });
   return A;
 }

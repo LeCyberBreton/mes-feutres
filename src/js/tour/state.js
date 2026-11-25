@@ -5,7 +5,7 @@
  */
 
 /** The tour state: steps, DOM nodes, timers and token of the current step. */
-const TOUR = { on: false, i: 0, steps: [], root: null, card: null, hole: null, timers: [], tok: 0, y: 0, back: null, auto: false, pid: '', hv: false };
+const TOUR = { on: false, i: 0, steps: [], root: null, card: null, hole: null, timers: [], tok: 0, y: 0, back: null, auto: false, pid: '', hv: false, theme: 'main' };
 
 /**
  * Plans a function for later; the tour cancels them all when it stops.

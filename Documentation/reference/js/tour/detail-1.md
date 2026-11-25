@@ -21,7 +21,39 @@ The tour state and its small helpers.
 The steps of the tour: which scene, which control, which text.
 
 - **`tourDot()`** → `?Element` — The dot the tour talks about: one with a small sign on it if there is one, and never an épuisé one.
-- **`tourSteps()`** → `Array<Object>` — The steps of the tour: the scene the app must be in, the real control to outline, the title and the text.
+- **`tourSteps(theme)`** → `Array<Object>` — The steps of a tour: the scene the app must be in, the real control to outline, the title and the text.
+  - `theme` `string` — "a4", "ranges" or "shop" for a tour on one theme; the first discovery otherwise
+- **`tourStepsMain()`** → `Array<Object>` — The steps of the first tour, the discovery of the app (a minute).
+
+### `steps-a4.js`
+
+The tour on the A4 page to colour: from the photo to the solution.
+
+- **`tourScenePa(size)`** → `boolean` — Puts the sheet « Page A4 à colorier » on screen; in size mode it also ticks two ranges (when you have two) and chooses « Par taille », for the sheet only (nothing is saved), so that the controls of that mode are there.
+  - `size` `boolean` — show the settings of the mode « Par taille »
+- **`tourPaRow(title)`** → `?Element` — A row of the settings of the page, found by its title.
+  - `title` `string` — the French title of the row
+- **`tourStepsA4()`** → `Array<Object>` — The steps of the tour « Page A4 à colorier ».
+
+### `steps-ranges.js`
+
+The tour on the ranges of a project: combine them, choose by size, glitter, and the type of a set.
+
+- **`tourCard(sel)`** → `?Element` — The card of a project that holds a given control.
+  - `sel` `string` — selector of a control of the card
+- **`tourStepsRanges()`** → `Array<Object>` — The steps of the tour « Gammes, tailles et pailleté ». They need a project: without one, the first step says so and the others, whose controls are not there, are passed.
+
+### `steps-shop.js`
+
+The tour on the suppliers: where to buy a marker, its price and link, and the list of suppliers.
+
+- **`tourStepsShop()`** → `Array<Object>` — The steps of the tour « Fournisseurs et prix ».
+
+### `choose.js`
+
+The choice of a tour: the discovery of the app, and one tour on each theme.
+
+- **`tourChoose()`** — Opens the menu of tours: the discovery (a minute), then the A4 page, the ranges of a project, the suppliers.
 
 ### `scene.js`
 
@@ -29,7 +61,7 @@ Puts the app in the state a step needs (home, product, marker).
 
 - **`tourCloseAll()`** — Closes every sheet.
 - **`tourScene(sc)`** → `boolean` — Puts the app in the state a step needs.
-  - `sc` `string` — home | product | marker
+  - `sc` `string` — home | product | marker | projects | pa | pa-size | proj | editset | sup
 - **`tourVisible(el)`** → `boolean` — True when an element is on the page and has a size.
   - `el` `Element` — the element
 
@@ -62,20 +94,5 @@ Clicks and keyboard while the tour is open.
 - **`tourKey(e)`** — While the tour is open the keyboard belongs to it: Escape skips, ← → move, Tab stays inside the card.
   - `e` `Event` — the DOM event
 
-### `start.js`
 
-Starting and stopping the tour.
-
-- **`tourStart(auto)`** — Starts the tour: dims the screen and shows the first step.
-  - `auto` `boolean` — true when it started by itself (first visit)
-- **`tourStop(fromPop)`** — Ends the tour, restores the screen and remembers that it was seen.
-  - `fromPop` `boolean` — true when the back button caused it
-
-### `invite.js`
-
-The invitation card shown to returning users.
-
-- **`tourInviteHTML()`** → `string` — The card inviting returning users to take the tour.
-
-
-[← index.md](index.md)
+[← index.md](index.md) · [detail-2.md →](detail-2.md)

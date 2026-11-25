@@ -79,3 +79,7 @@ per task. The stop button ends the Worker at once. The files go through `deliver
 share sheet first only on an iPhone or an iPad (`dlShareFirst`). « Créer un projet » keeps the page with the project
 (see [projects](projects.md)). « Voir la solution » paints the label map with the legend colours (`mysSolution`, sent
 by the Worker) under the outlines, without the numbers (`page-a4-sol.js`), behind « sure? » and a random sum.
+
+## Size mode (« Par taille »)
+
+With `sizeTh` > 0 and markers tagged `grp` `"s"` (small zones) or `"b"` (large zones) the page chooses the marker of each zone by its size (`size/`). After the merge and the cut (`mysSizeInit`), `mysSizeApply(st, th)` gives a zone smaller than `th` mm² (the shape before the mystery cut, for a cell) a marker of group `s`, any other one of group `b`: a palette entry whose zones all need the other group becomes its twin (`mysTwin`, the closest marker of the other group), one with both sizes gets a second entry while the palette stays within `colors`. It restarts from the colouring of `mysSizeInit`, so the Worker answers a new threshold (`{ th }`) by re-running `draw` and `svg`, without computing the zones again. The result holds `sz`: a small picture of the page and the size of the zone under each point (`mysSizePreview`), which the sheet draws hatched.

@@ -9,7 +9,7 @@ Object.assign(ACT, {
   hmenu() {
     const t = totals(), it = [];
     it.push({ t: T('Notice d’utilisation'), i: 'book', fn: () => openLayer('help') });
-    it.push({ t: T('Visite guidée'), s: T('Une minute pour découvrir l’appli'), k: 'buy', i: 'compass', fn: () => tourStart(false) });
+    it.push({ t: T('Visites guidées'), s: T('Découverte et visites par thème'), k: 'buy', i: 'compass', fn: tourChoose });
     it.push({ t: T('Photo d’un nuancier : trouver les feutres'), k: 'find', i: 'camera', fn: () => pjPick() });
     it.push({ t: T('Trouver par couleur'), k: 'find', i: 'palette', fn: () => openLayer('find', {}) });
     it.push({ t: T('Équivalences entre gammes'), s: T('Le feutre le plus proche dans chaque gamme'), k: 'find', i: 'swap', fn: () => openLayer('find', { view: 'range' }) });

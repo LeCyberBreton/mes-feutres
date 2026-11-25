@@ -14,8 +14,13 @@ function helpStartFR(local) {
   a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'Nouveautés de la version 2.17', `
-    <ul><li><b>À propos</b> : les notes de version et un lien pour signaler un problème. Rappel : les pages A4 gardées avec un projet ne sont pas dans la sauvegarde.</li>
+  a.push(['spark', 'Nouveautés de la version 2.18', `
+    <ul><li><b>Plusieurs gammes sur un coloriage</b> : coche acryliques, gel pens, alcool… pour les combiner sur une page A4 ou dans un projet. Le <b>pailleté</b> n’est jamais choisi tout seul ; avec <b>Pailleté en touches</b>, tu remplaces toi-même un feutre par un pailleté.</li>
+    <li><b>Par couleur ou par taille</b> : le feutre le plus proche de chaque couleur, ou une gamme pour les petites zones (le gel) et une autre pour les grandes (l’acrylique). Sur une page A4, le dessin entier s’affiche avec les petites zones hachurées et le seuil se règle sans refaire le calcul ; sur un projet, ajoute la photo du coloriage en entier.</li>
+    <li><b>Types de coffret</b> (standard, pailleté, métallisé, fluo, pastel, ou le tien) dans la fiche d’un coffret.</li>
+    <li><b>Fournisseurs</b> (Menu ⋯ › Fournisseurs) : une liste à toi, distincte des marques ; sur chaque feutre, un prix et un lien par fournisseur, le meilleur prix signalé, et « Même prix pour tout le coffret ».</li>
+    <li><b>Visites guidées par thème</b> : Menu ⋯ › Visites guidées, la page A4, les gammes et les tailles, les fournisseurs.</li>
+    <li><b>À propos</b> : les notes de version et un lien pour signaler un problème. Rappel : les pages A4 gardées avec un projet ne sont pas dans la sauvegarde.</li>
     <li><b>Voir la solution</b> d’une page A4 : le dessin déjà colorié, protégé par une question et un petit calcul pour ne pas gâcher la surprise.</li>
     <li><b>Enregistrer sur le téléphone</b> : le PDF et le SVG de la page A4 sont téléchargés sur le téléphone (sur iPhone, choisis « Enregistrer dans Fichiers »).</li>
     <li><b>Un projet de page A4 s’ouvre sur le coloriage vide</b>, à agrandir ou à enregistrer de nouveau ; <b>Lecture des couleurs</b> montre la palette numérotée de la page.</li>
