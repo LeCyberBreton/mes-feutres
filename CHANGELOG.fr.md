@@ -10,9 +10,14 @@ Tous les changements notables de **Mes feutres · My markers**. [English](CHANGE
 - **Le total est toujours affiché** en bas de la liste. Sans prix, il dit d’en ajouter un ; il indique la part du port et le nombre de feutres sans prix.
 - Le texte partagé ou copié suit le mode (un bloc par fournisseur).
 - La visite des fournisseurs a une étape sur la liste.
+- **Meilleur total.** En plus du « moins cher de chaque feutre », la comparaison propose *Meilleur total, port compris* : toutes les combinaisons jusqu’à huit fournisseurs sont essayées et la moins chère est gardée, ce qui peut utiliser moins de fournisseurs quand le port pèse plus qu’un prix plus bas.
+- **Un fournisseur pour un feutre.** Dans la liste par fournisseurs, un bouton d’échange sur une ligne envoie ce feutre chez un autre fournisseur qui le vend (ou le remet chez le moins cher) ; le choix est gardé.
+- **Par fournisseur : copier et acheté.** Chaque fournisseur a « Copier » (sa commande en texte, à coller dans sa boutique) et « Tout acheté ». Le bas de la liste donne le total de chaque fournisseur sous le total général.
+- **Une comparaison plus légère.** La carte tient sur une ligne (le choix en cours et son total) qui s’ouvre sur les options, et se referme une fois l’une choisie.
+- **Une carte de prix plus claire sur un feutre.** « Où l’acheter » est juste sous la carte de stock, les prix montrent la devise, et un prix qui vient du coffret est grisé au lieu de répéter « Prix du coffret » sur chaque ligne. Les prix ont deux décimales.
 
 ### Sous le capot
-- `model/cart/plan.js` (`cartMode`, `cartOne`, `cartPlan`, `cartCompare`, `supShipping`) ; `S.k.sm`, `S.k.so` ; `S.u[id].sp`, `.fr`. `ui/cart/supplier.js`, `ui/actions/cart-sup.js`. Tests : unitaires `model-cart-plan`, e2e `cart_suppliers`.
+- `model/cart/plan.js` (`cartMode`, `cartOne`, `cartPlan`, `supShipping`) et `compare.js` (`cartOptimal`, `cartCurrent`, `cartCompare`) ; `S.k.sm`, `S.k.so`, `S.k.ov` ; `S.u[id].sp`, `.fr`. `ui/cart/supplier.js`, `ui/actions/cart-sup.js`. Tests : unitaires `model-cart-plan`, e2e `cart_suppliers`.
 
 ## 2.18 — 2026-11-25
 

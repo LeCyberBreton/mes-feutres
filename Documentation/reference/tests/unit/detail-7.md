@@ -2,8 +2,17 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `mystery-warp.test.js` (continued)
+### `mystery-trace.test.js` (continued)
 
+- Taubin keeps the ends fixed, keeps a loop size, flattens a zig-zag
+
+### `mystery-warp.test.js`
+
+Straightening a photo: homography, warp, automatic corners.
+
+- homography: the rectangle corners go to the four given corners
+- size: longest opposite sides, capped
+- warp: the corners of the whole photo give the photo back
 - auto corners on a plain wall, then the warp gives a straight red | blue picture
 - auto corners: none when the picture fills the photo
 - auto corners: none when the blob runs along three edges (a shelf, not a picture)
@@ -85,14 +94,5 @@ A project made from a « Page A4 à colorier »: its numbered palette, its « Le
 - the colours of a page keep their number, also with the "#rrggbb" written by version 2.14 and earlier
 - a removed colour does not renumber the others
 - the « Lecture des couleurs » card of a page shows its numbered palette, never the photo controls
-- only an iPhone or an iPad puts the share sheet before the download
-
-### `projects-rows.test.js`
-
-The rows of a project: the marker to use for each colour, the one it replaces, and how sure the choice is.
-
-- each colour gets the nearest marker you still have, with its second choice
-- two markers that differ and are almost as close are a hesitation, except for an exact colour read with a finer scale
-- when the ideal marker is épuisé the next one is used and the ideal one is shown as missing
 
 [← detail-6.md](detail-6.md) · [detail-8.md →](detail-8.md)

@@ -2,6 +2,16 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
+### `model-search.test.js` (continued)
+
+- "nocol" lists the markers whose colour is not known yet
+- a number is found whole or without its leading zeros; text is found without accents or case
+- a colour name finds the markers of that colour
+- a family filter keeps only that family; sorting by hue orders the markers
+- nearest finds the marker with the same colour first, at distance 0
+- nearest can skip a marker, ignore out-of-stock ones and cap the distance
+- closeWord turns a distance into a word
+
 ### `model-spec.test.js`
 
 Number lists of a set ("1-10, 12, A3"): ranges, padding, duplicates, errors and limits.
@@ -83,16 +93,5 @@ Grid stage tests: bilateral smoothing, majority filter, zones, distance transfor
 - blur: 0 keeps the grid, a fine stripe texture fades, a flat colour stays flat
 - detex: a balanced weave is blurred, thin lines on a plain board stay sharp
 
-### `mystery-ink.test.js`
-
-Ink stage tests: lead detection, walled zones, centre lines, chains, preset, options.
-
-- ink off by default: the ink stage is a no-op and nothing is stamped
-- mask: the cross and the vein are ink, the glass is not
-- the lines never take a palette colour and the cells stay four zones
-- a vein inside a zone is drawn as its own chain, a border is not drawn twice
-- skeleton: a thick bar becomes one centre line, walked in one chain
-- filters: local levels follow uneven light, spread is a window min / max
-- the whole run stays valid in lead mode: SVG parses, every numbered zone has a spot
 
 [← detail-4.md](detail-4.md) · [detail-6.md →](detail-6.md)

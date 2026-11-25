@@ -2,8 +2,17 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `projects-rows.test.js` (continued)
+### `projects-page.test.js` (continued)
 
+- only an iPhone or an iPad puts the share sheet before the download
+
+### `projects-rows.test.js`
+
+The rows of a project: the marker to use for each colour, the one it replaces, and how sure the choice is.
+
+- each colour gets the nearest marker you still have, with its second choice
+- two markers that differ and are almost as close are a hesitation, except for an exact colour read with a finer scale
+- when the ideal marker is épuisé the next one is used and the ideal one is shown as missing
 - a marker chosen by hand is kept and never questioned
 - two colours of the page do not claim the same marker when a close one is free
 - nothing in stock gives a row without a marker; a bad colour is skipped

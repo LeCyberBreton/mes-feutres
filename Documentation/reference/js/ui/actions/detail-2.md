@@ -30,8 +30,14 @@ Handlers of the shopping list.
 
 Handlers of the shopping list by supplier.
 
-- **`ACT.cmode(t)`** — Chooses how the list is read: by set, the cheapest supplier of each marker, or one supplier.
-- **`ACT.cone(t)`** — Chooses one supplier for the whole list (and reads the list that way).
+- **`cartGroupOf(id)`** → `?Object` — The group of the plan being shown that belongs to a supplier.
+  - `id` `string` — the supplier id
+- **`ACT.cmode(t, L)`** — Chooses how the list is read: by set, by supplier (the cheapest or the best total) or one supplier.
+- **`ACT.cone(t, L)`** — Chooses one supplier for the whole list (and reads the list that way).
+- **`ACT.ccmp(t, L)`** — Opens or closes the comparison of the suppliers.
+- **`ACT.cgbought(t)`** — Records every marker of a supplier as bought (with undo).
+- **`ACT.cgcopy(t)`** — Copies the order of one supplier.
+- **`ACT.cmove(t)`** — Changes the supplier of one marker in the list by supplier (a menu: automatic, or a supplier that sells it).
 
 ### `export.js`
 

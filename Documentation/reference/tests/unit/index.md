@@ -38,6 +38,7 @@ Unit tests (node:test): the application files are loaded in Node and single func
 - [`model-build.test.js`](detail-4.md) — The model built from the catalogue and the state: products, sets, markers, statistics.
 - [`model-cart.test.js`](detail-4.md) — The shopping list: prices, links, quantities, groups, totals, the text to share and the purchase patch.
 - [`model-cart-plan.test.js`](detail-4.md) — The shopping list by supplier: the cheapest supplier of each marker, one supplier for everything, shipping, the comparison and the text.
+- [`model-cart-best.test.js`](detail-4.md) — The shopping list by supplier: the best total shipping included, a supplier chosen for one marker, and the options of the comparison.
 - [`model-gone-search.test.js`](detail-4.md) — What you do not have: the search among the markers of removed sets, the stock rule, and the projects that picked them.
 - [`model-gone.test.js`](detail-4.md) — Sets taken out of the collection: the patches that remove and restore them, and the list of removed sets.
 - [`model-kinds.test.js`](detail-4.md) — The kinds of marker: the kind of each product, the guess from a name, and the search restricted to one kind.
@@ -50,7 +51,7 @@ Unit tests (node:test): the application files are loaded in Node and single func
 - [`mystery-color.test.js`](detail-5.md) — Colour stage tests: Lab, CIEDE2000 against scikit-image, catalogue, palette choice.
 - [`mystery-fit.test.js`](detail-5.md) — Curve fitting tests: Douglas-Peucker, Bezier error bound, corners, closed loops.
 - [`mystery-grid.test.js`](detail-5.md) — Grid stage tests: bilateral smoothing, majority filter, zones, distance transform, poles.
-- [`mystery-ink.test.js`](detail-5.md) — Ink stage tests: lead detection, walled zones, centre lines, chains, preset, options.
+- [`mystery-ink.test.js`](detail-6.md) — Ink stage tests: lead detection, walled zones, centre lines, chains, preset, options.
 - [`mystery-lead.test.js`](detail-6.md) — Stained glass and precise modes: vivid colours, leads as zones, smaller numbers.
 - [`mystery-lines.test.js`](detail-6.md) — Light lines kept as white zones, texture left alone, corners kept sharp.
 - [`mystery-out.test.js`](detail-6.md) — Output tests: number formatting, relative path data, digit font, XML escaping.
@@ -59,7 +60,7 @@ Unit tests (node:test): the application files are loaded in Node and single func
 - [`mystery-size.test.js`](detail-6.md) — Size mode of the A4 page: a marker of one group for the small zones, another for the large ones.
 - [`mystery-style.test.js`](detail-6.md) — Repository rules for src/js/mystery: size, header, JSDoc, naming, index.json, offline.
 - [`mystery-trace.test.js`](detail-6.md) — Tracing tests: every shared border once, nothing on the frame, pinned ends, Taubin.
-- [`mystery-warp.test.js`](detail-6.md) — Straightening a photo: homography, warp, automatic corners.
+- [`mystery-warp.test.js`](detail-7.md) — Straightening a photo: homography, warp, automatic corners.
 - [`mystery-zones.test.js`](detail-7.md) — Zone clean-up tests: merging, number spots, thin parts, palette compaction.
 - [`projects-buy.test.js`](detail-7.md) — « Quoi acheter » : the colours of a project that nothing you own covers, and the sets of the catalogue that would.
 - [`projects-confidence.test.js`](detail-7.md) — How sure a proposal is: second choice, hesitation between two markers that differ, and the words for the distance.
@@ -67,7 +68,7 @@ Unit tests (node:test): the application files are loaded in Node and single func
 - [`projects-gammes.test.js`](detail-7.md) — The types of set, the ranges a project combines, and the glitter option: glitter is never proposed by itself.
 - [`projects-mode.test.js`](detail-7.md) — Reading modes of a project (automatic, none, white by hand, exact): which colour each one keeps, and reading again.
 - [`projects-page.test.js`](detail-7.md) — A project made from a « Page A4 à colorier »: its numbered palette, its « Lecture des couleurs » card, and how files reach a phone.
-- [`projects-rows.test.js`](detail-7.md) — The rows of a project: the marker to use for each colour, the one it replaces, and how sure the choice is.
+- [`projects-rows.test.js`](detail-8.md) — The rows of a project: the marker to use for each colour, the one it replaces, and how sure the choice is.
 - [`projects-size.test.js`](detail-8.md) — The mode « Par taille » of a project made from a photo: zone sizes read on a photo of the whole page, the size class of each colour, and the ranges each class proposes.
 - [`projects-solution.test.js`](detail-8.md) — The solution of a page: the painted label map, its place on the page, and the small sum that guards it.
 - [`ui-bottombar.test.js`](detail-8.md) — The bottom bar of the home screen: its four buttons and the handlers behind them.

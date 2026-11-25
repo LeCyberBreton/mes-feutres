@@ -26,7 +26,7 @@ The card « Où l'acheter » of the marker sheet: the price and the link of the 
   - `q` `Object` — a quote from supQuotes()
 - **`supBestHTML(q)`** → `string` — The mark « Meilleur prix » of the cheapest supplier, nothing for the others.
   - `q` `Object` — a quote from supQuotes()
-- **`supRowHTML(q, key)`** → `string` — One supplier of the card: its name, the cheapest mark, the price field, the link field and the button that opens it.
+- **`supRowHTML(q, key)`** → `string` — One supplier of the card: its name, the cheapest mark, the price field (with the currency), the link field and the button that opens it. A price that comes from the set, not from the marker, is shown muted.
   - `q` `Object` — a quote from supQuotes()
   - `key` `string` — the marker key
 - **`supSectionPatch(L, m)`** — Brings the card up to date without replacing the fields: the values of the fields that have no focus, the cheapest mark, the buttons that open the links and the notes. What is being typed stays, and a field that is about to get the focus is never taken away.

@@ -12,7 +12,7 @@ KINDS.marker = {
   draw(L) {
     const m = markerOf(L);
     if (!m) { closeLayer(L); return; }
-    if (!$('[data-r="mka"]', L.sheet)) L.sheet.innerHTML = '<div class="grab"></div><div class="sh-scroll"><div data-r="mka"></div><div data-r="mkn"></div><div data-r="mko"></div><div data-r="mkb"></div></div>';
+    if (!$('[data-r="mka"]', L.sheet)) L.sheet.innerHTML = '<div class="grab"></div><div class="sh-scroll"><div data-r="mka"></div><div data-r="mko"></div><div data-r="mkn"></div><div data-r="mkb"></div></div>';
     const moved = L.props.shown !== m.key;
     L.props.shown = m.key;
     const set = m.set, P = set.product, i = set.list.indexOf(m.num), c = m.color, cn = c ? colorName(c) : '';

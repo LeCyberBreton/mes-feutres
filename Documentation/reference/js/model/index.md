@@ -6,7 +6,7 @@ The collection as the screens see it: products, sets and markers built from the 
 
 ## Sub-folders
 
-- [`cart/`](cart/index.md) — The shopping list: quantities and prices, parsing what the person types, grouping by set, the text to share and the purchase patch. *(6 files, 19 items)*
+- [`cart/`](cart/index.md) — The shopping list: quantities and prices, parsing what the person types, grouping by set, the text to share and the purchase patch. *(7 files, 26 items)*
 
 ## Files
 

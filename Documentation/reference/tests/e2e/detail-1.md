@@ -77,7 +77,9 @@ Rule: the shopping list can be read by supplier (the cheapest for each marker, o
 
 - With nothing priced the line is dimmed and asks for a price.
 - Each supplier gets its markers, its price, its shipping and its total; the footer adds them up.
-- The comparison lists the suppliers with shipping included; choosing one reads the whole list at its prices and lists what it does not sell.
+- The comparison opens with « Un fournisseur »; choosing a supplier closes it, reads the list at its prices and lists what it does not sell.
+- « Meilleur total » is a row of the comparison; the swap button of a line moves that marker to another supplier, « Automatique » puts it back.
+- « Tout acheté » of a supplier restocks its markers only; the footer lists the total of each supplier.
 
 ### `test_calibrate.py`
 
@@ -92,7 +94,5 @@ Rule: « Mesurer ma gamme » reads strokes on white paper, shows what it underst
 Rule: what « Mesurer ma gamme » got wrong can be fixed row by row before anything is saved.
 
 - Eleven strokes for twelve markers: the summary says so, « Pas d’aplat pour ce feutre » realigns the rows.
-- Touch a row, choose « Échanger », touch the other row: the colours change places in the pins and in the save.
-- Markers that already have a colour: strokes in the wrong order are flagged and left out of the save; « Échanger » fixes both.
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

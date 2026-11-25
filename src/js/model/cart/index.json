@@ -5,6 +5,7 @@
     "parse.js",
     "groups.js",
     "plan.js",
+    "compare.js",
     "text.js",
     "bought.js"
   ]

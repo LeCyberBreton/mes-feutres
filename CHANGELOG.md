@@ -10,9 +10,14 @@ All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.m
 - **The total is always shown** at the bottom of the list. With no price yet it says to add one, and it tells how much of the total is shipping and how many markers have no price.
 - The text shared or copied follows the mode (a block per supplier).
 - The suppliers tour has a step on the list.
+- **Best total.** Besides « the cheapest for each marker », the comparison offers *Best total, shipping included*: every combination of up to eight suppliers is tried and the cheapest one kept, which can use fewer suppliers when shipping outweighs a lower price.
+- **A supplier for one marker.** In the list by supplier, a swap button on a line moves that marker to another supplier that sells it (or back to the cheapest); the choice is kept.
+- **By supplier: copy and bought.** Each supplier has « Copy » (its order as text, ready to paste into its shop) and « All bought ». The footer gives the total of each supplier under the grand total.
+- **A lighter comparison.** The card is one line (the current choice and its total) that opens to the options, and closes once one is chosen.
+- **A clearer price card on a marker.** « Where to buy » comes right under the stock card, prices show the currency, and a price that comes from the set is grey instead of repeating « Price of the set » on every line. Prices show two decimals.
 
 ### Under the hood
-- `model/cart/plan.js` (`cartMode`, `cartOne`, `cartPlan`, `cartCompare`, `supShipping`); `S.k.sm`, `S.k.so`; `S.u[id].sp`, `.fr`. `ui/cart/supplier.js`, `ui/actions/cart-sup.js`. Tests: unit `model-cart-plan`, e2e `cart_suppliers`.
+- `model/cart/plan.js` (`cartMode`, `cartOne`, `cartPlan`, `supShipping`) and `compare.js` (`cartOptimal`, `cartCurrent`, `cartCompare`); `S.k.sm`, `S.k.so`, `S.k.ov`; `S.u[id].sp`, `.fr`. `ui/cart/supplier.js`, `ui/actions/cart-sup.js`. Tests: unit `model-cart-plan`, e2e `cart_suppliers`.
 
 ## 2.18 — 2026-11-25
 

@@ -17,7 +17,7 @@ Eight sections. The keys of the maps are `setId:number` (one marker) unless said
 | `p` | products, new or changed | `{b brand, n name, k kind of marker, z deleted}` |
 | `f` | flags of this device | `w` welcome seen, `t` tour seen |
 | `j` | projects, by project id | see below |
-| `k` | shopping list and prices | `cu` currency, `q` quantities, `g` per set: `pr` price, `ln` link, `w` sets to buy `{setId: 1}`, `f` per marker and `h` per set: `{supplierId: [price, link]}`, `sm` how the list is read (`set`, `best`, `one`), `so` the supplier of `one` |
+| `k` | shopping list and prices | `cu` currency, `q` quantities, `g` per set: `pr` price, `ln` link, `w` sets to buy `{setId: 1}`, `f` per marker and `h` per set: `{supplierId: [price, link]}`, `sm` how the list is read (`set`, `best`, `opt`, `one`), `so` the supplier of `one`, `ov` the supplier chosen for a marker `{markerKey: supplierId}` |
 | `m` | favourites and notes | `{f: 1 for a favourite, n: note}` |
 | `t` | types of set the person added | `{n name, z deleted}` |
 | `u` | suppliers (shops and sites, not brands) | `{n name, w web site, sp shipping cost, fr free-shipping amount, z deleted}` |
@@ -54,7 +54,7 @@ set     = { id, pid, name, nums, list, errors, hidden, colors, custom, product, 
 - `parseSpec("1-120, 130")` turns the numbers of a set into `list`; numbers in `S.e[id].x` are hidden.
 - A **marker** is not stored in the model: `mInfo(set, num)` builds it on demand as `{ key, set, num, r (reserve), o (out), b (buy later), fav, note, color }`, with the person's colour first, then the catalogue's. `markerByKey(key)` and `markerOf(layer)` find one.
 - Helpers over the model: `filtered()` (filter, search text, colour family, sort order), `nearest()` (closest markers to a colour across every set, CIEDE2000), counters in `stats.js`, stock patches in `stock.js`, favourites and notes in `notes.js`.
-- The shopping list (`model/cart/`) groups what is out or marked « à racheter » by set, with the quantities and prices typed by the person. Read by supplier (`plan.js`), `cartPlan('best')` sends each marker to the supplier that sells it cheapest and `cartPlan('one', id)` buys everything at one supplier; each supplier adds its shipping (`supShipping`, free from `fr`), `cartCompare()` totals the list at each supplier, and a marker without a price at the chosen supplier is listed apart.
+- The shopping list (`model/cart/`) groups what is out or marked « à racheter » by set, with the quantities and prices typed by the person. Read by supplier (`plan.js`), `cartPlan('best')` sends each marker to the supplier that sells it cheapest (or the one chosen for it, `S.k.ov`), `cartPlan('opt')` tries every group of at most eight suppliers and keeps the lowest total, shipping included, and `cartPlan('one', id)` buys everything at one supplier; each supplier adds its shipping (`supShipping`, free from `fr`), `cartCompare()` totals the list at each supplier, and a marker without a price at the chosen supplier is listed apart.
 
 ## Rules
 

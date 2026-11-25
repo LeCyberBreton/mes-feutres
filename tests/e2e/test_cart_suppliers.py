@@ -37,19 +37,52 @@ class CartSuppliers(helpers.AppCase):
         self.assertEqual(page.locator('.li a.go').count(), 0)
 
     def test_one_supplier_for_everything_chosen_from_the_comparison(self):
-        """The comparison lists the suppliers with shipping included; choosing one reads the whole list at its prices and lists what it does not sell."""
+        """The comparison opens with « Un fournisseur »; choosing a supplier closes it, reads the list at its prices and lists what it does not sell."""
         page = self.open_page(nb=helpers.notebook(s=OUT, u=SUPPLIERS, k=dict(PRICES, q={'gn-360:600': 2})))
         self.open_cart(page)
         page.click('[data-act="cmode"][data-v="one"]')
-        page.wait_for_selector('.ccmp')
+        page.wait_for_selector('.ccmp [data-act="cone"]')
         self.assertEqual(page.locator('.ccmp [data-act="cone"]').count(), 2)
         page.click('.ccmp [data-act="cone"]:has-text("Marché")')
-        page.wait_for_selector('.ccmp .rowx.on:has-text("Marché")')
+        page.wait_for_selector('.ccmp [data-act="ccmp"] small:has-text("Marché")')
+        self.assertEqual(page.locator('.ccmp [data-act="cone"]').count(), 0)
         self.assertEqual(page.locator('.gsup').count(), 1)
         self.assertIn('Sans prix', page.inner_text('.sh-scroll'))
         self.assertIn('7,4', page.inner_text('.ctot b'))
+        page.click('[data-act="ccmp"]')
         page.click('.ccmp [data-act="cone"]:has-text("Boutique")')
         page.wait_for_selector('.li a.go')
         self.assertEqual(page.get_attribute('.li a.go', 'href'), 'https://a.example/600')
         page.click('[data-act="cmode"][data-v="set"]')
         page.wait_for_selector('.ctot.dim')
+
+    def test_the_best_total_and_a_supplier_chosen_for_one_marker(self):
+        """« Meilleur total » is a row of the comparison; the swap button of a line moves that marker to another supplier, « Automatique » puts it back."""
+        page = self.open_page(nb=helpers.notebook(s=OUT, u=SUPPLIERS, k=dict(PRICES, q={'gn-360:600': 2})))
+        self.open_cart(page)
+        page.click('[data-act="cmode"][data-v="best"]')
+        page.click('[data-act="ccmp"]')
+        page.click('.ccmp [data-act="cmode"][data-v="opt"]')
+        page.wait_for_selector('.ccmp [data-act="ccmp"] small:has-text("Meilleur total")')
+        page.click('[data-act="cmode"][data-v="best"]')
+        page.wait_for_selector('.li [data-act="cmove"]')
+        before = page.inner_text('.ctot b')
+        page.click('.li:has-text("600") [data-act="cmove"]')
+        page.click('.mi:has-text("Boutique")')
+        page.wait_for_function("(b) => document.querySelector('.ctot b').textContent !== b", arg=before)
+        self.assertEqual(page.locator('.glabel:has-text("Boutique") ~ .li:has-text("600")').count() >= 1, True)
+        page.click('.li:has-text("600") [data-act="cmove"]')
+        page.click('.mi:has-text("Choix automatique")')
+        page.wait_for_function("(b) => document.querySelector('.ctot b').textContent === b", arg=before)
+
+    def test_each_supplier_can_be_marked_bought_and_the_total_names_each_one(self):
+        """« Tout acheté » of a supplier restocks its markers only; the footer lists the total of each supplier."""
+        page = self.open_page(nb=helpers.notebook(s=OUT, u=SUPPLIERS, k=dict(PRICES, q={'gn-360:600': 2})))
+        self.open_cart(page)
+        page.click('[data-act="cmode"][data-v="best"]')
+        page.wait_for_selector('.gsup')
+        det = page.inner_text('.ctot')
+        self.assertIn('Boutique', det)
+        self.assertIn('Marché', det)
+        page.click('[data-act="cgbought"] >> nth=0')
+        page.wait_for_function("document.querySelectorAll('.gsup').length === 1")

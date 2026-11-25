@@ -69,7 +69,7 @@ class Suppliers(helpers.AppCase):
         page.wait_for_selector('.bbar')
         page.click('.pcard:has-text("360")')
         page.click('.dotb[data-num="600"]')
-        self.assertEqual(page.input_value('input[data-in="supprice"][data-s="a"]'), '1,9')
+        self.assertEqual(page.input_value('input[data-in="supprice"][data-s="a"]'), '1,90')
 
     def test_one_price_can_be_given_to_a_whole_set_and_a_marker_keeps_its_own(self):
         """« Même prix pour tout le coffret » fills the other markers of the set; the one with its own price keeps it."""
@@ -81,10 +81,11 @@ class Suppliers(helpers.AppCase):
         page.fill('input[data-f="sprice"]', '1,5')
         page.click('[data-act="fsubmit"]')
         page.wait_for_selector('input[data-f="sprice"]', state='detached')
-        self.assertEqual(page.input_value('input[data-in="supprice"][data-s="a"]'), '1,5')
-        self.assertIn('Prix du coffret', page.inner_text('.sup-card'))
+        self.assertEqual(page.input_value('input[data-in="supprice"][data-s="a"]'), '1,50')
+        self.assertEqual(page.get_attribute('input[data-in="supprice"][data-s="a"]', 'class').count('inh'), 1)
+        self.assertTrue(page.is_visible('.sup-hint'))
         page.click('[data-act="mnav"][data-d="-1"]')
-        page.wait_for_function("document.querySelector('input[data-in=supprice]').value === '2,5'")
+        page.wait_for_function("document.querySelector('input[data-in=supprice]').value === '2,50'")
 
     def test_the_prices_of_the_shopping_list_become_a_first_supplier(self):
         """Opening the suppliers brings the price and link of a set from the shopping list into « Ma boutique »."""

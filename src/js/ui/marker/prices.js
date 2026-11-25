@@ -9,7 +9,7 @@
  * @param {number} pr - the price, 0 for none
  * @returns {string}
  */
-const supPriceText = pr => (pr > 0 ? String(pr).replace('.', LANG === 'en' ? '.' : ',') : '');
+const supPriceText = pr => (pr > 0 ? (pr % 1 ? pr.toFixed(2) : String(pr)).replace('.', LANG === 'en' ? '.' : ',') : '');
 
 /**
  * The button that opens the link of a supplier, or the same button off when there is no link.
@@ -26,16 +26,17 @@ const supGoHTML = q => q.ln ? `<a class="go" href="${esc(q.ln)}" target="_blank"
 const supBestHTML = q => q.best ? `<span class="best">${T('Meilleur prix')}</span>` : '';
 
 /**
- * One supplier of the card: its name, the cheapest mark, the price field, the link field and the button that opens it.
+ * One supplier of the card: its name, the cheapest mark, the price field (with the currency), the link field and the
+ * button that opens it. A price that comes from the set, not from the marker, is shown muted.
  * @param {Object} q - a quote from supQuotes()
  * @param {string} key - the marker key
  * @returns {string}
  */
 function supRowHTML(q, key) {
-  const note = q.pr && !q.own ? `<small class="sup-n">${T('Prix du coffret')}</small>` : '';
+  const inh = q.pr && !q.own ? ' inh' : '';
   return `<div class="sup" data-sup="${esc(q.id)}"><div class="sup-h"><span class="n">${esc(q.n)}</span>${supBestHTML(q)}</div>
-    <div class="sup-f"><input class="pl" inputmode="decimal" data-in="supprice" data-s="${esc(q.id)}" data-k="${esc(key)}" value="${esc(supPriceText(q.pr))}" placeholder="–" aria-label="${esc(T('Prix chez {0}', q.n))}">
-    <input class="pl u" data-in="suplink" data-s="${esc(q.id)}" data-k="${esc(key)}" value="${esc(q.ln)}" placeholder="${esc(T('Lien'))}" aria-label="${esc(T('Lien chez {0}', q.n))}">${supGoHTML(q)}</div>${note}</div>`;
+    <div class="sup-f"><span class="pw"><input class="pl${inh}" inputmode="decimal" data-in="supprice" data-s="${esc(q.id)}" data-k="${esc(key)}" value="${esc(supPriceText(q.pr))}" placeholder="–" aria-label="${esc(T('Prix chez {0}', q.n))}"><i>${esc(kCur())}</i></span>
+    <input class="pl u" data-in="suplink" data-s="${esc(q.id)}" data-k="${esc(key)}" value="${esc(q.ln)}" placeholder="${esc(T('Lien'))}" aria-label="${esc(T('Lien chez {0}', q.n))}">${supGoHTML(q)}</div></div>`;
 }
 
 /**
@@ -46,14 +47,15 @@ function supRowHTML(q, key) {
  * @param {Marker} m - the marker
  */
 function supSectionPatch(L, m) {
-  for (const q of supQuotes(m)) {
+  const qs = supQuotes(m), hint = $('.sup-hint', L.sheet);
+  if (hint) hint.hidden = !qs.some(q => q.pr && !q.own);
+  for (const q of qs) {
     const row = $('[data-sup="' + q.id + '"]', L.sheet); if (!row) continue;
-    const b = $('.best', row), h = $('.sup-h', row), go = $('.go', row), n = $('.sup-n', row);
+    const b = $('.best', row), h = $('.sup-h', row), go = $('.go', row), pf = $('[data-in="supprice"]', row);
     if (b) b.remove();
     if (q.best) h.insertAdjacentHTML('beforeend', supBestHTML(q));
     if (go) go.outerHTML = supGoHTML(q);
-    if (n && (q.own || !q.pr)) n.remove();
-    if (!n && q.pr && !q.own) row.insertAdjacentHTML('beforeend', `<small class="sup-n">${T('Prix du coffret')}</small>`);
+    if (pf) pf.classList.toggle('inh', !!(q.pr && !q.own));
     [['supprice', supPriceText(q.pr)], ['suplink', q.ln]].forEach(([k, v]) => {
       const f = $('[data-in="' + k + '"]', row);
       if (f && f !== document.activeElement && f.value !== v) f.value = f.defaultValue = v;
@@ -71,7 +73,8 @@ function supSectionHTML(m) {
   const qs = supQuotes(m);
   const rows = qs.length ? qs.map(q => supRowHTML(q, m.key)).join('') : `<div class="rowx"><span class="lbl">${T('Aucun fournisseur')}<small>${T('Ajoute les boutiques où tu achètes tes feutres, avec leurs prix.')}</small></span></div>`;
   const set = qs.length ? `<button class="rowx" data-act="supset"><span class="lbl">${T('Même prix pour tout le coffret')}<small>${T('Les feutres qui ont leur propre prix gardent le leur.')}</small></span><span class="chev">${ic('next')}</span></button>` : '';
-  return `<h4 class="sec">${T('Où l’acheter')}</h4><div class="cardbox sup-card">${rows}${set}<button class="rowx" data-act="supmanage"><span class="lbl">${T('Gérer les fournisseurs')}</span><span class="chev">${ic('next')}</span></button></div>`;
+  const inh = `<p class="hint tight sup-hint"${qs.some(q => q.pr && !q.own) ? '' : ' hidden'}>${T('En gris : le prix du coffret.')}</p>`;
+  return `<h4 class="sec">${T('Où l’acheter')} <small>${T('Prix d’un feutre')}</small></h4><div class="cardbox sup-card">${rows}${set}<button class="rowx" data-act="supmanage"><span class="lbl">${T('Gérer les fournisseurs')}</span><span class="chev">${ic('next')}</span></button></div>${inh}`;
 }
 
 /**

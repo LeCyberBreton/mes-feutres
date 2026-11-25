@@ -16,9 +16,9 @@ KINDS.cart = {
     const plan = mode === 'set' ? null : cartPlan(mode, one);
     const mk = t.n ? (t.pieces === t.n ? plural(t.n, T('feutre'), T('feutres')) : plural(t.n, T('référence'), T('références')) + ' · ' + plural(t.pieces, T('feutre'), T('feutres'))) : '';
     setR(L.el, 'sub', [mk, ws.length ? plural(ws.length, T('coffret'), T('coffrets')) : ''].filter(Boolean).join(' · ') || T('Liste vide'));
-    const head = t.n ? cartModeHTML(mode) + (plan ? cartCompareHTML(mode, one) : '') : '';
-    setR(L.el, 'body', head + (plan ? cartSupHTML(plan) : gs.map(cartGroupHTML).join('')) + cartWishHTML(ws) || `<p class="empty">${T('Rien à racheter pour l’instant.<br>Les feutres « Je ne l’ai plus » et « Acheter plus tard » apparaissent ici.')}</p>`);
-    const ft = plan ? { priced: plan.groups.length, unpriced: plan.unpriced.length, total: plan.total, ship: plan.ship, unit: 'm' } : t;
+    const head = t.n ? cartModeHTML(mode) + (plan ? cartCompareHTML(mode, one, !!L.props.cmp) : '') : '';
+    setR(L.el, 'body', head + (plan ? cartSupHTML(plan, mode) : gs.map(cartGroupHTML).join('')) + cartWishHTML(ws) || `<p class="empty">${T('Rien à racheter pour l’instant.<br>Les feutres « Je ne l’ai plus » et « Acheter plus tard » apparaissent ici.')}</p>`);
+    const ft = plan ? { priced: plan.groups.length, unpriced: plan.unpriced.length, total: plan.total, ship: plan.ship, unit: 'm', det: plan.groups.length > 1 ? plan.groups.map(g => g.s.n + ' ' + fmtMoney(g.total)).join(' · ') : '' } : t;
     setR(L.el, 'foot', t.n || ws.length ? cartFootHTML(ft) : '');
   }
 };

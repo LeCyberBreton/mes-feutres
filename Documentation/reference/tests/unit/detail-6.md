@@ -2,8 +2,17 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `mystery-ink.test.js` (continued)
+### `mystery-ink.test.js`
 
+Ink stage tests: lead detection, walled zones, centre lines, chains, preset, options.
+
+- ink off by default: the ink stage is a no-op and nothing is stamped
+- mask: the cross and the vein are ink, the glass is not
+- the lines never take a palette colour and the cells stay four zones
+- a vein inside a zone is drawn as its own chain, a border is not drawn twice
+- skeleton: a thick bar becomes one centre line, walked in one chain
+- filters: local levels follow uneven light, spread is a window min / max
+- the whole run stays valid in lead mode: SVG parses, every numbered zone has a spot
 
 ### `mystery-lead.test.js`
 
@@ -85,14 +94,5 @@ Tracing tests: every shared border once, nothing on the frame, pinned ends, Taub
 - a T junction gives three chains that meet at the junction vertex
 - an island gives one closed loop of 12 vertices
 - on random maps every edge is walked exactly once and none lies on the frame
-- Taubin keeps the ends fixed, keeps a loop size, flattens a zig-zag
-
-### `mystery-warp.test.js`
-
-Straightening a photo: homography, warp, automatic corners.
-
-- homography: the rectangle corners go to the four given corners
-- size: longest opposite sides, capped
-- warp: the corners of the whole photo give the photo back
 
 [← detail-5.md](detail-5.md) · [detail-7.md →](detail-7.md)

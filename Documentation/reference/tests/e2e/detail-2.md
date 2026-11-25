@@ -4,6 +4,8 @@
 
 ### `test_calibrate_fix.py` (continued)
 
+- Touch a row, choose « Échanger », touch the other row: the colours change places in the pins and in the save.
+- Markers that already have a colour: strokes in the wrong order are flagged and left out of the save; « Échanger » fixes both.
 - « Garder » says the order is right after all: the colour read goes in, whatever the marker looked like before.
 
 ### `test_collection.py`
@@ -92,6 +94,5 @@ Rule: « Par gamme » shows the closest marker of every range, whether you own i
 - With the Flysea set in the collection, its marker is the identical one; the other ranges follow.
 - Once the set is removed, « Tout » still shows it, marked « à acheter »; « Que j’ai » hides it; « À acheter » keeps only it.
 - The menu offers to put the set on the list or to say you have it.
-
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)
