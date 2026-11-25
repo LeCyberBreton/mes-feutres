@@ -2,8 +2,32 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `model-suppliers.test.js` (continued)
+### `model-search.test.js` (continued)
 
+- "nocol" lists the markers whose colour is not known yet
+- a number is found whole or without its leading zeros; text is found without accents or case
+- a colour name finds the markers of that colour
+- a family filter keeps only that family; sorting by hue orders the markers
+- nearest finds the marker with the same colour first, at distance 0
+- nearest can skip a marker, ignore out-of-stock ones and cap the distance
+- closeWord turns a distance into a word
+
+### `model-spec.test.js`
+
+Number lists of a set ("1-10, 12, A3"): ranges, padding, duplicates, errors and limits.
+
+- a list of numbers and ranges becomes the numbers, in order, without duplicates
+- leading zeros are kept across a range
+- names with letters are accepted as they are
+- an empty or missing text gives an empty list
+- bad ranges and symbols are reported, the rest is still read
+- a huge list is cut with an ellipsis instead of freezing the page
+
+### `model-suppliers.test.js`
+
+The suppliers (not brands): the list, a price and a link per marker, the price of a whole set, the cheapest and the old prices of the shopping list.
+
+- the suppliers are the person\'s own list, by name, without the deleted ones and the nameless ones
 - a link is kept only when it is an http or https address; a price only when it is a positive number
 - a marker has its own price and link at a supplier, else the price of its set
 - the cheapest supplier is marked, only when there are at least two prices to compare
@@ -68,30 +92,6 @@ Grid stage tests: bilateral smoothing, majority filter, zones, distance transfor
 - pole of a rectangle is its centre and its radius is half the short side
 - blur: 0 keeps the grid, a fine stripe texture fades, a flat colour stays flat
 - detex: a balanced weave is blurred, thin lines on a plain board stay sharp
-
-### `mystery-ink.test.js`
-
-Ink stage tests: lead detection, walled zones, centre lines, chains, preset, options.
-
-- ink off by default: the ink stage is a no-op and nothing is stamped
-- mask: the cross and the vein are ink, the glass is not
-- the lines never take a palette colour and the cells stay four zones
-- a vein inside a zone is drawn as its own chain, a border is not drawn twice
-- skeleton: a thick bar becomes one centre line, walked in one chain
-- filters: local levels follow uneven light, spread is a window min / max
-- the whole run stays valid in lead mode: SVG parses, every numbered zone has a spot
-
-### `mystery-lead.test.js`
-
-Stained glass and precise modes: vivid colours, leads as zones, smaller numbers.
-
-- vivid: levels go back to 0..255 and colours move away from grey; 0 keeps the photo
-- scales: one size by default, three down to digitMinMm when set
-- lead mode: the leads are outlined, never filled, and take the darkest marker
-- the cells stay apart and the leads keep their own outline
-- precise: finer than fine, no ink, every zone numbered
-- small numbers: a scaled number is drawn with a matrix in the SVG and fits its zone
-- chroma weight: a small saturated area wins a palette slot over one more grey
 
 
 [← detail-4.md](detail-4.md) · [detail-6.md →](detail-6.md)

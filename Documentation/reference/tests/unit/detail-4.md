@@ -33,6 +33,30 @@ The shopping list: prices, links, quantities, groups, totals, the text to share 
 - cartText writes the list to share, and says when there is nothing to buy
 - boughtPatch puts the bought quantity back in reserve and clears the flags and the quantity
 
+### `model-cart-plan.test.js`
+
+The shopping list by supplier: the cheapest supplier of each marker, one supplier for everything, shipping, the comparison and the text.
+
+- the mode is « set » without a supplier, and reads the one stored when it still exists
+- shipping is the supplier\'s, free from its threshold, nothing for an empty order
+- the cheapest mode sends each marker to the supplier that sells it cheapest and adds each supplier\'s shipping
+- the one-supplier mode prices everything at that supplier and leaves out what it does not sell
+- a supplier above its free-shipping amount pays no shipping
+- the comparison lists the suppliers that sell everything first, the cheapest marked
+- a marker with no price anywhere is listed apart, and a list without any price has no total
+- the list as text by supplier gives each supplier its markers, shipping and total
+- the footer always shows the total line, with a hint when nothing has a price
+
+### `model-cart-best.test.js`
+
+The shopping list by supplier: the best total shipping included, a supplier chosen for one marker, and the options of the comparison.
+
+- the best total can use fewer suppliers than the cheapest of each marker when shipping makes it cheaper
+- the best total sells as many markers as possible before it looks at the price
+- a supplier chosen for one marker wins over the cheapest one, when it sells it
+- a line says whether the marker could go to another supplier
+- the options of the comparison: the cheapest by marker, the best total, each supplier; the cheapest complete one is marked
+
 ### `model-gone-search.test.js`
 
 What you do not have: the search among the markers of removed sets, the stock rule, and the projects that picked them.
@@ -70,29 +94,5 @@ The kinds of marker: the kind of each product, the guess from a name, and the se
 Searching the collection: list filters, text search, sorting by hue, and the closest marker to a colour.
 
 - each filter keeps only the matching markers
-- "nocol" lists the markers whose colour is not known yet
-- a number is found whole or without its leading zeros; text is found without accents or case
-- a colour name finds the markers of that colour
-- a family filter keeps only that family; sorting by hue orders the markers
-- nearest finds the marker with the same colour first, at distance 0
-- nearest can skip a marker, ignore out-of-stock ones and cap the distance
-- closeWord turns a distance into a word
-
-### `model-spec.test.js`
-
-Number lists of a set ("1-10, 12, A3"): ranges, padding, duplicates, errors and limits.
-
-- a list of numbers and ranges becomes the numbers, in order, without duplicates
-- leading zeros are kept across a range
-- names with letters are accepted as they are
-- an empty or missing text gives an empty list
-- bad ranges and symbols are reported, the rest is still read
-- a huge list is cut with an ellipsis instead of freezing the page
-
-### `model-suppliers.test.js`
-
-The suppliers (not brands): the list, a price and a link per marker, the price of a whole set, the cheapest and the old prices of the shopping list.
-
-- the suppliers are the person\'s own list, by name, without the deleted ones and the nameless ones
 
 [← detail-3.md](detail-3.md) · [detail-5.md →](detail-5.md)

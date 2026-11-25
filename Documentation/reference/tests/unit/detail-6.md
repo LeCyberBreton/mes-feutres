@@ -2,6 +2,30 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
+### `mystery-ink.test.js`
+
+Ink stage tests: lead detection, walled zones, centre lines, chains, preset, options.
+
+- ink off by default: the ink stage is a no-op and nothing is stamped
+- mask: the cross and the vein are ink, the glass is not
+- the lines never take a palette colour and the cells stay four zones
+- a vein inside a zone is drawn as its own chain, a border is not drawn twice
+- skeleton: a thick bar becomes one centre line, walked in one chain
+- filters: local levels follow uneven light, spread is a window min / max
+- the whole run stays valid in lead mode: SVG parses, every numbered zone has a spot
+
+### `mystery-lead.test.js`
+
+Stained glass and precise modes: vivid colours, leads as zones, smaller numbers.
+
+- vivid: levels go back to 0..255 and colours move away from grey; 0 keeps the photo
+- scales: one size by default, three down to digitMinMm when set
+- lead mode: the leads are outlined, never filled, and take the darkest marker
+- the cells stay apart and the leads keep their own outline
+- precise: finer than fine, no ink, every zone numbered
+- small numbers: a scaled number is drawn with a matrix in the SVG and fits its zone
+- chroma weight: a small saturated area wins a palette slot over one more grey
+
 ### `mystery-lines.test.js`
 
 Light lines kept as white zones, texture left alone, corners kept sharp.
@@ -70,27 +94,5 @@ Tracing tests: every shared border once, nothing on the frame, pinned ends, Taub
 - a T junction gives three chains that meet at the junction vertex
 - an island gives one closed loop of 12 vertices
 - on random maps every edge is walked exactly once and none lies on the frame
-- Taubin keeps the ends fixed, keeps a loop size, flattens a zig-zag
-
-### `mystery-warp.test.js`
-
-Straightening a photo: homography, warp, automatic corners.
-
-- homography: the rectangle corners go to the four given corners
-- size: longest opposite sides, capped
-- warp: the corners of the whole photo give the photo back
-- auto corners on a plain wall, then the warp gives a straight red | blue picture
-- auto corners: none when the picture fills the photo
-- auto corners: none when the blob runs along three edges (a shelf, not a picture)
-
-### `mystery-zones.test.js`
-
-Zone clean-up tests: merging, number spots, thin parts, palette compaction.
-
-- a speck is absorbed by its surroundings; big zones stay
-- a number spot exists for a 6 mm zone and not for a 2 mm one
-- thin tails are cut, wide shapes keep their outline
-- compaction renumbers the labels that are still used
-
 
 [← detail-5.md](detail-5.md) · [detail-7.md →](detail-7.md)

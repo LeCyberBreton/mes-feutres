@@ -9,6 +9,7 @@
     "marker.js",
     "editor.js",
     "cart.js",
+    "cart-sup.js",
     "export.js",
     "forms.js",
     "backup.js",

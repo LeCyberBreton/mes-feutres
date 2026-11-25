@@ -6,16 +6,24 @@
 
 /**
  * The suppliers of the person that were not deleted, by name.
- * @returns {Array<{id: string, n: string, w: string}>} id, name and web site ("" when none)
+ * @returns {Array<{id: string, n: string, w: string, sp: number, fr: number}>} id, name, web site ("" when
+ *   none), shipping cost (sp) and the amount from which shipping is free (fr), 0 when not set
  */
 function supList() {
   const out = [];
   for (const id in S.u || {}) {
     const u = S.u[id];
-    if (isObj(u) && !u.z && typeof u.n === 'string' && u.n.trim()) out.push({ id, n: u.n.trim().slice(0, 40), w: supLink(u.w) });
+    if (isObj(u) && !u.z && typeof u.n === 'string' && u.n.trim()) out.push({ id, n: u.n.trim().slice(0, 40), w: supLink(u.w), sp: supNum(u.sp), fr: supNum(u.fr) });
   }
   return out.sort((a, b) => fold(a.n).localeCompare(fold(b.n)));
 }
+
+/**
+ * An amount of money as typed or stored: a positive number under 10 000, rounded to the cent, else 0.
+ * @param {*} v - what was typed or stored
+ * @returns {number}
+ */
+const supNum = v => { const n = +String(v == null ? '' : v).replace(',', '.'); return n > 0 && n < 10000 ? Math.round(n * 100) / 100 : 0; };
 
 /**
  * A web address kept as typed when it starts with http or https, else "" (nothing else is ever opened).

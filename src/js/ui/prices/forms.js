@@ -14,14 +14,16 @@ function openSupForm(id) {
     title: u ? T('Modifier le fournisseur') : T('Nouveau fournisseur'), sid: id || '', submit: u ? T('Enregistrer') : T('Ajouter'),
     fields: [
       { id: 'sname', label: T('Nom'), value: u ? u.n : '', ph: T('Ex. Boutique Créa') },
-      { id: 'ssite', label: T('Site (facultatif)'), value: u ? u.w : '', ph: 'https://', im: 'url' }],
+      { id: 'ssite', label: T('Site (facultatif)'), value: u ? u.w : '', ph: 'https://', im: 'url' },
+      { id: 'sship', label: T('Frais de port'), value: u && u.sp ? supPriceText(u.sp) : '', ph: '4,90', im: 'decimal', hint: T('Ajoutés au total de ce fournisseur dans la liste d’achat. Laisse vide si tu ne les connais pas.') },
+      { id: 'sfree', label: T('Port offert dès'), value: u && u.fr ? supPriceText(u.fr) : '', ph: '50', im: 'decimal', hint: T('Facultatif : le montant d’achat à partir duquel il n’y a plus de frais de port.') }],
     extra: u ? `<button class="btn danger mt10" data-act="supdel">${T('Supprimer ce fournisseur')}</button>` : '',
     onSubmit(v) {
       const n = v.sname.trim().slice(0, 40), w = v.ssite.trim();
       if (!n) return T('Donne un nom au fournisseur.');
       if (w && !supLink(w)) return T('Le site doit commencer par http:// ou https://');
       if (supList().some(s => s.id !== id && fold(s.n) === fold(n))) return T('Ce fournisseur existe déjà.');
-      change({ u: { [id || rid()]: { n, w } } });
+      change({ u: { [id || rid()]: { n, w, sp: supNum(v.sship), fr: supNum(v.sfree) } } });
       toast(u ? T('Fournisseur enregistré') : T('Fournisseur ajouté'));
     }
   });

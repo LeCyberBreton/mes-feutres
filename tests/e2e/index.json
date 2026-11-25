@@ -8,6 +8,7 @@
     "fixtures.py",
     "test_boot.py",
     "test_buy.py",
+    "test_cart_suppliers.py",
     "test_calibrate.py",
     "test_calibrate_fix.py",
     "test_collection.py",

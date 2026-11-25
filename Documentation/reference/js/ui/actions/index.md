@@ -14,6 +14,7 @@ Click handlers (ACT, keyed by data-act) and input handlers (IN, keyed by data-in
 - [`marker.js`](detail-1.md) — Handlers of the marker card.
 - [`editor.js`](detail-1.md) — Handlers of the colour editor and the quick colour mode.
 - [`cart.js`](detail-2.md) — Handlers of the shopping list.
+- [`cart-sup.js`](detail-2.md) — Handlers of the shopping list by supplier.
 - [`export.js`](detail-2.md) — Handlers of the export sheet.
 - [`forms.js`](detail-2.md) — Handlers of the form sheets.
 - [`backup.js`](detail-2.md) — Handlers of the backup sheet.

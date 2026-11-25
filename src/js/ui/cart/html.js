@@ -36,11 +36,13 @@ function cartGroupHTML(g) {
 
 /**
  * Footer of the shopping list: estimated total and the share / copy buttons.
- * @param {Object} t - cartTotals()
+ * @param {Object} t - cartTotals(), or {priced, unpriced, total, ship, unit: "m", det} for a list read by supplier (det: the total of each supplier)
  * @returns {string}
  */
 function cartFootHTML(t) {
-  const share = typeof navigator.share === 'function', un = t.unpriced ? plural(t.unpriced, T('coffret'), T('coffrets')) : '';
-  return (t.priced ? `<div class="ctot"><span>${T('Total estimé')}${t.unpriced ? `<small>${T('hors {0} sans prix', un)}</small>` : ''}</span><b>${fmtMoney(t.total)}</b></div>` : '') +
+  const share = typeof navigator.share === 'function', unit = t.unit === 'm' ? [T('feutre'), T('feutres')] : [T('coffret'), T('coffrets')];
+  const note = [t.ship ? T('dont {0} de port', fmtMoney(t.ship)) : '', t.unpriced ? T('hors {0} sans prix', plural(t.unpriced, unit[0], unit[1])) : ''].filter(Boolean).join(' · ');
+  return (t.priced ? `<div class="ctot"><span>${T('Total estimé')}${note ? `<small>${note}</small>` : ''}${t.det ? `<small>${esc(t.det)}</small>` : ''}</span><b>${fmtMoney(t.total)}</b></div>`
+    : `<div class="ctot dim"><span>${T('Total estimé')}<small>${T('Ajoute un prix pour le calculer')}</small></span><b>–</b></div>`) +
     `<div class="crow">${share ? `<button class="btn" data-act="cshare">${T('Partager')}</button>` : ''}<button class="btn ghost" data-act="ccopy">${share ? T('Copier') : T('Copier la liste')}</button></div>`;
 }
