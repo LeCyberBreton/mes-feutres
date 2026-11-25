@@ -20,10 +20,10 @@ Everything drawn on screen: layers (sheets), the home screen, each sheet kind, t
 - [`cart/`](cart/index.md) — The shopping list sheet: the markers to buy and the sets to buy. *(3 files, 5 items)*
 - [`help/`](help/index.md) — Help: first-visit welcome, legend, the user guide (FR / EN) and the about sheet. *(13 files, 15 items)*
 - [`menu/`](menu/index.md) — Menus: the generic menu sheet, language, theme and the long-press quick menu. *(4 files, 11 items)*
-- [`forms/`](forms/index.md) — Generic form sheet and the forms built on it (new set, edit set, rename product). *(4 files, 7 items)*
+- [`forms/`](forms/index.md) — Generic form sheet and the forms built on it (new set, edit set, rename product). *(5 files, 8 items)*
 - [`export/`](export/index.md) — The export sheet (PDF and CSV). *(1 files, 0 items)*
 - [`backup/`](backup/index.md) — The backup sheet: export, restore and merge. *(3 files, 6 items)*
-- [`actions/`](actions/index.md) — Click handlers (ACT, keyed by data-act) and input handlers (IN, keyed by data-in), grouped by screen. *(12 files, 90 items)*
+- [`actions/`](actions/index.md) — Click handlers (ACT, keyed by data-act) and input handlers (IN, keyed by data-in), grouped by screen. *(12 files, 91 items)*
 - [`sets/`](sets/index.md) — Taking a set out of the collection (a sheet that asks twice), bringing it back, and what to do with a set you do not have. *(5 files, 13 items)*
 - [`update/`](update/index.md) — The « new version available » banner of the web and installed builds: it watches the service worker and offers a reload. *(3 files, 9 items)*
 - [`events/`](events/index.md) — Global DOM listeners: clicks and inputs, long press, repeat buttons, keyboard. *(4 files, 18 items)*

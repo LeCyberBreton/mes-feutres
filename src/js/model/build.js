@@ -29,7 +29,7 @@ function buildModel() {
     const s = makeSet(ev, id, name, nums, Object.assign(o, { product: P }));
     P.sets.push(s); smap[id] = s;
   };
-  for (const p of CAT.products) for (const s of p.sets) addSet(s.id, p.id, T(s.name), s.nums, { colors: s.colors, est: s.est, tag: s.tag && T(s.tag), src: s.src && T(s.src) });
+  for (const p of CAT.products) for (const s of p.sets) addSet(s.id, p.id, T(s.name), s.nums, { colors: s.colors, est: s.est, tag: s.tag && T(s.tag), src: s.src && T(s.src), type: s.type });
   for (const id in eov) if (!smap[id] && eov[id].p && !eov[id].z) addSet(id, eov[id].p, eov[id].n || T('Coffret'), eov[id].u || '', { custom: true });
   return { prods, pmap, smap };
 }

@@ -12,7 +12,7 @@
 function norm(o) {
   o = isObj(o) ? o : {};
   o.v = 1;
-  for (const k of ['s', 'c', 'e', 'p', 'f', 'j', 'k', 'm']) if (!isObj(o[k])) o[k] = {};
+  for (const k of ['s', 'c', 'e', 'p', 'f', 'j', 'k', 'm', 't', 'u']) if (!isObj(o[k])) o[k] = {};
   return o;
 }
 

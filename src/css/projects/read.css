@@ -17,3 +17,5 @@
 .pj-rn b{color:var(--ink);font-variant-numeric:tabular-nums}
 .pj-rn.on{color:var(--ink);font-weight:650}
 .lnk{color:var(--find);font-weight:650;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.pj-gam{margin-top:10px}
+.pj-gam .rowx+.rowx{border-top:1px solid var(--line)}

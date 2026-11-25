@@ -2,6 +2,27 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
+### `confidence.js` (continued)
+
+- **`pjConfidence(use, ok, exact)`** → `{alt: ?Object, gap: number, sep: number, conf: string}` — The second choice for a colour, and what it means for the first one: when two markers that do not look alike are nearly as close to the colour read, the proposal is a hesitation (conf "close").
+  - `use` `{m: Marker, d: number}` — the marker proposed
+  - `ok` `Array<{m: Marker, d: number}>` — the markers you still have, nearest first
+  - `exact` `boolean` — the colour was read exactly
+
+### `rows.js`
+
+For each colour read on the page: the marker to use and the ideal one when it is épuisé.
+
+- **`photoWord(d, exact)`** → `string` — The word for the distance between a colour read on a picture and a marker. A printed, photographed colour is never exact, so the scale for a photo is generous; an exact colour has the usual scale.
+  - `d` `number` — CIEDE2000 distance
+  - `exact` `boolean` — the colour was read exactly (screenshot or PDF page)
+- **`pjRows(p)`** → `Array<Object>` — One row per colour read on the page: the marker to use from your boxes, the ideal marker when you have run out of it, and how sure the choice is (conf: sure, close, pick = chosen by hand, none). Only the kinds of markers of the project are proposed (pjGroups), glitter sets never by themselves: a marker of another kind, even one picked by hand earlier, is left out while the project does not use that kind, except a glitter one, which the person chose and is kept (glits: the glitter ones to swap in, when asked for).
+  - `p` `Object` — the project
+- **`pjNeeds(rows)`** → `Marker[]` — Everything to buy for a project: the chosen or ideal markers that are épuisé or already on the shopping list.
+  - `rows` `Array` — rows from pjRows()
+- **`mLabel(m)`** → `string` — A marker as text: "Brand 123 (épuisé)".
+  - `m` `Marker` — the marker (see mInfo)
+
 ### `buy-plan.js`
 
 « Quoi acheter » : the fewest sets of the catalogue that would cover the colours of a project that your markers do not cover.
@@ -10,9 +31,9 @@
   - `exact` `boolean` — the colour was read exactly (screenshot or PDF page)
 - **`pjGaps(rows)`** → `Array<Object>` — The colours that no marker of yours covers well enough (a marker picked by hand always counts as covering).
   - `rows` `Array<Object>` — rows from pjRows()
-- **`pjCoverage(gaps, kind)`** → `Map<MarkerSet, Map<number, {r: Object, m: Marker, d: number}>>` — For each set you do not have (of the kind of the project), the markers that cover the colours your own markers leave open.
+- **`pjCoverage(gaps, kinds)`** → `Map<MarkerSet, Map<number, {r: Object, m: Marker, d: number}>>` — For each set you do not have (of the kind of the project), the markers that cover the colours your own markers leave open.
   - `gaps` `Array<Object>` — rows from pjGaps()
-  - `kind` `string` — the kind of marker of the project ("" for any)
+  - `kinds` `string[]` — the kinds of marker of the project ([] for any)
 - **`pjBuyPlan(p, rows)`** → `{gaps: Object[], picks: Array<{set: MarkerSet, hits: Array<{r: Object, m: Marker, d: number}>}>, left: Object[]}` — What to buy to cover a project: sets chosen one after the other, each time the one that covers the most colours still open (the closest markers in a tie), three sets at most.
   - `p` `Object` — the project
   - `rows` `Array<Object>` — rows from pjRows()
@@ -72,25 +93,6 @@ The card « Lecture des couleurs » of a project: source of the picture, white b
 - **`pjReadHTML(p, L)`** → `string` — The card « Lecture des couleurs »: a line that says how the colours were read and, when the photo is still in memory, the controls to change it.
   - `p` `Object` — the project
   - `L` `Layer` — the sheet of the project (L.props.rdOpen: the controls are shown)
-
-### `photo.js`
-
-The photo kept above the list, with a ring on every colour read.
-
-- **`pjPhoto(L, rows)`** — The photo kept above the list while you scroll; a ring marks each colour that was read.
-  - `L` `Layer` — the sheet (layer) the function works on
-  - `rows` `Array` — rows from pjRows()
-
-### `compare.js`
-
-The sheet « Comparer »: the colour read and the two nearest markers side by side, large.
-
-- **`pjCmpCol(c, chosen, exact)`** → `string` — One column of the comparison: a large patch, the marker, its set, the distance and the button to take it.
-  - `c` `{m: Marker, d: number}` — the marker and its distance to the colour read
-  - `chosen` `boolean` — this is the marker the project uses now
-  - `exact` `boolean` — the colour was read exactly
-- **`pjCmpHTML(r)`** → `string` — The content of the sheet: the colour read, then the two markers.
-  - `r` `Object` — a row of pjRows() that has a second choice
 
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)

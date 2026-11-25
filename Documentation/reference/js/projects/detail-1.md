@@ -18,7 +18,7 @@ The open project in memory and the readers of the stored projects (S.j).
 
 ### `group.js`
 
-The kind of markers a project proposes: one at a time, acrylics are never mixed with alcohol markers.
+The first kind of markers a project proposes (its field g); the kinds it combines are in gammes.js.
 
 - **`pjKinds()`** → `string[]` — The kinds a project can choose from: those of which you have markers with a known colour.
 - **`pjMostOwned(ks)`** → `string` — The kind of which you have the most markers in stock (the first one in a tie).
@@ -26,9 +26,28 @@ The kind of markers a project proposes: one at a time, acrylics are never mixed 
 - **`pjGroup(p)`** → `string` — The kind of markers a project proposes: the one it was given (field g) while you have markers of that kind, otherwise the kind of the first marker picked by hand, otherwise the kind of which you have the most.
   - `p` `?Object` — the project, or null for none
 - **`pjStartGroup()`** → `string` — The kind to give to a new project: the one of the latest project that has one (you tend to colour with the same markers), otherwise the kind of which you have the most.
-- **`pjGroupHTML(p)`** → `string` — The switch between the kinds of markers, with a line that says they are not mixed; nothing when there is only one kind to choose from.
+
+### `gammes.js`
+
+The ranges (« gammes ») a project combines: several kinds of markers on one coloring, and the option that lets you swap a marker for a glitter one by hand. Glitter sets are never proposed by themselves.
+
+- **`pjGroups(p)`** → `string[]` — The kinds a project combines, in the order of MKINDS: its field gr when it has one (the kinds you still have markers of), otherwise its single kind.
+  - `p` `?Object` — the project, or null for none
+- **`pjTouches(p)`** → `boolean` — Whether the project lets you swap a marker for a glitter one (its field pa).
+  - `p` `?Object` — the project
+- **`pjGammeCount(kind)`** → `number` — How many markers a kind has that a coloring can propose on its own (glitter ones left out).
+  - `kind` `string` — a value of MKINDS
+- **`pjStartExtra()`** → `{gr?: string[], pa?: number}` — The ranges and the glitter option to start a new project with: those of the latest project that has them (you tend to colour with the same markers), nothing otherwise.
+- **`pjGamRow(act, v, on, name, small)`** → `string` — One line of the card: a name, what it holds, and its switch.
+  - `act` `string` — data-act of the switch
+  - `v` `string` — data-v of the switch
+  - `on` `boolean` — the switch is on
+  - `name` `string` — what it is
+  - `small` `string` — the line under the name
+- **`pjGammesHTML(p)`** → `string` — The card « Gammes à combiner » of a project: a switch for each kind of marker you have, and the glitter option; nothing when there is one kind and no glitter set.
   - `p` `Object` — the project
-- **`ACT.pjfam(t, L)`** — Chooses the kind of markers the project proposes (data-v), with undo.
+- **`ACT.pjgam(t, L)`** — Adds a range to the project, or takes it out (one at least stays), with undo.
+- **`ACT.pjtouch(t, L)`** — Switches the option « Pailleté en touches » of the project, with undo.
 
 ### `mode.js`
 
@@ -74,24 +93,5 @@ How sure the proposal for a colour is: the second choice, and whether it comes a
 
 - **`PJ_CLOSE`** — Two markers that are not told apart by the colour read when the second is less than this farther away (CIEDE2000).
 - **`PJ_TWIN`** — Two markers closer to each other than this (CIEDE2000) are interchangeable: no need to choose.
-- **`pjConfidence(use, ok, exact)`** → `{alt: ?Object, gap: number, sep: number, conf: string}` — The second choice for a colour, and what it means for the first one: when two markers that do not look alike are nearly as close to the colour read, the proposal is a hesitation (conf "close").
-  - `use` `{m: Marker, d: number}` — the marker proposed
-  - `ok` `Array<{m: Marker, d: number}>` — the markers you still have, nearest first
-  - `exact` `boolean` — the colour was read exactly
-
-### `rows.js`
-
-For each colour read on the page: the marker to use and the ideal one when it is épuisé.
-
-- **`photoWord(d, exact)`** → `string` — The word for the distance between a colour read on a picture and a marker. A printed, photographed colour is never exact, so the scale for a photo is generous; an exact colour has the usual scale.
-  - `d` `number` — CIEDE2000 distance
-  - `exact` `boolean` — the colour was read exactly (screenshot or PDF page)
-- **`pjRows(p)`** → `Array<Object>` — One row per colour read on the page: the marker to use from your boxes, the ideal marker when you have run out of it, and how sure the choice is (conf: sure, close, pick = chosen by hand, none). Only the kind of markers of the project is proposed (pjGroup): a marker of another kind, even one picked by hand earlier, is left out while the project is on another kind.
-  - `p` `Object` — the project
-- **`pjNeeds(rows)`** → `Marker[]` — Everything to buy for a project: the chosen or ideal markers that are épuisé or already on the shopping list.
-  - `rows` `Array` — rows from pjRows()
-- **`mLabel(m)`** → `string` — A marker as text: "Brand 123 (épuisé)".
-  - `m` `Marker` — the marker (see mInfo)
-
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

@@ -39,6 +39,7 @@ Handlers of the export sheet.
 Handlers of the form sheets.
 
 - **`ACT.fsubmit(t, L)`** — Submits a form: reads the fields, shows the error or closes the sheet.
+- **`ACT.newtype(t, L)`** — Opens the form that adds a type of set, from the form of a set.
 - **`ACT.unhide(t, L)`** — Shows again the hidden numbers of a set.
 - **`ACT.delset(t, L)`** — Closes the « edit set » form and opens the sheet that asks twice before the set is deleted.
 

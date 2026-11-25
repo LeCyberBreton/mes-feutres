@@ -21,15 +21,15 @@ Rule: a set leaves the collection only after two deliberate steps, and comes bac
 - Touching « Supprimer » is not enough: the sheet names the set and what goes with it, and asks for a tick.
 - The set goes, the product stays (it has another set); « Annuler » brings it back; so does the menu.
 - Chen Rui has one set: deleting it removes the card from the home screen; the list brings both back.
-- The colours of a deleted alcohol set are not offered any more; the kind switch has gone with it.
+- The colours of a deleted alcohol set are not offered any more; the card of ranges has gone with it.
 
 ### `test_kinds.py`
 
-Rule: a project proposes one kind of markers (acrylic, alcohol, gel) and never a mix; the kind of a product can be changed.
+Rule: a project proposes the ranges (acrylic, alcohol, gel) you tick, one at least, glitter apart; the kind of a product can be changed.
 
-- Acrylic first (you own the most of it), then alcohol and gel: every row of a kind comes from that kind; « Annuler » goes back.
-- After a reload the project is still on its kind; the next project starts on it.
-- No kind in the project: the proposals are acrylic, and the switch is there.
+- Acrylic first (you own the most of it); alcohol joins it, then acrylic leaves; the last range cannot be switched off; « Annuler » goes back.
+- After a reload the project keeps its ranges; the next project starts on them.
+- No range in the project: the proposals are acrylic, and the card is there.
 
 ### `test_page_a4.py`
 

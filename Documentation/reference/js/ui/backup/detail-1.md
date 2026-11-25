@@ -7,7 +7,7 @@
 The preview shown when a backup text is checked: what it contains and what a merge would do.
 
 - **`mgUnit(c, n)`** → `string` — The noun phrase of a merge category: "3 feutres", "2 couleurs"…
-  - `c` `string` — category s | c | e | j | k | m
+  - `c` `string` — category s | c | e | j | k | m | t | u
   - `n` `number` — how many
 - **`mgList(plan, kind)`** → `string` — The categories of a merge plan listed in words.
   - `plan` `Object` — merge plan from mergePlan()

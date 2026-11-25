@@ -2,6 +2,22 @@
 
 [Reference](../../index.md) › [js](../index.md) › [model](index.md)
 
+### `stock.js`
+
+Stock patches: reserve, épuisé, buy later.
+
+- **`stockPart(key, r, o, b)`** → `Patch` — The patch for one marker's stock; leaving the shopping list also forgets the quantity that was set there.
+  - `key` `string` — "setId:number"
+  - `r` `number` — reserve
+  - `o` `boolean` — épuisé
+  - `b` `boolean` — buy later
+- **`setStock(key, r, o, b, msg)`** — Changes the stock of a marker; with a message the change can be undone.
+  - `key` `string` — "setId:number"
+  - `r` `number` — reserve
+  - `o` `boolean` — épuisé
+  - `b` `boolean` — buy later
+  - `msg` `string` — message (none: no undo)
+
 ### `notes.js`
 
 Favourites and notes (S.m) and the note being typed.
@@ -26,7 +42,7 @@ Nearest markers to a colour across every set (CIEDE2000) and the wording of the 
 - **`colIndex()`** → `Array<{m: Marker, lab: number[]}>` — Index of every marker that has a colour, with its Lab value (cached in M.idx).
 - **`nearest(hex, o)`** → `Array<{m: Marker, d: number}>` — The markers closest to a colour (CIEDE2000), nearest first.
   - `hex` `string` — colour as "RRGGBB" (no #)
-  - `o` `{skip?: string, stock?: boolean, kind?: string, pool?: string, max?: number, n?: number}` — skip: a key to leave out; stock: only markers you still have; kind: only markers of that kind (see MKINDS); pool: "own" (your sets, the default), "gone" (the sets you do not have: what you could buy) or "all"; max: largest distance; n: how many (default 5)
+  - `o` `{skip?: string, stock?: boolean, kind?: string, kinds?: string[], type?: string, notType?: string, pool?: string, max?: number, n?: number}` — skip: a key to leave out; stock: only markers you still have; kind: only markers of that kind (see MKINDS); kinds: only markers of one of these kinds; type: only markers of sets of that type (see MTYPES); notType: leave out the markers of sets of that type; pool: "own" (your sets, the default), "gone" (the sets you do not have: what you could buy) or "all"; max: largest distance; n: how many (default 5)
 - **`closeWord(d)`** → `string` — The word for a colour distance, from « Quasi identique » to « Différent ».
   - `d` `number` — CIEDE2000 distance
 

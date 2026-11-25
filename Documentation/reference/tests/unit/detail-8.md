@@ -2,8 +2,22 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `util.test.js` (continued)
+### `ui-update.test.js` (continued)
 
+- the same build, an empty message or a page without a build do not bother anyone
+- the banner is shown once per visit, even if the worker speaks again
+- « Plus tard » takes the banner off, « Recharger » reloads the page
+- the app looks for a new version each time it comes back to the screen, never while hidden
+- a failing update check is ignored
+
+### `util.test.js`
+
+Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, ids, URLs and dates.
+
+- esc escapes the five HTML characters and tolerates null
+- clone makes an independent deep copy
+- isObj is true for plain objects only
+- unsafeKey blocks the names that reach the prototype
 - fold removes accents and case, for searching
 - plural follows French (0 and 1 are singular) and English (only 1) rules
 - r2 rounds to two decimals; fmtNum formats with the language of the page

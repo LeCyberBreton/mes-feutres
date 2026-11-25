@@ -14,11 +14,29 @@ buildModel(): catalogue + user changes -> products, sets and their numbers.
 makeSet(): one set of the model, from its catalogue entry and the changes the person made to it.
 
 - **`makeSet(ev, id, name, nums, o)`** → `MarkerSet` — Builds a set of the model: its name, its numbers (the typed list without the hidden ones) and its colours.
-  - `ev` `Object` — the changes of the person to this set (entry of S.e, possibly empty): name n, numbers u, hidden numbers x
+  - `ev` `Object` — the changes of the person to this set (entry of S.e, possibly empty): name n, numbers u, hidden numbers x, type t
   - `id` `string` — set id
   - `name` `string` — the name the set has in the catalogue (or when it was added)
   - `nums` `string` — the numbers as typed in the catalogue (or when it was added)
-  - `o` `{product: Product, colors?: Object, est?: string[], tag?: string, src?: string, custom?: boolean}` — its product and what the catalogue says about it
+  - `o` `{product: Product, colors?: Object, est?: string[], tag?: string, src?: string, type?: string, custom?: boolean}` — its product and what the catalogue says about it
+
+### `types.js`
+
+The types of set (standard, glitter, metallic…): what a set is made of, apart from its kind of marker.
+
+- **`MTYPES`** — The types every device knows, in the order they are offered; the person can add others (S.t).
+- **`TYPE_GLIT`** — The type that is kept apart from the others in a coloring: glitter markers are never proposed by themselves.
+- **`customTypes()`** → `string[]` — The types of set the person added and did not delete.
+- **`typeIds()`** → `string[]` — Every type that can be given to a set: the standard ones, then the person's own.
+- **`typeName(id)`** → `string` — The name of a type of set, as it is offered to choose from.
+  - `id` `string` — a type id
+- **`typeOptions()`** → `Array<Array<string>>` — The types as the choices of a form.
+- **`setTypeOf(chosen, dflt)`** → `string` — The type of a set: the one the person chose, else the one of the catalogue, else standard.
+  - `chosen` `string` — the person's choice (field t of the set), may be empty
+  - `dflt` `string` — the type in the catalogue
+- **`isGlit(m)`** → `boolean` — Whether a marker comes from a glitter set.
+  - `m` `Marker` — the marker (see mInfo)
+- **`typeCounts()`** → `Object<string, number>` — How many markers with a known colour have each type, as {type: count}.
 
 ### `kinds.js`
 
@@ -74,22 +92,6 @@ Display names of a set.
   - `s` `MarkerSet`
 - **`setBrand(s)`** → `string` — A set with its brand, for the messages: "Flysea 164".
   - `s` `MarkerSet` — a set with its product
-
-### `stock.js`
-
-Stock patches: reserve, épuisé, buy later.
-
-- **`stockPart(key, r, o, b)`** → `Patch` — The patch for one marker's stock; leaving the shopping list also forgets the quantity that was set there.
-  - `key` `string` — "setId:number"
-  - `r` `number` — reserve
-  - `o` `boolean` — épuisé
-  - `b` `boolean` — buy later
-- **`setStock(key, r, o, b, msg)`** — Changes the stock of a marker; with a message the change can be undone.
-  - `key` `string` — "setId:number"
-  - `r` `number` — reserve
-  - `o` `boolean` — épuisé
-  - `b` `boolean` — buy later
-  - `msg` `string` — message (none: no undo)
 
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

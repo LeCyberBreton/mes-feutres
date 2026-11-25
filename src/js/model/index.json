@@ -3,6 +3,7 @@
   "order": [
     "build.js",
     "set.js",
+    "types.js",
     "kinds.js",
     "spec.js",
     "marker.js",

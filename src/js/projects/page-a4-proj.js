@@ -31,7 +31,7 @@ function paProject(L) {
   const p = L.props, r = p.res, id = rid(), thumb = paPageThumb(L), when = new Date().toLocaleDateString(LANG === 'en' ? 'en-US' : 'fr-FR', { day: 'numeric', month: 'long' });
   const room = JSON.stringify(S).length + thumb.length < 800000;       /* the stored data must stay small */
   const list = r.palette.map(e => [String(e.hex).replace(/^#/, '').toUpperCase(), e.id, null, null, e.n]);
-  change({ j: { [id]: { n: T('Page A4 du {0}', when), no: '', st: 0, at: Date.now(), t: room ? thumb : '', g: p.kind, m: PJ_MODE.EXACT, w: '', a: 1, p: list } } });
+  change({ j: { [id]: { n: T('Page A4 du {0}', when), no: '', st: 0, at: Date.now(), t: room ? thumb : '', g: p.kinds[0], gr: p.kinds, pa: p.touch ? 1 : 0, m: PJ_MODE.EXACT, w: '', a: 1, p: list } } });
   paKeepPrune().then(() => paKeepPut(id, { svg: r.svg, pdf: r.pdf || mysPdf(r.draw), sol: paSolOf(p) }));
   p.saved = true; KINDS.pa.update(L); toast(T('Projet créé'));
 }

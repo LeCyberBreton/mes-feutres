@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres
-"""Rule: a project proposes one kind of markers (acrylic, alcohol, gel) and never a mix; the kind of a product can be changed."""
+"""Rule: a project proposes the ranges (acrylic, alcohol, gel) you tick, one at least, glitter apart; the kind of a product can be changed."""
 import shutil
 import tempfile
 
@@ -30,32 +30,39 @@ class Kinds(helpers.AppCase):
         """The brand of the marker proposed for each colour of the project."""
         return [t.rsplit(' ', 1)[0] for t in page.locator('.pjr .pj-tx b').all_inner_texts()]
 
-    def kind_on(self, page):
-        """The kind the project is on (the button that is on)."""
-        return page.inner_text('.pj-fam .seg button.on')
+    def gammes(self, page):
+        """The ranges the project combines (the switches that are on, in the order of the card)."""
+        return page.eval_on_selector_all('.pj-gam .sw[data-act="pjgam"]', "els => els.filter(e => e.getAttribute('aria-checked') === 'true').map(e => e.getAttribute('aria-label'))")
 
-    def choose(self, page, label):
-        """Touches a kind in the switch."""
-        page.click('.pj-fam .seg button:has-text("%s")' % label)
+    def toggle(self, page, label):
+        """Switches a range."""
+        page.click('.pj-gam .sw[aria-label="%s"]' % label)
 
-    def test_a_project_proposes_one_kind_at_a_time_and_the_switch_changes_it(self):
-        """Acrylic first (you own the most of it), then alcohol and gel: every row of a kind comes from that kind; « Annuler » goes back."""
+    def test_a_project_starts_on_one_range_and_the_ranges_can_be_combined(self):
+        """Acrylic first (you own the most of it); alcohol joins it, then acrylic leaves; the last range cannot be switched off; « Annuler » goes back."""
         page = self.open_page()
         self.scan(page, self.digital)
-        self.assertEqual(page.locator('.pj-fam .seg button').all_inner_texts(), ['Acryliques', 'Alcool', 'Gel'])
-        self.assertEqual((self.kind_on(page), len(self.brands(page))), ('Acryliques', 12))
+        self.assertEqual(page.eval_on_selector_all('.pj-gam .sw[data-act="pjgam"]', 'els => els.map(e => e.getAttribute("aria-label"))'), ['Acryliques', 'Alcool', 'Gel'])
+        self.assertEqual((self.gammes(page), len(self.brands(page))), (['Acryliques'], 12))
         self.assertTrue(all(b in ACRYLIC for b in self.brands(page)))
-        for label, brand in (('Alcool', 'Chen Rui'), ('Gel', 'Languo')):
-            self.choose(page, label)
-            self.assertEqual(set(self.brands(page)), {brand})
+        self.toggle(page, 'Alcool')
+        self.assertEqual(self.gammes(page), ['Acryliques', 'Alcool'])
+        self.assertTrue(set(self.brands(page)) <= set(ACRYLIC) | {'Chen Rui'})
+        self.toggle(page, 'Acryliques')
+        self.assertEqual((self.gammes(page), set(self.brands(page))), (['Alcool'], {'Chen Rui'}))
         page.click('#toast .tundo')
-        self.assertEqual((self.kind_on(page), set(self.brands(page))), ('Alcool', {'Chen Rui'}))
+        self.assertEqual(self.gammes(page), ['Acryliques', 'Alcool'])
+        self.toggle(page, 'Acryliques')
+        self.toggle(page, 'Alcool')
+        self.assertEqual(self.gammes(page), ['Alcool'])
+        self.assertIn('au moins une gamme', page.inner_text('#toast'))
 
-    def test_the_kind_stays_with_the_project_and_starts_the_next_one(self):
-        """After a reload the project is still on its kind; the next project starts on it."""
+    def test_the_ranges_stay_with_the_project_and_start_the_next_one(self):
+        """After a reload the project keeps its ranges; the next project starts on them."""
         page = self.open_page()
         self.scan(page, self.digital)
-        self.choose(page, 'Alcool')
+        self.toggle(page, 'Gel')
+        self.toggle(page, 'Acryliques')
         page.keyboard.press('Escape')
         page.wait_for_selector('.sheet', state='detached')
         page.wait_for_timeout(400)                          # closing the last sheet goes back in the history: let it end before reloading
@@ -64,20 +71,20 @@ class Kinds(helpers.AppCase):
         page.click('[data-act="tab"][data-k="pro"]')
         page.click('.pj-card')
         page.wait_for_selector('.pjr')
-        self.assertEqual(self.kind_on(page), 'Alcool')
+        self.assertEqual(self.gammes(page), ['Gel'])
         page.keyboard.press('Escape')
         page.wait_for_selector('.sheet', state='detached')
         self.scan(page, self.digital)
-        self.assertEqual((self.kind_on(page), set(self.brands(page))), ('Alcool', {'Chen Rui'}))
+        self.assertEqual((self.gammes(page), set(self.brands(page))), (['Gel'], {'Languo'}))
 
-    def test_a_project_saved_before_the_kinds_opens_on_the_kind_you_own_the_most_of(self):
-        """No kind in the project: the proposals are acrylic, and the switch is there."""
+    def test_a_project_saved_before_the_ranges_opens_on_the_range_you_own_the_most_of(self):
+        """No range in the project: the proposals are acrylic, and the card is there."""
         project = {'n': 'Ancien projet', 'st': 0, 'at': 1, 'p': [['E8352B', '', 100, 100], ['2E9E4F', '', 300, 100]]}
         page = self.open_page(nb=helpers.notebook(j={'old': project}))
         page.click('[data-act="tab"][data-k="pro"]')
         page.click('.pj-card')
         page.wait_for_selector('.pjr')
-        self.assertEqual((self.kind_on(page), set(self.brands(page)) <= set(ACRYLIC)), ('Acryliques', True))
+        self.assertEqual((self.gammes(page), set(self.brands(page)) <= set(ACRYLIC)), (['Acryliques'], True))
 
 
 if __name__ == '__main__':

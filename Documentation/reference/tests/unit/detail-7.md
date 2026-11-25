@@ -14,6 +14,20 @@ The kind of markers of a project: which one it starts with, and that its proposa
 - a marker picked by hand in another kind is left out while the project is on a kind, and comes back with it
 - what is épuisé in the kind shows as the missing ideal one, never a marker of another kind
 
+### `projects-gammes.test.js`
+
+The types of set, the ranges a project combines, and the glitter option: glitter is never proposed by itself.
+
+- the glitter set of the catalogue is typed, the others are standard, and the person can change a type
+- the person can add types of their own, which a deleted type no longer offers
+- nearest() can keep or leave out a type, and takes several kinds
+- a project combines the kinds it lists; without a list it keeps its single kind
+- the proposals come from every kind of the project, and never from a glitter set by themselves
+- with the glitter option on, glitter markers are offered to swap in; a swap you chose is kept whatever the ranges
+- a new project starts with the ranges and the glitter option of the latest one
+- the A4 page uses the chosen kinds without the glitter set, and only what you have when asked
+- a backup keeps the types and the suppliers, and the merge counts them
+
 ### `projects-mode.test.js`
 
 Reading modes of a project (automatic, none, white by hand, exact): which colour each one keeps, and reading again.
@@ -80,19 +94,5 @@ The « new version available » banner: when it is offered, only once, and what 
 
 - the page knows the build it was made with, and says nothing when it has none
 - a service worker of another build makes the banner appear, with its two buttons
-- the same build, an empty message or a page without a build do not bother anyone
-- the banner is shown once per visit, even if the worker speaks again
-- « Plus tard » takes the banner off, « Recharger » reloads the page
-- the app looks for a new version each time it comes back to the screen, never while hidden
-- a failing update check is ignored
-
-### `util.test.js`
-
-Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, ids, URLs and dates.
-
-- esc escapes the five HTML characters and tolerates null
-- clone makes an independent deep copy
-- isObj is true for plain objects only
-- unsafeKey blocks the names that reach the prototype
 
 [← detail-6.md](detail-6.md) · [detail-8.md →](detail-8.md)

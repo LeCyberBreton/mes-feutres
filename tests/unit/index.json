@@ -52,6 +52,7 @@
     "projects-buy.test.js",
     "projects-confidence.test.js",
     "projects-group.test.js",
+    "projects-gammes.test.js",
     "projects-mode.test.js",
     "projects-page.test.js",
     "projects-rows.test.js",

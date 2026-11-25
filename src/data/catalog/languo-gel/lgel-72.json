@@ -2,6 +2,7 @@
   "id": "lgel-72",
   "name": "72 couleurs",
   "tag": "Glitter color (pailleté) · SG",
+  "type": "glit",
   "nums": "SG-01, SG-02, SG-03, SG-04, SG-05, SG-06, SG-81, SG-82, SG-83, SG-84, SG-85, SG-86, SG-111, SG-112, SG-113, SG-114, SG-115, SG-116, SG-71, SG-72, SG-73, SG-74, SG-75, SG-76, SG-61, SG-62, SG-63, SG-64, SG-65, SG-66, SG-51, SG-52, SG-53, SG-54, SG-55, SG-56, SG-41, SG-42, SG-43, SG-44, SG-45, SG-46, SG-101, SG-102, SG-103, SG-104, SG-105, SG-106, SG-21, SG-22, SG-23, SG-24, SG-25, SG-26, SG-91, SG-92, SG-93, SG-94, SG-95, SG-96, SG-11, SG-12, SG-13, SG-14, SG-15, SG-16, SG-31, SG-32, SG-33, SG-34, SG-35, SG-36",
   "colors": {
     "SG-01":"F8D2CF","SG-02":"F5BBC9","SG-03":"E3D3E6","SG-04":"BCD7E9","SG-05":"C8E5E7","SG-06":"F1ECD6",

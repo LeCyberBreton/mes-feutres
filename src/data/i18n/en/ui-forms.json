@@ -21,5 +21,17 @@
   "Modifier le produit": "Edit the product",
   "Type de feutres": "Marker type",
   "Le nom du produit est vide.": "The product name is empty.",
-  "Produit modifié": "Product updated"
+  "Produit modifié": "Product updated",
+  "Type du coffret": "Type of set",
+  "Un coffret pailleté n’est jamais proposé tout seul dans un coloriage : tu choisis où le mettre.": "A glitter set is never proposed on its own in a coloring: you choose where to use it.",
+  "Ajouter un type": "Add a type",
+  "Nouveau type de coffret": "New type of set",
+  "Par exemple « Pinceau » ou « Craie ».": "For example “Brush” or “Chalk”.",
+  "Nom du type": "Name of the type",
+  "Ex. Pinceau": "E.g. Brush",
+  "Donne un nom au type.": "Give the type a name.",
+  "Ce type existe déjà.": "This type already exists.",
+  "Type ajouté": "Type added",
+  "type de coffret": "type of set",
+  "types de coffret": "types of set"
 }

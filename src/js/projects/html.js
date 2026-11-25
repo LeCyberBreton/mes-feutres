@@ -14,7 +14,7 @@ function pjRowHTML(r, hl) {
   const u = r.use, m = u && u.m;
   const dot = m ? dotHTML(m) : `<span class="dot unk">–</span>`;
   const l1 = m ? `${esc(m.set.product.brand)} ${esc(m.num)}` : T('Aucun feutre assez proche');
-  const l2 = m ? `${m.o ? `<span class="tg o">${T('Épuisé')}</span>` : ''}${esc(photoWord(u.d, r.exact))} · ${esc(T('coffret'))} ${esc(setShort(m.set))}` : T('Rien en stock qui ressemble à cette couleur.');
+  const l2 = m ? `${m.o ? `<span class="tg o">${T('Épuisé')}</span>` : ''}${isGlit(m) ? `<span class="tg">${T('Pailleté')}</span>` : ''}${esc(photoWord(u.d, r.exact))} · ${esc(T('coffret'))} ${esc(setShort(m.set))}` : T('Rien en stock qui ressemble à cette couleur.');
   const src = r.exact ? T('Couleur exacte lue sur l’image') : T('Couleur lue sur la photo (approximative)');
   const warn = r.conf === 'close' ? `<div class="pj-warn">${ic('alert')}<span>${T('Hésitation : le n° {0} est presque aussi proche.', esc(r.alt.m.num))}</span><button class="pillbtn" data-act="pjcmp" data-i="${r.i}">${T('Comparer')}</button></div>` : '';
   const miss = r.miss ? `<div class="pj-miss"><i class="mini${ccs(r.miss.m.color)}"></i><span>${T('Le plus proche, le n° {0}, est épuisé.', esc(r.miss.m.num))}</span></div>` : '';

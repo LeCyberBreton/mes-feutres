@@ -2,6 +2,25 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
+### `photo.js`
+
+The photo kept above the list, with a ring on every colour read.
+
+- **`pjPhoto(L, rows)`** — The photo kept above the list while you scroll; a ring marks each colour that was read.
+  - `L` `Layer` — the sheet (layer) the function works on
+  - `rows` `Array` — rows from pjRows()
+
+### `compare.js`
+
+The sheet « Comparer »: the colour read and the two nearest markers side by side, large.
+
+- **`pjCmpCol(c, chosen, exact)`** → `string` — One column of the comparison: a large patch, the marker, its set, the distance and the button to take it.
+  - `c` `{m: Marker, d: number}` — the marker and its distance to the colour read
+  - `chosen` `boolean` — this is the marker the project uses now
+  - `exact` `boolean` — the colour was read exactly
+- **`pjCmpHTML(r)`** → `string` — The content of the sheet: the colour read, then the two markers.
+  - `r` `Object` — a row of pjRows() that has a second choice
+
 ### `kind.js`
 
 Layer kind « proj » and the writers of the project.
@@ -74,25 +93,5 @@ Markup of « Quoi acheter » : the card of the project, the sets to buy and the 
 
 - **`pjGapHTML(rows)`** → `string` — The card of the project sheet that leads to « Quoi acheter » when some colours have no good marker.
   - `rows` `Array<Object>` — rows from pjRows()
-- **`pjHitHTML(h)`** → `string` — One colour covered by a set to buy: the colour read, then the marker of that set and how close it is.
-  - `h` `{r: Object, m: Marker, d: number}` — a hit of pjBuyPlan()
-- **`pjPickHTML(pk, total)`** → `string` — A set to buy: what it is, how many open colours it covers with which markers, and the buttons (on the list, or already mine).
-  - `pk` `{set: MarkerSet, hits: Array}` — a pick of pjBuyPlan()
-  - `total` `number` — how many colours are open
-- **`pjBuyHTML(plan, kind)`** → `string` — The whole sheet « Quoi acheter » : the sets to buy, one card each, then the colours that no set of the catalogue covers.
-  - `plan` `Object` — from pjBuyPlan()
-  - `kind` `string` — the kind of marker of the project
-
-### `buy.js`
-
-Layer kind « pjbuy » : the sets of the catalogue to buy to cover a project.
-
-- **`ACT.pjbuy(t, L)`** — Opens « Quoi acheter » for the open project.
-- **`ACT.bpwish(t)`** — Puts a set to buy on the shopping list, or takes it off (data-set), with undo.
-
-### `inputs.js`
-
-Input handlers of the project sheet.
-
 
 [← detail-2.md](detail-2.md) · [detail-4.md →](detail-4.md)

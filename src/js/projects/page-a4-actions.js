@@ -10,8 +10,6 @@ Object.assign(ACT, {
     if (!pjKinds().length) { toast(T('Ajoute d’abord des feutres avec une couleur connue')); return; }
     openLayer('pa', {});
   },
-  /** Chooses the kind of markers. */
-  pakind(t, L) { L.props.kind = t.dataset.v; KINDS.pa.update(L); },
   /** Chooses the orientation of the page. */
   paori(t, L) { L.props.orient = t.dataset.v; KINDS.pa.update(L); },
   /** Chooses the fineness of the drawing. */

@@ -6,13 +6,13 @@
 
 /**
  * The noun phrase of a merge category: "3 feutres", "2 couleurs"…
- * @param {string} c - category s | c | e | j | k | m
+ * @param {string} c - category s | c | e | j | k | m | t | u
  * @param {number} n - how many
  * @returns {string}
  */
 function mgUnit(c, n) {
   return c === 's' ? plural(n, T('feutre'), T('feutres')) : c === 'c' ? plural(n, T('couleur'), T('couleurs')) : c === 'e' ? plural(n, T('coffret'), T('coffrets')) :
-    c === 'j' ? plural(n, T('projet'), T('projets')) : c === 'm' ? plural(n, T('favori ou note'), T('favoris ou notes')) : plural(n, T('réglage de courses'), T('réglages de courses'));
+    c === 'j' ? plural(n, T('projet'), T('projets')) : c === 't' ? plural(n, T('type de coffret'), T('types de coffret')) : c === 'u' ? plural(n, T('fournisseur'), T('fournisseurs')) : c === 'm' ? plural(n, T('favori ou note'), T('favoris ou notes')) : plural(n, T('réglage de courses'), T('réglages de courses'));
 }
 
 /**
@@ -21,7 +21,7 @@ function mgUnit(c, n) {
  * @param {string} kind - "add" or "diff"
  * @returns {string}
  */
-const mgList = (plan, kind) => ['s', 'c', 'e', 'j', 'k', 'm'].filter(c => plan.cat[c] && plan.cat[c][kind]).map(c => mgUnit(c, plan.cat[c][kind])).join(' · ');
+const mgList = (plan, kind) => ['s', 'c', 'e', 'j', 'k', 'm', 't', 'u'].filter(c => plan.cat[c] && plan.cat[c][kind]).map(c => mgUnit(c, plan.cat[c][kind])).join(' · ');
 
 /**
  * A stock entry in words: "2 en réserve, épuisé".

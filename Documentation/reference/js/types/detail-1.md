@@ -10,12 +10,14 @@ Shape of the saved state S and of the patches that change it.
   - `v` `number` — format version (always 1)
   - `s` `Object<string, number[]>` — stock: [reserve, out (0|1), buyLater (0|1)]
   - `c` `Object<string, string>` — the person's own colour of a marker, "RRGGBB"
-  - `e` `Object<string, {n?: string, u?: string, x?: string[], p?: string, z?: number}>` — sets: name, numbers, hidden numbers, product, deleted
+  - `e` `Object<string, {n?: string, u?: string, x?: string[], p?: string, t?: string, z?: number}>` — sets: name, numbers, type, hidden numbers, product, deleted
   - `p` `Object<string, {b?: string, n?: string, k?: string, z?: number}>` — products: brand, name, kind of marker (acrylic, alcohol, gel, other), deleted
   - `f` `{w?: number, t?: number}` — flags of this device: welcome seen, tour seen
   - `j` `Object<string, Project>` — projects, keyed by project id
   - `k` `{cu?: string, q?: Object<string, number>, g?: Object<string, {pr?: number, ln?: string}>, w?: Object<string, number>}` — shopping list: currency, quantities, price and link per set, sets to buy (set id: 1)
   - `m` `Object<string, {f?: number, n?: string}>` — favourites (f) and notes (n)
+  - `t` `Object<string, {n?: string, z?: number}>` — types of set the person added: name n, z 1 when deleted
+  - `u` `Object<string, {n?: string, w?: string, z?: number}>` — suppliers (not brands): name n, web site w, z 1 when deleted
 - **`Project`** *(type)* — A project: a photo of a printed colour chart.
   - `n` `string` — name
   - `no` `string` — notes
@@ -52,6 +54,7 @@ Shape of the model built from the catalogue and the state (products, sets, marke
   - `colors` `Object<string, string>` — catalogue colour of each number
   - `est` `Set<string>` — numbers whose catalogue colour is only an estimate
   - `tag` `string` — short label such as "SG"
+  - `type` `string` — the type of the set: "std", "glit" (glitter), "metal", "fluo", "pastel" or the id of a type of the person (see types.js)
   - `src` `string` — where the catalogue colours come from
   - `custom` `boolean` — added by the person
   - `product` `Product` — 

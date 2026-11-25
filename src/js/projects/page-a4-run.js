@@ -59,7 +59,7 @@ function paRunMain(L, items, tok) {
  * @param {Layer} L - the sheet
  */
 function paRun(L) {
-  const p = L.props, items = paItems(p.kind, p.stock);
+  const p = L.props, items = paItems(p.kinds, p.stock);
   if (items.length < PA_MIN_ITEMS) { toast(T('Il faut au moins 3 feutres de ce type avec une couleur connue')); return; }
   paStop(L); const tok = ++p.tok;
   Object.assign(p, { step: 'busy', n: 1, of: mysStages().length }); paFree(L); KINDS.pa.update(L);

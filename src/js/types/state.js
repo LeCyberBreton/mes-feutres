@@ -10,12 +10,14 @@
  * @property {number} v - format version (always 1)
  * @property {Object<string, number[]>} s - stock: [reserve, out (0|1), buyLater (0|1)]
  * @property {Object<string, string>} c - the person's own colour of a marker, "RRGGBB"
- * @property {Object<string, {n?: string, u?: string, x?: string[], p?: string, z?: number}>} e - sets: name, numbers, hidden numbers, product, deleted
+ * @property {Object<string, {n?: string, u?: string, x?: string[], p?: string, t?: string, z?: number}>} e - sets: name, numbers, type, hidden numbers, product, deleted
  * @property {Object<string, {b?: string, n?: string, k?: string, z?: number}>} p - products: brand, name, kind of marker (acrylic, alcohol, gel, other), deleted
  * @property {{w?: number, t?: number}} f - flags of this device: welcome seen, tour seen
  * @property {Object<string, Project>} j - projects, keyed by project id
  * @property {{cu?: string, q?: Object<string, number>, g?: Object<string, {pr?: number, ln?: string}>, w?: Object<string, number>}} k - shopping list: currency, quantities, price and link per set, sets to buy (set id: 1)
  * @property {Object<string, {f?: number, n?: string}>} m - favourites (f) and notes (n)
+ * @property {Object<string, {n?: string, z?: number}>} t - types of set the person added: name n, z 1 when deleted
+ * @property {Object<string, {n?: string, w?: string, z?: number}>} u - suppliers (not brands): name n, web site w, z 1 when deleted
  */
 
 /**

@@ -76,8 +76,6 @@
   "Lecture modifiée": "Reading changed",
   "Trop sombre pour être du blanc : touche une zone blanche.": "Too dark to be white: tap something white.",
   "Détection relancée": "Detection run again",
-  "Un seul type de feutres par coloriage, sans mélange.": "One type of marker per coloring page, never mixed.",
-  "Type de feutres modifié": "Marker type changed",
   "Agrandir la photo": "Enlarge the photo",
   "Quoi acheter ?": "What to buy?",
   "{0} sans feutre assez proche dans ta collection": "{0} without a close enough marker in your collection",
@@ -92,5 +90,6 @@
   "Un feutre est compté quand il est « proche » de la couleur lue (« très proche » pour une couleur exacte).": "A marker counts when it is “close” to the color read (“very close” for an exact color).",
   "{0} à couvrir": "{0} to cover",
   "tout est couvert": "everything is covered",
-  "{0} sans feutre très proche dans ta collection": "{0} without a very close marker in your collection"
+  "{0} sans feutre très proche dans ta collection": "{0} without a very close marker in your collection",
+  "Une gamme se combine avec d’autres dans un coloriage ; le pailleté se règle au niveau du coffret.": "A range can be combined with others in a coloring; glitter is set on the set itself."
 }

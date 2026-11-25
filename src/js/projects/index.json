@@ -3,6 +3,7 @@
   "order": [
     "store.js",
     "group.js",
+    "gammes.js",
     "mode.js",
     "detect.js",
     "reread.js",
@@ -25,6 +26,7 @@
     "buy.js",
     "inputs.js",
     "page-a4-items.js",
+    "page-a4-gam.js",
     "page-a4-html.js",
     "page-a4-warp.js",
     "page-a4-kind.js",

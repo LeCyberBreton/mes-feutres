@@ -20,6 +20,7 @@ Object.assign(ACT, {
     const apply = key => { const a = pjList(p).map(e => e.slice()); if (a[r.i]) { a[r.i][1] = key; pjSet(L, { p: a }); } };
     const items = [{ t: T('Choix automatique'), s: T('Le plus proche que tu as en stock'), i: 'check', fn: () => apply('') }];
     r.cands.slice(0, 8).forEach(c => items.push({ t: mLabel(c.m), s: photoWord(c.d, r.exact) + ' · ' + T('coffret') + ' ' + setShort(c.m.set), c: c.m.color, fn: () => apply(c.m.key) }));
+    (r.glits || []).forEach(c => items.push({ t: mLabel(c.m), s: T('Pailleté') + ' · ' + photoWord(c.d, r.exact) + ' · ' + T('coffret') + ' ' + setShort(c.m.set), c: c.m.color, fn: () => apply(c.m.key) }));
     openMenu(items, T('Choisir un autre feutre'));
   },
   /** Touch on the project photo: points at a white (when asked to), selects the nearest colour, or reads and adds a new one. */

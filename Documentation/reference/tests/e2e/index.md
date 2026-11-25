@@ -18,7 +18,7 @@ End-to-end tests: the public site is built, served on a local port and driven in
 - [`test_collection.py`](detail-1.md) — Rule: counting markers, running out of one and finding it on the shopping list works, and survives a reload.
 - [`test_backup.py`](detail-2.md) — Rule: a backup saved from one notebook restores the same stock into another one.
 - [`test_delete_set.py`](detail-2.md) — Rule: a set leaves the collection only after two deliberate steps, and comes back from the list of deleted sets.
-- [`test_kinds.py`](detail-2.md) — Rule: a project proposes one kind of markers (acrylic, alcohol, gel) and never a mix; the kind of a product can be changed.
+- [`test_kinds.py`](detail-2.md) — Rule: a project proposes the ranges (acrylic, alcohol, gel) you tick, one at least, glitter apart; the kind of a product can be changed.
 - [`test_page_a4.py`](detail-2.md) — Rule: « Page A4 à colorier » turns a photo into a numbered page, which can be saved as a PDF or an SVG and kept as a project.
 - [`test_page_a4_warp.py`](detail-2.md) — Rule: a photo taken at an angle can be straightened before the page is made (four corners, found by themselves on a plain background).
 - [`test_page_a4_project.py`](detail-2.md) — Rule: a project made from a « Page A4 à colorier » shows the blank page, saves it again and reads its colours from the page legend; a phone downloads the files.
