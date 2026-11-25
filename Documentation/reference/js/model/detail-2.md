@@ -85,12 +85,12 @@ The suppliers (shops and sites, not the brands of the markers) and the price and
   - `v` `*` — what was typed or stored
 - **`supLink(l)`** → `string` — A web address kept as typed when it starts with http or https, else "" (nothing else is ever opened).
   - `l` `*` — what was typed
-- **`supRec(rec)`** → `{pr: number, ln: string}` — A price and a link as a record, both checked.
-  - `rec` `*` — [price, link] as stored, or anything
-- **`supQuote(m, sid)`** → `{pr: number, ln: string, own: boolean}` — What a marker costs at a supplier: its own price and link (S.k.f), else the one of its set (S.k.h).
+- **`supRec(rec)`** → `{pr: number, ln: string, no?: boolean}` — A price and a link as a record, both checked.
+  - `rec` `*` — [price, link] as stored, or [0, "", 1] for a marker the supplier does not sell, or anything
+- **`supQuote(m, sid)`** → `{pr: number, ln: string, own: boolean, no: boolean}` — What a marker costs at a supplier: its own price and link (S.k.f), else the one of its set (S.k.h); nothing when the person said that this supplier does not sell it (the price of the set does not count then).
   - `m` `Marker` — the marker
   - `sid` `string` — supplier id
-- **`supQuotes(m)`** → `Array<{id: string, n: string, w: string, pr: number, ln: string, own: boolean, best: boolean}>` — The quotes of a marker at every supplier, with the cheapest marked.
+- **`supQuotes(m)`** → `Array<{id: string, n: string, w: string, pr: number, ln: string, own: boolean, no: boolean, best: boolean}>` — The quotes of a marker at every supplier, with the cheapest marked.
   - `m` `Marker` — the marker
 - **`supCount(sid)`** → `number` — How many markers have a price of their own at a supplier, plus how many sets have a default price.
   - `sid` `string` — supplier id

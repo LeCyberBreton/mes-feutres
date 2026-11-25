@@ -17,7 +17,7 @@ Eight sections. The keys of the maps are `setId:number` (one marker) unless said
 | `p` | products, new or changed | `{b brand, n name, k kind of marker, z deleted}` |
 | `f` | flags of this device | `w` welcome seen, `t` tour seen |
 | `j` | projects, by project id | see below |
-| `k` | shopping list and prices | `cu` currency, `q` quantities, `g` per set: `pr` price, `ln` link, `w` sets to buy `{setId: 1}`, `f` per marker and `h` per set: `{supplierId: [price, link]}`, `sm` how the list is read (`set`, `best`, `opt`, `one`), `so` the supplier of `one`, `ov` the supplier chosen for a marker `{markerKey: supplierId}`, `x` the épuisé markers taken off the list `{markerKey: 1}` (forgotten when the marker comes back, is épuisé again or is set to « acheter plus tard ») |
+| `k` | shopping list and prices | `cu` currency, `q` quantities, `g` per set: `pr` price, `ln` link, `w` sets to buy `{setId: 1}`, `f` per marker and `h` per set: `{supplierId: [price, link]}` (`[0, "", 1]` in `f`: that supplier does not sell the marker, and the price of its set no longer counts there), `sm` how the list is read (`set`, `best`, `opt`, `one`), `so` the supplier of `one`, `ov` the supplier chosen for a marker `{markerKey: supplierId}`, `x` the épuisé markers taken off the list `{markerKey: 1}` (forgotten when the marker comes back, is épuisé again or is set to « acheter plus tard ») |
 | `m` | favourites and notes | `{f: 1 for a favourite, n: note}` |
 | `t` | types of set the person added | `{n name, z deleted}` |
 | `u` | suppliers (shops and sites, not brands) | `{n name, w web site, sp shipping cost, fr free-shipping amount, z deleted}` |

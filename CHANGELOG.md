@@ -2,6 +2,21 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.23 — 2026-11-26
+
+### New
+- **« Sold here » on a marker’s card.** Each supplier has a switch: off, that supplier does not sell this marker. The price of the set no longer counts there for this marker, and the list sends it elsewhere (or sets it apart with « One supplier only »). On again, the price of the set is back. « Undo » works as everywhere.
+
+### Changed
+- **Clearer names for reading the shopping list**, with a sentence below that says what the choice does:
+  - *Set prices* (was « By set »): each set keeps the price and link you gave it; the suppliers are not used.
+  - *Cheapest* (was « By suppliers »): the markers are shared between your suppliers so you pay as little as possible, shipping included. « The cheapest for each marker », without shipping, stays in the comparison with its own sentence.
+  - *One supplier only* (was « One supplier »): the whole list at the chosen supplier; what it does not sell is set apart.
+- The guided tour and the guide follow these names and mention « Sold here ».
+
+### Under the hood
+- `S.k.f[key][supplier] = [0, "", 1]`: that supplier does not sell this marker; `supRec()` reads it (`no`), and `supQuote()` then leaves the price of the set out. Action `supno`, switch `.sw.s`. The choice of the mode moves to `ui/cart/mode.js` (`cartModeHTML`, `cartModeNote`). Tests: `model-suppliers`, end-to-end `test_ergonomics`.
+
 ## 2.22 — 2026-11-26
 
 ### Fixed

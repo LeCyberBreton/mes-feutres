@@ -36,6 +36,7 @@ Handlers of the suppliers: the list, the forms, and the price and link fields of
 - **`ACT.supmanage()`** — Opens the list of suppliers.
 - **`ACT.supadd()`** — Opens the form that adds a supplier.
 - **`ACT.supedit(t)`** — Opens the form that edits a supplier.
+- **`ACT.supno(t)`** — The switch « Vendu ici » on the marker card: off, the supplier never gets this marker (its own price and the price of the set no longer count); on again, the price of the set is back.
 - **`ACT.supset(t, L)`** — Opens the form that gives the same price to the whole set of the open marker.
 - **`ACT.supdel(t, L)`** — Deletes the supplier of the open form (its prices stay and come back with it; « Annuler » puts it back).
 - **`IN.supprice(el)`** — The price field of a supplier on the marker sheet: saved when the field is left; a text that is not a price is kept, with a message.

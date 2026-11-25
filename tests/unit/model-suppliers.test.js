@@ -27,10 +27,10 @@ test('a link is kept only when it is an http or https address; a price only when
 test('a marker has its own price and link at a supplier, else the price of its set', () => {
   build({ u: { a: { n: 'Boutique' }, b: { n: 'Marché' } }, k: { f: { [KEY]: { a: [1.9, 'https://a.example/600'] } }, h: { 'gn-360': { a: [1.5, 'https://a.example'], b: [1.4, ''] } } } });
   const m = marker(KEY);
-  assert.deepEqual(A.supQuote(m, 'a'), { pr: 1.9, ln: 'https://a.example/600', own: true });
-  assert.deepEqual(A.supQuote(m, 'b'), { pr: 1.4, ln: '', own: false });
-  assert.deepEqual(A.supQuote(marker('gn-360:601'), 'a'), { pr: 1.5, ln: 'https://a.example', own: false });
-  assert.deepEqual(A.supQuote(marker('fl-164:001'), 'a'), { pr: 0, ln: '', own: false });
+  assert.deepEqual(A.supQuote(m, 'a'), { pr: 1.9, ln: 'https://a.example/600', own: true, no: false });
+  assert.deepEqual(A.supQuote(m, 'b'), { pr: 1.4, ln: '', own: false, no: false });
+  assert.deepEqual(A.supQuote(marker('gn-360:601'), 'a'), { pr: 1.5, ln: 'https://a.example', own: false, no: false });
+  assert.deepEqual(A.supQuote(marker('fl-164:001'), 'a'), { pr: 0, ln: '', own: false, no: false });
 });
 
 test('the cheapest supplier is marked, only when there are at least two prices to compare', () => {
@@ -68,4 +68,13 @@ test('an amount is read with its currency and its spaces; what is not an amount 
   assert.ok(['abc', '-2', '1,2,3', '10000', '4 90 7x'].every(s => read(s).err), 'not amounts');
   assert.equal(A.supNum('4,90 €'), 4.9, 'shipping typed with its currency is kept');
   assert.deepEqual(A.supRec(['1,50 €', '']), { pr: 1.5, ln: '' });
+});
+
+test('a supplier that does not sell a marker gives it no price, not even the price of its set, and is left out of the list', () => {
+  build({ s: { [KEY]: [0, 1, 0] }, u: { a: { n: 'A' }, b: { n: 'B' } }, k: { h: { 'gn-360': { a: [1, ''], b: [2, ''] } }, f: { [KEY]: { a: [0, '', 1] } } } });
+  assert.deepEqual(A.supQuote(marker(KEY), 'a'), { pr: 0, ln: '', own: true, no: true });
+  assert.equal(A.supQuote(marker('gn-360:601'), 'a').pr, 1, 'the other markers of the set keep the price of the set');
+  assert.deepEqual(A.cartPlan('best').groups.map(g => g.s.id), ['b']);
+  assert.equal(A.cartPlan('one', 'a').unpriced.length, 1);
+  assert.equal(A.supCount('a'), 1);
 });

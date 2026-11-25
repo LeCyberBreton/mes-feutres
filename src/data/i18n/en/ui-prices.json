@@ -41,9 +41,7 @@
   "Ajoute un prix pour le calculer": "Add a price to work it out",
   "Comparer des fournisseurs": "Compare suppliers",
   "Ajoute-les avec leurs prix et leurs frais de port : la liste dit où acheter le moins cher.": "Add them with their prices and shipping costs: the list tells you where it is cheapest.",
-  "Par coffret": "By set",
   "Le moins cher": "Cheapest",
-  "Un fournisseur": "One supplier",
   "port offert": "free shipping",
   "Le moins cher de chaque feutre": "Cheapest for each marker",
   "le moins cher": "cheapest",
@@ -54,7 +52,6 @@
   "Port offert dès": "Free shipping from",
   "Facultatif : le montant d’achat à partir duquel il n’y a plus de frais de port.": "Optional: the amount from which there is no shipping cost.",
   "En gris : le prix du coffret.": "Grey: the price of the set.",
-  "Par fournisseurs": "By suppliers",
   "Meilleur total, port compris": "Best total, shipping included",
   "Comparer les fournisseurs": "Compare the suppliers",
   "Choisis une solution": "Choose a solution",
@@ -64,5 +61,6 @@
   "Frais de port non reconnus (ex. {0})": "Shipping cost not recognized (e.g. {0})",
   "Montant du port offert non reconnu (ex. {0})": "Free-shipping amount not recognized (e.g. {0})",
   "Laisse le prix et le lien vides pour retirer le prix du coffret chez ce fournisseur.": "Leave the price and the link empty to take the set price away at this supplier.",
-  "Prix du coffret retiré": "Set price removed"
+  "Prix du coffret retiré": "Set price removed",
+  "{0} ne vend pas ce feutre": "{0} does not sell this marker"
 }

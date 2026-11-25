@@ -36,6 +36,12 @@ Object.assign(ACT, {
   supadd() { openSupForm(''); },
   /** Opens the form that edits a supplier. */
   supedit(t) { openSupForm(t.dataset.id); },
+  /** The switch « Vendu ici » on the marker card: off, the supplier never gets this marker (its own price and the price of the set no longer count); on again, the price of the set is back. */
+  supno(t) {
+    const key = t.dataset.k, sid = t.dataset.s, m = markerByKey(key); if (!m) return;
+    const no = !supQuote(m, sid).no, name = (supList().find(s => s.id === sid) || {}).n || '';
+    changeU({ k: { f: { [key]: { [sid]: no ? [0, '', 1] : [0, ''] } } } }, no ? T('{0} ne vend pas ce feutre', name) : T('{0} vend ce feutre', name));
+  },
   /** Opens the form that gives the same price to the whole set of the open marker. */
   supset(t, L) { const m = markerOf(L); if (m) openSupSet(m.set); },
   /** Deletes the supplier of the open form (its prices stay and come back with it; « Annuler » puts it back). */

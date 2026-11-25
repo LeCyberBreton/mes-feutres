@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Mes feutres 2.22 — carnet de feutres de coloriage · coloring-marker notebook
+  Mes feutres 2.23 — carnet de feutres de coloriage · coloring-marker notebook
   Copyright (C) 2026 LeCyberBreton
   Free software under the GNU Affero General Public License v3 (AGPL-3.0-only), without any warranty.
   Source code and license text: https://github.com/LeCyberBreton/mes-feutres
@@ -34,16 +34,16 @@
 <meta name="twitter:description" content="Carnet gratuit de feutres de coloriage : réserve, épuisés, courses, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.">
 <meta name="twitter:image" content="https://lecyberbreton.github.io/mes-feutres/preview.png">
 <meta name="twitter:image:alt" content="Mes feutres — My markers : une grille de pastilles de couleur numérotées, néon sur fond noir / a grid of numbered neon color dots on black.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mes feutres", "alternateName": "My markers", "softwareVersion": "2.22", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser, installable)", "description": "Carnet gratuit de feutres de coloriage : réserve, épuisés, courses, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.", "url": "https://lecyberbreton.github.io/mes-feutres/", "image": "https://lecyberbreton.github.io/mes-feutres/preview.png", "inLanguage": ["fr", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/agpl-3.0.html", "sameAs": "https://github.com/LeCyberBreton/mes-feutres", "author": {"@type": "Person", "name": "LeCyberBreton", "url": "https://github.com/LeCyberBreton"}, "featureList": ["Stock, out-of-stock and shopping list per marker", "Photo of a coloring page palette to closest markers (CIEDE2000)", "Find markers by color", "Notes and favorites", "PDF color chart and CSV export", "Backup and merge", "Works offline", "Neon and light themes", "French and English"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mes feutres", "alternateName": "My markers", "softwareVersion": "2.23", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser, installable)", "description": "Carnet gratuit de feutres de coloriage : réserve, épuisés, courses, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.", "url": "https://lecyberbreton.github.io/mes-feutres/", "image": "https://lecyberbreton.github.io/mes-feutres/preview.png", "inLanguage": ["fr", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/agpl-3.0.html", "sameAs": "https://github.com/LeCyberBreton/mes-feutres", "author": {"@type": "Person", "name": "LeCyberBreton", "url": "https://github.com/LeCyberBreton"}, "featureList": ["Stock, out-of-stock and shopping list per marker", "Photo of a coloring page palette to closest markers (CIEDE2000)", "Find markers by color", "Notes and favorites", "PDF color chart and CSV export", "Backup and merge", "Works offline", "Neon and light themes", "French and English"]}</script>
 <meta name="theme-color" content="#FBF6F1">
-<meta name="build" content="09e03bd2">
+<meta name="build" content="ccbdd678">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mes feutres">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<script>(function(){var s='';try{s=localStorage.getItem('feutres-lang')||''}catch(e){}if(s!=='en'&&s!=='fr'){var n='';try{n=String((navigator.languages&&navigator.languages[0])||navigator.language||'')}catch(e){}s=/^fr([-_]|$)/i.test(n)?'fr':'en'}if(s==='en')document.write('<script src="en.js?v=66259d0d"><\/script>')})()</script>
+<script>(function(){var s='';try{s=localStorage.getItem('feutres-lang')||''}catch(e){}if(s!=='en'&&s!=='fr'){var n='';try{n=String((navigator.languages&&navigator.languages[0])||navigator.language||'')}catch(e){}s=/^fr([-_]|$)/i.test(n)?'fr':'en'}if(s==='en')document.write('<script src="en.js?v=55647226"><\/script>')})()</script>
 <script>try{var t=localStorage.getItem('feutres-theme'),m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',t==='neon'||(t==='auto'&&m)?'neon':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
 <style>
 :root{
@@ -428,6 +428,12 @@ h4.sec small{font-weight:500;color:var(--mute);margin-left:6px}
 .sup-f .go.off{opacity:.35}
 .sup-f .go .ic{width:18px;height:18px}
 .sup-card .rowx{width:100%;text-align:left}
+.sup-sell{font-size:12.5px;font-weight:500;color:var(--mute)}
+.sw.s{width:42px;height:24px;border-radius:12px}
+.sw.s::after{top:2px;left:2px;width:20px;height:20px}
+.sw.s[aria-checked=true]::after{left:20px}
+.sup.off .n{color:var(--mute)}
+.sup-off{margin:6px 0 0;font-size:13px;color:var(--mute)}
 .pal{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:7px;padding:8px 16px}
 .pal button{aspect-ratio:1;border-radius:11px;background:var(--c);box-shadow:inset 0 0 0 1.5px var(--ring)}
 .pal button:active{transform:scale(.92)}
@@ -1021,7 +1027,7 @@ return s;
 }
 LANG = detectLang();
 let EN = (typeof window !== 'undefined' && window.__EN) || {};
-const EN_URL = 'en.js?v=66259d0d';
+const EN_URL = 'en.js?v=55647226';
 function loadEnglish(done) {
 const s = document.createElement('script'), fail = () => toast(T('L’anglais demande une connexion la première fois.'));
 s.src = EN_URL;
@@ -1695,7 +1701,7 @@ const LS = 'feutres-v1';
 const DOC = 'inv/state';
 const STANDALONE = /*STANDALONE*/true;
 const SEED = /*SEED*/null;
-const APP_VER = '2.22';
+const APP_VER = '2.23';
 
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } };
@@ -2162,12 +2168,14 @@ return out.sort((a, b) => fold(a.n).localeCompare(fold(b.n)));
 const supNum = v => parseAmount(v, 10000).v;
 const supLink = l => (typeof l === 'string' && /^https?:\/\/\S+$/i.test(l.trim()) ? l.trim().slice(0, 500) : '');
 function supRec(rec) {
+if (Array.isArray(rec) && rec[2]) return { pr: 0, ln: '', no: true };
 return { pr: Array.isArray(rec) ? parseAmount(rec[0], 100000).v : 0, ln: Array.isArray(rec) ? supLink(rec[1]) : '' };
 }
 function supQuote(m, sid) {
 const k = S.k || {}, own = isObj(k.f) && isObj(k.f[m.key]) ? supRec(k.f[m.key][sid]) : { pr: 0, ln: '' };
+if (own.no) return { pr: 0, ln: '', own: true, no: true };
 const set = isObj(k.h) && isObj(k.h[m.set.id]) ? supRec(k.h[m.set.id][sid]) : { pr: 0, ln: '' };
-return { pr: own.pr || set.pr, ln: own.ln || set.ln, own: !!(own.pr || own.ln) };
+return { pr: own.pr || set.pr, ln: own.ln || set.ln, own: !!(own.pr || own.ln), no: false };
 }
 function supQuotes(m) {
 const rows = supList().map(s => Object.assign(s, supQuote(m, s.id))), priced = rows.filter(r => r.pr > 0);
@@ -4950,8 +4958,10 @@ const supPriceText = pr => (pr > 0 ? pr.toFixed(2).replace('.', LANG === 'en' ? 
 const supGoHTML = q => q.ln ? `<a class="go" href="${esc(q.ln)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(T('Ouvrir le lien de {0}', q.n))}">${ic('link')}</a>` : `<span class="go off">${ic('link')}</span>`;
 const supBestHTML = q => q.best ? `<span class="best">${T('Meilleur prix')}</span>` : '';
 function supRowHTML(q, key) {
-const inh = q.pr && !q.own ? ' inh' : '';
-return `<div class="sup" data-sup="${esc(q.id)}"><div class="sup-h"><span class="n">${esc(q.n)}</span>${supBestHTML(q)}</div>
+const inh = q.pr && !q.own ? ' inh' : '', at = `data-s="${esc(q.id)}" data-k="${esc(key)}"`;
+const sell = `<span class="sup-sell" aria-hidden="true">${T('Vendu ici')}</span><button class="sw s" role="switch" aria-checked="${!q.no}" aria-label="${esc(T('{0} vend ce feutre', q.n))}" data-act="supno" ${at}></button>`;
+if (q.no) return `<div class="sup off" data-sup="${esc(q.id)}"><div class="sup-h"><span class="n">${esc(q.n)}</span>${sell}</div><p class="sup-off">${T('Ne vend pas ce feutre : la liste ne le propose jamais chez lui.')}</p></div>`;
+return `<div class="sup" data-sup="${esc(q.id)}"><div class="sup-h"><span class="n">${esc(q.n)}</span>${supBestHTML(q)}${sell}</div>
     <div class="sup-f"><span class="pw"><input class="pl${inh}" inputmode="decimal" data-in="supprice" data-s="${esc(q.id)}" data-k="${esc(key)}" value="${esc(supPriceText(q.pr))}" placeholder="–" aria-label="${esc(T('Prix chez {0}', q.n))}"><i>${esc(kCur())}</i></span>
     <input class="pl u" data-in="suplink" data-s="${esc(q.id)}" data-k="${esc(key)}" value="${esc(q.ln)}" placeholder="${esc(T('Lien'))}" aria-label="${esc(T('Lien chez {0}', q.n))}">${supGoHTML(q)}</div></div>`;
 }
@@ -4962,7 +4972,7 @@ for (const q of qs) {
 const row = $('[data-sup="' + q.id + '"]', L.sheet); if (!row) continue;
 const b = $('.best', row), h = $('.sup-h', row), go = $('.go', row), pf = $('[data-in="supprice"]', row);
 if (b) b.remove();
-if (q.best) h.insertAdjacentHTML('beforeend', supBestHTML(q));
+if (q.best) $('.sup-sell', h).insertAdjacentHTML('beforebegin', supBestHTML(q));
 if (go) go.outerHTML = supGoHTML(q);
 if (pf) pf.classList.toggle('inh', !!(q.pr && !q.own));
 [['supprice', supPriceText(q.pr)], ['suplink', q.ln]].forEach(([k, v]) => {
@@ -4979,7 +4989,7 @@ const inh = `<p class="hint tight sup-hint"${qs.some(q => q.pr && !q.own) ? '' :
 return `<h4 class="sec">${T('Où l’acheter')} <small>${T('Prix d’un feutre')}</small></h4><div class="cardbox sup-card">${rows}${set}<button class="rowx" data-act="supmanage"><span class="lbl">${T('Gérer les fournisseurs')}</span><span class="chev">${ic('next')}</span></button></div>${inh}`;
 }
 function supSectionDraw(L, m) {
-const box = $('[data-r="mko"]', L.sheet), sig = m.key + '|' + supList().map(s => s.id).join(',');
+const box = $('[data-r="mko"]', L.sheet), sig = m.key + '|' + supQuotes(m).map(q => q.id + (q.no ? '-' : '')).join(',');
 if (box && box.dataset.sig === sig && box.firstChild) { supSectionPatch(L, m); return; }
 setR(L.sheet, 'mko', supSectionHTML(m));
 if (box) box.dataset.sig = sig;
@@ -5359,11 +5369,16 @@ return (t.priced ? `<div class="ctot"><span>${T('Total estimé')}${note ? `<smal
 `<div class="crow">${share ? `<button class="btn" data-act="cshare">${T('Partager')}</button>` : ''}<button class="btn ghost" data-act="ccopy">${share ? T('Copier') : T('Copier la liste')}</button></div>`;
 }
 
+const cartModeNote = mode => mode === 'set' ? T('Chaque coffret garde le prix et le lien que tu lui as donnés ici. Les fournisseurs ne servent pas.')
+: mode === 'one' ? T('Toute la liste chez le fournisseur choisi plus bas. Les feutres qu’il ne vend pas sont mis à part.')
+: mode === 'best' ? T('Chaque feutre va chez le fournisseur qui le vend le moins cher, sans compter le port.')
+: T('L’appli répartit les feutres entre tes fournisseurs pour payer le moins possible, frais de port compris.');
 function cartModeHTML(mode) {
 if (!supList().length) return `<div class="cardbox"><button class="rowx" data-act="supmanage"><span class="lbl">${T('Comparer des fournisseurs')}<small>${T('Ajoute-les avec leurs prix et leurs frais de port : la liste dit où acheter le moins cher.')}</small></span><span class="chev">${ic('next')}</span></button></div>`;
-return `<div class="cmode">${pjSeg('cmode', mode === 'best' ? 'opt' : mode, [['set', T('Par coffret')], ['opt', T('Par fournisseurs')], ['one', T('Un fournisseur')]])}</div>` +
-(mode === 'set' ? `<p class="hint tight">${T('Par coffret, la liste prend le prix donné à chaque coffret ici, pas les prix des fournisseurs.')}</p>` : '');
+return `<div class="cmode">${pjSeg('cmode', mode === 'best' ? 'opt' : mode, [['set', T('Prix des coffrets')], ['opt', T('Le moins cher')], ['one', T('Un seul fournisseur')]])}</div>` +
+`<p class="hint tight">${cartModeNote(mode)}</p>`;
 }
+
 const cartSupSum = (n, x, free) => plural(n, T('feutre'), T('feutres')) + ' · ' + fmtMoney(x.sub) + (x.ship ? ' + ' + T('port {0}', fmtMoney(x.ship)) : free ? ' · ' + T('port offert') : '');
 function cartOptions(mode, one) {
 const best = cartPlan('best'), opt = cartPlan('opt'), rows = cartCompare(), ps = n => plural(n, T('fournisseur'), T('fournisseurs'));
@@ -5457,7 +5472,7 @@ a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
 a.push(['spark', 'Nouveautés de la version 2.19', `
-    <ul><li><b>La liste d’achat par fournisseur</b> : <b>Le moins cher</b> envoie chaque feutre chez le fournisseur qui le vend le moins cher, avec un sous-total par fournisseur ; <b>Un fournisseur</b> achète tout au même endroit. Chaque fournisseur peut avoir des <b>frais de port</b> (et un montant de port offert) : la comparaison les ajoute pour trouver la solution la plus avantageuse. Le total est toujours affiché en bas, avec le détail par fournisseur. <b>Meilleur total</b> cherche la combinaison la moins chère, port compris ; un bouton d’échange change le fournisseur d’un feutre ; chaque fournisseur a « Copier » et « Tout acheté ».</li>
+    <ul><li><b>La liste d’achat par fournisseur</b> : en haut de « À racheter », trois choix, et une phrase dessous qui dit ce que fait celui qui est pris. <b>Prix des coffrets</b> prend le prix donné à chaque coffret dans la liste. <b>Le moins cher</b> répartit les feutres entre tes fournisseurs pour payer le moins possible, <b>frais de port</b> compris (huit fournisseurs essayés au plus) ; dans la comparaison, « Le moins cher de chaque feutre » ne compte pas le port. <b>Un seul fournisseur</b> achète tout au même endroit. Le total est toujours affiché en bas, avec le détail par fournisseur ; un bouton d’échange change le fournisseur d’un feutre ; chaque fournisseur a « Copier » et « Tout acheté ». Sur la fiche d’un feutre, décoche <b>Vendu ici</b> chez un fournisseur qui ne le vend pas.</li>
     <li><b>Plusieurs gammes sur un coloriage</b> : coche acryliques, gel pens, alcool… pour les combiner sur une page A4 ou dans un projet. Le <b>pailleté</b> n’est jamais choisi tout seul ; avec <b>Pailleté en touches</b>, tu remplaces toi-même un feutre par un pailleté.</li>
     <li><b>Par couleur ou par taille</b> : le feutre le plus proche de chaque couleur, ou une gamme pour les petites zones (le gel) et une autre pour les grandes (l’acrylique). Sur une page A4, le dessin entier s’affiche avec les petites zones hachurées et le seuil se règle sans refaire le calcul ; sur un projet, ajoute la photo du coloriage en entier.</li>
     <li><b>Types de coffret</b> (standard, pailleté, métallisé, fluo, pastel, ou le tien) dans la fiche d’un coffret.</li>
@@ -5525,7 +5540,7 @@ a.push(['bag', 'Gammes, tailles et fournisseurs', `
     <p>Un coloriage peut combiner <b>plusieurs gammes</b> (acryliques, gel pens, alcool…) : coche-les sur la carte « Gammes à combiner » d’un projet ou d’une page A4. Le <b>pailleté</b> n’est jamais choisi tout seul ; avec « Pailleté en touches », le bouton ⇄ d’une ligne propose aussi des pailletés proches.</p>
     <ul><li><b>Par couleur</b> prend le feutre le plus proche ; <b>Par taille</b> met une gamme sur les petites zones (le gel) et une autre sur les grandes. Pour un projet, ajoute la photo du coloriage en entier : la taille des zones est <b>estimée</b> et se corrige ligne par ligne. Sur une page A4, les tailles sont exactes et le seuil se déplace sans refaire le calcul.</li>
     <li>Le <b>type d’un coffret</b> (standard, pailleté, métallisé, fluo, pastel, ou le tien) se règle dans sa fiche.</li>
-    <li><b>Fournisseurs</b> (⋯ › Fournisseurs) : tes boutiques, avec frais de port et port offert. Chaque feutre y a un prix et un lien. Dans « À racheter », <b>Par fournisseurs</b> choisit le moins cher de chaque feutre ou le <b>meilleur total</b>, port compris (huit fournisseurs essayés au plus) ; <b>Un fournisseur</b> achète tout au même endroit.</li></ul>
+    <li><b>Fournisseurs</b> (⋯ › Fournisseurs) : tes boutiques, avec frais de port et port offert. Chaque feutre y a un prix et un lien. Dans « À racheter », <b>Le moins cher</b> cherche le <b>meilleur total</b>, port compris ; <b>Un seul fournisseur</b> achète tout au même endroit. Sur la fiche d’un feutre, <b>Vendu ici</b> se décoche chez un fournisseur qui ne le vend pas.</li></ul>
     <p class="tip">Des visites guidées par thème l’expliquent en images : ⋯ › Visites guidées.</p>`]);
 a.push(['star', 'Notes et favoris', `
     <p>Sur la fiche d’un feutre :</p>
@@ -5580,7 +5595,7 @@ a.push(['book', 'What is this app for?', `
     <p><b>My markers</b> is your notebook for coloring markers: free, no account, no ads. Each set (GuangNa, Flysea, Languo, Chen Rui…) is stored with all its numbers, shown as dots in the marker’s color.</p>
     <p>For each number, you note how many spares you have <b>in stock</b>, whether it is <b>out of stock</b> (you no longer have it) and whether you want to <b>buy it again</b>. A photo of a coloring page tells you which markers in your collection come closest.</p>${local ? '\n    <p>Your data stays <b>on this device</b>: nothing is sent, nothing is tracked.</p>' : ''}${legendHTML()}`, true]);
 a.push(['spark', 'What’s new in version 2.19', `
-    <ul><li><b>The shopping list by supplier</b>: <b>Cheapest</b> sends each marker to the supplier that sells it cheapest, with a subtotal per supplier; <b>One supplier</b> buys everything in one place. Each supplier can have <b>shipping costs</b> (and an amount for free shipping): the comparison adds them to find the best deal. The total is always shown at the bottom, with the detail per supplier. <b>Best total</b> looks for the cheapest combination, shipping included; a swap button changes the supplier of a marker; each supplier has “Copy” and “All bought”.</li>
+    <ul><li><b>The shopping list by supplier</b>: at the top of the shopping list, three choices, and a sentence below that says what the chosen one does. <b>Set prices</b> uses the price given to each set in the list. <b>Cheapest</b> shares the markers between your suppliers to pay as little as possible, <b>shipping costs</b> included (eight suppliers tried at most); in the comparison, “The cheapest for each marker” leaves shipping out. <b>One supplier only</b> buys everything in one place. The total is always shown at the bottom, with the detail per supplier; a swap button changes the supplier of a marker; each supplier has “Copy” and “All bought”. On a marker’s card, switch off <b>Sold here</b> for a supplier that does not sell it.</li>
     <li><b>Several ranges on one coloring</b>: tick acrylic, gel pens, alcohol… to combine them on an A4 page or in a project. <b>Glitter</b> is never chosen by itself; with <b>Glitter as accents</b> you swap a marker for a glitter one yourself.</li>
     <li><b>By color or by size</b>: the closest marker for each color, or one range for the small areas (gel) and another for the large ones (acrylic). On an A4 page the whole drawing is shown with the small areas hatched and the threshold changes without computing the page again; on a project, add the photo of the whole coloring.</li>
     <li><b>Types of set</b> (standard, glitter, metallic, neon, pastel, or your own) in the form of a set.</li>
@@ -5648,7 +5663,7 @@ a.push(['bag', 'Ranges, sizes and suppliers', `
     <p>A coloring can combine <b>several ranges</b> (acrylic, gel pens, alcohol…): tick them on the « Ranges to combine » card of a project or an A4 page. <b>Glitter</b> is never chosen by itself; with « Glitter as accents », the ⇄ button of a row also offers close glitter markers.</p>
     <ul><li><b>By color</b> takes the closest marker; <b>By size</b> puts one range on the small areas (gel) and another on the large ones. For a project, add the photo of the whole coloring: the size of the areas is <b>estimated</b> and can be corrected row by row. On an A4 page the sizes are exact and the threshold moves without computing the page again.</li>
     <li>The <b>type of a set</b> (standard, glitter, metallic, neon, pastel, or your own) is set in its form.</li>
-    <li><b>Suppliers</b> (⋯ › Suppliers): your shops, with shipping and free shipping. Each marker has a price and a link there. In « Shopping list », <b>By suppliers</b> picks the cheapest for each marker or the <b>best total</b>, shipping included (eight suppliers tried at most); <b>One supplier</b> buys everything in one place.</li></ul>
+    <li><b>Suppliers</b> (⋯ › Suppliers): your shops, with shipping and free shipping. Each marker has a price and a link there. In « Shopping list », <b>Cheapest</b> looks for the <b>best total</b>, shipping included; <b>One supplier only</b> buys everything in one place. On a marker’s card, <b>Sold here</b> is switched off for a supplier that does not sell it.</li></ul>
     <p class="tip">Guided tours by theme explain it step by step: ⋯ › Guided tours.</p>`]);
 a.push(['star', 'Notes and favorites', `
     <p>On a marker’s card:</p>
@@ -6490,6 +6505,11 @@ Object.assign(ACT, {
 supmanage() { supOpen(); },
 supadd() { openSupForm(''); },
 supedit(t) { openSupForm(t.dataset.id); },
+supno(t) {
+const key = t.dataset.k, sid = t.dataset.s, m = markerByKey(key); if (!m) return;
+const no = !supQuote(m, sid).no, name = (supList().find(s => s.id === sid) || {}).n || '';
+changeU({ k: { f: { [key]: { [sid]: no ? [0, '', 1] : [0, ''] } } } }, no ? T('{0} ne vend pas ce feutre', name) : T('{0} vend ce feutre', name));
+},
 supset(t, L) { const m = markerOf(L); if (m) openSupSet(m.set); },
 supdel(t, L) {
 const id = L.props.sid; if (!id) return;
@@ -8019,7 +8039,7 @@ title: T('Tes fournisseurs'),
 text: T('Ta liste à toi, que tu modifies quand tu veux. Un fournisseur est une boutique ou un site, pas une marque : une même marque peut se vendre chez plusieurs. Les prix de ta liste de courses y deviennent « Ma boutique ».') });
 A.push({ scene: 'cart', el: () => tourQ('.cmode', tourTop()) || tourQ('.cfoot .ctot', tourTop()),
 title: T('Où acheter la liste'),
-text: T('Dans « À racheter », choisis Par coffret, Par fournisseurs (le meilleur total port compris, ou le moins cher de chaque feutre) ou Un fournisseur. Chaque fournisseur a ses boutons Copier et Tout acheté, un bouton ⇄ change le fournisseur d’un feutre, et le total reste en bas.') });
+text: T('En haut de « À racheter », trois choix : Prix des coffrets (le prix donné à chaque coffret), Le moins cher (les feutres répartis entre tes fournisseurs, port compris) ou Un seul fournisseur ; la phrase dessous dit ce que fait le choix. Chaque fournisseur a ses boutons Copier et Tout acheté, un bouton ⇄ change le fournisseur d’un feutre, et le total reste en bas.') });
 A.push({ scene: 'supform', el: () => { const f = tourQ('[data-f="sship"]', tourTop()); return f ? f.closest('.field') : null; },
 title: T('Les frais de port'),
 text: T('Donne à un fournisseur ses frais de port, et le montant à partir duquel le port est offert : ils s’ajoutent à son total dans la liste, pour savoir ce qui revient vraiment le moins cher.') });

@@ -17,7 +17,7 @@ class CartSuppliers(helpers.AppCase):
         page.wait_for_selector('.cfoot .ctot')
 
     def cheapest(self, page):
-        """« Par fournisseurs » (the best total, shipping included), then « Le moins cher de chaque feutre » in the comparison."""
+        """« Le moins cher » (the best total, shipping included), then « Le moins cher de chaque feutre » in the comparison."""
         page.click('.cmode [data-act="cmode"][data-v="opt"]')
         page.click('[data-act="ccmp"]')
         page.click('.ccmp [data-act="cmode"][data-v="best"]')
@@ -43,7 +43,7 @@ class CartSuppliers(helpers.AppCase):
         self.assertEqual(page.locator('.li a.go').count(), 0)
 
     def test_one_supplier_for_everything_chosen_from_the_comparison(self):
-        """The comparison opens with « Un fournisseur »; choosing a supplier closes it, reads the list at its prices and lists what it does not sell."""
+        """The comparison opens with « Un seul fournisseur »; choosing a supplier closes it, reads the list at its prices and lists what it does not sell."""
         page = self.open_page(nb=helpers.notebook(s=OUT, u=SUPPLIERS, k=dict(PRICES, q={'gn-360:600': 2})))
         self.open_cart(page)
         page.click('[data-act="cmode"][data-v="one"]')

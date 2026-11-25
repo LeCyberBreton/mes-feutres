@@ -39,9 +39,10 @@ Rule: a marker is found the way the app names it (« GuangNa 612 »), a link can
 
 - « GuangNa 612 » finds the 612 of GuangNa only.
 - « marche.example » becomes https://marche.example, on the supplier and on a marker.
-- « Par fournisseurs » is the best total; a marker without a price has « Ajouter un prix », « Acheté » and the ×.
+- Each choice says what it does; « Le moins cher » is the best total; a marker without a price has « Ajouter un prix », « Acheté » and the ×.
 - Four headings; the theme line says which one is on.
 - The 120 of GuangNa has no numbers yet: no chips, no search field.
+- « Vendu ici » off: the price of the set no longer counts there and the list sends the marker elsewhere; « Annuler » puts it back.
 
 ### `test_projects.py`
 

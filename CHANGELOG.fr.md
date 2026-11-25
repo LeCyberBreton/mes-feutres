@@ -2,6 +2,21 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.23 — 2026-11-26
+
+### Nouveau
+- **« Vendu ici » sur la fiche d’un feutre.** Chaque fournisseur a un interrupteur : décoché, ce fournisseur ne vend pas ce feutre. Le prix du coffret ne compte plus chez lui pour ce feutre, et la liste l’envoie ailleurs (ou le met à part en « Un seul fournisseur »). Recoché, le prix du coffret revient. « Annuler » marche comme partout.
+
+### Modifié
+- **Des noms plus clairs pour lire la liste à racheter**, et une phrase dessous qui dit ce que fait le choix :
+  - *Prix des coffrets* (avant « Par coffret ») : chaque coffret garde le prix et le lien que tu lui as donnés ; les fournisseurs ne servent pas.
+  - *Le moins cher* (avant « Par fournisseurs ») : les feutres sont répartis entre tes fournisseurs pour payer le moins possible, frais de port compris. « Le moins cher de chaque feutre », sans le port, reste dans la comparaison et a sa propre phrase.
+  - *Un seul fournisseur* (avant « Un fournisseur ») : toute la liste chez le fournisseur choisi ; ce qu’il ne vend pas est mis à part.
+- La visite guidée et la notice suivent ces noms et parlent de « Vendu ici ».
+
+### Sous le capot
+- `S.k.f[clé][fournisseur] = [0, "", 1]` : ce fournisseur ne vend pas ce feutre ; `supRec()` le lit (`no`), `supQuote()` ne prend alors pas le prix du coffret. Action `supno`, interrupteur `.sw.s`. Le choix du mode passe dans `ui/cart/mode.js` (`cartModeHTML`, `cartModeNote`). Tests : `model-suppliers`, bout en bout `test_ergonomics`.
+
 ## 2.22 — 2026-11-26
 
 ### Corrigé

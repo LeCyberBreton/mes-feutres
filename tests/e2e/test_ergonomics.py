@@ -39,11 +39,12 @@ class Ergonomics(helpers.AppCase):
         self.assertEqual(page.evaluate("JSON.parse(localStorage.getItem('feutres-v1')).u.b.w"), 'https://marche.example')
 
     def test_the_list_by_supplier_opens_on_the_best_total_and_every_line_can_be_acted_on(self):
-        """« Par fournisseurs » is the best total; a marker without a price has « Ajouter un prix », « Acheté » and the ×."""
+        """Each choice says what it does; « Le moins cher » is the best total; a marker without a price has « Ajouter un prix », « Acheté » and the ×."""
         page = self.open_page(nb=helpers.notebook(s=OUT, u=SUP, k=PRICES))
         page.click('.bbar [data-k="cart"]')
-        self.assertIn('pas les prix des fournisseurs', page.inner_text('.sh-scroll'))
+        self.assertIn('Les fournisseurs ne servent pas', page.inner_text('.cmode + .hint'))
         page.click('.cmode [data-act="cmode"][data-v="opt"]')
+        page.wait_for_selector('.cmode + .hint:has-text("frais de port compris")')
         page.wait_for_selector('.ccmp [data-act="ccmp"] small:has-text("Meilleur total")')
         self.assertEqual(page.locator('.gsup').count(), 1)
         self.assertEqual(page.locator('.li [data-act="cunbuy"]').count(), 2)
@@ -70,3 +71,24 @@ class Ergonomics(helpers.AppCase):
         self.assertFalse(page.is_visible('label.search:has([data-in="pq"])'))
         page.click('.setc:has-text("360")')
         page.wait_for_selector('[data-r="chips"] .chip')
+
+    def test_a_supplier_can_be_switched_off_for_a_marker_it_does_not_sell(self):
+        """« Vendu ici » off: the price of the set no longer counts there and the list sends the marker elsewhere; « Annuler » puts it back."""
+        nb = helpers.notebook(s={'gn-360:600': [0, 1, 0]}, u=SUP, k={'h': {'gn-360': {'a': [1, ''], 'b': [2, '']}}, 'sm': 'best'})
+        page = self.open_page(nb=nb)
+        page.click('.pcard:has-text("360")')
+        page.click('.dotb[data-num="600"]')
+        page.click('.sup:has-text("Boutique Créa") [data-act="supno"]')
+        page.wait_for_selector('.sup.off:has-text("Boutique Créa") .sup-off')
+        self.assertEqual(page.get_attribute('.sup:has-text("Boutique Créa") [data-act="supno"]', 'aria-checked'), 'false')
+        self.assertEqual(page.locator('.sup:has-text("Boutique Créa") input').count(), 0)
+        page.keyboard.press('Escape')
+        page.keyboard.press('Escape')
+        page.click('.bbar [data-k="cart"]')
+        self.assertEqual(page.locator('.glabel').first.inner_text(), 'Marché en ligne')
+        page.keyboard.press('Escape')
+        page.click('.pcard:has-text("360")')
+        page.click('.dotb[data-num="600"]')
+        page.click('.sup:has-text("Boutique Créa") [data-act="supno"]')
+        page.wait_for_selector('.sup:not(.off):has-text("Boutique Créa") input[data-in="supprice"]')
+        self.assertEqual(page.input_value('.sup:has-text("Boutique Créa") input[data-in="supprice"]'), '1,00')

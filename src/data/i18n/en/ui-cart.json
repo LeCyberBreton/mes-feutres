@@ -18,5 +18,10 @@
   "Retirer": "Remove",
   "Coffrets à acheter": "Sets to buy",
   "Ajouter un prix": "Add a price",
-  "Par coffret, la liste prend le prix donné à chaque coffret ici, pas les prix des fournisseurs.": "By set, the list uses the price given to each set here, not the prices of the suppliers."
+  "Prix des coffrets": "Set prices",
+  "Un seul fournisseur": "One supplier only",
+  "Chaque coffret garde le prix et le lien que tu lui as donnés ici. Les fournisseurs ne servent pas.": "Each set keeps the price and link you gave it here. The suppliers are not used.",
+  "Toute la liste chez le fournisseur choisi plus bas. Les feutres qu’il ne vend pas sont mis à part.": "The whole list at the supplier chosen below. The markers it does not sell are set apart.",
+  "Chaque feutre va chez le fournisseur qui le vend le moins cher, sans compter le port.": "Each marker goes to the supplier that sells it cheapest, shipping left out.",
+  "L’appli répartit les feutres entre tes fournisseurs pour payer le moins possible, frais de port compris.": "The app shares the markers between your suppliers so you pay as little as possible, shipping included."
 }

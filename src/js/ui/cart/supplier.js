@@ -1,22 +1,9 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file The shopping list by supplier: the choice of how to read it, the comparison of the suppliers and the
- * lines of each supplier with its subtotal and its shipping.
+ * @file The shopping list by supplier: the comparison of the suppliers and the lines of each supplier with its
+ * subtotal and its shipping (the choice of how to read the list is in mode.js).
  */
-
-/**
- * The three ways to read the list (the second one opens on « Meilleur total, port compris »; « Le moins cher de
- * chaque feutre » is in the comparison), with a note on where the prices come from by set, and a way to add
- * suppliers when there are none.
- * @param {string} mode - the current one: "set", "best", "opt" or "one"
- * @returns {string}
- */
-function cartModeHTML(mode) {
-  if (!supList().length) return `<div class="cardbox"><button class="rowx" data-act="supmanage"><span class="lbl">${T('Comparer des fournisseurs')}<small>${T('Ajoute-les avec leurs prix et leurs frais de port : la liste dit où acheter le moins cher.')}</small></span><span class="chev">${ic('next')}</span></button></div>`;
-  return `<div class="cmode">${pjSeg('cmode', mode === 'best' ? 'opt' : mode, [['set', T('Par coffret')], ['opt', T('Par fournisseurs')], ['one', T('Un fournisseur')]])}</div>` +
-    (mode === 'set' ? `<p class="hint tight">${T('Par coffret, la liste prend le prix donné à chaque coffret ici, pas les prix des fournisseurs.')}</p>` : '');
-}
 
 /**
  * One line of an amount with what it is made of: « 12 feutres · 9,50 € + port 4,90 € ».

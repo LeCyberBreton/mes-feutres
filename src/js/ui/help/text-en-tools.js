@@ -36,7 +36,7 @@ function helpToolsEN() {
     <p>A coloring can combine <b>several ranges</b> (acrylic, gel pens, alcohol…): tick them on the « Ranges to combine » card of a project or an A4 page. <b>Glitter</b> is never chosen by itself; with « Glitter as accents », the ⇄ button of a row also offers close glitter markers.</p>
     <ul><li><b>By color</b> takes the closest marker; <b>By size</b> puts one range on the small areas (gel) and another on the large ones. For a project, add the photo of the whole coloring: the size of the areas is <b>estimated</b> and can be corrected row by row. On an A4 page the sizes are exact and the threshold moves without computing the page again.</li>
     <li>The <b>type of a set</b> (standard, glitter, metallic, neon, pastel, or your own) is set in its form.</li>
-    <li><b>Suppliers</b> (⋯ › Suppliers): your shops, with shipping and free shipping. Each marker has a price and a link there. In « Shopping list », <b>By suppliers</b> picks the cheapest for each marker or the <b>best total</b>, shipping included (eight suppliers tried at most); <b>One supplier</b> buys everything in one place.</li></ul>
+    <li><b>Suppliers</b> (⋯ › Suppliers): your shops, with shipping and free shipping. Each marker has a price and a link there. In « Shopping list », <b>Cheapest</b> looks for the <b>best total</b>, shipping included; <b>One supplier only</b> buys everything in one place. On a marker’s card, <b>Sold here</b> is switched off for a supplier that does not sell it.</li></ul>
     <p class="tip">Guided tours by theme explain it step by step: ⋯ › Guided tours.</p>`]);
   a.push(['star', 'Notes and favorites', `
     <p>On a marker’s card:</p>

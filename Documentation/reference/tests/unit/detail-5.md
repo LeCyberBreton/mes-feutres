@@ -46,6 +46,7 @@ The suppliers (not brands): the list, a price and a link per marker, the price o
 - the prices of the shopping list per set become the supplier « Ma boutique », once
 - the price text uses the decimal separator of the language, nothing without a price
 - an amount is read with its currency and its spaces; what is not an amount is reported
+- a supplier that does not sell a marker gives it no price, not even the price of its set, and is left out of the list
 
 ### `model-wish.test.js`
 
