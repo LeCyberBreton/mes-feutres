@@ -63,7 +63,7 @@ function tourStepsMain() {
       title: T('Une note par feutre'),
       text: T('Écris ce que tu veux : elle s’enregistre toute seule et la recherche la retrouve. Dessous, « Couleurs proches » montre ses voisins dans tous tes coffrets.') });
   }
-  A.push({ scene: 'home',
+  A.push({ scene: 'home', el: () => tourQ('.seg [data-k="pro"]'),
     title: T('Une photo, une page à colorier'),
     text: T('Dans l’onglet Projets, « Page A4 » transforme une photo en page numérotée prête à imprimer, avec tes feutres : plusieurs gammes sur une page, gel pour les petites zones et acrylique pour les grandes, et une solution cachée derrière un petit calcul. Des visites par thème l’expliquent (menu ⋯ › Visites guidées).') });
   A.push({ scene: 'home', el: () => tourQ('.bbar [data-k="cart"]'),

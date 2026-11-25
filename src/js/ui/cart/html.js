@@ -5,6 +5,28 @@
  */
 
 /**
+ * The quantity buttons of a line of the list, what comes after them (a price, links) and the × that takes the marker
+ * off the list.
+ * @param {Marker} m - the marker, with its quantity (m.q)
+ * @param {string} at - its data-set and data-num attributes
+ * @param {string} [mid] - markup between the quantity and the ×
+ * @returns {string}
+ */
+const cartQtyHTML = (m, at, mid) => `<span class="qs"><button class="qb" data-act="cqty" ${at} data-d="-1" aria-label="${T('Acheter un de moins')}"${m.q <= 1 ? ' disabled' : ''}>${ic('minus')}</button><i>${m.q}</i><button class="qb" data-act="cqty" ${at} data-d="1" aria-label="${T('Acheter un de plus')}">${ic('plus')}</button>${mid || ''}<button class="qb rm" data-act="cunbuy" ${at} aria-label="${T('Retirer de la liste')}">${ic('x')}</button></span>`;
+
+/**
+ * A marker of the list by supplier that no chosen supplier sells at a known price: its quantity, a button that opens its
+ * card to give it a price, the × and « Acheté ».
+ * @param {Marker} m - the marker, with its quantity (m.q)
+ * @returns {string}
+ */
+function cartUnpricedHTML(m) {
+  const at = `data-set="${esc(m.set.id)}" data-num="${esc(m.num)}"`;
+  return `<div class="li"><span class="dot${m.color ? ccs(m.color) : ' unk'}">${numHTML(m.num)}</span><div class="tx"><b>${esc(m.set.product.brand)} ${esc(m.num)}</b><small>${m.o ? `<span class="tg o">${T('Épuisé')}</span>` : ''}<button class="chipb dim" data-act="mk" ${at}>${ic('plus')}${T('Ajouter un prix')}</button></small>${cartQtyHTML(m, at)}</div>
+    <div class="acts"><button class="pillbtn main" data-act="cbought" ${at}>${T('Acheté')}</button></div></div>`;
+}
+
+/**
  * One marker of the shopping list: dot, tags, quantity buttons and the « Acheté » button.
  * @param {Object} g - its group (see cartGroups)
  * @param {Marker} m - the marker (see mInfo)
@@ -12,7 +34,7 @@
  */
 function cartItemHTML(g, m) {
   const c = m.color, sid = esc(g.s.id), num = esc(m.num), at = `data-set="${sid}" data-num="${num}"`;
-  const qs = `<span class="qs"><button class="qb" data-act="cqty" ${at} data-d="-1" aria-label="${T('Acheter un de moins')}"${m.q <= 1 ? ' disabled' : ''}>${ic('minus')}</button><i>${m.q}</i><button class="qb" data-act="cqty" ${at} data-d="1" aria-label="${T('Acheter un de plus')}">${ic('plus')}</button>${g.pr ? `<em>${fmtMoney(r2(g.pr * m.q))}</em>` : ''}<button class="qb rm" data-act="cunbuy" ${at} aria-label="${T('Retirer de la liste')}">${ic('x')}</button></span>`;
+  const qs = cartQtyHTML(m, at, g.pr ? `<em>${fmtMoney(r2(g.pr * m.q))}</em>` : '');
   return `<div class="li"><span class="dot${c ? ccs(c) : ' unk'}">${numHTML(m.num)}</span>
     <div class="tx"><b>${esc(g.P.brand)} ${esc(m.num)}</b><small>${m.o ? `<span class="tg o">${T('Épuisé')}</span>` : ''}${m.b ? `<span class="tg b">${T('Plus tard')}</span>` : ''}</small>${qs}</div>
     <div class="acts"><button class="pillbtn main" data-act="cbought" ${at}>${T('Acheté')}</button></div></div>`;

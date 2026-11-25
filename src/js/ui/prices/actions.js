@@ -61,10 +61,10 @@ Object.assign(IN, {
     if (lf) lf.value = r.ln;
     setR(L.el, 'ferr', '');
   },
-  /** The link field of a supplier on the marker sheet: saved when the field is left, refused unless it starts with http. */
+  /** The link field of a supplier on the marker sheet: saved when the field is left (« boutique.fr/x » gets https://), refused when it is not a web address. */
   suplink(el) {
-    const v = el.value.trim(), ln = supLink(v);
-    if (v && !ln) { toast(T('Le lien doit commencer par http:// ou https://')); return; }
-    supSave(el.dataset.k, el.dataset.s, { ln }); supDone(el);
+    const l = parseLink(el.value);
+    if (l.err) { toast(T('Lien non reconnu : il doit ressembler à https://…')); return; }
+    el.value = l.v; supSave(el.dataset.k, el.dataset.s, { ln: l.v }); supDone(el);
   }
 });

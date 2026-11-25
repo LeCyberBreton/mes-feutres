@@ -46,7 +46,7 @@ function helpStartFR(local) {
     <li><b>Acheter plus tard</b> : l’ajoute à ta liste de courses.</li>
     <li><b>Précédent / Suivant</b> : passe au numéro voisin sans fermer la fiche.</li></ul>`]);
   a.push(['bag', 'Liste de courses', `
-    <p><b>Courses</b>, dans la barre du bas, rassemble les feutres épuisés et ceux marqués « acheter plus tard ».</p>
+    <p><b>À racheter</b>, dans la barre du bas, rassemble les feutres épuisés et ceux marqués « acheter plus tard ».</p>
     <ul><li><b>− / +</b> : la quantité à racheter de chaque feutre.</li>
     <li><b>Coffrets à acheter</b> : ceux que tu ajoutes depuis « Quoi acheter ? » ou depuis une proposition de feutre sont aussi dans la liste, et dans la liste partagée.</li>
     <li><b>Acheté</b> : le feutre sort de la liste et ta réserve augmente de la quantité achetée. <b>Tout acheté</b> en fait autant pour un coffret entier. « Annuler » rattrape une erreur.</li>

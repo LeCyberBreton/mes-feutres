@@ -41,7 +41,7 @@ class PageA4(helpers.AppCase):
         """The page shows, then the PDF and the SVG download as real files."""
         page = self.open_page()
         self.make(page)
-        self.assertGreater(page.eval_on_selector('.pa-pg', 'e => e.naturalWidth'), 100)
+        self.assertGreater(page.eval_on_selector('.pa-pg', 'e => e.decode().then(() => e.naturalWidth)'), 100)
         with page.expect_download() as pdf:
             page.click('[data-act="papdf"]')
         with open(pdf.value.path(), 'rb') as fh:

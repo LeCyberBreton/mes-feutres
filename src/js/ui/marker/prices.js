@@ -9,7 +9,7 @@
  * @param {number} pr - the price, 0 for none
  * @returns {string}
  */
-const supPriceText = pr => (pr > 0 ? (pr % 1 ? pr.toFixed(2) : String(pr)).replace('.', LANG === 'en' ? '.' : ',') : '');
+const supPriceText = pr => (pr > 0 ? pr.toFixed(2).replace('.', LANG === 'en' ? '.' : ',') : '');
 
 /**
  * The button that opens the link of a supplier, or the same button off when there is no link.

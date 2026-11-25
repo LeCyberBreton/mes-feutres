@@ -33,6 +33,16 @@ Rule: a price typed with its currency is kept, a text that is not a price is rep
 - The form opens on the supplier that gives the set a price, follows the supplier chosen, and emptied it removes the price.
 - The marker leaves the list and the counter, stays épuisé; « Acheter plus tard » puts it back.
 
+### `test_ergonomics.py`
+
+Rule: a marker is found the way the app names it (« GuangNa 612 »), a link can be typed without https://, the list by supplier opens on the best total and every line of it can be acted on, the menu is in groups, and an empty set shows no filter.
+
+- « GuangNa 612 » finds the 612 of GuangNa only.
+- « marche.example » becomes https://marche.example, on the supplier and on a marker.
+- « Par fournisseurs » is the best total; a marker without a price has « Ajouter un prix », « Acheté » and the ×.
+- Four headings; the theme line says which one is on.
+- The 120 of GuangNa has no numbers yet: no chips, no search field.
+
 ### `test_projects.py`
 
 Rule: a page scanned from the bottom bar is read the right way (exact for a screenshot, white balance for a photo), and the reading can be changed and undone.

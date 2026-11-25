@@ -16,5 +16,7 @@
   "Copier": "Copy",
   "Modifier le lien": "Edit the link",
   "Retirer": "Remove",
-  "Coffrets à acheter": "Sets to buy"
+  "Coffrets à acheter": "Sets to buy",
+  "Ajouter un prix": "Add a price",
+  "Par coffret, la liste prend le prix donné à chaque coffret ici, pas les prix des fournisseurs.": "By set, the list uses the price given to each set here, not the prices of the suppliers."
 }

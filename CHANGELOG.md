@@ -2,6 +2,31 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.22 — 2026-11-26
+
+### Fixed
+- **Search finds « GuangNa 612 »**, the way the app names markers everywhere (list, copied texts): a text that starts with a brand or a product looks for the rest in that product.
+- **A link can be typed without https://.** The site of a supplier and the links of a marker accept « shop.example/x », like the link of a set, and add https:// by themselves.
+- An end-to-end test read the size of an image before it was decoded and failed one time in two; it now waits for the image.
+
+### Changed
+- **By suppliers opens on the best total, shipping included.** « The cheapest for each marker », which ignores shipping, stays in the comparison.
+- **Every line of the list by supplier can be acted on**: the × takes a marker off the list, and a marker without a price has « Add a price » (which opens its card), its quantities and « Bought ». By set, a sentence says that the list then uses the prices of the sets, not those of the suppliers.
+- **One name for the list.** The bottom tab, the home counter and the list itself have the same name (« Shopping list » in English, « À racheter » in French); « Put … on the shopping list » replaces « Add … to Shopping ».
+- **« Remove this number from the set »** is no longer squeezed between Previous and Next: it is a button of its own at the bottom of the card.
+- **The menu is in groups**: Find, My collection, My data, Settings and help, with a title. The Theme line says which one is on (light, neon or automatic).
+- The counters of Collection and Projects no longer look like the badge of the shopping list; a screen reader says « Collection, 5 products ».
+- « Find by color » no longer shows the same instruction twice. A set without numbers no longer shows filters or a search field. The prices of a marker always have two decimals (« 1.00 »).
+- The guided tour points at the Projects tab at the step « A photo, a page to color ».
+
+### Accessibility and readability
+- **The light theme reaches the WCAG AA contrast (4.5:1).** The main buttons (Bought, Next…), the tags, the grey texts and the reserve badges are darker; before, white text on salmon had only 2.8:1.
+- The home search has a name for screen readers and an example text that fits in the field (« Number, color, note… »).
+- The leafy backdrop no longer runs behind the palette button.
+
+### Under the hood
+- `searchRest()` (`model/filter.js`), `cartQtyHTML()` and `cartUnpricedHTML()` (`ui/cart/html.js`), `themeLabel()`, menu headings `{ h }` (`.mgh`), a choice field with its own handler (`f.in`). Light theme tokens: `--mute`, `--accent`, `--accent-d`, `--reserve`, `--out`. Tests: `model-search`, `ui-home-tabs`, `ui-bottombar`, end-to-end `test_ergonomics`, `test_cart_suppliers`. The screenshots of `docs/img` still show the old colours.
+
 ## 2.21 — 2026-11-26
 
 ### Fixed

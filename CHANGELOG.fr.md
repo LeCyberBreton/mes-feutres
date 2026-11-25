@@ -2,6 +2,31 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.22 — 2026-11-26
+
+### Corrigé
+- **La recherche trouve « GuangNa 612 »**, comme l’appli nomme les feutres partout (liste, textes copiés) : un texte qui commence par une marque ou un produit cherche la suite dans ce produit.
+- **Un lien se tape sans https://.** Le site d’un fournisseur et les liens d’un feutre acceptent « boutique.fr/x », comme le lien d’un coffret, et ajoutent https:// tout seuls.
+- Un test de bout en bout lisait la taille d’une image avant qu’elle soit décodée et échouait une fois sur deux ; il attend maintenant l’image.
+
+### Modifié
+- **Par fournisseurs s’ouvre sur le meilleur total, port compris.** « Le moins cher de chaque feutre », qui ignore le port, reste dans la comparaison.
+- **Chaque ligne de la liste par fournisseur se manipule** : le × retire un feutre de la liste, et un feutre sans prix a « Ajouter un prix » (qui ouvre sa fiche), ses quantités et « Acheté ». Par coffret, une phrase dit que la liste prend alors le prix des coffrets, pas celui des fournisseurs.
+- **Un seul nom pour la liste : « À racheter ».** L’onglet du bas, la pastille de l’accueil et la liste portent le même nom ; « Mettre … à racheter » remplace « Ajouter … aux Courses ».
+- **« Retirer ce numéro du coffret »** n’est plus coincé entre Précédent et Suivant : c’est un bouton à part, en bas de la fiche.
+- **Le menu est rangé** : Trouver, Ma collection, Mes données, Réglages et aide, avec un titre. La ligne Thème dit lequel est choisi (clair, néon ou automatique).
+- Les compteurs de Collection et Projets ne ressemblent plus au badge de la liste à racheter ; un lecteur d’écran les lit « Collection, 5 produits ».
+- « Trouver par couleur » n’affiche plus deux fois la même consigne. Un coffret sans numéros n’affiche plus de filtres ni de recherche. Les prix d’un feutre ont toujours deux décimales (« 1,00 € »).
+- La visite guidée montre l’onglet Projets à l’étape « Une photo, une page à colorier ».
+
+### Accessibilité et lisibilité
+- **Le thème clair atteint le contraste WCAG AA (4,5:1).** Les boutons principaux (Acheté, Suivant…), les étiquettes, les textes gris et les pastilles de réserve sont plus foncés ; avant, le texte blanc sur saumon n’avait que 2,8:1.
+- La recherche de l’accueil a un nom pour les lecteurs d’écran et un texte d’exemple qui tient dans le champ (« Numéro, couleur, note… »).
+- Le décor de feuillage ne passe plus derrière le bouton palette.
+
+### Sous le capot
+- `searchRest()` (`model/filter.js`), `cartQtyHTML()` et `cartUnpricedHTML()` (`ui/cart/html.js`), `themeLabel()`, rubriques de menu `{ h }` (`.mgh`), champ de choix avec son gestionnaire (`f.in`). Jetons du thème clair : `--mute`, `--accent`, `--accent-d`, `--reserve`, `--out`. Tests : `model-search`, `ui-home-tabs`, `ui-bottombar`, bout en bout `test_ergonomics`, `test_cart_suppliers`. Les captures de `docs/img` montrent encore les anciennes couleurs.
+
 ## 2.21 — 2026-11-26
 
 ### Corrigé

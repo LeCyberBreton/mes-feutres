@@ -19,9 +19,9 @@ function openSupForm(id) {
       { id: 'sfree', label: T('Port offert dès'), value: u && u.fr ? supPriceText(u.fr) : '', ph: '50', im: 'decimal', hint: T('Facultatif : le montant d’achat à partir duquel il n’y a plus de frais de port.') }],
     extra: u ? `<button class="btn danger mt10" data-act="supdel">${T('Supprimer ce fournisseur')}</button>` : '',
     onSubmit(v) {
-      const n = v.sname.trim().slice(0, 40), w = v.ssite.trim();
+      const n = v.sname.trim().slice(0, 40), site = parseLink(v.ssite), w = site.v || '';
       if (!n) return T('Donne un nom au fournisseur.');
-      if (w && !supLink(w)) return T('Le site doit commencer par http:// ou https://');
+      if (site.err) return T('Lien non reconnu : il doit ressembler à https://…');
       if (supList().some(s => s.id !== id && fold(s.n) === fold(n))) return T('Ce fournisseur existe déjà.');
       if (parseAmount(v.sship, 10000).err) return T('Frais de port non reconnus (ex. {0})', supEg());
       if (parseAmount(v.sfree, 10000).err) return T('Montant du port offert non reconnu (ex. {0})', '50');
@@ -61,9 +61,9 @@ function openSupSet(set) {
       { id: 'sprice', label: T('Prix d’un feutre'), value: supPriceText(cur.pr), im: 'decimal', ph: supEg(), hint: T('Laisse le prix et le lien vides pour retirer le prix du coffret chez ce fournisseur.') },
       { id: 'slink', label: T('Lien (facultatif)'), value: cur.ln, ph: 'https://', im: 'url' }],
     onSubmit(v) {
-      const a = parseAmount(v.sprice, 100000), r = supRec([a.v, v.slink]), old = supSetRec(set.id, v.ssup);
+      const a = parseAmount(v.sprice, 100000), l = parseLink(v.slink), r = supRec([a.v, l.v || '']), old = supSetRec(set.id, v.ssup);
       if (a.err) return T('Prix non reconnu (ex. {0})', supEg());
-      if (v.slink.trim() && !r.ln) return T('Le lien doit commencer par http:// ou https://');
+      if (l.err) return T('Lien non reconnu : il doit ressembler à https://…');
       if (!r.pr && !r.ln && !old.pr && !old.ln) return T('Indique un prix ou un lien.');
       change({ k: { h: { [set.id]: { [v.ssup]: [r.pr, r.ln] } } } });
       toast(r.pr || r.ln ? T('Prix du coffret enregistré') : T('Prix du coffret retiré'));

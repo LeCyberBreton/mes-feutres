@@ -54,7 +54,7 @@ Pictures drawn for the tests: a screenshot of a palette and its photograph (warm
 
 Rule: the app starts without a single error in the console, in both languages and both themes, and serves what it needs to be installed.
 
-- Collection, Scanner, Courses, Menu; and not one element carries a style attribute.
+- Collection, Scanner, À racheter, Menu; and not one element carries a style attribute.
 - The language follows the browser.
 - Since 2.10 a device with no choice starts in the light theme.
 - The theme chosen on this device colours the page.

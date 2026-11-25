@@ -7,5 +7,4 @@
 .navrow button{padding:8px 10px;border-radius:12px;display:inline-flex;align-items:center;gap:4px}
 .navrow button:active{background:var(--soft)}
 .navrow .ic{width:18px;height:18px}
-.navrow .mid{font-size:13px}
 .navrow button:disabled{opacity:.3;pointer-events:none}

@@ -12,6 +12,6 @@
 const bbarHTML = () => `<nav class="bbar" aria-label="${esc(T('Barre du bas'))}">
   <button class="bb" data-act="bhome" aria-current="page">${ic('layers')}<span>${T('Collection')}</span></button>
   <button class="bb scan" data-act="scan">${ic('camera')}<span>${T('Scanner')}</span></button>
-  <button class="bb" data-act="tile" data-k="cart">${ic('bag')}<span class="nbadge" data-r="cartn"></span><span>${T('Courses')}</span></button>
+  <button class="bb" data-act="tile" data-k="cart">${ic('bag')}<span class="nbadge" data-r="cartn"></span><span>${T('À racheter')}</span></button>
   <button class="bb" data-act="hmenu">${ic('more')}<span>${T('Menu')}</span></button>
 </nav>`;

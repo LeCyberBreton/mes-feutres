@@ -18,6 +18,7 @@ Searching the collection: list filters, text search, sorting by hue, and the clo
 - nearest finds the marker with the same colour first, at distance 0
 - nearest can skip a marker, ignore out-of-stock ones and cap the distance
 - closeWord turns a distance into a word
+- a search that starts with a brand or a product looks for the rest in that product
 
 ### `model-spec.test.js`
 

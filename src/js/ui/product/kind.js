@@ -30,6 +30,7 @@ KINDS.product = {
     setR(L.el, 'psub', esc(P.brand) + ' · ' + plural(P.sets.length, T('coffret'), T('coffrets')) + ' · ' + esc(kindLabel(P.kind)));
     setR(L.el, 'sets', P.sets.map(s => { const t = setStats(s); return `<button class="setc${set && s.id === set.id ? ' on' : ''}" data-act="setsel" data-sid="${esc(s.id)}"><b>${esc(s.name)}</b>${s.tag ? `<small class="tg">${esc(s.tag)}</small>` : ''}<small>${plural(t.total, T('feutre'), T('feutres'))}${t.out ? ' · ' + plural(t.out, T('épuisé'), T('épuisés')) : ''}${t.res ? ' · ' + T('{0} en réserve', t.res) : ''}</small></button>`; }).join('') || `<div class="hint">${T('Aucun coffret.')}</div>`);
     setR(L.el, 'chips', chipsHTML(L, set));
+    const q = $('label.search', L.el); if (q) q.hidden = !(set && set.list.length);          /* nothing to look for in an empty set */
     setR(L.el, 'body', productBody(L, set));
   }
 };

@@ -40,7 +40,7 @@ Handlers of the suppliers: the list, the forms, and the price and link fields of
 - **`ACT.supdel(t, L)`** — Deletes the supplier of the open form (its prices stay and come back with it; « Annuler » puts it back).
 - **`IN.supprice(el)`** — The price field of a supplier on the marker sheet: saved when the field is left; a text that is not a price is kept, with a message.
 - **`IN.supsetpick(el)`** — The supplier chosen in the form « Même prix pour tout le coffret »: the fields show what it already gives the set.
-- **`IN.suplink(el)`** — The link field of a supplier on the marker sheet: saved when the field is left, refused unless it starts with http.
+- **`IN.suplink(el)`** — The link field of a supplier on the marker sheet: saved when the field is left (« boutique.fr/x » gets https://), refused when it is not a web address.
 
 
 [← index.md](index.md)

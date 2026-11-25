@@ -21,7 +21,7 @@ function tourStepsShop() {
     text: T('Ta liste à toi, que tu modifies quand tu veux. Un fournisseur est une boutique ou un site, pas une marque : une même marque peut se vendre chez plusieurs. Les prix de ta liste de courses y deviennent « Ma boutique ».') });
   A.push({ scene: 'cart', el: () => tourQ('.cmode', tourTop()) || tourQ('.cfoot .ctot', tourTop()),
     title: T('Où acheter la liste'),
-    text: T('Dans « À racheter », choisis Par coffret, Par fournisseurs (le moins cher de chaque feutre, ou le meilleur total port compris) ou Un fournisseur. Chaque fournisseur a ses boutons Copier et Tout acheté, un bouton ⇄ change le fournisseur d’un feutre, et le total reste en bas.') });
+    text: T('Dans « À racheter », choisis Par coffret, Par fournisseurs (le meilleur total port compris, ou le moins cher de chaque feutre) ou Un fournisseur. Chaque fournisseur a ses boutons Copier et Tout acheté, un bouton ⇄ change le fournisseur d’un feutre, et le total reste en bas.') });
   A.push({ scene: 'supform', el: () => { const f = tourQ('[data-f="sship"]', tourTop()); return f ? f.closest('.field') : null; },
     title: T('Les frais de port'),
     text: T('Donne à un fournisseur ses frais de port, et le montant à partir duquel le port est offert : ils s’ajoutent à son total dans la liste, pour savoir ce qui revient vraiment le moins cher.') });

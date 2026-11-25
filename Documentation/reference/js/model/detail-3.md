@@ -16,6 +16,9 @@ filtered(): the markers of a set that match a filter, a search text, a colour fa
   - `q` `string` — search text
   - `sort` `string` — "num" or "hue"
   - `fam` `string` — colour family id, or ""
+- **`searchRest(P, q)`** → `?string` — The search text without the brand or the product it starts with (« GuangNa 612 », « GuangNa Marqueurs acryliques 612 »): the rest is looked for in that product only. Null when the text does not start with this product.
+  - `P` `Product` — the product
+  - `q` `string` — search text
 
 
 [← detail-2.md](detail-2.md)

@@ -60,7 +60,8 @@ def frond(p, count, size, t, seed):
     return ''.join(o)
 
 
-FRONDS = [((-10, 860, 20, 700, 70, 560), 7, 62), ((40, 870, 70, 760, 190, 640), 6, 54), ((400, -10, 390, 120, 300, 250), 7, 64),
+# Each frond: (start, control, end), leaves, leaf size. The third one stays at the right edge, below the search row.
+FRONDS = [((-10, 860, 20, 700, 70, 560), 7, 62), ((40, 870, 70, 760, 190, 640), 6, 54), ((410, 280, 398, 380, 330, 470), 7, 64),
           ((330, -10, 300, 30, 200, 130), 5, 50), ((405, 520, 390, 610, 330, 700), 5, 48)]
 
 

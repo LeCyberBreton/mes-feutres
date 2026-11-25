@@ -38,7 +38,7 @@ class Collection(helpers.AppCase):
         self.assertEqual(self.tiles(page), [1, 0, 1])
 
     def test_the_shopping_list_opens_from_the_bar_and_from_the_tile(self):
-        """Courses and the tile « À racheter » open the same list."""
+        """The tab and the tile « À racheter » open the same list."""
         page = self.open_page(nb=helpers.notebook(s={'gn-360:601': [0, 1, 1]}))
         for selector in ('.bbar [data-k="cart"]', '.tile.buy'):
             page.click(selector)

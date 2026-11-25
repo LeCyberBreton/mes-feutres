@@ -16,6 +16,12 @@ class CartSuppliers(helpers.AppCase):
         page.click('.bbar [data-k="cart"]')
         page.wait_for_selector('.cfoot .ctot')
 
+    def cheapest(self, page):
+        """« Par fournisseurs » (the best total, shipping included), then « Le moins cher de chaque feutre » in the comparison."""
+        page.click('.cmode [data-act="cmode"][data-v="opt"]')
+        page.click('[data-act="ccmp"]')
+        page.click('.ccmp [data-act="cmode"][data-v="best"]')
+
     def test_the_total_line_is_always_there_and_says_what_to_do_without_a_price(self):
         """With nothing priced the line is dimmed and asks for a price."""
         page = self.open_page(nb=helpers.notebook(s=OUT))
@@ -28,7 +34,7 @@ class CartSuppliers(helpers.AppCase):
         """Each supplier gets its markers, its price, its shipping and its total; the footer adds them up."""
         page = self.open_page(nb=helpers.notebook(s=OUT, u=SUPPLIERS, k=dict(PRICES, q={'gn-360:600': 2})))
         self.open_cart(page)
-        page.click('[data-act="cmode"][data-v="best"]')
+        self.cheapest(page)
         page.wait_for_selector('.gsup')
         totals = page.locator('.gsup b').all_inner_texts()
         self.assertEqual(len(totals), 2)
@@ -60,11 +66,9 @@ class CartSuppliers(helpers.AppCase):
         """« Meilleur total » is a row of the comparison; the swap button of a line moves that marker to another supplier, « Automatique » puts it back."""
         page = self.open_page(nb=helpers.notebook(s=OUT, u=SUPPLIERS, k=dict(PRICES, q={'gn-360:600': 2})))
         self.open_cart(page)
-        page.click('[data-act="cmode"][data-v="best"]')
-        page.click('[data-act="ccmp"]')
-        page.click('.ccmp [data-act="cmode"][data-v="opt"]')
+        page.click('.cmode [data-act="cmode"][data-v="opt"]')
         page.wait_for_selector('.ccmp [data-act="ccmp"] small:has-text("Meilleur total")')
-        page.click('[data-act="cmode"][data-v="best"]')
+        self.cheapest(page)
         page.wait_for_selector('.li [data-act="cmove"]')
         before = page.inner_text('.ctot b')
         page.click('.li:has-text("600") [data-act="cmove"]')
@@ -79,7 +83,7 @@ class CartSuppliers(helpers.AppCase):
         """« Tout acheté » of a supplier restocks its markers only; the footer lists the total of each supplier."""
         page = self.open_page(nb=helpers.notebook(s=OUT, u=SUPPLIERS, k=dict(PRICES, q={'gn-360:600': 2})))
         self.open_cart(page)
-        page.click('[data-act="cmode"][data-v="best"]')
+        self.cheapest(page)
         page.wait_for_selector('.gsup')
         det = page.inner_text('.ctot')
         self.assertIn('Boutique', det)

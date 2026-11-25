@@ -27,8 +27,10 @@
   "Barre du bas": "Bottom bar",
   "Collection": "Collection",
   "Scanner": "Scan",
-  "Courses": "Shopping",
   "Mes": "My",
   "Projets": "Projects",
-  "Affichage": "View"
+  "Affichage": "View",
+  "produit": "product",
+  "produits": "products",
+  "Numéro, couleur, note…": "Number, color, note…"
 }

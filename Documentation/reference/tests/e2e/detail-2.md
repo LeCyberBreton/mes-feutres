@@ -13,7 +13,7 @@
 Rule: counting markers, running out of one and finding it on the shopping list works, and survives a reload.
 
 - + adds a spare in reserve; « Je ne l’ai plus » moves it to épuisé and to the shopping list; a reload keeps it all.
-- Courses and the tile « À racheter » open the same list.
+- The tab and the tile « À racheter » open the same list.
 - Number of sets, épuisés and réserve stay side by side from the narrowest phone to a tablet; the full label comes when there is room.
 - Typing a number in the search box lists the sets that hold it.
 

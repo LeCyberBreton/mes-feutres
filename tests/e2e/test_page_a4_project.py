@@ -54,7 +54,7 @@ class PageA4Project(helpers.AppCase):
         page.click('.pj-card')
         page.wait_for_selector('.pa-pj .pa-pg[src^="blob:"]')
         self.assertGreater(n, 0)
-        self.assertGreater(page.eval_on_selector('.pa-pj .pa-pg', 'e => e.naturalWidth'), 100)
+        self.assertGreater(page.eval_on_selector('.pa-pj .pa-pg', 'e => e.decode().then(() => e.naturalWidth)'), 100)
         self.assertGreater(page.locator('.pjr').count(), 2)
         self.assertEqual(page.inner_text('.pjr .pj-no >> nth=0'), '1')
         for act, head in (('pjpdf', b'%PDF-'), ('pjsvg', b'<svg')):

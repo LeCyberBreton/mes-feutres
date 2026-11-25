@@ -53,8 +53,8 @@ The solution of a page: the painted label map, its place on the page, and the sm
 
 The bottom bar of the home screen: its four buttons and the handlers behind them.
 
-- the bar has Collection, Scanner, Courses and Menu, in that order
-- Scanner is the large button, and Courses opens the shopping list
+- the bar has Collection, Scanner, À racheter and Menu, in that order
+- Scanner is the large button, and À racheter opens the shopping list
 - every button of the bar has a handler
 - the bar is a labelled navigation, and the page it shows is the current one
 - in English the bar speaks English

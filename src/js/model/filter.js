@@ -38,3 +38,16 @@ function filtered(set, f, q, sort, fam) {
   if (sort === 'hue') { const k = new Map(out.map(m => [m, sortKey(m.color)])); out.sort((a, b) => cmpKey(k.get(a), k.get(b))); }
   return out;
 }
+
+/**
+ * The search text without the brand or the product it starts with (« GuangNa 612 », « GuangNa Marqueurs acryliques
+ * 612 »): the rest is looked for in that product only. Null when the text does not start with this product.
+ * @param {Product} P - the product
+ * @param {string} q - search text
+ * @returns {?string} the rest of the text, folded
+ */
+function searchRest(P, q) {
+  const t = fold(String(q || '').trim()).replace(/\s+/g, ' ');
+  for (const pre of [P.brand + ' ' + P.name, P.brand, P.name]) { const f = fold(pre).trim(); if (f && t.startsWith(f + ' ')) return t.slice(f.length + 1).trim(); }
+  return null;
+}

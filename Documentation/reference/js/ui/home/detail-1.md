@@ -8,7 +8,7 @@ The mark and the word-mark of the home screen title, and the two-section switch 
 
 - **`brandMark()`** → `string` — The small mark: a grid of colour dots and a marker, drawn to echo the app icon. Colours come from the style sheet (classes d1 to d6, pen, tip), so that every theme can paint it.
 - **`brandTitle()`** → `string` — The title: the mark, « Mes » in a light weight, « feutres » in a bold one, and a marker stroke under both.
-- **`segHTML(tab, nCol, nPro)`** → `string` — The switch between the two sections of the home screen, with the number of items of each.
+- **`segHTML(tab, nCol, nPro)`** → `string` — The switch between the two sections of the home screen, with the number of items of each: a plain number (not a badge, which would read like the number of markers to buy), named in full for screen readers.
   - `tab` `string` — « col » or « pro »
   - `nCol` `number` — number of products
   - `nPro` `number` — number of projects
@@ -49,7 +49,7 @@ Product cards grouped by brand.
 
 Search results on the home screen (products, then markers).
 
-- **`searchHTML(qn)`** → `string` — Home search results: matching products, then matching markers by set.
+- **`searchHTML(qn)`** → `string` — Home search results: matching products, then matching markers by set. A text that starts with a brand or a product (« GuangNa 612 ») looks for the rest in that product only.
   - `qn` `string` — the search text, folded
 
 ### `tiles.js`

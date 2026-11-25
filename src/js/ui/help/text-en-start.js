@@ -46,7 +46,7 @@ function helpStartEN(local) {
     <li><b>Buy later</b>: adds it to your shopping list.</li>
     <li><b>Previous / Next</b>: jump to the neighboring number without closing the card.</li></ul>`]);
   a.push(['bag', 'Shopping list', `
-    <p><b>Shopping</b>, in the bottom bar, gathers the markers that are out of stock and those marked “buy later”.</p>
+    <p><b>Shopping list</b>, in the bottom bar, gathers the markers that are out of stock and those marked “buy later”.</p>
     <ul><li><b>− / +</b>: how many of each marker to buy.</li>
     <li><b>Sets to buy</b>: the ones you add from “What to buy?” or from a marker suggestion are on the list too, and in the shared list.</li>
     <li><b>Bought</b>: the marker leaves the list and your stock goes up by the quantity bought. <b>All bought</b> does the same for a whole set. “Undo” fixes a mistake.</li>

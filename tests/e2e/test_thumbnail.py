@@ -53,7 +53,7 @@ class Thumbnail(helpers.AppCase):
         self.reopen(page)
         stored = page.evaluate("(() => { const j = JSON.parse(localStorage.getItem('feutres-v1')).j; return Object.values(j)[0].t; })()")
         self.assertLessEqual(len(stored), 36000)
-        self.assertGreaterEqual(page.eval_on_selector('.pj-tb img', 'e => e.naturalWidth'), 240)
+        self.assertGreaterEqual(page.eval_on_selector('.pj-tb img', 'e => e.decode().then(() => e.naturalWidth)'), 240)
 
     def test_touching_the_thumbnail_shows_it_large_and_a_tap_closes_it(self):
         """The enlarged picture fills the sheet; a tap, the cross and Escape all bring the project back."""
@@ -78,7 +78,7 @@ class Thumbnail(helpers.AppCase):
         page.click('.pj-card')
         page.click('.pj-tb')
         page.wait_for_selector('.pj-big img')
-        self.assertEqual(page.eval_on_selector('.pj-big img', 'e => e.naturalWidth'), 150)
+        self.assertEqual(page.eval_on_selector('.pj-big img', 'e => e.decode().then(() => e.naturalWidth)'), 150)
         self.assertIn('Ancien projet', page.inner_text('#layers > .scrim:last-child h2'))
 
 

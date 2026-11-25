@@ -58,7 +58,7 @@ test('the prices of the shopping list per set become the supplier « Ma boutique
 });
 
 test('the price text uses the decimal separator of the language, nothing without a price', () => {
-  assert.deepEqual([0, 1.9, 2, 1.25].map(A.supPriceText), ['', '1,90', '2', '1,25']);
+  assert.deepEqual([0, 1.9, 2, 1.25].map(A.supPriceText), ['', '1,90', '2,00', '1,25']);
 });
 
 test('an amount is read with its currency and its spaces; what is not an amount is reported', () => {
