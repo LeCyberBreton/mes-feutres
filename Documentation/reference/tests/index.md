@@ -7,8 +7,8 @@ Tests of the application: unit tests, structure tests (rules of the code base) a
 ## Sub-folders
 
 - [`unit/`](unit/index.md) — Unit tests (node:test): the application files are loaded in Node and single functions are called. No browser needed. *(69 files, 384 items)*
-- [`structure/`](structure/index.md) — Structure tests (Python unittest): they check the rules of the code base, not the behaviour of the application. *(12 files, 38 items)*
-- [`e2e/`](e2e/index.md) — End-to-end tests: the public site is built, served on a local port and driven in Chromium (Playwright). They are skipped when Playwright or Chromium is missing. *(27 files, 100 items)*
+- [`structure/`](structure/index.md) — Structure tests (Python unittest): they check the rules of the code base, not the behaviour of the application. *(14 files, 44 items)*
+- [`e2e/`](e2e/index.md) — End-to-end tests: the public site is built, served on a local port and driven in Chromium (Playwright). They are skipped when Playwright or Chromium is missing. *(28 files, 104 items)*
 
 ## Files
 

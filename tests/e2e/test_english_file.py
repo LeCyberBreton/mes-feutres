@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres
+"""Rule: the English translations are a file (en.js) that the public site loads only for readers whose language is English, or when they switch to English."""
+import helpers
+
+
+class EnglishFile(helpers.AppCase):
+    """Loading of en.js."""
+
+    @staticmethod
+    def loaded(page):
+        """The files the page has loaded, by name."""
+        return page.evaluate("performance.getEntriesByType('resource').map(e => e.name.split('/').pop().split('?')[0])")
+
+    def test_a_french_reader_never_loads_the_english_file(self):
+        """No request for en.js, and the page is in French."""
+        page = self.open_page(locale='fr-FR')
+        self.assertNotIn('en.js', self.loaded(page))
+        self.assertIn('Scanner', page.inner_text('.bbar'))
+
+    def test_an_english_reader_gets_the_file_before_the_page_starts(self):
+        """en.js is loaded and the page is in English from the first screen."""
+        page = self.open_page(locale='en-US')
+        self.assertIn('en.js', self.loaded(page))
+        self.assertIn('Scan', page.inner_text('.bbar'))
+        self.assertNotIn('Scanner', page.inner_text('.bbar'))
+
+    def switch(self, page):
+        """Menu, then English."""
+        page.click('.bbar [data-act="hmenu"]')
+        page.click('.mi:has-text("Langue")')
+        page.click('.mi:has-text("English")')
+
+    def test_switching_to_english_loads_the_file_then_the_page_changes(self):
+        """From French: en.js is fetched, then the screens are in English, and a reload keeps English."""
+        page = self.open_page(locale='fr-FR')
+        self.switch(page)
+        page.wait_for_function("document.documentElement.lang === 'en'")
+        self.assertIn('en.js', self.loaded(page))
+        self.assertNotIn('Scanner', page.inner_text('.bbar'))
+        page.wait_for_timeout(300)
+        page.reload()
+        page.wait_for_selector('.bbar')
+        self.assertEqual(page.evaluate("document.documentElement.lang"), 'en')
+        self.assertNotIn('Scanner', page.inner_text('.bbar'))
+
+    def test_without_a_connection_the_switch_says_so_and_stays_in_french(self):
+        """A failed load shows a message in French and changes nothing."""
+        page = self.open_page(locale='fr-FR')
+        page.context.route('**/en.js*', lambda route: route.abort())
+        self.switch(page)
+        page.wait_for_selector('#toast.on')
+        self.assertIn('connexion', page.inner_text('#toast'))
+        self.assertEqual(page.evaluate("document.documentElement.lang"), 'fr')
+        self.errors.clear()                                  # the refused request is the point of the test

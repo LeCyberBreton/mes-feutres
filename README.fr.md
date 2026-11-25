@@ -15,14 +15,14 @@ Sans compte · Sans publicité · Sans suivi · Fonctionne hors connexion · Fra
 
 <table>
 <tr>
-<td align="center"><img src="docs/img/fr/home.png" width="170" alt="Écran d’accueil : le choix Collection ou Projets, trois compteurs et une carte par produit"><br><sub>Ta collection d’un coup d’œil</sub></td>
-<td align="center"><img src="docs/img/fr/set.png" width="170" alt="Un coffret de 360 feutres en pastilles numérotées, de la couleur de chaque feutre"><br><sub>Chaque numéro, en pastille de sa couleur</sub></td>
-<td align="center"><img src="docs/img/fr/project.png" width="170" alt="Un projet de coloriage : la palette photographiée et les feutres proposés"><br><sub>Photo d’une page, tes feutres</sub></td>
+<td align="center"><img src="docs/img/fr/home.png" width="170" alt="Écran d’accueil"><br><sub>Ta collection</sub></td>
+<td align="center"><img src="docs/img/fr/marker.png" width="170" alt="Un feutre avec son prix chez deux fournisseurs"><br><sub>Prix par fournisseur</sub></td>
+<td align="center"><img src="docs/img/fr/cart.png" width="170" alt="La liste d’achat par fournisseur"><br><sub>Liste par fournisseur</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="docs/img/fr/a4-result-light.png" width="170" alt="Une page A4 à colorier : la guitare en zones numérotées, avec la légende des feutres"><br><sub>Page A4 à colorier, jusqu’à 30 couleurs</sub></td>
-<td align="center"><img src="docs/img/fr/a4-sum-neon.png" width="170" alt="La vérification avant la solution, en thème néon : un petit calcul au hasard, 5 + 3"><br><sub>Solution derrière un petit calcul</sub></td>
-<td align="center"><img src="docs/img/fr/a4-solution-light.png" width="170" alt="La solution : la page de la guitare déjà coloriée avec les feutres de la légende"><br><sub>Le dessin fini</sub></td>
+<td align="center"><img src="docs/img/fr/project.png" width="170" alt="Un projet : gammes et tailles"><br><sub>Gammes et tailles</sub></td>
+<td align="center"><img src="docs/img/fr/a4.png" width="170" alt="Une page A4 choisie par taille, petites zones hachurées"><br><sub>Page A4 par taille</sub></td>
+<td align="center"><img src="docs/img/fr/solution.png" width="170" alt="Le dessin fini de la page A4"><br><sub>La solution</sub></td>
 </tr>
 </table>
 
@@ -41,15 +41,15 @@ Des coffrets de 120, 238 ou 360 feutres numérotés, c’est facile à acheter e
   - Une photo est lue avec une balance des blancs automatique (le papier compte pour du blanc) ; tu peux la lire telle que photographiée ou pointer toi-même un blanc. Une capture d’écran ou une page de PDF est lue exactement. Quand deux feutres sont presque aussi proches, l’appli dit qu’elle hésite et les montre côte à côte.
   - Un projet propose un seul type à la fois (acrylique, alcool ou gel). **Quoi acheter ?** suggère le moins de coffrets du catalogue (trois au plus) qui couvriraient les couleurs qui te manquent.
 - **Trouver par couleur.** Choisis une couleur, tape `#RRGGBB` ou prends-la sur une photo : tes feutres les plus proches apparaissent dans tous tes coffrets, ou gamme par gamme (l’équivalent d’une couleur d’une marque à l’autre).
-- **Acheter malin.** La liste de courses réunit ce qui est épuisé et les coffrets que tu décides d’acheter, avec quantité, prix et lien du magasin, et additionne le total. Partage-la, copie-la, ou exporte ton nuancier en **PDF** imprimable ou en **CSV**.
+- **Acheter malin.** La liste de courses réunit ce qui est épuisé et les coffrets que tu décides d’acheter, avec les quantités et un total toujours visible. Garde tes **fournisseurs** (distincts des marques) avec leurs frais de port, donne à chaque feutre un prix et un lien par fournisseur, puis lis la liste *par fournisseur* : le moins cher de chaque feutre, le **meilleur total port compris**, ou tout au même endroit. Copie la commande d’un fournisseur, partage la liste, ou exporte ton nuancier en **PDF** imprimable ou en **CSV**.
 - **Faire à ton idée.** Favoris et notes, éditeur de couleur pour corriger une pastille, tes propres coffrets, et **Mesurer ma gamme** (colorie une pastille avec chaque feutre, photographie la feuille, et l’appli retient la vraie couleur de l’encre). Supprime un coffret après une double confirmation ; ⋯ › *Coffrets supprimés* le remet.
-- **Combiner des gammes, choisir par taille.** Coche acryliques, gel pens, alcool… pour un même coloriage ; le pailleté n’est jamais choisi tout seul, tu l’ajoutes à la main. *Par couleur* prend le feutre le plus proche, *par taille* donne le gel aux petites zones et l’acrylique aux grandes. Ajoute des fournisseurs avec un prix et un lien par feutre, et suis les visites guidées par thème (Menu ⋯ › Visites guidées).
+- **Combiner des gammes, choisir par taille.** Coche acryliques, gel pens, alcool… pour un même coloriage ; le pailleté n’est jamais choisi tout seul, tu l’ajoutes à la main. *Par couleur* prend le feutre le plus proche, *par taille* donne le gel aux petites zones et l’acrylique aux grandes. Des visites guidées par thème l’expliquent (Menu ⋯ › Visites guidées).
 - **Faire une page à colorier.** Dans **Projets**, transforme une photo en page A4 numérotée prête à imprimer (PDF ou SVG), avec la légende des feutres que tu possèdes, de 10 à 30 couleurs. Choisis la finesse, de *Rapide* à *Précis* (petites zones, traits fins et clairs gardés) ou *Vitrail* ; ajoute le **coloriage mystère** (zones découpées en cellules, le dessin n’apparaît qu’une fois colorié) ; **redresse** une photo prise de biais. Le projet garde la page vide, et **Voir la solution** montre le dessin déjà colorié, derrière un « tu es sûr ? » et un petit calcul au hasard, pour que la surprise ne soit pas gâchée par accident.
 - **Privé par conception.** Pas de compte, pas d’analyse, aucune requête réseau : tes données restent dans ton navigateur et tes photos ne quittent jamais ton téléphone. Sauvegarde dans un fichier et restaure (ouvrir la sauvegarde d’un autre montre ce qu’elle changerait). Fonctionne hors connexion, s’installe sur l’écran d’accueil, thème néon, clair ou automatique, français et anglais, et une visite guidée d’une minute.
 
 ## De la photo à la page à colorier
 
-Une photo devient une page A4 numérotée, ici avec la finesse *Précis* et 30 couleurs demandées dans une gamme de 360 feutres (26 couleurs distinctes trouvées dans cette photo). La version coloriée est la solution : chaque zone remplie de la couleur de son feutre. En *coloriage mystère* (cellules de 6 mm), le dessin n’apparaît qu’une fois colorié.
+Une photo devient une page A4 numérotée (*Précis*, 30 couleurs demandées, 26 trouvées dans cette photo) ; la version coloriée est la solution. En *coloriage mystère* (cellules de 6 mm), le dessin n’apparaît qu’une fois colorié.
 
 <table>
 <tr><th>Photo</th><th>Page à colorier</th><th>Coloriée</th></tr>
@@ -97,7 +97,7 @@ python3 build.py                         # écrit le site dans dist/public/
 python3 -m http.server -d dist/public    # puis ouvre http://localhost:8000
 ```
 
-`build.py` assemble les petits fichiers de `src/` en un seul `index.html`, avec le service worker, le manifeste et les icônes. Les fichiers à la racine de ce dépôt (`index.html`, `sw.js`, `manifest.webmanifest`, icônes) sont une copie de `dist/public/`, ce que sert GitHub Pages : après une construction, lance `cp -r dist/public/. .`.
+`build.py` assemble les petits fichiers de `src/` en un seul `index.html`, avec le service worker, le manifeste et les icônes. Les fichiers à la racine de ce dépôt (`index.html`, `en.js`, `sw.js`, `manifest.webmanifest`, icônes) sont une copie de `dist/public/`, ce que sert GitHub Pages : après une construction, lance `cp -r dist/public/. .`.
 
 | Chemin | Contenu |
 |---|---|

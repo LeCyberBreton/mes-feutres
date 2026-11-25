@@ -10,7 +10,10 @@ Current language (fr | en): read from the device, otherwise from the browser lan
 - **`TITLE0`** — The French page title, used as the translation key of the document title.
 - **`LANG`** — Current interface language: "fr" or "en".
 - **`detectLang()`** → `string` — Reads the language chosen on this device; without a choice, French browsers get French and all others English.
-- **`EN`** — English translations keyed by the French sentence (filled in at build time from en.json).
+- **`EN`** — English translations keyed by the French sentence: filled in at build time (inline), or by the file en.js that the public site loads for English readers (window.__EN).
+- **`EN_URL`** — Address of the file of English translations on the public site; "" when they are inside the page.
+- **`loadEnglish(done)`** — Loads the English translations when the page does not hold them (the public site, read in French so far).
+  - `done` `function(): void` — called once they are there
 
 ### `translate.js`
 

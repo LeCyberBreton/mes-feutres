@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres
-"""The JavaScript sources: one text, comments removed, in the order of src/js/index.json."""
+"""The JavaScript sources: one text, comments removed and lines unindented, in the order of src/js/index.json."""
 import re
 
 from .. import config, tree
+from .compact import compact
 
 SPDX = re.compile(r'^(?:/\* SPDX-License-Identifier:[^\n]*\*/|/\* Mes feutres — Copyright[^\n]*\*/)\n', re.M)
 
@@ -30,7 +31,7 @@ def strip_comments(text):
 
 def bundle():
     """All the JavaScript of the application as one text."""
-    return '\n'.join(strip_comments(tree.read(f)) for f in tree.ordered(config.SRC + 'js/', ext='.js'))
+    return compact('\n'.join(strip_comments(tree.read(f)) for f in tree.ordered(config.SRC + 'js/', ext='.js')))
 
 
 def version(js):

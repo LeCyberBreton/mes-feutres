@@ -15,6 +15,6 @@ self.addEventListener('fetch', e => {
     fetch(r).then(res => {
       if (res && res.ok && res.type === 'basic') { const copy = res.clone(); caches.open(CACHE).then(c => c.put(r, copy)).catch(() => { }); }
       return res;
-    }).catch(() => caches.match(r).then(m => m || caches.match('./index.html')))
+    }).catch(() => caches.match(r).then(m => m || (r.mode === 'navigate' ? caches.match('./index.html') : Response.error())))
   );
 });

@@ -80,19 +80,19 @@ Rule: the build is reproducible and its public page is complete, clean and valid
 - node --check accepts the script.
 - Every file the manifest and the service worker name exists.
 
-### `test_icons.py`
+### `test_lean_page.py`
 
-Rule: the icons have the sizes the manifest announces, wear the colours of the interface and, for the maskable one, keep their art in the safe zone.
+Rule: the page is kept light: lines of code are unindented without touching strings, templates, regular expressions or comments, and the public site serves the English dictionary as a file.
 
-- Square PNG files of 180, 192 and 512 pixels.
-- icon.svg is valid and holds the five fluorescent colours of the theme.
-- Every bright pixel lies inside the circle of 40 % of the side (what Android never crops).
-- The four corners are black (at most a faint violet haze), like the screens of the app.
+- Templates (with nested ${ } and templates), strings, regular expressions and block comments keep their lines as they are.
+- The bundle is already compact (compacting it again changes nothing) and node --check accepts it.
+- en.js holds the translations; the page loads it only when the language is English, and does not hold them.
+- The loader in the head and detectLang() read the same key and apply the same rule.
 
-### `test_documentation.py`
+### `test_images.py`
 
-Rule: the Documentation folder is complete, up to date, short per page and free of broken links.
+Rule: the pictures of docs/img weigh on every clone of the repository for good, so only those that are used are kept, and they stay light.
 
-- What python3 tools/make_docs.py would write is what is on disk.
+- A picture that no README and no manifest (the French screenshots) names is deleted: it would only weigh on the repository.
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

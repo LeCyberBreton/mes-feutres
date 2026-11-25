@@ -15,14 +15,14 @@ No account · No ads · No tracking · Works offline · French and English
 
 <table>
 <tr>
-<td align="center"><img src="docs/img/en/home.png" width="170" alt="Home screen: the Collection and Projects switch, three counters and one card per product"><br><sub>Your collection at a glance</sub></td>
-<td align="center"><img src="docs/img/en/set.png" width="170" alt="A set of 360 markers shown as numbered dots in the color of each marker"><br><sub>Every number, as a dot in its color</sub></td>
-<td align="center"><img src="docs/img/en/project.png" width="170" alt="A coloring page project: the photographed palette and the suggested markers"><br><sub>Photo of a page, your markers</sub></td>
+<td align="center"><img src="docs/img/en/home.png" width="170" alt="Home screen"><br><sub>Your collection</sub></td>
+<td align="center"><img src="docs/img/en/marker.png" width="170" alt="A marker with its price at two suppliers"><br><sub>Price per supplier</sub></td>
+<td align="center"><img src="docs/img/en/cart.png" width="170" alt="The shopping list by supplier"><br><sub>List by supplier</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="docs/img/en/a4-result-light.png" width="170" alt="An A4 page to color: the guitar as numbered areas, with the legend of the markers"><br><sub>A4 page to color, up to 30 colors</sub></td>
-<td align="center"><img src="docs/img/en/a4-sum-neon.png" width="170" alt="The check before the solution, in the neon theme: a little random sum, 5 + 3"><br><sub>Solution behind a little sum</sub></td>
-<td align="center"><img src="docs/img/en/a4-solution-light.png" width="170" alt="The solution: the guitar page already colored with the markers of the legend"><br><sub>The finished picture</sub></td>
+<td align="center"><img src="docs/img/en/project.png" width="170" alt="A project: ranges and sizes"><br><sub>Ranges and sizes</sub></td>
+<td align="center"><img src="docs/img/en/a4.png" width="170" alt="An A4 page chosen by size, small areas hatched"><br><sub>A4 page by size</sub></td>
+<td align="center"><img src="docs/img/en/solution.png" width="170" alt="The finished picture of the A4 page"><br><sub>The solution</sub></td>
 </tr>
 </table>
 
@@ -41,15 +41,15 @@ Sets of 120, 238 or 360 numbered markers are easy to buy and hard to keep track 
   - A photo is read with an automatic white balance (the paper counts as white); you can read it as photographed or point at a white yourself. A screenshot or a PDF page is read exactly. When two markers are almost as close, the app says it hesitates and shows them side by side.
   - A project proposes one type at a time (acrylic, alcohol or gel). **What to buy?** suggests the fewest catalogue sets (three at most) that would cover the colors you lack.
 - **Find by color.** Pick a color, type `#RRGGBB` or take it from a photo: your closest markers appear across all your sets, or range by range (the equivalent of a color from one brand to the next).
-- **Shop smartly.** The shopping list gathers what is out of stock and the sets you decide to buy, with quantity, price and shop link, and adds up the total. Share or copy it, or export your color chart as a printable **PDF** or a **CSV**.
+- **Shop smartly.** The shopping list gathers what is out of stock and the sets you decide to buy, with quantities and a total always in view. Keep your own **suppliers** (not brands) with shipping costs, give each marker a price and a link per supplier, then read the list *by supplier*: the cheapest for each marker, the **best total shipping included**, or everything at one supplier. Copy one supplier's order, share the list, or export your color chart as a printable **PDF** or a **CSV**.
 - **Make it yours.** Favorites and notes, a color editor to correct any dot, your own sets, and **Measure my range** (color a swatch with each marker, photograph the sheet, and the app keeps the real color of the ink). Delete a set after a double confirmation; ⋯ › *Deleted sets* puts it back.
-- **Combine ranges, choose by size.** Tick acrylic, gel pens, alcohol… for one coloring; glitter is never chosen by itself, and you swap it in by hand. *By color* takes the closest marker, *by size* gives gel to the small areas and acrylic to the large ones. Add suppliers with a price and a link per marker, and follow the guided tours by theme (Menu ⋯ › Guided tours).
+- **Combine ranges, choose by size.** Tick acrylic, gel pens, alcohol… for one coloring; glitter is never chosen by itself, and you swap it in by hand. *By color* takes the closest marker, *by size* gives gel to the small areas and acrylic to the large ones. Guided tours by theme explain it (Menu ⋯ › Guided tours).
 - **Make a coloring page.** In **Projects**, turn a photo into a numbered A4 page ready to print (PDF or SVG) with a legend of the markers you own, 10 to 30 colors. Choose the level of detail, from *Fast* to *Precise* (small areas, thin light lines kept) or *Stained glass*; add **mystery coloring** (areas cut into cells, the picture only shows once colored); **straighten** a photo taken at an angle. The project keeps the blank page, and **See the solution** shows the picture already colored, behind a « are you sure? » and a little random sum, so the surprise is not spoiled by accident.
 - **Private by design.** No account, no analytics, no network request: your data stays in your browser and your photos never leave your phone. Back up to a file and restore it (opening someone else's backup shows what it would change). Works offline, installs on the home screen, neon, light or automatic theme, French and English, and a one-minute guided tour.
 
 ## From a photo to a coloring page
 
-A photo becomes a numbered A4 page, here with *Precise* level of detail and 30 colors asked for in a range of 360 markers (26 distinct ones were found in this photo). The colored version is the solution: each area filled with the color of its marker. As a *mystery coloring* (cells of 6 mm), the picture only shows once colored.
+A photo becomes a numbered A4 page (*Precise*, 30 colors asked, 26 found in this photo); the colored version is the solution. As a *mystery coloring* (cells of 6 mm) the picture only shows once colored.
 
 <table>
 <tr><th>Photo</th><th>Page to color</th><th>Colored</th></tr>
@@ -97,7 +97,7 @@ python3 build.py                         # writes the site to dist/public/
 python3 -m http.server -d dist/public    # then open http://localhost:8000
 ```
 
-`build.py` bundles the small files of `src/` into one `index.html`, together with the service worker, the manifest and the icons. The files at the root of this repository (`index.html`, `sw.js`, `manifest.webmanifest`, icons) are a copy of `dist/public/`, which is what GitHub Pages serves: after a build, run `cp -r dist/public/. .`.
+`build.py` bundles the small files of `src/` into one `index.html`, together with the service worker, the manifest and the icons. The files at the root of this repository (`index.html`, `en.js`, `sw.js`, `manifest.webmanifest`, icons) are a copy of `dist/public/`, which is what GitHub Pages serves: after a build, run `cp -r dist/public/. .`.
 
 | Path | What it holds |
 |---|---|

@@ -71,10 +71,10 @@ class TourThemes(helpers.AppCase):
 
     def test_the_suppliers_tour_shows_the_card_of_a_marker_and_the_list(self):
         """The card « Où l'acheter », the price for a whole set, the list of suppliers, and the menu."""
-        page = self.open_page(nb=helpers.notebook(u={'a': {'n': 'Boutique Créa'}}))
+        page = self.open_page(nb=helpers.notebook(u={'a': {'n': 'Boutique Créa'}}, s={'gn-360:600': [0, 1, 0]}))
         self.start(page, 'Fournisseurs et prix')
         titles = self.run_tour(page)
-        for t in ('Où acheter un feutre', 'Un prix pour tout le coffret', 'Tes fournisseurs', 'Retrouve-les dans le menu'):
+        for t in ('Où acheter un feutre', 'Un prix pour tout le coffret', 'Tes fournisseurs', 'Où acheter la liste', 'Les frais de port', 'Retrouve-les dans le menu'):
             self.assertIn(t, titles)
 
     def test_the_english_tours_speak_english(self):

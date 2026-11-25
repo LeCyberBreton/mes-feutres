@@ -2,6 +2,19 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.20 — 2026-11-26
+
+### Modifié
+- **Une page plus légère.** La page publique passe de 571 à 496 ko (de 171 à environ 150 ko une fois compressée). Les traductions anglaises sont maintenant un fichier à part, `en.js`, que le site charge seulement pour les lecteurs dont la langue est l’anglais, ou quand tu passes à l’anglais (la première fois, il faut une connexion). Le JavaScript de la page est aussi désindenté. Rien ne change à l’écran.
+- Le test de construction accepte de nouveau 520 ko (il avait été relevé à 640 ko avec les fournisseurs).
+- **La visite guidée et la notice sont à jour.** La visite de la liste d’achat nomme les vrais choix (Par coffret, Par fournisseurs, Un fournisseur), l’échange, « Copier » et « Tout acheté », et une nouvelle étape montre les frais de port d’un fournisseur. La notice (« ? ») a une section « Gammes, tailles et fournisseurs ».
+- **Les limites sont dites là où elles comptent.** Le meilleur total indique quand il n’a essayé que huit fournisseurs ; la photo du coloriage en entier dit que les tailles sont une estimation, comme si la photo cadrait une page A4.
+- **Une carte de projet plus nette.** Les étiquettes « petite » / « grande » d’une couleur, la ligne du seuil et le choix « Par couleur / Par taille » ne se chevauchent plus et ne passent plus à la ligne.
+- **Moins d’images, plus légères.** `docs/img` passe de 8,9 à 2,5 Mo : huit captures par langue au plus (celles que le README et l’écran d’installation utilisent, refaites pour les gammes, les tailles, les fournisseurs et la liste par fournisseur), réduites à 256 couleurs, avec des légendes plus courtes. Un test de structure refuse une image que rien n’utilise, ou de plus de 330 ko.
+
+### Sous le capot
+- `tools/buildlib/sources/compact.py` : retire l’indentation et les espaces de fin de ligne du code, sans jamais joindre des lignes ni toucher à une chaîne, un gabarit, une expression régulière ou un commentaire. `EN` devient `let EN = window.__EN || …`, `EN_URL`, `loadEnglish()` ; le build public écrit `en.js` et une balise de chargement dans l’en-tête avec l’empreinte du dictionnaire ; l’artifact et la page autonome gardent le dictionnaire dedans. Tests : structure `test_lean_page`.
+
 ## 2.19 — 2026-11-25
 
 ### Nouveau

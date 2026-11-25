@@ -30,5 +30,23 @@ function detectLang() {
 }
 LANG = detectLang();
 
-/** English translations keyed by the French sentence (filled in at build time from en.json). */
-const EN = /*EN*/{}/*END*/;
+/**
+ * English translations keyed by the French sentence: filled in at build time (inline), or by the file en.js that the
+ * public site loads for English readers (window.__EN).
+ */
+let EN = (typeof window !== 'undefined' && window.__EN) || /*EN*/{}/*END*/;
+
+/** Address of the file of English translations on the public site; "" when they are inside the page. */
+const EN_URL = /*ENURL*/''/*END*/;
+
+/**
+ * Loads the English translations when the page does not hold them (the public site, read in French so far).
+ * @param {function(): void} done - called once they are there
+ */
+function loadEnglish(done) {
+  const s = document.createElement('script'), fail = () => toast(T('L’anglais demande une connexion la première fois.'));
+  s.src = EN_URL;
+  s.onload = () => { if (window.__EN) { EN = window.__EN; done(); } else fail(); };       /* not the translations: nothing to do again */
+  s.onerror = fail;
+  document.head.appendChild(s);
+}

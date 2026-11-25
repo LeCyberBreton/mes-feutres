@@ -61,7 +61,7 @@ Puts the app in the state a step needs (home, product, marker).
 
 - **`tourCloseAll()`** — Closes every sheet.
 - **`tourScene(sc)`** → `boolean` — Puts the app in the state a step needs.
-  - `sc` `string` — home | product | marker | projects | pa | pa-size | proj | editset | sup | cart
+  - `sc` `string` — home | product | marker | projects | pa | pa-size | proj | editset | sup | cart | supform
 - **`tourVisible(el)`** → `boolean` — True when an element is on the page and has a size.
   - `el` `Element` — the element
 

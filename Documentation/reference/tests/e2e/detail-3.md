@@ -2,8 +2,17 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
-### `test_range.py` (continued)
+### `test_product_kinds.py` (continued)
 
+- « alcool » in the name selects Alcool; once you pick a kind yourself the name no longer changes it.
+
+### `test_range.py`
+
+Rule: « Par gamme » shows the closest marker of every range, whether you own it or could buy it.
+
+- With the Flysea set in the collection, its marker is the identical one; the other ranges follow.
+- Once the set is removed, « Tout » still shows it, marked « à acheter »; « Que j’ai » hides it; « À acheter » keeps only it.
+- The menu offers to put the set on the list or to say you have it.
 
 ### `test_suppliers.py`
 

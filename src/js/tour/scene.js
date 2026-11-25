@@ -9,7 +9,7 @@ function tourCloseAll() { for (const L of layers.slice().reverse()) closeLayer(L
 
 /**
  * Puts the app in the state a step needs.
- * @param {string} sc - home | product | marker | projects | pa | pa-size | proj | editset | sup | cart
+ * @param {string} sc - home | product | marker | projects | pa | pa-size | proj | editset | sup | cart | supform
  * @returns {boolean} true when a sheet was opened or closed (the step then waits for the animation)
  */
 function tourScene(sc) {
@@ -35,6 +35,7 @@ function tourScene(sc) {
     if (k === 'form' || !s) return false;
     tourCloseAll(); openEditSet(s); return true;
   }
+  if (sc === 'supform') { if (k === 'form') return false; tourCloseAll(); const s = supList()[0]; openSupForm(s ? s.id : ''); return true; }
   if (sc === 'cart') { if (k === 'cart') return false; tourCloseAll(); openLayer('cart'); return true; }
   if (sc === 'sup') { if (k === 'sup') return false; tourCloseAll(); openLayer('sup'); return true; }
   if (sc === 'marker') {

@@ -17,7 +17,7 @@ How the small files become one page, the three outputs, the service worker and t
 
 What happens to the sources:
 
-- **JavaScript**: files in `index.json` order; licence lines, JSDoc blocks, whole-line comments and blank lines are removed (`//#…` markers stay); the English dictionary replaces `/*EN*/{}/*END*/`; the whole is wrapped in one function (an IIFE).
+- **JavaScript**: files in `index.json` order; licence lines, JSDoc blocks, whole-line comments and blank lines are removed (`//#…` markers stay), then `compact.py` removes the indentation and trailing spaces of the lines of code (lines are never joined, strings, templates, regular expressions and comments are left alone); the English dictionary replaces `/*EN*/{}/*END*/`; the whole is wrapped in one function (an IIFE).
 - **CSS**: files in `index.json` order, comments removed.
 - **Catalogue**: the product folders become one JSON text embedded in the page.
 - **Templates** (`src/html/*.html`, `sw.js`, `lisez-moi.txt`): `{{name}}` placeholders filled by `render()`.
@@ -28,7 +28,7 @@ What happens to the sources:
 |---|---|---|
 | `dist/artifact/index.html` | a private Claude artifact | `//#STANDALONE … //#END` blocks removed; data synced in the Claude document |
 | `dist/standalone/` + `feutres-conjointe.zip` | a private copy for someone without an account | standalone code kept, `STANDALONE` true, the seed data in place |
-| `dist/public/` | the public site (GitHub Pages) | standalone code kept, `SEED` is `null` (an empty notebook), link-preview tags, screenshots, `.nojekyll` |
+| `dist/public/` | the public site (GitHub Pages) | standalone code kept, `SEED` is `null` (an empty notebook), link-preview tags, screenshots, `.nojekyll`; the English dictionary is the file `en.js`, loaded by a tag of the head only when the language is English (`loadEnglish()` when you switch to English), not cached ahead by the service worker so that French readers never download it |
 
 The artifact and standalone outputs exist only next to the private `seed_stock.json`, which is never published (see [privacy and release](../guidelines/privacy-and-release.md)). Build-time slots are plain markers in the code: `/*STANDALONE*/false` (becomes `true`), `/*SEED*/null` (becomes the seed or stays `null`), `/*EN*/{}/*END*/`. A build asserts that each slot exists exactly once, and that the public page contains no seed and none of the forbidden wording.
 
