@@ -2,8 +2,15 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [structure](index.md)
 
-### `test_icons.py` (continued)
+### `test_images.py` (continued)
 
+- No picture over 330 kB, no more than 4.6 MB in all (screenshots are quantized to 256 colours).
+
+### `test_icons.py`
+
+Rule: the icons have the sizes the manifest announces, wear the colours of the interface and, for the maskable one, keep their art in the safe zone.
+
+- Square PNG files of 180, 192 and 512 pixels.
 - icon.svg is valid and holds the five fluorescent colours of the theme.
 - Every bright pixel lies inside the circle of 40 % of the side (what Android never crops).
 - The four corners are black (at most a faint violet haze), like the screens of the app.

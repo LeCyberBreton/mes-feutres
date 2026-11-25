@@ -89,10 +89,10 @@ Rule: the page is kept light: lines of code are unindented without touching stri
 - en.js holds the translations; the page loads it only when the language is English, and does not hold them.
 - The loader in the head and detectLang() read the same key and apply the same rule.
 
-### `test_icons.py`
+### `test_images.py`
 
-Rule: the icons have the sizes the manifest announces, wear the colours of the interface and, for the maskable one, keep their art in the safe zone.
+Rule: the pictures of docs/img weigh on every clone of the repository for good, so only those that are used are kept, and they stay light.
 
-- Square PNG files of 180, 192 and 512 pixels.
+- A picture that no README and no manifest (the French screenshots) names is deleted: it would only weigh on the repository.
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

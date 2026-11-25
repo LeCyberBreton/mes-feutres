@@ -36,7 +36,7 @@ function cartOptions(mode, one) {
   const sum = p => ps(p.groups.length) + (p.ship ? ' · ' + T('port {0}', fmtMoney(p.ship)) : '');
   const out = [
     { on: mode === 'best', at: ' data-act="cmode" data-v="best"', name: T('Le moins cher de chaque feutre'), small: sum(best), total: best.total, missing: best.unpriced.length },
-    { on: mode === 'opt', at: ' data-act="cmode" data-v="opt"', name: T('Meilleur total, port compris'), small: sum(opt), total: opt.total, missing: opt.unpriced.length }]
+    { on: mode === 'opt', at: ' data-act="cmode" data-v="opt"', name: T('Meilleur total, port compris'), small: sum(opt) + (supList().length > 8 ? ' · ' + T('8 fournisseurs essayés') : ''), total: opt.total, missing: opt.unpriced.length }]
     .concat(rows.map(r => ({ on: mode === 'one' && one === r.s.id, at: ` data-act="cone" data-id="${esc(r.s.id)}"`, name: r.s.n, small: r.missing ? T('{0} sur {1} feutres', r.n, r.n + r.missing) : cartSupSum(r.n, r, r.s.sp > 0), total: r.total, missing: r.missing })));
   const full = out.filter(o => !o.missing), low = full.length > 1 ? Math.min(...full.map(o => o.total)) : -1;
   return out.map(o => Object.assign(o, { tag: !o.missing && o.total === low ? T('le moins cher') : '' }));

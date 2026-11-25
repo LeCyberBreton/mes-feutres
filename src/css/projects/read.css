@@ -19,3 +19,7 @@
 .lnk{color:var(--find);font-weight:650;font-size:13px;text-decoration:underline;text-underline-offset:3px}
 .pj-gam{margin-top:10px}
 .pj-gam .rowx+.rowx{border-top:1px solid var(--line)}
+.pj-gam .seg{flex:1;min-width:0}
+.pj-gam .rowx .pa-rng{flex:none;width:44%;max-width:none}
+.pj-gam .rowx .lbl{flex:1;min-width:0}
+.zc{flex:none;font-size:11.5px;font-weight:650;line-height:1.2;padding:3px 9px;border-radius:99px;border:1px solid var(--line);background:var(--soft);color:var(--mute);margin-right:6px}

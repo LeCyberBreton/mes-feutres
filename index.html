@@ -36,14 +36,14 @@
 <meta name="twitter:image:alt" content="Mes feutres — My markers : une grille de pastilles de couleur numérotées, néon sur fond noir / a grid of numbered neon color dots on black.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mes feutres", "alternateName": "My markers", "softwareVersion": "2.20", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser, installable)", "description": "Carnet gratuit de feutres de coloriage : réserve, épuisés, courses, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.", "url": "https://lecyberbreton.github.io/mes-feutres/", "image": "https://lecyberbreton.github.io/mes-feutres/preview.png", "inLanguage": ["fr", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/agpl-3.0.html", "sameAs": "https://github.com/LeCyberBreton/mes-feutres", "author": {"@type": "Person", "name": "LeCyberBreton", "url": "https://github.com/LeCyberBreton"}, "featureList": ["Stock, out-of-stock and shopping list per marker", "Photo of a coloring page palette to closest markers (CIEDE2000)", "Find markers by color", "Notes and favorites", "PDF color chart and CSV export", "Backup and merge", "Works offline", "Neon and light themes", "French and English"]}</script>
 <meta name="theme-color" content="#FBF6F1">
-<meta name="build" content="3a672c8b">
+<meta name="build" content="a852d505">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mes feutres">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<script>(function(){var s='';try{s=localStorage.getItem('feutres-lang')||''}catch(e){}if(s!=='en'&&s!=='fr'){var n='';try{n=String((navigator.languages&&navigator.languages[0])||navigator.language||'')}catch(e){}s=/^fr([-_]|$)/i.test(n)?'fr':'en'}if(s==='en')document.write('<script src="en.js?v=7c0c148c"><\/script>')})()</script>
+<script>(function(){var s='';try{s=localStorage.getItem('feutres-lang')||''}catch(e){}if(s!=='en'&&s!=='fr'){var n='';try{n=String((navigator.languages&&navigator.languages[0])||navigator.language||'')}catch(e){}s=/^fr([-_]|$)/i.test(n)?'fr':'en'}if(s==='en')document.write('<script src="en.js?v=aaadc96f"><\/script>')})()</script>
 <script>try{var t=localStorage.getItem('feutres-theme'),m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',t==='neon'||(t==='auto'&&m)?'neon':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
 <style>
 :root{
@@ -794,6 +794,10 @@ a.chipb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline
 .lnk{color:var(--find);font-weight:650;font-size:13px;text-decoration:underline;text-underline-offset:3px}
 .pj-gam{margin-top:10px}
 .pj-gam .rowx+.rowx{border-top:1px solid var(--line)}
+.pj-gam .seg{flex:1;min-width:0}
+.pj-gam .rowx .pa-rng{flex:none;width:44%;max-width:none}
+.pj-gam .rowx .lbl{flex:1;min-width:0}
+.zc{flex:none;font-size:11.5px;font-weight:650;line-height:1.2;padding:3px 9px;border-radius:99px;border:1px solid var(--line);background:var(--soft);color:var(--mute);margin-right:6px}
 .pj-warn{display:flex;align-items:center;gap:8px;margin:7px 0 0 38px;font-size:12.5px;color:var(--mute)}
 .pj-warn>.ic{width:16px;height:16px;flex:none;color:var(--fav-d)}
 .pj-warn span{flex:1;min-width:0}
@@ -5330,7 +5334,7 @@ const best = cartPlan('best'), opt = cartPlan('opt'), rows = cartCompare(), ps =
 const sum = p => ps(p.groups.length) + (p.ship ? ' · ' + T('port {0}', fmtMoney(p.ship)) : '');
 const out = [
 { on: mode === 'best', at: ' data-act="cmode" data-v="best"', name: T('Le moins cher de chaque feutre'), small: sum(best), total: best.total, missing: best.unpriced.length },
-{ on: mode === 'opt', at: ' data-act="cmode" data-v="opt"', name: T('Meilleur total, port compris'), small: sum(opt), total: opt.total, missing: opt.unpriced.length }]
+{ on: mode === 'opt', at: ' data-act="cmode" data-v="opt"', name: T('Meilleur total, port compris'), small: sum(opt) + (supList().length > 8 ? ' · ' + T('8 fournisseurs essayés') : ''), total: opt.total, missing: opt.unpriced.length }]
 .concat(rows.map(r => ({ on: mode === 'one' && one === r.s.id, at: ` data-act="cone" data-id="${esc(r.s.id)}"`, name: r.s.n, small: r.missing ? T('{0} sur {1} feutres', r.n, r.n + r.missing) : cartSupSum(r.n, r, r.s.sp > 0), total: r.total, missing: r.missing })));
 const full = out.filter(o => !o.missing), low = full.length > 1 ? Math.min(...full.map(o => o.total)) : -1;
 return out.map(o => Object.assign(o, { tag: !o.missing && o.total === low ? T('le moins cher') : '' }));
@@ -5481,6 +5485,12 @@ a.push(['camera', 'Trouver les feutres d’un coloriage', `
     <li>Le projet est gardé avec son nom, ses notes, son état (en cours, terminé) et une miniature de la photo : touche-la pour l’agrandir. Les feutres épuisés sont déjà dans ta liste de courses.</li></ul>
     <p>Sur la fiche d’un feutre, <b>Couleurs proches</b> montre les voisins de sa couleur dans tous tes coffrets.</p>
     <p class="tip">Pour une lecture fidèle : lumière du jour, sans flash, page à plat. La photo est analysée sur ton téléphone, elle n’est envoyée nulle part.</p>`]);
+a.push(['bag', 'Gammes, tailles et fournisseurs', `
+    <p>Un coloriage peut combiner <b>plusieurs gammes</b> (acryliques, gel pens, alcool…) : coche-les sur la carte « Gammes à combiner » d’un projet ou d’une page A4. Le <b>pailleté</b> n’est jamais choisi tout seul ; avec « Pailleté en touches », le bouton ⇄ d’une ligne propose aussi des pailletés proches.</p>
+    <ul><li><b>Par couleur</b> prend le feutre le plus proche ; <b>Par taille</b> met une gamme sur les petites zones (le gel) et une autre sur les grandes. Pour un projet, ajoute la photo du coloriage en entier : la taille des zones est <b>estimée</b> et se corrige ligne par ligne. Sur une page A4, les tailles sont exactes et le seuil se déplace sans refaire le calcul.</li>
+    <li>Le <b>type d’un coffret</b> (standard, pailleté, métallisé, fluo, pastel, ou le tien) se règle dans sa fiche.</li>
+    <li><b>Fournisseurs</b> (⋯ › Fournisseurs) : tes boutiques, avec frais de port et port offert. Chaque feutre y a un prix et un lien. Dans « À racheter », <b>Par fournisseurs</b> choisit le moins cher de chaque feutre ou le <b>meilleur total</b>, port compris (huit fournisseurs essayés au plus) ; <b>Un fournisseur</b> achète tout au même endroit.</li></ul>
+    <p class="tip">Des visites guidées par thème l’expliquent en images : ⋯ › Visites guidées.</p>`]);
 a.push(['star', 'Notes et favoris', `
     <p>Sur la fiche d’un feutre :</p>
     <ul><li><b>Favori</b> : met une étoile ★ sur sa pastille. Retrouve-les avec le bouton <b>Favoris</b> d’un coffret, ou avec ⋯ › <b>Mes favoris</b> pour tous les coffrets.</li>
@@ -5598,6 +5608,12 @@ a.push(['camera', 'Finding the markers for a coloring page', `
     <li>The project is kept with its name, notes, status (in progress, done) and a thumbnail of the photo: tap it to enlarge. Markers that are out of stock are already on your shopping list.</li></ul>
     <p>On a marker’s card, <b>Similar colors</b> shows its neighbors in all your sets.</p>
     <p class="tip">For a faithful reading: daylight, no flash, page held flat. The photo is analyzed on your phone and is not sent anywhere.</p>`]);
+a.push(['bag', 'Ranges, sizes and suppliers', `
+    <p>A coloring can combine <b>several ranges</b> (acrylic, gel pens, alcohol…): tick them on the « Ranges to combine » card of a project or an A4 page. <b>Glitter</b> is never chosen by itself; with « Glitter as accents », the ⇄ button of a row also offers close glitter markers.</p>
+    <ul><li><b>By color</b> takes the closest marker; <b>By size</b> puts one range on the small areas (gel) and another on the large ones. For a project, add the photo of the whole coloring: the size of the areas is <b>estimated</b> and can be corrected row by row. On an A4 page the sizes are exact and the threshold moves without computing the page again.</li>
+    <li>The <b>type of a set</b> (standard, glitter, metallic, neon, pastel, or your own) is set in its form.</li>
+    <li><b>Suppliers</b> (⋯ › Suppliers): your shops, with shipping and free shipping. Each marker has a price and a link there. In « To buy again », <b>By suppliers</b> picks the cheapest for each marker or the <b>best total</b>, shipping included (eight suppliers tried at most); <b>One supplier</b> buys everything in one place.</li></ul>
+    <p class="tip">Guided tours by theme explain it step by step: ⋯ › Guided tours.</p>`]);
 a.push(['star', 'Notes and favorites', `
     <p>On a marker’s card:</p>
     <ul><li><b>Favorite</b>: puts a ★ star on its dot. Find them with a set’s <b>Favorites</b> button, or with ⋯ › <b>My favorites</b> for all sets.</li>
@@ -6840,7 +6856,7 @@ const r = pjRp(p), opts = pjGroups(p).map(k => [k, esc(kindLabel(k))]);
 const head = `<div class="cardbox pj-gam"><div class="rowx"><span class="lbl">${T('Choisir les feutres')}</span></div><div class="rowx">${pjSeg('pjrp', r.mode, [['color', T('Par couleur')], ['size', T('Par taille')]])}</div>`;
 if (!pjSizeOn(p)) return head + '</div>';
 const known = pjList(p).some(e => typeof e[7] === 'number');
-const photo = `<div class="rowx"><span class="lbl">${T('Photo du coloriage en entier')}<small>${known ? T('Taille des zones mesurée sur la photo.') : T('Facultative : elle donne la taille des zones de chaque couleur.')}</small></span><label class="pillbtn">${known ? T('Changer') : T('Ajouter')}<input type="file" accept="image/*" data-in="pjfull" hidden></label></div>`;
+const photo = `<div class="rowx"><span class="lbl">${T('Photo du coloriage en entier')}<small>${known ? T('Tailles estimées sur la photo, prise comme une page A4 : touche « petite » ou « grande » sur une ligne pour la corriger.') : T('Facultative : elle donne la taille des zones de chaque couleur (estimation, comme si la photo cadrait une page A4).')}</small></span><label class="pillbtn">${known ? T('Changer') : T('Ajouter')}<input type="file" accept="image/*" data-in="pjfull" hidden></label></div>`;
 const slider = known ? `<div class="rowx"><span class="lbl">${T('Seuil de taille')}<small><span data-pj="th">${r.th}</span> mm²</small></span><input type="range" class="pa-rng" min="20" max="2000" step="10" value="${r.th}" data-in="pjth" aria-label="${esc(T('Seuil de taille'))}"></div>` : '';
 return head + `<div class="rowx"><span class="lbl">${T('Petites zones')}</span>${pjSeg('pjsm', r.sm, opts)}</div><div class="rowx"><span class="lbl">${T('Grandes zones')}</span>${pjSeg('pjbg', r.bg, opts)}</div>` + photo + slider + '</div>';
 }
@@ -7940,7 +7956,10 @@ title: T('Tes fournisseurs'),
 text: T('Ta liste à toi, que tu modifies quand tu veux. Un fournisseur est une boutique ou un site, pas une marque : une même marque peut se vendre chez plusieurs. Les prix de ta liste de courses y deviennent « Ma boutique ».') });
 A.push({ scene: 'cart', el: () => tourQ('.cmode', tourTop()) || tourQ('.cfoot .ctot', tourTop()),
 title: T('Où acheter la liste'),
-text: T('Dans « À racheter », choisis Par coffret, Le moins cher (chaque feutre chez le fournisseur le moins cher) ou Un fournisseur. La comparaison ajoute les frais de port de chacun, et le total reste en bas.') });
+text: T('Dans « À racheter », choisis Par coffret, Par fournisseurs (le moins cher de chaque feutre, ou le meilleur total port compris) ou Un fournisseur. Chaque fournisseur a ses boutons Copier et Tout acheté, un bouton ⇄ change le fournisseur d’un feutre, et le total reste en bas.') });
+A.push({ scene: 'supform', el: () => { const f = tourQ('[data-f="sship"]', tourTop()); return f ? f.closest('.field') : null; },
+title: T('Les frais de port'),
+text: T('Donne à un fournisseur ses frais de port, et le montant à partir duquel le port est offert : ils s’ajoutent à son total dans la liste, pour savoir ce qui revient vraiment le moins cher.') });
 A.push({ scene: 'home', el: () => tourQ('.bbar [data-act="hmenu"]'), ok: T('Terminer'),
 title: T('Retrouve-les dans le menu'),
 text: T('Menu ⋯ › Fournisseurs ouvre la liste. Les visites par thème se relancent depuis Menu ⋯ › Visites guidées.') });
@@ -7980,6 +7999,7 @@ const P = M.pmap[TOUR.pid], s = P && P.sets[0];
 if (k === 'form' || !s) return false;
 tourCloseAll(); openEditSet(s); return true;
 }
+if (sc === 'supform') { if (k === 'form') return false; tourCloseAll(); const s = supList()[0]; openSupForm(s ? s.id : ''); return true; }
 if (sc === 'cart') { if (k === 'cart') return false; tourCloseAll(); openLayer('cart'); return true; }
 if (sc === 'sup') { if (k === 'sup') return false; tourCloseAll(); openLayer('sup'); return true; }
 if (sc === 'marker') {
