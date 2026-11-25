@@ -33,6 +33,15 @@ Rule: a set leaves the collection only after two deliberate steps, and comes bac
 - Chen Rui has one set: deleting it removes the card from the home screen; the list brings both back.
 - The colours of a deleted alcohol set are not offered any more; the card of ranges has gone with it.
 
+### `test_english_file.py`
+
+Rule: the English translations are a file (en.js) that the public site loads only for readers whose language is English, or when they switch to English.
+
+- No request for en.js, and the page is in French.
+- en.js is loaded and the page is in English from the first screen.
+- From French: en.js is fetched, then the screens are in English, and a reload keeps English.
+- A failed load shows a message in French and changes nothing.
+
 ### `test_kinds.py`
 
 Rule: a project proposes the ranges (acrylic, alcohol, gel) you tick, one at least, glitter apart; the kind of a product can be changed.
@@ -85,14 +94,5 @@ Rule: the A4 page can combine ranges and choose the markers by size of area (gel
 Rule: the kind of a product (acrylic, alcohol, gel) can be changed, and a new product takes it from its name.
 
 - Languo gel pens become acrylic: the product says so, and a project then offers two kinds only.
-- « alcool » in the name selects Alcool; once you pick a kind yourself the name no longer changes it.
-
-### `test_range.py`
-
-Rule: « Par gamme » shows the closest marker of every range, whether you own it or could buy it.
-
-- With the Flysea set in the collection, its marker is the identical one; the other ranges follow.
-- Once the set is removed, « Tout » still shows it, marked « à acheter »; « Que j’ai » hides it; « À acheter » keeps only it.
-- The menu offers to put the set on the list or to say you have it.
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)

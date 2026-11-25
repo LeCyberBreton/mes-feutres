@@ -97,7 +97,7 @@ python3 build.py                         # écrit le site dans dist/public/
 python3 -m http.server -d dist/public    # puis ouvre http://localhost:8000
 ```
 
-`build.py` assemble les petits fichiers de `src/` en un seul `index.html`, avec le service worker, le manifeste et les icônes. Les fichiers à la racine de ce dépôt (`index.html`, `sw.js`, `manifest.webmanifest`, icônes) sont une copie de `dist/public/`, ce que sert GitHub Pages : après une construction, lance `cp -r dist/public/. .`.
+`build.py` assemble les petits fichiers de `src/` en un seul `index.html`, avec le service worker, le manifeste et les icônes. Les fichiers à la racine de ce dépôt (`index.html`, `en.js`, `sw.js`, `manifest.webmanifest`, icônes) sont une copie de `dist/public/`, ce que sert GitHub Pages : après une construction, lance `cp -r dist/public/. .`.
 
 | Chemin | Contenu |
 |---|---|

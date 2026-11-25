@@ -26,11 +26,11 @@ The version is written once in `src/js/data/config.js` (`APP_VER`) and at the to
 3. Regenerate what depends on the code: the reference (`python3 tools/make_docs.py`), the icons (`python3 tools/make_icons.py`, `make_preview.py`) and the screenshots of `docs/img/` when a screen changed.
 4. Run `python3 tests/run.py all`. **Everything must pass before anything is published.**
 5. Build with `python3 build.py`, open `dist/public/index.html` and look at it in both themes and both languages, on a phone-sized window.
-6. Copy the build into the repository root, because GitHub Pages serves the site from the root of the `main` branch: `index.html`, `sw.js`, `manifest.webmanifest`, `icon-*.png`, `preview.png`, `LICENSE`, `.nojekyll`, `docs/img/`. Commit the sources and the site together, with a message that says what changed for the person.
+6. Copy the build into the repository root, because GitHub Pages serves the site from the root of the `main` branch: `index.html`, `en.js`, `sw.js`, `manifest.webmanifest`, `icon-*.png`, `preview.png`, `LICENSE`, `.nojekyll`, `docs/img/`. Commit the sources and the site together, with a message that says what changed for the person.
 7. Push, then check that the « pages build and deployment » run succeeds and that the site shows the new version in the About sheet.
 8. On a phone that already has the app, the banner « Nouvelle version disponible » appears within a visit; « Recharger » loads the new version.
 
-The files of the site at the root (`index.html`, `sw.js`, `manifest.webmanifest`, the icons) are build output: never edit them by hand.
+The files of the site at the root (`index.html`, `en.js`, `sw.js`, `manifest.webmanifest`, the icons) are build output: never edit them by hand.
 
 ## Private outputs
 

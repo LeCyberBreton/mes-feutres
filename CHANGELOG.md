@@ -2,6 +2,15 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.20 — 2026-11-26
+
+### Changed
+- **A lighter page.** The public page goes from 571 to 496 kB (from 171 to about 150 kB once compressed). The English translations are now a separate file, `en.js`, that the site loads only for readers whose language is English, or when you switch to English (the first time needs a connection). The JavaScript of the page is also unindented. Nothing changes on screen.
+- The build test allows 520 kB again (it was raised to 640 kB with the supplier features).
+
+### Under the hood
+- `tools/buildlib/sources/compact.py`: removes the indentation and the trailing spaces of the lines of code, never joining lines and never touching a string, a template, a regular expression or a comment. `EN` is `let EN = window.__EN || …`, `EN_URL`, `loadEnglish()`; the public build writes `en.js` and a loader tag in the head with a fingerprint of the dictionary; the artifact and the standalone page keep the dictionary inside. Tests: structure `test_lean_page`.
+
 ## 2.19 — 2026-11-25
 
 ### New

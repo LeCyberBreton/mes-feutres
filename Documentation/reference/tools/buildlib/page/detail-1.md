@@ -49,7 +49,8 @@ The service worker: opens the app without a network after the first visit.
 Putting the pieces together: the three variants of the page.
 
 - **`standalone_js(code, seed)`** — The JavaScript of a page that runs by itself: standalone flag on, seed in place, marker lines removed.
-- **`page(variant, parts, seed)`** — One page. variant: 'artifact' (Claude artifact: no standalone code) or 'standalone' (with install tags). parts: what sources.parts.load() returns. seed: JSON text of the sample data ('null' = an empty notebook).
+- **`english_loader(dictionary)`** — The tag that loads en.js, before the page script, for a reader whose language is English (the same choice as detectLang() in i18n/lang.js). The address carries a fingerprint of the dictionary, so a changed one is fetched anew.
+- **`page(variant, parts, seed, lean)`** — One page. variant: 'artifact' (Claude artifact: no standalone code) or 'standalone' (with install tags). parts: what sources.parts.load() returns. seed: JSON text of the sample data ('null' = an empty notebook). lean: the English dictionary is not in the page: it is a file (en.js) loaded for English readers (public site).
 - **`public(standalone_html, version)`** — The public page: the standalone page with the link-preview tags in place of the plain title.
 
 

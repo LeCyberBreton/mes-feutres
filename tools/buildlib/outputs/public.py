@@ -13,9 +13,12 @@ def build(parts, private_seed):
     """Writes dist/public/. private_seed: the sample data JSON (or None), only used to prove that none of it was published."""
     folder = config.OUT + 'public/'
     os.makedirs(folder)
-    html = assemble.public(assemble.page('standalone', parts, 'null'), parts['version'])
+    html = assemble.public(assemble.page('standalone', parts, 'null', lean=True), parts['version'])
     assert '/*SEED*/null' in html and not (private_seed and private_seed in html), 'sample data found in the public page'
     check_neutral('public', html)
+    english = 'window.__EN=' + parts['en'] + ';\n'
+    check_neutral('public en.js', english)
+    tree.write(folder + 'en.js', english)
     write_install_files(folder, html, manifest.with_screenshots())
     if os.path.isdir(config.ROOT + 'docs/img'):
         shutil.copytree(config.ROOT + 'docs/img', folder + 'docs/img')

@@ -2,8 +2,17 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [structure](index.md)
 
-### `test_documentation.py` (continued)
+### `test_icons.py` (continued)
 
+- icon.svg is valid and holds the five fluorescent colours of the theme.
+- Every bright pixel lies inside the circle of 40 % of the side (what Android never crops).
+- The four corners are black (at most a faint violet haze), like the screens of the app.
+
+### `test_documentation.py`
+
+Rule: the Documentation folder is complete, up to date, short per page and free of broken links.
+
+- What python3 tools/make_docs.py would write is what is on disk.
 - A page is read on a phone: long lists are cut into several pages.
 - The first page links to the architecture, the guidelines and the reference.
 - No page is an orphan: each is linked from the index of its folder.

@@ -11,6 +11,7 @@
     "test_repo_hygiene.py",
     "test_i18n.py",
     "test_build.py",
+    "test_lean_page.py",
     "test_icons.py",
     "test_documentation.py"
   ]

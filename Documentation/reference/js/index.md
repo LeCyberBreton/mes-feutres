@@ -7,7 +7,7 @@ Source tree of the application (JavaScript). The build concatenates the files in
 ## Sub-folders
 
 - [`types/`](types/index.md) — Shared data shapes, written as JSDoc @typedef blocks. No code: this folder only explains what the objects look like. *(4 files, 14 items)*
-- [`i18n/`](i18n/index.md) — Language of the interface: FR / EN detection and the T() translation function. *(2 files, 7 items)*
+- [`i18n/`](i18n/index.md) — Language of the interface: FR / EN detection and the T() translation function. *(2 files, 9 items)*
 - [`util/`](util/index.md) — Small generic helpers with no knowledge of the application (DOM lookup, escaping, objects, text, numbers, ids). *(8 files, 14 items)*
 - [`icons/`](icons/index.md) — The line-icon set (inline SVG paths) and the function that draws one. *(2 files, 2 items)*
 - [`color/`](color/index.md) — Colour maths and vocabulary: conversions, CIELAB distance, names, families, sorting and the preset palette. Pure functions. *(9 files, 26 items)*

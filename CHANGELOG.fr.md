@@ -2,6 +2,15 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.20 — 2026-11-26
+
+### Modifié
+- **Une page plus légère.** La page publique passe de 571 à 496 ko (de 171 à environ 150 ko une fois compressée). Les traductions anglaises sont maintenant un fichier à part, `en.js`, que le site charge seulement pour les lecteurs dont la langue est l’anglais, ou quand tu passes à l’anglais (la première fois, il faut une connexion). Le JavaScript de la page est aussi désindenté. Rien ne change à l’écran.
+- Le test de construction accepte de nouveau 520 ko (il avait été relevé à 640 ko avec les fournisseurs).
+
+### Sous le capot
+- `tools/buildlib/sources/compact.py` : retire l’indentation et les espaces de fin de ligne du code, sans jamais joindre des lignes ni toucher à une chaîne, un gabarit, une expression régulière ou un commentaire. `EN` devient `let EN = window.__EN || …`, `EN_URL`, `loadEnglish()` ; le build public écrit `en.js` et une balise de chargement dans l’en-tête avec l’empreinte du dictionnaire ; l’artifact et la page autonome gardent le dictionnaire dedans. Tests : structure `test_lean_page`.
+
 ## 2.19 — 2026-11-25
 
 ### Nouveau

@@ -97,7 +97,7 @@ python3 build.py                         # writes the site to dist/public/
 python3 -m http.server -d dist/public    # then open http://localhost:8000
 ```
 
-`build.py` bundles the small files of `src/` into one `index.html`, together with the service worker, the manifest and the icons. The files at the root of this repository (`index.html`, `sw.js`, `manifest.webmanifest`, icons) are a copy of `dist/public/`, which is what GitHub Pages serves: after a build, run `cp -r dist/public/. .`.
+`build.py` bundles the small files of `src/` into one `index.html`, together with the service worker, the manifest and the icons. The files at the root of this repository (`index.html`, `en.js`, `sw.js`, `manifest.webmanifest`, icons) are a copy of `dist/public/`, which is what GitHub Pages serves: after a build, run `cp -r dist/public/. .`.
 
 | Path | What it holds |
 |---|---|

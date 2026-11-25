@@ -14,6 +14,7 @@
     "test_collection.py",
     "test_backup.py",
     "test_delete_set.py",
+    "test_english_file.py",
     "test_kinds.py",
     "test_page_a4.py",
     "test_page_a4_warp.py",

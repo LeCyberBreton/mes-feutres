@@ -16,7 +16,8 @@ Structure tests (Python unittest): they check the rules of the code base, not th
 - [`test_repo_hygiene.py`](detail-1.md) — Rule: the repository holds no personal data, no private file and no mention of the third-party app the first colours came from.
 - [`test_i18n.py`](detail-1.md) — Rule: every French sentence shown by the application has its English text, and nothing is left over.
 - [`test_build.py`](detail-1.md) — Rule: the build is reproducible and its public page is complete, clean and valid.
+- [`test_lean_page.py`](detail-1.md) — Rule: the page is kept light: lines of code are unindented without touching strings, templates, regular expressions or comments, and the public site serves the English dictionary as a file.
 - [`test_icons.py`](detail-1.md) — Rule: the icons have the sizes the manifest announces, wear the colours of the interface and, for the maskable one, keep their art in the safe zone.
-- [`test_documentation.py`](detail-1.md) — Rule: the Documentation folder is complete, up to date, short per page and free of broken links.
+- [`test_documentation.py`](detail-2.md) — Rule: the Documentation folder is complete, up to date, short per page and free of broken links.
 
 [detail-1.md →](detail-1.md)
