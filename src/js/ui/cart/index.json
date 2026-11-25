@@ -2,6 +2,7 @@
   "about": "The shopping list sheet: the markers to buy and the sets to buy.",
   "order": [
     "html.js",
+    "supplier.js",
     "wish.js",
     "kind.js"
   ]

@@ -19,6 +19,9 @@ function tourStepsShop() {
   A.push({ scene: 'sup', el: () => tourQ('[data-act="supadd"]', tourTop()),
     title: T('Tes fournisseurs'),
     text: T('Ta liste à toi, que tu modifies quand tu veux. Un fournisseur est une boutique ou un site, pas une marque : une même marque peut se vendre chez plusieurs. Les prix de ta liste de courses y deviennent « Ma boutique ».') });
+  A.push({ scene: 'cart', el: () => tourQ('.cmode', tourTop()) || tourQ('.cfoot .ctot', tourTop()),
+    title: T('Où acheter la liste'),
+    text: T('Dans « À racheter », choisis Par coffret, Le moins cher (chaque feutre chez le fournisseur le moins cher) ou Un fournisseur. La comparaison ajoute les frais de port de chacun, et le total reste en bas.') });
   A.push({ scene: 'home', el: () => tourQ('.bbar [data-act="hmenu"]'), ok: T('Terminer'),
     title: T('Retrouve-les dans le menu'),
     text: T('Menu ⋯ › Fournisseurs ouvre la liste. Les visites par thème se relancent depuis Menu ⋯ › Visites guidées.') });

@@ -71,6 +71,14 @@ Rule: « Quoi acheter » proposes only the sets you do not own; a set goes on th
 - A green nothing in the catalogue is close to, and no removed set: the sheet says what to do, not a blank.
 - A colour you own exactly: nothing to buy, no card.
 
+### `test_cart_suppliers.py`
+
+Rule: the shopping list can be read by supplier (the cheapest for each marker, or one supplier), with shipping, a comparison and a total that is always shown.
+
+- With nothing priced the line is dimmed and asks for a price.
+- Each supplier gets its markers, its price, its shipping and its total; the footer adds them up.
+- The comparison lists the suppliers with shipping included; choosing one reads the whole list at its prices and lists what it does not sell.
+
 ### `test_calibrate.py`
 
 Rule: « Mesurer ma gamme » reads strokes on white paper, shows what it understood and saves nothing before the person says so.
@@ -86,13 +94,5 @@ Rule: what « Mesurer ma gamme » got wrong can be fixed row by row before anyth
 - Eleven strokes for twelve markers: the summary says so, « Pas d’aplat pour ce feutre » realigns the rows.
 - Touch a row, choose « Échanger », touch the other row: the colours change places in the pins and in the save.
 - Markers that already have a colour: strokes in the wrong order are flagged and left out of the save; « Échanger » fixes both.
-- « Garder » says the order is right after all: the colour read goes in, whatever the marker looked like before.
-
-### `test_collection.py`
-
-Rule: counting markers, running out of one and finding it on the shopping list works, and survives a reload.
-
-- + adds a spare in reserve; « Je ne l’ai plus » moves it to épuisé and to the shopping list; a reload keeps it all.
-- Courses and the tile « À racheter » open the same list.
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

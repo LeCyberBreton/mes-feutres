@@ -26,6 +26,13 @@ Handlers of the shopping list.
 - **`ACT.cshare()`** — Shares the shopping list (share sheet), or copies it.
 - **`ACT.ccopy()`** — Copies the shopping list.
 
+### `cart-sup.js`
+
+Handlers of the shopping list by supplier.
+
+- **`ACT.cmode(t)`** — Chooses how the list is read: by set, the cheapest supplier of each marker, or one supplier.
+- **`ACT.cone(t)`** — Chooses one supplier for the whole list (and reads the list that way).
+
 ### `export.js`
 
 Handlers of the export sheet.

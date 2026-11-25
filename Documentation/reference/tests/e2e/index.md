@@ -13,9 +13,10 @@ End-to-end tests: the public site is built, served on a local port and driven in
 - [`fixtures.py`](detail-1.md) — Pictures drawn for the tests: a screenshot of a palette and its photograph (warm light, shadow, noise). Nothing here comes from a real person.
 - [`test_boot.py`](detail-1.md) — Rule: the app starts without a single error in the console, in both languages and both themes, and serves what it needs to be installed.
 - [`test_buy.py`](detail-1.md) — Rule: « Quoi acheter » proposes only the sets you do not own; a set goes on the shopping list and comes home with « Acheté ».
+- [`test_cart_suppliers.py`](detail-1.md) — Rule: the shopping list can be read by supplier (the cheapest for each marker, or one supplier), with shipping, a comparison and a total that is always shown.
 - [`test_calibrate.py`](detail-1.md) — Rule: « Mesurer ma gamme » reads strokes on white paper, shows what it understood and saves nothing before the person says so.
 - [`test_calibrate_fix.py`](detail-1.md) — Rule: what « Mesurer ma gamme » got wrong can be fixed row by row before anything is saved.
-- [`test_collection.py`](detail-1.md) — Rule: counting markers, running out of one and finding it on the shopping list works, and survives a reload.
+- [`test_collection.py`](detail-2.md) — Rule: counting markers, running out of one and finding it on the shopping list works, and survives a reload.
 - [`test_backup.py`](detail-2.md) — Rule: a backup saved from one notebook restores the same stock into another one.
 - [`test_delete_set.py`](detail-2.md) — Rule: a set leaves the collection only after two deliberate steps, and comes back from the list of deleted sets.
 - [`test_kinds.py`](detail-2.md) — Rule: a project proposes the ranges (acrylic, alcohol, gel) you tick, one at least, glitter apart; the kind of a product can be changed.
@@ -26,7 +27,7 @@ End-to-end tests: the public site is built, served on a local port and driven in
 - [`test_page_a4_size.py`](detail-2.md) — Rule: the A4 page can combine ranges and choose the markers by size of area (gel for the small areas, acrylic for the large ones), with a threshold that can change.
 - [`test_product_kinds.py`](detail-2.md) — Rule: the kind of a product (acrylic, alcohol, gel) can be changed, and a new product takes it from its name.
 - [`test_range.py`](detail-2.md) — Rule: « Par gamme » shows the closest marker of every range, whether you own it or could buy it.
-- [`test_suppliers.py`](detail-2.md) — Rule: the suppliers are a list the person edits, apart from the brands; each marker has a price and a link at each one, the cheapest is marked, and a whole set can share a price.
+- [`test_suppliers.py`](detail-3.md) — Rule: the suppliers are a list the person edits, apart from the brands; each marker has a price and a link at each one, the cheapest is marked, and a whole set can share a price.
 - [`test_projects.py`](detail-3.md) — Rule: a page scanned from the bottom bar is read the right way (exact for a screenshot, white balance for a photo), and the reading can be changed and undone.
 - [`test_project_size.py`](detail-3.md) — Rule: a project made from a photo can choose its markers by size of area, from a photo of the whole coloring, with a threshold and a size you can correct.
 - [`test_thumbnail.py`](detail-3.md) — Rule: the thumbnail of a project opens enlarged when it is touched, and one tap brings the project back.

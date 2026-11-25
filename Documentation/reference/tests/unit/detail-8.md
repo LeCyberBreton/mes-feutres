@@ -2,8 +2,23 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `projects-size.test.js` (continued)
+### `projects-rows.test.js` (continued)
 
+- a marker chosen by hand is kept and never questioned
+- two colours of the page do not claim the same marker when a close one is free
+- nothing in stock gives a row without a marker; a bad colour is skipped
+
+### `projects-size.test.js`
+
+The mode « Par taille » of a project made from a photo: zone sizes read on a photo of the whole page, the size class of each colour, and the ranges each class proposes.
+
+- the size of the areas of each colour is read on a photo of the whole page, in mm² of an A4 page
+- the typical size follows the area that holds the middle of the surface, not the dust
+- the size class of a colour: the person\'s choice first, then the measured area at the threshold
+- the ranges of the small and large areas: the choice when valid, else gel for the small ones
+- in the mode « Par taille » each colour is proposed a marker of the range of its size only
+- a page made by the app has no size mode: its markers were chosen with its zones
+- measuring a photo writes the area of each colour into the project and clears the size choices
 
 ### `projects-solution.test.js`
 

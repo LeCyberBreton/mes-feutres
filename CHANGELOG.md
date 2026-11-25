@@ -2,6 +2,18 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.19 — 2026-11-25
+
+### New
+- **The shopping list by supplier.** In « To buy again », a choice at the top: *By set* (as before), *Cheapest* (each marker goes to the supplier that sells it the cheapest, with a subtotal per supplier) or *One supplier* (everything at the same place, chosen from the comparison). Each line shows the quantity, the price and a button that opens the link; « Bought » works as before. Markers with no price at the chosen supplier are listed apart.
+- **Shipping costs.** A supplier can have a shipping cost and an amount from which shipping is free. They are added to each supplier's subtotal, and a comparison card shows what the whole list would cost at each supplier, shipping included, with the cheapest marked.
+- **The total is always shown** at the bottom of the list. With no price yet it says to add one, and it tells how much of the total is shipping and how many markers have no price.
+- The text shared or copied follows the mode (a block per supplier).
+- The suppliers tour has a step on the list.
+
+### Under the hood
+- `model/cart/plan.js` (`cartMode`, `cartOne`, `cartPlan`, `cartCompare`, `supShipping`); `S.k.sm`, `S.k.so`; `S.u[id].sp`, `.fr`. `ui/cart/supplier.js`, `ui/actions/cart-sup.js`. Tests: unit `model-cart-plan`, e2e `cart_suppliers`.
+
 ## 2.18 — 2026-11-25
 
 ### New

@@ -11,7 +11,7 @@
  */
 function supLineHTML(s) {
   const n = supCount(s.id), site = s.w ? s.w.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/.*$/, '') : '';
-  return `<button class="rowx" data-act="supedit" data-id="${esc(s.id)}"><span class="lbl">${esc(s.n)}<small>${esc([site, n ? plural(n, T('prix'), T('prix')) : T('Aucun prix')].filter(Boolean).join(' · '))}</small></span><span class="chev">${ic('edit')}</span></button>`;
+  return `<button class="rowx" data-act="supedit" data-id="${esc(s.id)}"><span class="lbl">${esc(s.n)}<small>${esc([site, n ? plural(n, T('prix'), T('prix')) : T('Aucun prix'), s.sp ? T('port {0}', fmtMoney(s.sp)) : ''].filter(Boolean).join(' · '))}</small></span><span class="chev">${ic('edit')}</span></button>`;
 }
 
 /** Layer kind "sup": the suppliers, an « add » button and a reminder that they are not brands. */

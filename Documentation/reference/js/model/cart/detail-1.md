@@ -33,6 +33,21 @@ The shopping list grouped by set, and its totals.
 - **`cartTotals(gs)`** → `Object` — Totals of the groups: markers, pieces, total price and how many sets have no price.
   - `gs` `Array<Object>` — groups from cartGroups()
 
+### `plan.js`
+
+The shopping list by supplier: the cheapest supplier of each marker, or everything at one supplier, with the shipping costs, and the comparison of the suppliers.
+
+- **`cartMode()`** → `string` — How the list is read: by set (the prices of the sets), by cheapest supplier of each marker, or at one supplier.
+- **`cartOne()`** → `string` — The supplier chosen for the mode « un seul fournisseur »: the one stored when it still exists, else the first.
+- **`supShipping(s, sub)`** → `number` — The shipping a supplier asks for an order: nothing from the free-shipping amount, nothing for an empty order.
+  - `s` `{sp: number, fr: number}` — the supplier
+  - `sub` `number` — the price of the markers
+- **`cartItems()`** → `Marker[]` — Every marker of the shopping list, with its quantity (m.q).
+- **`cartPlan(mode, one)`** → `{groups: Array<Object>, unpriced: Marker[], sub: number, ship: number, total: number}` — The list divided between suppliers. « best »: each marker goes to the supplier that sells it the cheapest. « one »: everything goes to the given supplier. A marker with no price there is left out (unpriced).
+  - `mode` `string` — "best" or "one"
+  - `one` `string` — the supplier of the mode « one »
+- **`cartCompare()`** → `Array<{s: Object, n: number, missing: number, sub: number, ship: number, total: number, best: boolean}>` — What it would cost to buy the whole list at each supplier, shipping included, to pick the best: the suppliers that sell every marker come first, the cheapest of them marked.
+
 ### `text.js`
 
 The shopping list as plain text (share / copy) and money formatting.
@@ -40,6 +55,9 @@ The shopping list as plain text (share / copy) and money formatting.
 - **`fmtMoney(n)`** → `string` — Formats an amount with the currency of the list.
   - `n` `number` — the amount
 - **`cartText()`** → `string` — The whole list as text, quantities, prices and links included, ready for a message.
+- **`cartTextSup(plan, ws)`** → `string` — The list read by supplier as text: for each supplier its markers with quantity and price, the shipping and the total, then the markers without a price and the sets to buy.
+  - `plan` `Object` — from cartPlan()
+  - `ws` `MarkerSet[]` — the sets to buy
 
 ### `bought.js`
 

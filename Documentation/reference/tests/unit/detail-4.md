@@ -33,6 +33,20 @@ The shopping list: prices, links, quantities, groups, totals, the text to share 
 - cartText writes the list to share, and says when there is nothing to buy
 - boughtPatch puts the bought quantity back in reserve and clears the flags and the quantity
 
+### `model-cart-plan.test.js`
+
+The shopping list by supplier: the cheapest supplier of each marker, one supplier for everything, shipping, the comparison and the text.
+
+- the mode is « set » without a supplier, and reads the one stored when it still exists
+- shipping is the supplier\'s, free from its threshold, nothing for an empty order
+- the cheapest mode sends each marker to the supplier that sells it cheapest and adds each supplier\'s shipping
+- the one-supplier mode prices everything at that supplier and leaves out what it does not sell
+- a supplier above its free-shipping amount pays no shipping
+- the comparison lists the suppliers that sell everything first, the cheapest marked
+- a marker with no price anywhere is listed apart, and a list without any price has no total
+- the list as text by supplier gives each supplier its markers, shipping and total
+- the footer always shows the total line, with a hint when nothing has a price
+
 ### `model-gone-search.test.js`
 
 What you do not have: the search among the markers of removed sets, the stock rule, and the projects that picked them.
@@ -78,21 +92,5 @@ Searching the collection: list filters, text search, sorting by hue, and the clo
 - nearest can skip a marker, ignore out-of-stock ones and cap the distance
 - closeWord turns a distance into a word
 
-### `model-spec.test.js`
-
-Number lists of a set ("1-10, 12, A3"): ranges, padding, duplicates, errors and limits.
-
-- a list of numbers and ranges becomes the numbers, in order, without duplicates
-- leading zeros are kept across a range
-- names with letters are accepted as they are
-- an empty or missing text gives an empty list
-- bad ranges and symbols are reported, the rest is still read
-- a huge list is cut with an ellipsis instead of freezing the page
-
-### `model-suppliers.test.js`
-
-The suppliers (not brands): the list, a price and a link per marker, the price of a whole set, the cheapest and the old prices of the shopping list.
-
-- the suppliers are the person\'s own list, by name, without the deleted ones and the nameless ones
 
 [← detail-3.md](detail-3.md) · [detail-5.md →](detail-5.md)

@@ -2,6 +2,18 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.19 — 2026-11-25
+
+### Nouveau
+- **La liste d’achat par fournisseur.** Dans « À racheter », un choix en haut : *Par coffret* (comme avant), *Le moins cher* (chaque feutre va chez le fournisseur qui le vend le moins cher, avec un sous-total par fournisseur) ou *Un fournisseur* (tout au même endroit, choisi dans la comparaison). Chaque ligne montre la quantité, le prix et un bouton qui ouvre le lien ; « Acheté » marche comme avant. Les feutres sans prix chez le fournisseur choisi sont listés à part.
+- **Frais de port.** Un fournisseur peut avoir des frais de port et un montant à partir duquel le port est offert. Ils s’ajoutent au sous-total de chaque fournisseur, et une carte de comparaison montre ce que coûterait toute la liste chez chacun, port compris, le moins cher étant signalé.
+- **Le total est toujours affiché** en bas de la liste. Sans prix, il dit d’en ajouter un ; il indique la part du port et le nombre de feutres sans prix.
+- Le texte partagé ou copié suit le mode (un bloc par fournisseur).
+- La visite des fournisseurs a une étape sur la liste.
+
+### Sous le capot
+- `model/cart/plan.js` (`cartMode`, `cartOne`, `cartPlan`, `cartCompare`, `supShipping`) ; `S.k.sm`, `S.k.so` ; `S.u[id].sp`, `.fr`. `ui/cart/supplier.js`, `ui/actions/cart-sup.js`. Tests : unitaires `model-cart-plan`, e2e `cart_suppliers`.
+
 ## 2.18 — 2026-11-25
 
 ### Nouveau

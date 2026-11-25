@@ -2,8 +2,16 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
-### `test_collection.py` (continued)
+### `test_calibrate_fix.py` (continued)
 
+- « Garder » says the order is right after all: the colour read goes in, whatever the marker looked like before.
+
+### `test_collection.py`
+
+Rule: counting markers, running out of one and finding it on the shopping list works, and survives a reload.
+
+- + adds a spare in reserve; « Je ne l’ai plus » moves it to épuisé and to the shopping list; a reload keeps it all.
+- Courses and the tile « À racheter » open the same list.
 - Number of sets, épuisés and réserve stay side by side from the narrowest phone to a tablet; the full label comes when there is room.
 - Typing a number in the search box lists the sets that hold it.
 
@@ -84,15 +92,6 @@ Rule: « Par gamme » shows the closest marker of every range, whether you own i
 - With the Flysea set in the collection, its marker is the identical one; the other ranges follow.
 - Once the set is removed, « Tout » still shows it, marked « à acheter »; « Que j’ai » hides it; « À acheter » keeps only it.
 - The menu offers to put the set on the list or to say you have it.
-
-### `test_suppliers.py`
-
-Rule: the suppliers are a list the person edits, apart from the brands; each marker has a price and a link at each one, the cheapest is marked, and a whole set can share a price.
-
-- Two suppliers, sorted; a bad site is refused; a rename is kept; « Annuler » puts a deleted one back.
-- Prices are saved when the field is left, survive a reload, mark the best price and open links only when they are http.
-- « Même prix pour tout le coffret » fills the other markers of the set; the one with its own price keeps it.
-- Opening the suppliers brings the price and link of a set from the shopping list into « Ma boutique ».
 
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)

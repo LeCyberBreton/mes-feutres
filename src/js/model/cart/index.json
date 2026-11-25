@@ -4,6 +4,7 @@
     "settings.js",
     "parse.js",
     "groups.js",
+    "plan.js",
     "text.js",
     "bought.js"
   ]

@@ -28,6 +28,7 @@
     "i18n.test.js",
     "model-build.test.js",
     "model-cart.test.js",
+    "model-cart-plan.test.js",
     "model-gone-search.test.js",
     "model-gone.test.js",
     "model-kinds.test.js",

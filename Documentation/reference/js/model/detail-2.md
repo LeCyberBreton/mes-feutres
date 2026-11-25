@@ -73,7 +73,9 @@ The sets to buy: catalogue sets that are not in the collection and that the pers
 
 The suppliers (shops and sites, not the brands of the markers) and the price and link of each marker at each of them.
 
-- **`supList()`** → `Array<{id: string, n: string, w: string}>` — The suppliers of the person that were not deleted, by name.
+- **`supList()`** → `Array<{id: string, n: string, w: string, sp: number, fr: number}>` — The suppliers of the person that were not deleted, by name.
+- **`supNum(v)`** → `number` — An amount of money as typed or stored: a positive number under 10 000, rounded to the cent, else 0.
+  - `v` `*` — what was typed or stored
 - **`supLink(l)`** → `string` — A web address kept as typed when it starts with http or https, else "" (nothing else is ever opened).
   - `l` `*` — what was typed
 - **`supRec(rec)`** → `{pr: number, ln: string}` — A price and a link as a record, both checked.
