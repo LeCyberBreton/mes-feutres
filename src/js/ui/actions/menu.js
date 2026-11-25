@@ -18,6 +18,7 @@ Object.assign(ACT, {
     if (t.note) it.push({ t: T('Feutres avec une note'), s: plural(t.note, T('note'), T('notes')), i: 'edit', fn: () => openLayer('list', { mode: 'note' }) });
     it.push({ t: T('Ajouter un coffret ou un produit'), i: 'plus', fn: () => openNewSet(null, (pid, sid) => openProduct(pid, sid)) });
     if (goneSets().length) it.push({ t: T('Coffrets supprimés'), s: plural(goneSets().length, T('coffret'), T('coffrets')), i: 'trash', fn: () => openLayer('gone') });
+    it.push({ t: T('Fournisseurs'), s: T('Où tu achètes, avec prix et liens'), i: 'bag', fn: supOpen });
     it.push({ t: T('Exporter le nuancier (PDF, CSV)'), i: 'down', fn: () => openLayer('export', {}) });
     it.push({ t: T('Sauvegarde et restauration'), i: 'save', fn: () => openLayer('backup') });
     it.push({ t: T('Thème : néon ou clair'), i: 'moon', fn: () => openThemeMenu() });

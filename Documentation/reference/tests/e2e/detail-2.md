@@ -85,14 +85,14 @@ Rule: « Par gamme » shows the closest marker of every range, whether you own i
 - Once the set is removed, « Tout » still shows it, marked « à acheter »; « Que j’ai » hides it; « À acheter » keeps only it.
 - The menu offers to put the set on the list or to say you have it.
 
-### `test_projects.py`
+### `test_suppliers.py`
 
-Rule: a page scanned from the bottom bar is read the right way (exact for a screenshot, white balance for a photo), and the reading can be changed and undone.
+Rule: the suppliers are a list the person edits, apart from the brands; each marker has a price and a link at each one, the cheapest is marked, and a whole set can share a price.
 
-- The first reading depends on the picture; a screenshot gives its colours exactly.
-- Photo, then Capture d’écran: the line changes; « Annuler » brings the first reading back.
-- « Aucune » reads the colours as photographed; « Manuelle » waits for a tap on something white.
-- The row says the second marker is almost as close; « Comparer » shows both; choosing one keeps it.
+- Two suppliers, sorted; a bad site is refused; a rename is kept; « Annuler » puts a deleted one back.
+- Prices are saved when the field is left, survive a reload, mark the best price and open links only when they are http.
+- « Même prix pour tout le coffret » fills the other markers of the set; the one with its own price keeps it.
+- Opening the suppliers brings the price and link of a set from the shopping list into « Ma boutique ».
 
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)

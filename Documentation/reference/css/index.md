@@ -12,7 +12,7 @@ Style sheet of the application, split by theme; the order below is the cascade o
 - [`dots/`](dots/index.md) — The marker dot and everything built from it. *(4 files, 0 items)*
 - [`sheets/`](sheets/index.md) — The bottom sheets: frame, chips, menu rows and the toast. *(5 files, 0 items)*
 - [`common/`](common/index.md) — Pieces shared by many sheets: buttons, form fields, previous / next row. *(3 files, 0 items)*
-- [`marker/`](marker/index.md) — The marker sheet and the similar colours. *(5 files, 0 items)*
+- [`marker/`](marker/index.md) — The marker sheet and the similar colours. *(6 files, 0 items)*
 - [`editor/`](editor/index.md) — The colour editor and the quick colour mode. *(5 files, 0 items)*
 - [`find/`](find/index.md) — Styles of the find-by-colour sheet: the colour picker and the list of closest markers. *(1 files, 0 items)*
 - [`photo/`](photo/index.md) — Reading a colour from a photo. *(1 files, 0 items)*

@@ -2,6 +2,15 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
+### `test_projects.py`
+
+Rule: a page scanned from the bottom bar is read the right way (exact for a screenshot, white balance for a photo), and the reading can be changed and undone.
+
+- The first reading depends on the picture; a screenshot gives its colours exactly.
+- Photo, then Capture d’écran: the line changes; « Annuler » brings the first reading back.
+- « Aucune » reads the colours as photographed; « Manuelle » waits for a tap on something white.
+- The row says the second marker is almost as close; « Comparer » shows both; choosing one keeps it.
+
 ### `test_project_size.py`
 
 Rule: a project made from a photo can choose its markers by size of area, from a photo of the whole coloring, with a threshold and a size you can correct.

@@ -26,7 +26,8 @@ End-to-end tests: the public site is built, served on a local port and driven in
 - [`test_page_a4_size.py`](detail-2.md) — Rule: the A4 page can combine ranges and choose the markers by size of area (gel for the small areas, acrylic for the large ones), with a threshold that can change.
 - [`test_product_kinds.py`](detail-2.md) — Rule: the kind of a product (acrylic, alcohol, gel) can be changed, and a new product takes it from its name.
 - [`test_range.py`](detail-2.md) — Rule: « Par gamme » shows the closest marker of every range, whether you own it or could buy it.
-- [`test_projects.py`](detail-2.md) — Rule: a page scanned from the bottom bar is read the right way (exact for a screenshot, white balance for a photo), and the reading can be changed and undone.
+- [`test_suppliers.py`](detail-2.md) — Rule: the suppliers are a list the person edits, apart from the brands; each marker has a price and a link at each one, the cheapest is marked, and a whole set can share a price.
+- [`test_projects.py`](detail-3.md) — Rule: a page scanned from the bottom bar is read the right way (exact for a screenshot, white balance for a photo), and the reading can be changed and undone.
 - [`test_project_size.py`](detail-3.md) — Rule: a project made from a photo can choose its markers by size of area, from a photo of the whole coloring, with a threshold and a size you can correct.
 - [`test_thumbnail.py`](detail-3.md) — Rule: the thumbnail of a project opens enlarged when it is touched, and one tap brings the project back.
 - [`test_update.py`](detail-3.md) — Rule: when a new version of the app is published, the page that is open says so once, and offers to reload.

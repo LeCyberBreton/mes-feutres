@@ -23,6 +23,7 @@ The collection as the screens see it: products, sets and markers built from the 
 - [`nearest.js`](detail-2.md) — Nearest markers to a colour across every set (CIEDE2000) and the wording of the distance.
 - [`gone.js`](detail-2.md) — The sets that are not in the collection (taken out by the person): what they are, and their markers with a colour.
 - [`wish.js`](detail-2.md) — The sets to buy: catalogue sets that are not in the collection and that the person put on the shopping list.
+- [`suppliers.js`](detail-2.md) — The suppliers (shops and sites, not the brands of the markers) and the price and link of each marker at each of them.
 - [`filter.js`](detail-2.md) — filtered(): the markers of a set that match a filter, a search text, a colour family and a sort order.
 
 [detail-1.md →](detail-1.md)

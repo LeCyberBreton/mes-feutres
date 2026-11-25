@@ -69,16 +69,27 @@ The sets to buy: catalogue sets that are not in the collection and that the pers
   - `sid` `string` — set id
 - **`wishSets()`** → `MarkerSet[]` — The sets on the shopping list, in catalogue order: sets of the catalogue that are not in the collection (a set that came back, or a custom set, no longer counts).
 
+### `suppliers.js`
+
+The suppliers (shops and sites, not the brands of the markers) and the price and link of each marker at each of them.
+
+- **`supList()`** → `Array<{id: string, n: string, w: string}>` — The suppliers of the person that were not deleted, by name.
+- **`supLink(l)`** → `string` — A web address kept as typed when it starts with http or https, else "" (nothing else is ever opened).
+  - `l` `*` — what was typed
+- **`supRec(rec)`** → `{pr: number, ln: string}` — A price and a link as a record, both checked.
+  - `rec` `*` — [price, link] as stored, or anything
+- **`supQuote(m, sid)`** → `{pr: number, ln: string, own: boolean}` — What a marker costs at a supplier: its own price and link (S.k.f), else the one of its set (S.k.h).
+  - `m` `Marker` — the marker
+  - `sid` `string` — supplier id
+- **`supQuotes(m)`** → `Array<{id: string, n: string, w: string, pr: number, ln: string, own: boolean, best: boolean}>` — The quotes of a marker at every supplier, with the cheapest marked.
+  - `m` `Marker` — the marker
+- **`supCount(sid)`** → `number` — How many markers have a price of their own at a supplier, plus how many sets have a default price.
+  - `sid` `string` — supplier id
+- **`supLegacy()`** → `?Patch` — The patch that gives a supplier the price and the link of the prices kept in the shopping list per set (S.k.g), once: the supplier « Ma boutique » (the id « shop », which stays even when deleted).
+
 ### `filter.js`
 
 filtered(): the markers of a set that match a filter, a search text, a colour family and a sort order.
 
-- **`filtered(set, f, q, sort, fam)`** → `Marker[]` — The markers of a set that pass a filter, a search text and a colour family, in number or hue order.
-  - `set` `MarkerSet` — the set
-  - `f` `string` — all | out | res | buy | nocol | fav | note
-  - `q` `string` — search text
-  - `sort` `string` — "num" or "hue"
-  - `fam` `string` — colour family id, or ""
 
-
-[← detail-1.md](detail-1.md)
+[← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)

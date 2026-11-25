@@ -2,7 +2,18 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `mystery-out.test.js` (continued)
+### `mystery-lines.test.js`
+
+Light lines kept as white zones, texture left alone, corners kept sharp.
+
+- light mask: the frets are found, the weave and the plain areas are not
+- the frets become white "paper" zones without a number, the cells between keep theirs
+- extent filter: a long line stays, a compact speck goes
+- corners: a square is cut at its four corners, a circle is not cut
+
+### `mystery-out.test.js`
+
+Output tests: number formatting, relative path data, digit font, XML escaping.
 
 - mysFmt writes short decimals from hundredths
 - path data reads back to the rounded input, with no drift along the path
@@ -80,17 +91,6 @@ Zone clean-up tests: merging, number spots, thin parts, palette compaction.
 - a number spot exists for a 6 mm zone and not for a 2 mm one
 - thin tails are cut, wide shapes keep their outline
 - compaction renumbers the labels that are still used
-
-### `projects-buy.test.js`
-
-« Quoi acheter » : the colours of a project that nothing you own covers, and the sets of the catalogue that would.
-
-- a colour counts as covered when a marker you own is « proche » of it on a photo, « très proche » on an exact colour
-- a marker picked by hand always counts as covering the colour
-- the set to buy is the one of your catalogue that covers the open colours, with the marker for each
-- only the sets of the kind of the project are proposed: nothing to buy when the project is on another kind
-- a colour that no set of the catalogue is close to is left without an answer
-- with several sets to choose from, the ones that cover the most open colours come first, each colour once
 
 
 [← detail-5.md](detail-5.md) · [detail-7.md →](detail-7.md)

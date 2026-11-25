@@ -89,10 +89,10 @@ Number lists of a set ("1-10, 12, A3"): ranges, padding, duplicates, errors and 
 - bad ranges and symbols are reported, the rest is still read
 - a huge list is cut with an ellipsis instead of freezing the page
 
-### `model-wish.test.js`
+### `model-suppliers.test.js`
 
-Sets to buy: the shopping list takes whole sets, its badge and its text, and how a set leaves the list.
+The suppliers (not brands): the list, a price and a link per marker, the price of a whole set, the cheapest and the old prices of the shopping list.
 
-- a set on the shopping list counts as something to buy; coming back to the collection takes it off the list
+- the suppliers are the person\'s own list, by name, without the deleted ones and the nameless ones
 
 [← detail-3.md](detail-3.md) · [detail-5.md →](detail-5.md)

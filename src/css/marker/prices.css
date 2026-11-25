@@ -1,0 +1,19 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file The card « Où l'acheter » of the marker sheet: a price, a link and a button per supplier.
+ */
+.sup-card .sup{padding:10px 14px;border-top:1px solid var(--line)}
+.sup-card .sup:first-child{border-top:0}
+.sup-h{display:flex;align-items:center;gap:8px;font-weight:650}
+.sup-h .n{flex:1;min-width:0}
+.sup-h .best{font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--reserve);color:var(--reserve-ink)}
+.sup-f{display:flex;gap:6px;margin-top:7px}
+.sup-f .pl{min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.sup-f .pl:first-child{width:84px;flex:none;text-align:right;font-variant-numeric:tabular-nums}
+.sup-f .pl.u{flex:1;font-size:13px}
+.sup-f .go{width:38px;flex:none;display:grid;place-items:center;border-radius:10px;background:var(--soft);color:var(--ink)}
+.sup-f .go.off{opacity:.35}
+.sup-f .go .ic{width:18px;height:18px}
+.sup-n{display:block;margin-top:5px;color:var(--mute);font-size:12px}
+.sup-card .rowx{width:100%;text-align:left}

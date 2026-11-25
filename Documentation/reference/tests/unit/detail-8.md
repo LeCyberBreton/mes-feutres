@@ -2,6 +2,17 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
+### `projects-size.test.js` (continued)
+
+
+### `projects-solution.test.js`
+
+The solution of a page: the painted label map, its place on the page, and the small sum that guards it.
+
+- the solution paints each pixel with the colour of its legend row, and paper where a label has no row
+- the picture goes just after the white page and the numbers are taken away
+- the sum uses two numbers from 2 to 9, and only the right total opens the solution
+
 ### `ui-bottombar.test.js`
 
 The bottom bar of the home screen: its four buttons and the handlers behind them.

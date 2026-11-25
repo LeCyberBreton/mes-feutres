@@ -33,6 +33,7 @@
     "model-kinds.test.js",
     "model-search.test.js",
     "model-spec.test.js",
+    "model-suppliers.test.js",
     "model-wish.test.js",
     "mystery-async.test.js",
     "mystery-cells.test.js",
