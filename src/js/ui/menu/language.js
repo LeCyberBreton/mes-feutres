@@ -10,7 +10,7 @@
  */
 function setLang(l) {
   if ((l !== 'fr' && l !== 'en') || l === LANG) return;
-  if (l === 'en' && EN_URL && !Object.keys(EN).length) { loadEnglish(() => setLang('en')); return; }
+  if (l === 'en' && EN_URL && !Object.keys(EN).length) { loadEnglish(() => { setLang('en'); keepEnglish(); }); return; }
   LANG = l; lsSet(LANG_KEY, l); applyLang();
   for (const L of layers.slice()) { if (L.kind === 'help') KINDS.help.draw(L); else closeLayer(L); }
   const q = ui.hq;

@@ -41,6 +41,7 @@
  * @property {number} r - spare ones in reserve
  * @property {number} o - 1 when épuisé
  * @property {number} b - 1 when to buy later
+ * @property {boolean} c - on the shopping list: to buy later, or épuisé and not taken off the list
  * @property {number} fav - 1 when favourite
  * @property {string} note
  * @property {string} color - "RRGGBB" or "" when unknown

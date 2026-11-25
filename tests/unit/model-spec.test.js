@@ -39,3 +39,21 @@ test('a huge list is cut with an ellipsis instead of freezing the page', () => {
   assert.equal(r.list.length > 5000 && r.list.length <= 6001, true);
   assert.ok(r.errors.includes('…'));
 });
+
+test('spaces around the dash of a range are allowed', () => {
+  assert.deepEqual(A.parseSpec('1 - 3, 5 –7').list, ['1', '2', '3', '5', '6', '7']);
+  assert.deepEqual(A.parseSpec('1 - 3').errors, []);
+});
+
+test('letters typed apart from their number join it, instead of becoming markers of their own', () => {
+  assert.deepEqual(A.parseSpec('BG 101, BG 102').list, ['BG101', 'BG102']);
+  assert.deepEqual(A.parseSpec('BG 101 BG 102').list, ['BG101', 'BG102']);
+  assert.deepEqual(A.parseSpec('BG, 101').list, ['BG', '101'], 'a comma keeps them apart');
+});
+
+test('a range with the same letters on both ends gives every number in between', () => {
+  assert.deepEqual(A.parseSpec('BG101-BG104').list, ['BG101', 'BG102', 'BG103', 'BG104']);
+  assert.deepEqual(A.parseSpec('BG 08 - BG 10').list, ['BG08', 'BG09', 'BG10']);
+  assert.deepEqual(A.parseSpec('BG110-BG101').errors, ['BG110-BG101']);
+  assert.deepEqual(A.parseSpec('SG-01, BG-201-2, A1-B3').list, ['SG-01', 'BG-201-2', 'A1-B3'], 'other names stay as they are');
+});

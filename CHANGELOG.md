@@ -2,6 +2,20 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.21 — 2026-11-26
+
+### Fixed
+- **A price typed with its currency is no longer lost.** On a marker card, « 1.50 € » was silently ignored; a shipping cost « 4.90 € » became 0. Prices, shipping costs and free-shipping amounts now accept the currency and spaces (« 1,234.50 € »); a text that is not a price is reported instead of being erased.
+- **« Same price for the whole set » shows the price already given** at the chosen supplier (it follows the supplier), and emptying it takes that set price away. Before, the form always opened empty and the price could not be removed.
+- **The × of the shopping list really removes the marker.** An out-of-stock marker stayed on the list despite the message « Removed from the list ». It now leaves it (it stays marked out of stock); it comes back if you set it to « Buy later » again, or if it runs out again after you had it.
+- **English stays without a connection.** An app read in English could open in French offline (the first time after installing, or after an update). The English page now asks the service worker to keep the translations, and each new version takes them again; a device in French still never downloads them.
+- **The numbers of a set are read better.** « BG 101, BG 102 » gave three markers (« BG », « 101 », « 102 »); « 1 - 120 » was refused; « BG101-BG120 » gave a single marker. All three now give what you expect.
+
+### Under the hood
+- `parseAmount()` (`model/cart/parse.js`) reads every supplier amount; `supNum` and `supRec` use it. `specTidy()` and `specRange()` in `model/spec.js`.
+- `S.k.x`: the out-of-stock markers taken off the list (`{key: 1}`), forgotten by `stockPart()`; `mInfo()` gives `c` (on the list), used by the list, the counters and « All bought ».
+- Service worker: `KEEP` (files kept on request, taken again when a version installs), message `{ keep }`, cache looked up without the `?…` part of the address; `EN_URL` carries the same fingerprint as the tag of the head. Tests: `model-cart-skip`, `model-spec`, `model-suppliers`, structure `test_lean_page`.
+
 ## 2.20 — 2026-11-26
 
 ### Changed

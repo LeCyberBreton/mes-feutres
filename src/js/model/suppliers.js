@@ -19,11 +19,11 @@ function supList() {
 }
 
 /**
- * An amount of money as typed or stored: a positive number under 10 000, rounded to the cent, else 0.
+ * An amount of money as typed or stored (« 4,90 € » too): a positive number under 10 000, rounded to the cent, else 0.
  * @param {*} v - what was typed or stored
  * @returns {number}
  */
-const supNum = v => { const n = +String(v == null ? '' : v).replace(',', '.'); return n > 0 && n < 10000 ? Math.round(n * 100) / 100 : 0; };
+const supNum = v => parseAmount(v, 10000).v;
 
 /**
  * A web address kept as typed when it starts with http or https, else "" (nothing else is ever opened).
@@ -38,8 +38,7 @@ const supLink = l => (typeof l === 'string' && /^https?:\/\/\S+$/i.test(l.trim()
  * @returns {{pr: number, ln: string}} pr 0 when there is no price
  */
 function supRec(rec) {
-  const pr = Array.isArray(rec) ? +String(rec[0]).replace(',', '.') : 0;
-  return { pr: pr > 0 && pr < 100000 ? Math.round(pr * 100) / 100 : 0, ln: Array.isArray(rec) ? supLink(rec[1]) : '' };
+  return { pr: Array.isArray(rec) ? parseAmount(rec[0], 100000).v : 0, ln: Array.isArray(rec) ? supLink(rec[1]) : '' };
 }
 
 /**

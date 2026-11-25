@@ -19,7 +19,7 @@ Handlers of the shopping list.
 - **`ACT.cqty(t)`** — Changes the quantity to buy of a marker (data-d).
 - **`ACT.cbought(t)`** — Records one marker as bought (with undo).
 - **`ACT.cboughtall(t)`** — Records every marker of a set as bought (with undo).
-- **`ACT.cunbuy(t)`** — Removes a marker from the shopping list.
+- **`ACT.cunbuy(t)`** — Removes a marker from the shopping list (with undo): « acheter plus tard » is turned off, and an épuisé marker stays épuisé but is no longer to buy.
 - **`ACT.cprice(t)`** — Opens the price and link form of a set.
 - **`ACT.cclear(t, L)`** — Clears the price and link of a set (with undo).
 - **`ACT.fchip(t, L)`** — Copies a suggestion chip (a currency, say) into its form field.

@@ -69,7 +69,8 @@ class EnglishFile(unittest.TestCase):
         cls.tmp.cleanup()
 
     def test_the_dictionary_is_a_file_and_not_in_the_page(self):
-        """en.js holds the translations; the page loads it only when the language is English, and does not hold them."""
+        """en.js holds the translations; the page loads it only when the language is English, and does not hold them; the service
+        worker keeps it for offline use and finds it whatever the fingerprint in its address."""
         with open(self.pub + 'en.js', encoding='utf-8') as f:
             en = f.read()
         with open(self.pub + 'index.html', encoding='utf-8') as f:
@@ -77,8 +78,12 @@ class EnglishFile(unittest.TestCase):
         self.assertTrue(en.startswith('window.__EN={'))
         self.assertEqual(json.loads(en[len('window.__EN='):].rstrip(';\n'))['Mes feutres'], 'My markers')
         self.assertNotIn('"Mes feutres": "My markers"', html)
-        self.assertRegex(html, r"if\(s==='en'\)document\.write\('<script src=\"en\.js\?v=[0-9a-f]{8}\"><\\/script>'\)")
-        self.assertIn("const EN_URL = 'en.js'", html)
+        url = re.search(r"if\(s==='en'\)document\.write\('<script src=\"(en\.js\?v=[0-9a-f]{8})\"><\\/script>'\)", html).group(1)
+        self.assertIn("const EN_URL = '%s'" % url, html, 'switching to English loads the same address as the start-up')
+        with open(self.pub + 'sw.js', encoding='utf-8') as f:
+            sw = f.read()
+        self.assertIn("const KEEP = ['./en.js'];", sw, 'kept for offline use')
+        self.assertIn('caches.match(r, { ignoreSearch: true })', sw)
 
     def test_the_loader_chooses_the_language_like_the_application(self):
         """The loader in the head and detectLang() read the same key and apply the same rule."""

@@ -19,7 +19,7 @@ def build(parts, private_seed):
     english = 'window.__EN=' + parts['en'] + ';\n'
     check_neutral('public en.js', english)
     tree.write(folder + 'en.js', english)
-    write_install_files(folder, html, manifest.with_screenshots())
+    write_install_files(folder, html, manifest.with_screenshots(), keep=['en.js'])
     if os.path.isdir(config.ROOT + 'docs/img'):
         shutil.copytree(config.ROOT + 'docs/img', folder + 'docs/img')
     shutil.copy(config.ASSETS + 'preview.png', folder + 'preview.png')

@@ -2,6 +2,20 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.21 — 2026-11-26
+
+### Corrigé
+- **Un prix tapé avec sa devise n’est plus perdu.** Sur la fiche d’un feutre, « 1,50 € » était ignoré sans rien dire ; les frais de port « 4,90 € » devenaient 0. Les prix, les frais de port et le port offert acceptent maintenant la devise et les espaces (« 1 234,50 € ») ; un texte qui n’est pas un prix est signalé au lieu d’être effacé.
+- **« Même prix pour tout le coffret » montre le prix déjà donné** chez le fournisseur choisi (il change avec le fournisseur), et le vider retire ce prix du coffret. Avant, le formulaire s’ouvrait vide et le prix ne pouvait plus être enlevé.
+- **Le × de la liste de courses retire vraiment le feutre.** Un feutre épuisé restait dans la liste malgré le message « Retiré de la liste ». Il en sort maintenant (il reste noté épuisé) ; il y revient si tu le remets dans « Acheter plus tard » ou s’il est de nouveau épuisé après que tu l’as eu.
+- **L’anglais reste là sans connexion.** Une appli lue en anglais pouvait s’ouvrir en français hors ligne (à la première ouverture après l’installation, ou après une mise à jour). La page en anglais demande maintenant au service worker de garder les traductions, et chaque nouvelle version les reprend ; un appareil en français ne les télécharge toujours pas.
+- **Les numéros d’un coffret sont mieux lus.** « BG 101, BG 102 » donnait trois feutres (« BG », « 101 », « 102 ») ; « 1 - 120 » était refusé ; « BG101-BG120 » donnait un seul feutre. Les trois s’écrivent maintenant comme on s’y attend.
+
+### Sous le capot
+- `parseAmount()` (`model/cart/parse.js`) lit tous les montants des fournisseurs ; `supNum` et `supRec` s’en servent. `specTidy()` et `specRange()` dans `model/spec.js`.
+- `S.k.x` : les feutres épuisés retirés de la liste (`{clé: 1}`), oubliés par `stockPart()` ; `mInfo()` donne `c` (dans la liste), utilisé par la liste, les compteurs et « Tout acheté ».
+- Service worker : `KEEP` (fichiers gardés à la demande, repris à l’installation d’une version), message `{ keep }`, cache consulté sans la partie `?…` de l’adresse ; `EN_URL` porte la même empreinte que la balise de l’en-tête. Tests : `model-cart-skip`, `model-spec`, `model-suppliers`, structure `test_lean_page`.
+
 ## 2.20 — 2026-11-26
 
 ### Modifié

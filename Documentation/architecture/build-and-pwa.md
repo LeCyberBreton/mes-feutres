@@ -28,7 +28,7 @@ What happens to the sources:
 |---|---|---|
 | `dist/artifact/index.html` | a private Claude artifact | `//#STANDALONE … //#END` blocks removed; data synced in the Claude document |
 | `dist/standalone/` + `feutres-conjointe.zip` | a private copy for someone without an account | standalone code kept, `STANDALONE` true, the seed data in place |
-| `dist/public/` | the public site (GitHub Pages) | standalone code kept, `SEED` is `null` (an empty notebook), link-preview tags, screenshots, `.nojekyll`; the English dictionary is the file `en.js`, loaded by a tag of the head only when the language is English (`loadEnglish()` when you switch to English), not cached ahead by the service worker so that French readers never download it |
+| `dist/public/` | the public site (GitHub Pages) | standalone code kept, `SEED` is `null` (an empty notebook), link-preview tags, screenshots, `.nojekyll`; the English dictionary is the file `en.js`, loaded by a tag of the head only when the language is English (`loadEnglish()` when you switch to English), not cached ahead by the service worker so that French readers never download it: an English page asks the worker to keep it (`keepEnglish()`), and the next version's worker takes it again on that device |
 
 The artifact and standalone outputs exist only next to the private `seed_stock.json`, which is never published (see [privacy and release](../guidelines/privacy-and-release.md)). Build-time slots are plain markers in the code: `/*STANDALONE*/false` (becomes `true`), `/*SEED*/null` (becomes the seed or stays `null`), `/*EN*/{}/*END*/`. A build asserts that each slot exists exactly once, and that the public page contains no seed and none of the forbidden wording.
 
@@ -36,7 +36,7 @@ Code that must exist only in the pages that run by themselves (service worker, b
 
 ## Offline use and updates
 
-- `boot/sw.js` registers `sw.js` in the web and installed builds. The worker (`src/html/sw.js`) caches the page, the manifest and the icons; it answers **network first** (the latest version when online) and falls back to the cache.
+- `boot/sw.js` registers `sw.js` in the web and installed builds. The worker (`src/html/sw.js`) caches the page, the manifest and the icons; it answers **network first** (the latest version when online) and falls back to the cache, whatever the query of the address (`en.js?v=…`, `?go=cart`). The files of `KEEP` (the public site: `en.js`) are cached only when a page asks for them by a message, and carried over by the next version on that device.
 - `page/stamp.py` gives each installable page a **build number**: the first eight characters of the hash of the page, written in `<meta name="build">`. `page/sw.py` gives the worker the same number: its cache is named `feutres-<build>` (old caches are deleted) and, when it takes over, it posts `{ build }` to every open page.
 - **Banner** (`ui/update/`): `listenForUpdate()` compares the posted build with the page's own. If they differ, the page is old: `showUpdate()` shows « Nouvelle version disponible » with « Recharger » (reload) and « Plus tard » — once per visit. `recheckOnReturn()` asks the worker to look for a new version whenever the app comes back to the screen, because an installed app can stay open for days.
 - Two builds of the same sources give the same bytes (a test checks it), so the number only changes when the page does.

@@ -23,6 +23,8 @@ function openSupForm(id) {
       if (!n) return T('Donne un nom au fournisseur.');
       if (w && !supLink(w)) return T('Le site doit commencer par http:// ou https://');
       if (supList().some(s => s.id !== id && fold(s.n) === fold(n))) return T('Ce fournisseur existe déjà.');
+      if (parseAmount(v.sship, 10000).err) return T('Frais de port non reconnus (ex. {0})', supEg());
+      if (parseAmount(v.sfree, 10000).err) return T('Montant du port offert non reconnu (ex. {0})', '50');
       change({ u: { [id || rid()]: { n, w, sp: supNum(v.sship), fr: supNum(v.sfree) } } });
       toast(u ? T('Fournisseur enregistré') : T('Fournisseur ajouté'));
     }
@@ -30,24 +32,41 @@ function openSupForm(id) {
 }
 
 /**
+ * An example of price in the language of the page, for the error messages.
+ * @returns {string}
+ */
+const supEg = () => (LANG === 'en' ? '1.20' : '1,20');
+
+/**
+ * The price and the link that one supplier gives to a whole set (S.k.h), checked.
+ * @param {string} setId - the set
+ * @param {string} sid - the supplier
+ * @returns {{pr: number, ln: string}}
+ */
+const supSetRec = (setId, sid) => { const h = S.k && isObj(S.k.h) && isObj(S.k.h[setId]) ? S.k.h[setId] : {}; return supRec(h[sid]); };
+
+/**
  * Opens the form that gives one supplier's price and link to a whole set (the markers that have their
- * own price at that supplier keep it).
+ * own price at that supplier keep it). The fields show what the chosen supplier already gives the set;
+ * emptied, they take the price of the set away.
  * @param {MarkerSet} set - the set
  */
 function openSupSet(set) {
   const list = supList(); if (!list.length) return;
+  const first = (list.find(s => { const r = supSetRec(set.id, s.id); return r.pr || r.ln; }) || list[0]).id, cur = supSetRec(set.id, first);
   openForm({
-    title: T('Même prix pour tout le coffret'), sub: set.product.brand + ' · ' + set.name, submit: T('Appliquer'),
+    title: T('Même prix pour tout le coffret'), sub: set.product.brand + ' · ' + set.name, submit: T('Appliquer'), setId: set.id,
     fields: [
-      { id: 'ssup', label: T('Fournisseur'), value: list[0].id, options: list.map(s => [s.id, s.n]) },
-      { id: 'sprice', label: T('Prix d’un feutre'), im: 'decimal', ph: '1,50' },
-      { id: 'slink', label: T('Lien (facultatif)'), ph: 'https://', im: 'url' }],
+      { id: 'ssup', label: T('Fournisseur'), value: first, options: list.map(s => [s.id, s.n]), in: 'supsetpick' },
+      { id: 'sprice', label: T('Prix d’un feutre'), value: supPriceText(cur.pr), im: 'decimal', ph: supEg(), hint: T('Laisse le prix et le lien vides pour retirer le prix du coffret chez ce fournisseur.') },
+      { id: 'slink', label: T('Lien (facultatif)'), value: cur.ln, ph: 'https://', im: 'url' }],
     onSubmit(v) {
-      const r = supRec([v.sprice, v.slink]);
-      if (!r.pr && !r.ln) return T('Indique un prix ou un lien.');
+      const a = parseAmount(v.sprice, 100000), r = supRec([a.v, v.slink]), old = supSetRec(set.id, v.ssup);
+      if (a.err) return T('Prix non reconnu (ex. {0})', supEg());
       if (v.slink.trim() && !r.ln) return T('Le lien doit commencer par http:// ou https://');
+      if (!r.pr && !r.ln && !old.pr && !old.ln) return T('Indique un prix ou un lien.');
       change({ k: { h: { [set.id]: { [v.ssup]: [r.pr, r.ln] } } } });
-      toast(T('Prix du coffret enregistré'));
+      toast(r.pr || r.ln ? T('Prix du coffret enregistré') : T('Prix du coffret retiré'));
     }
   });
 }

@@ -57,16 +57,22 @@ The kinds of marker (acrylic, alcohol, gel, other): a project proposes only one 
 
 parseSpec(): reads a list of marker numbers such as « 1-120, 130 ».
 
-- **`parseSpec(str)`** → `{list: string[], errors: string[]}` — Reads a list of marker numbers: "1-120", "001-010, 013-188", "5, 8, 12", "BG101". Duplicates are dropped.
+- **`specTidy(str)`** → `string` — The text tidied before it is cut into pieces: spaces around the dash of a range are dropped (« 1 - 120 » is « 1-120 ») and letters typed apart from their number join it (« BG 101 » is « BG101 »).
+  - `str` `string` — the typed list
+- **`specRange(t)`** → `?string[]` — The numbers of one range: « 1-120 », « 001-010 » (the zeros kept), « BG101-BG110 » (the same letters on both ends).
+  - `t` `string` — one piece of the list
+- **`parseSpec(str)`** → `{list: string[], errors: string[]}` — Reads a list of marker numbers: "1-120", "001-010, 013-188", "5, 8, 12", "BG101", "BG101-BG120". Duplicates are dropped.
   - `str` `string` — the typed list
 
 ### `marker.js`
 
 A marker's full information (stock, colour, favourite, note) and the lookup by layer or key.
 
-- **`mInfo(set, num)`** → `Marker` — Everything known about one marker: stock, colour (the person's own first), favourite and note.
+- **`mInfo(set, num)`** → `Marker` — Everything known about one marker: stock, whether it is on the shopping list, colour (the person's own first), favourite and note.
   - `set` `MarkerSet` — the set
   - `num` `string` — number on the cap
+- **`kSkip(key)`** → `boolean` — True when an épuisé marker was taken off the shopping list (S.k.x): the person does not want to buy it again.
+  - `key` `string` — "setId:number"
 - **`markerOf(L)`** → `?Marker` — The marker shown by a marker or colour sheet, or null when it no longer exists.
   - `L` `Layer` — the sheet (layer) the function works on
 - **`markerByKey(key)`** → `?Marker` — The marker of a "setId:number" key, or null.
@@ -88,10 +94,5 @@ Display names of a set.
   - `n` `string` — set name
 - **`setFull(s)`** → `string` — Full set label: "72 couleurs · Glitter color (pailleté) · SG".
   - `s` `MarkerSet`
-- **`setShort(s)`** → `string` — Short set label: "72 · Glitter color (pailleté) · SG".
-  - `s` `MarkerSet`
-- **`setBrand(s)`** → `string` — A set with its brand, for the messages: "Flysea 164".
-  - `s` `MarkerSet` — a set with its product
-
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

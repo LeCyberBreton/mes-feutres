@@ -7,7 +7,7 @@
 Helpers shared by the outputs: neutrality check, and the files every installable page needs.
 
 - **`check_neutral(name, text)`** — The app never names the third-party app the first colours were read from.
-- **`write_install_files(folder, html, manifest)`** — index.html (stamped with its build number), manifest, service worker, icons and licence of an installable page.
+- **`write_install_files(folder, html, manifest, keep)`** — index.html (stamped with its build number), manifest, service worker, icons and licence of an installable page. keep: files of the folder the service worker keeps for offline use on the devices that ask for them.
 
 ### `artifact.py`
 

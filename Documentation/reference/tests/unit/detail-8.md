@@ -2,8 +2,20 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `projects-page.test.js` (continued)
+### `projects-mode.test.js` (continued)
 
+- the first reading of a screenshot is exact, of a photograph is not, of a blank page finds nothing
+- reading again keeps the places and changes the colours with the mode; hand-picked markers keep their key
+- without the picture, reading again returns the colours as they are
+- the paper is told from a colour: by the corrected white in a photo, by the page colour on a screenshot
+
+### `projects-page.test.js`
+
+A project made from a « Page A4 à colorier »: its numbered palette, its « Lecture des couleurs » card, and how files reach a phone.
+
+- the colours of a page keep their number, also with the "#rrggbb" written by version 2.14 and earlier
+- a removed colour does not renumber the others
+- the « Lecture des couleurs » card of a page shows its numbered palette, never the photo controls
 - only an iPhone or an iPad puts the share sheet before the download
 
 ### `projects-rows.test.js`
@@ -82,7 +94,5 @@ Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, i
 - r2 rounds to two decimals; fmtNum formats with the language of the page
 - rid gives distinct ids starting with u
 - hostOf returns the host without www, or the text itself when it is not a URL
-- stamp is today as YYYY-MM-DD, where the person is
 
-
-[← detail-7.md](detail-7.md)
+[← detail-7.md](detail-7.md) · [detail-9.md →](detail-9.md)

@@ -7,6 +7,7 @@
 Registers the service worker (offline use) in the web and installed builds.
 
 - **`registerSW()`** — Registers the service worker (offline use) in the web and installed builds.
+- **`keepEnglish()`** — Asks the service worker to keep the English translations for offline use, on a device that reads the app in English (the public site serves them as a file, en.js, that French readers never download).
 
 ### `deeplink.js`
 

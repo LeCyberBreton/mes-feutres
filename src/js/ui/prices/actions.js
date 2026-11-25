@@ -47,8 +47,20 @@ Object.assign(ACT, {
 });
 
 Object.assign(IN, {
-  /** The price field of a supplier on the marker sheet: saved when the field is left. */
-  supprice(el) { supSave(el.dataset.k, el.dataset.s, { pr: supRec([el.value, '']).pr }); supDone(el); },
+  /** The price field of a supplier on the marker sheet: saved when the field is left; a text that is not a price is kept, with a message. */
+  supprice(el) {
+    const a = parseAmount(el.value, 100000);
+    if (a.err) { toast(T('Prix non reconnu (ex. {0})', supEg())); return; }
+    supSave(el.dataset.k, el.dataset.s, { pr: a.v }); supDone(el);
+  },
+  /** The supplier chosen in the form « Même prix pour tout le coffret »: the fields show what it already gives the set. */
+  supsetpick(el) {
+    const L = layerOf(el); if (!L) return;
+    const r = supSetRec(L.props.setId, el.value), pf = $('[data-f="sprice"]', L.el), lf = $('[data-f="slink"]', L.el);
+    if (pf) pf.value = supPriceText(r.pr);
+    if (lf) lf.value = r.ln;
+    setR(L.el, 'ferr', '');
+  },
   /** The link field of a supplier on the marker sheet: saved when the field is left, refused unless it starts with http. */
   suplink(el) {
     const v = el.value.trim(), ln = supLink(v);

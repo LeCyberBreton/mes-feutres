@@ -2,6 +2,18 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
+### `mystery-grid.test.js`
+
+Grid stage tests: bilateral smoothing, majority filter, zones, distance transform, poles.
+
+- bilateral smoothing keeps flat areas and sharp edges, and reduces noise
+- majority filter removes isolated pixels and 1 px lines, keeps blocks, keeps the input
+- zones use 4-connectivity and report area and label
+- distance map equals brute force distance to the nearest border pixel
+- pole of a rectangle is its centre and its radius is half the short side
+- blur: 0 keeps the grid, a fine stripe texture fades, a flat colour stays flat
+- detex: a balanced weave is blurred, thin lines on a plain board stay sharp
+
 ### `mystery-ink.test.js`
 
 Ink stage tests: lead detection, walled zones, centre lines, chains, preset, options.
@@ -82,17 +94,5 @@ Repository rules for src/js/mystery: size, header, JSDoc, naming, index.json, of
 
 - every file has at most 100 lines and 100 columns
 - SPDX header and @file comment come first
-- only functions at top level, all prefixed mys, all documented, names unique
-- index.json lists every file and folder of its directory, and nothing else
-- no network access and no inline styles in the sources
-
-### `mystery-trace.test.js`
-
-Tracing tests: every shared border once, nothing on the frame, pinned ends, Taubin.
-
-- a vertical split gives one open chain from frame to frame
-- a T junction gives three chains that meet at the junction vertex
-- an island gives one closed loop of 12 vertices
-- on random maps every edge is walked exactly once and none lies on the frame
 
 [← detail-5.md](detail-5.md) · [detail-7.md →](detail-7.md)

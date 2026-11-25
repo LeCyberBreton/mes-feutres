@@ -57,6 +57,13 @@ The shopping list by supplier: the best total shipping included, a supplier chos
 - a line says whether the marker could go to another supplier
 - the options of the comparison: the cheapest by marker, the best total, each supplier; the cheapest complete one is marked
 
+### `model-cart-skip.test.js`
+
+An épuisé marker taken off the shopping list: it leaves the list and its counters, stays épuisé, and comes back on the list when asked.
+
+- an épuisé marker is on the list until it is taken off; it stays épuisé
+- the mark is forgotten when the marker comes back, is épuisé again or is set to buy later
+
 ### `model-gone-search.test.js`
 
 What you do not have: the search among the markers of removed sets, the stock rule, and the projects that picked them.
@@ -87,12 +94,5 @@ The kinds of marker: the kind of each product, the guess from a name, and the se
 - the kinds have names and make the choices of a form
 - only the kinds that have markers with a colour are counted, with how many you still have
 - nearest() can be restricted to one kind: the nearest marker of that kind, never a marker of another
-- a product that changes kind moves its markers with it
-
-### `model-search.test.js`
-
-Searching the collection: list filters, text search, sorting by hue, and the closest marker to a colour.
-
-- each filter keeps only the matching markers
 
 [← detail-3.md](detail-3.md) · [detail-5.md →](detail-5.md)

@@ -16,7 +16,11 @@ The forms of the suppliers: add or edit one, and give the same price to a whole 
 
 - **`openSupForm(id)`** — Opens the form that adds a supplier (no id) or edits one.
   - `id` `string` — the supplier to edit
-- **`openSupSet(set)`** — Opens the form that gives one supplier's price and link to a whole set (the markers that have their own price at that supplier keep it).
+- **`supEg()`** → `string` — An example of price in the language of the page, for the error messages.
+- **`supSetRec(setId, sid)`** → `{pr: number, ln: string}` — The price and the link that one supplier gives to a whole set (S.k.h), checked.
+  - `setId` `string` — the set
+  - `sid` `string` — the supplier
+- **`openSupSet(set)`** — Opens the form that gives one supplier's price and link to a whole set (the markers that have their own price at that supplier keep it). The fields show what the chosen supplier already gives the set; emptied, they take the price of the set away.
   - `set` `MarkerSet` — the set
 
 ### `actions.js`
@@ -34,7 +38,8 @@ Handlers of the suppliers: the list, the forms, and the price and link fields of
 - **`ACT.supedit(t)`** — Opens the form that edits a supplier.
 - **`ACT.supset(t, L)`** — Opens the form that gives the same price to the whole set of the open marker.
 - **`ACT.supdel(t, L)`** — Deletes the supplier of the open form (its prices stay and come back with it; « Annuler » puts it back).
-- **`IN.supprice(el)`** — The price field of a supplier on the marker sheet: saved when the field is left.
+- **`IN.supprice(el)`** — The price field of a supplier on the marker sheet: saved when the field is left; a text that is not a price is kept, with a message.
+- **`IN.supsetpick(el)`** — The supplier chosen in the form « Même prix pour tout le coffret »: the fields show what it already gives the set.
 - **`IN.suplink(el)`** — The link field of a supplier on the marker sheet: saved when the field is left, refused unless it starts with http.
 
 

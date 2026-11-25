@@ -62,5 +62,9 @@
   "Choisis une solution": "Choose a solution",
   "Changer de fournisseur": "Change the supplier",
   "Commande copiée": "Order copied",
-  "8 fournisseurs essayés": "8 suppliers tried"
+  "8 fournisseurs essayés": "8 suppliers tried",
+  "Frais de port non reconnus (ex. {0})": "Shipping cost not recognized (e.g. {0})",
+  "Montant du port offert non reconnu (ex. {0})": "Free-shipping amount not recognized (e.g. {0})",
+  "Laisse le prix et le lien vides pour retirer le prix du coffret chez ce fournisseur.": "Leave the price and the link empty to take the set price away at this supplier.",
+  "Prix du coffret retiré": "Set price removed"
 }

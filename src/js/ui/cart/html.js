@@ -12,7 +12,7 @@
  */
 function cartItemHTML(g, m) {
   const c = m.color, sid = esc(g.s.id), num = esc(m.num), at = `data-set="${sid}" data-num="${num}"`;
-  const qs = `<span class="qs"><button class="qb" data-act="cqty" ${at} data-d="-1" aria-label="${T('Acheter un de moins')}"${m.q <= 1 ? ' disabled' : ''}>${ic('minus')}</button><i>${m.q}</i><button class="qb" data-act="cqty" ${at} data-d="1" aria-label="${T('Acheter un de plus')}">${ic('plus')}</button>${g.pr ? `<em>${fmtMoney(r2(g.pr * m.q))}</em>` : ''}${m.b ? `<button class="qb rm" data-act="cunbuy" ${at} aria-label="${T('Retirer de la liste')}">${ic('x')}</button>` : ''}</span>`;
+  const qs = `<span class="qs"><button class="qb" data-act="cqty" ${at} data-d="-1" aria-label="${T('Acheter un de moins')}"${m.q <= 1 ? ' disabled' : ''}>${ic('minus')}</button><i>${m.q}</i><button class="qb" data-act="cqty" ${at} data-d="1" aria-label="${T('Acheter un de plus')}">${ic('plus')}</button>${g.pr ? `<em>${fmtMoney(r2(g.pr * m.q))}</em>` : ''}<button class="qb rm" data-act="cunbuy" ${at} aria-label="${T('Retirer de la liste')}">${ic('x')}</button></span>`;
   return `<div class="li"><span class="dot${c ? ccs(c) : ' unk'}">${numHTML(m.num)}</span>
     <div class="tx"><b>${esc(g.P.brand)} ${esc(m.num)}</b><small>${m.o ? `<span class="tg o">${T('Épuisé')}</span>` : ''}${m.b ? `<span class="tg b">${T('Plus tard')}</span>` : ''}</small>${qs}</div>
     <div class="acts"><button class="pillbtn main" data-act="cbought" ${at}>${T('Acheté')}</button></div></div>`;

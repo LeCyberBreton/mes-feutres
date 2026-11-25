@@ -7,7 +7,7 @@
 Markup of one form field.
 
 - **`fieldHTML(f)`** → `string` — Markup of one form field.
-  - `f` `Object` — the field { id, label, value, ph, hint, list, area, live, guess, im, chips, options }; options [[value, label], …] make it a choice
+  - `f` `Object` — the field { id, label, value, ph, hint, list, area, live, guess, im, chips, options, in }; options [[value, label], …] make it a choice, in names the handler of its changes (« kset » by default)
 
 ### `kind.js`
 

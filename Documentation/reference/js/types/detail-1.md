@@ -14,7 +14,7 @@ Shape of the saved state S and of the patches that change it.
   - `p` `Object<string, {b?: string, n?: string, k?: string, z?: number}>` — products: brand, name, kind of marker (acrylic, alcohol, gel, other), deleted
   - `f` `{w?: number, t?: number}` — flags of this device: welcome seen, tour seen
   - `j` `Object<string, Project>` — projects, keyed by project id
-  - `k` `{cu?: string, q?: Object<string, number>, g?: Object<string, {pr?: number, ln?: string}>, w?: Object<string, number>, f?: Object<string, Object<string, Array>>, h?: Object<string, Object<string, Array>>}` — shopping list: currency, quantities, price and link per set, sets to buy (set id: 1); f and h: [price, link] of a marker (f, by marker key) or of a whole set (h, by set id) at each supplier (by supplier id)
+  - `k` `{cu?: string, q?: Object<string, number>, g?: Object<string, {pr?: number, ln?: string}>, w?: Object<string, number>, f?: Object<string, Object<string, Array>>, h?: Object<string, Object<string, Array>>, x?: Object<string, number>}` — shopping list: currency, quantities, price and link per set, sets to buy (set id: 1); f and h: [price, link] of a marker (f, by marker key) or of a whole set (h, by set id) at each supplier (by supplier id); x: the épuisé markers taken off the list (marker key: 1)
   - `m` `Object<string, {f?: number, n?: string}>` — favourites (f) and notes (n)
   - `t` `Object<string, {n?: string, z?: number}>` — types of set the person added: name n, z 1 when deleted
   - `u` `Object<string, {n?: string, w?: string, z?: number}>` — suppliers (not brands): name n, web site w, z 1 when deleted
@@ -65,6 +65,7 @@ Shape of the model built from the catalogue and the state (products, sets, marke
   - `r` `number` — spare ones in reserve
   - `o` `number` — 1 when épuisé
   - `b` `number` — 1 when to buy later
+  - `c` `boolean` — on the shopping list: to buy later, or épuisé and not taken off the list
   - `fav` `number` — 1 when favourite
   - `note` `string` — 
   - `color` `string` — "RRGGBB" or "" when unknown

@@ -72,7 +72,7 @@
   },
   {
    "src": "docs/img/fr/marker.png",
-   "sizes": "720x1520",
+   "sizes": "1170x2532",
    "type": "image/png",
    "form_factor": "narrow",
    "label": "Un feutre : réserve, note, favori · One marker: stock, note, favorite"
@@ -86,14 +86,14 @@
   },
   {
    "src": "docs/img/fr/project.png",
-   "sizes": "720x1520",
+   "sizes": "1170x2532",
    "type": "image/png",
    "form_factor": "narrow",
    "label": "Photo d’un coloriage : feutres proposés · Photo of a coloring page: suggested markers"
   },
   {
    "src": "docs/img/fr/cart.png",
-   "sizes": "720x1520",
+   "sizes": "1170x2532",
    "type": "image/png",
    "form_factor": "narrow",
    "label": "Liste de courses · Shopping list"

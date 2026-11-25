@@ -60,3 +60,12 @@ test('the prices of the shopping list per set become the supplier « Ma boutique
 test('the price text uses the decimal separator of the language, nothing without a price', () => {
   assert.deepEqual([0, 1.9, 2, 1.25].map(A.supPriceText), ['', '1,90', '2', '1,25']);
 });
+
+test('an amount is read with its currency and its spaces; what is not an amount is reported', () => {
+  const read = s => A.parseAmount(s, 10000);
+  assert.deepEqual(['4,90', '4,90 €', '4.90€', '€ 1 234,50', '1.234,50', '1,234.50', '12 CHF', 1.9, '', null].map(s => read(s).v), [4.9, 4.9, 4.9, 1234.5, 1234.5, 1234.5, 12, 1.9, 0, 0]);
+  assert.ok(['4,90', '4,90 €', '', '0'].every(s => !read(s).err));
+  assert.ok(['abc', '-2', '1,2,3', '10000', '4 90 7x'].every(s => read(s).err), 'not amounts');
+  assert.equal(A.supNum('4,90 €'), 4.9, 'shipping typed with its currency is kept');
+  assert.deepEqual(A.supRec(['1,50 €', '']), { pr: 1.5, ln: '' });
+});

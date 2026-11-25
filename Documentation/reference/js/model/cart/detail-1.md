@@ -22,6 +22,9 @@ Reading a typed price and a typed shop link.
 
 - **`parsePrice(s)`** → `{v?: number, err?: number}` — Reads a typed price: "1,20", "1.2 €", "12". Empty gives { v: 0 }; anything else gives { err: 1 }.
   - `s` `string` — typed text
+- **`parseAmount(s, max)`** → `{v: number, err: number}` — Reads an amount of money as typed or stored: « 4,90 », « 4.90 € », « € 1 234,50 », « 12 CHF ». The currency and the spaces are left out; with both separators, the last one is the decimal point.
+  - `s` `*` — typed text, or a stored number
+  - `max` `number` — the amount must stay under this
 - **`parseLink(s)`** → `{v?: string, err?: number}` — Reads a typed shop link: "shop.example/x" becomes an https address; empty gives { v: "" }; a non- web address gives { err: 1 }.
   - `s` `string` — typed text
 

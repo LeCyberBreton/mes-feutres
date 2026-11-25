@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Mes feutres 2.20 — carnet de feutres de coloriage · coloring-marker notebook
+  Mes feutres 2.21 — carnet de feutres de coloriage · coloring-marker notebook
   Copyright (C) 2026 LeCyberBreton
   Free software under the GNU Affero General Public License v3 (AGPL-3.0-only), without any warranty.
   Source code and license text: https://github.com/LeCyberBreton/mes-feutres
@@ -34,16 +34,16 @@
 <meta name="twitter:description" content="Carnet gratuit de feutres de coloriage : réserve, épuisés, courses, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.">
 <meta name="twitter:image" content="https://lecyberbreton.github.io/mes-feutres/preview.png">
 <meta name="twitter:image:alt" content="Mes feutres — My markers : une grille de pastilles de couleur numérotées, néon sur fond noir / a grid of numbered neon color dots on black.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mes feutres", "alternateName": "My markers", "softwareVersion": "2.20", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser, installable)", "description": "Carnet gratuit de feutres de coloriage : réserve, épuisés, courses, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.", "url": "https://lecyberbreton.github.io/mes-feutres/", "image": "https://lecyberbreton.github.io/mes-feutres/preview.png", "inLanguage": ["fr", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/agpl-3.0.html", "sameAs": "https://github.com/LeCyberBreton/mes-feutres", "author": {"@type": "Person", "name": "LeCyberBreton", "url": "https://github.com/LeCyberBreton"}, "featureList": ["Stock, out-of-stock and shopping list per marker", "Photo of a coloring page palette to closest markers (CIEDE2000)", "Find markers by color", "Notes and favorites", "PDF color chart and CSV export", "Backup and merge", "Works offline", "Neon and light themes", "French and English"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mes feutres", "alternateName": "My markers", "softwareVersion": "2.21", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser, installable)", "description": "Carnet gratuit de feutres de coloriage : réserve, épuisés, courses, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.", "url": "https://lecyberbreton.github.io/mes-feutres/", "image": "https://lecyberbreton.github.io/mes-feutres/preview.png", "inLanguage": ["fr", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/agpl-3.0.html", "sameAs": "https://github.com/LeCyberBreton/mes-feutres", "author": {"@type": "Person", "name": "LeCyberBreton", "url": "https://github.com/LeCyberBreton"}, "featureList": ["Stock, out-of-stock and shopping list per marker", "Photo of a coloring page palette to closest markers (CIEDE2000)", "Find markers by color", "Notes and favorites", "PDF color chart and CSV export", "Backup and merge", "Works offline", "Neon and light themes", "French and English"]}</script>
 <meta name="theme-color" content="#FBF6F1">
-<meta name="build" content="a852d505">
+<meta name="build" content="d0d86a89">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mes feutres">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<script>(function(){var s='';try{s=localStorage.getItem('feutres-lang')||''}catch(e){}if(s!=='en'&&s!=='fr'){var n='';try{n=String((navigator.languages&&navigator.languages[0])||navigator.language||'')}catch(e){}s=/^fr([-_]|$)/i.test(n)?'fr':'en'}if(s==='en')document.write('<script src="en.js?v=aaadc96f"><\/script>')})()</script>
+<script>(function(){var s='';try{s=localStorage.getItem('feutres-lang')||''}catch(e){}if(s!=='en'&&s!=='fr'){var n='';try{n=String((navigator.languages&&navigator.languages[0])||navigator.language||'')}catch(e){}s=/^fr([-_]|$)/i.test(n)?'fr':'en'}if(s==='en')document.write('<script src="en.js?v=2e351bf7"><\/script>')})()</script>
 <script>try{var t=localStorage.getItem('feutres-theme'),m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',t==='neon'||(t==='auto'&&m)?'neon':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
 <style>
 :root{
@@ -1020,7 +1020,7 @@ return s;
 }
 LANG = detectLang();
 let EN = (typeof window !== 'undefined' && window.__EN) || {};
-const EN_URL = 'en.js';
+const EN_URL = 'en.js?v=2e351bf7';
 function loadEnglish(done) {
 const s = document.createElement('script'), fail = () => toast(T('L’anglais demande une connexion la première fois.'));
 s.src = EN_URL;
@@ -1694,7 +1694,7 @@ const LS = 'feutres-v1';
 const DOC = 'inv/state';
 const STANDALONE = /*STANDALONE*/true;
 const SEED = /*SEED*/null;
-const APP_VER = '2.20';
+const APP_VER = '2.21';
 
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } };
@@ -1994,17 +1994,26 @@ return (M.kst = o);
 }
 const kindOf = (chosen, dflt) => MKINDS.includes(chosen) ? chosen : MKINDS.includes(dflt) ? dflt : 'other';
 
+const specTidy = str => String(str || '')
+.replace(/(^|[\s,;])([A-Za-z]+)\s+(?=\d)/g, '$1$2')
+.replace(/([0-9A-Za-z])\s*([-–—])\s*(?=[0-9A-Za-z])/g, '$1$2');
+function specRange(t) {
+const m = /^(\d+)[-–—](\d+)$/.exec(t) || /^([A-Za-z]+)(\d+)[-–—]\1(\d+)$/.exec(t);
+if (!m) return null;
+const pre = m.length > 3 ? m[1] : '', s1 = m[m.length - 2], s2 = m[m.length - 1], a = +s1, b = +s2;
+const w = (s1.length > 1 && s1[0] === '0') ? s1.length : ((s2.length > 1 && s2[0] === '0') ? s2.length : 0);
+if (b < a || b - a > 3000) return [];
+const out = [];
+for (let i = a; i <= b; i++) out.push(pre + (w ? String(i).padStart(w, '0') : String(i)));
+return out;
+}
 function parseSpec(str) {
 const list = [], seen = new Set(), errors = [];
 const add = n => { if (!seen.has(n)) { seen.add(n); list.push(n); } };
-for (const t of String(str || '').split(/[\s,;]+/).filter(Boolean)) {
-const m = /^(\d+)[-–—](\d+)$/.exec(t);
-if (m) {
-const a = +m[1], b = +m[2];
-const w = (m[1].length > 1 && m[1][0] === '0') ? m[1].length : ((m[2].length > 1 && m[2][0] === '0') ? m[2].length : 0);
-if (b < a || b - a > 3000) { errors.push(t); continue; }
-for (let i = a; i <= b; i++) add(w ? String(i).padStart(w, '0') : String(i));
-} else if (/^[0-9A-Za-z._+]+$/.test(t) || /^[A-Za-z][0-9A-Za-z._+-]*$/.test(t)) add(t);
+for (const t of specTidy(str).split(/[\s,;]+/).filter(Boolean)) {
+const r = specRange(t);
+if (r) { if (r.length) r.forEach(add); else errors.push(t); }
+else if (/^[0-9A-Za-z._+]+$/.test(t) || /^[A-Za-z][0-9A-Za-z._+-]*$/.test(t)) add(t);
 else errors.push(t);
 if (list.length > 5000) { errors.push('…'); break; }
 }
@@ -2014,8 +2023,9 @@ return { list, errors };
 function mInfo(set, num) {
 const key = set.id + ':' + num;
 const st = S.s[key], c = S.c[key], mk = S.m[key];
-return { key, set, num, r: st ? (st[0] | 0) : 0, o: st && st[1] ? 1 : 0, b: st && st[2] ? 1 : 0, fav: isObj(mk) && mk.f ? 1 : 0, note: isObj(mk) ? mkNote(mk.n) : '', color: (isHex(c) ? c.toUpperCase() : '') || set.colors[num] || '' };
+return { key, set, num, r: st ? (st[0] | 0) : 0, o: st && st[1] ? 1 : 0, b: st && st[2] ? 1 : 0, c: !!(st && (st[2] || (st[1] && !kSkip(key)))), fav: isObj(mk) && mk.f ? 1 : 0, note: isObj(mk) ? mkNote(mk.n) : '', color: (isHex(c) ? c.toUpperCase() : '') || set.colors[num] || '' };
 }
+const kSkip = key => !!(S.k && isObj(S.k.x) && S.k.x[key]);
 function markerOf(L) {
 const set = M.smap[L.props.sid];
 return set && set.list.indexOf(L.props.num) >= 0 ? mInfo(set, L.props.num) : null;
@@ -2034,7 +2044,7 @@ const m = mInfo(set, n);
 if (m.o) out++;
 if (m.r > 0) { res++; sum += m.r; }
 if (m.b) buy++;
-if (m.o || m.b) cart++;
+if (m.c) cart++;
 if (m.color) known++;
 if (m.fav) fav++;
 if (m.note) note++;
@@ -2055,6 +2065,8 @@ const setBrand = s => s.product.brand + ' ' + setShort(s);
 function stockPart(key, r, o, b) {
 const p = { s: { [key]: [r | 0, o ? 1 : 0, b ? 1 : 0] } };
 if (!o && !b && S.k && S.k.q && S.k.q[key]) p.k = { q: { [key]: 0 } };
+const cur = Array.isArray(S.s[key]) ? S.s[key] : [];
+if (kSkip(key) && (!o || !cur[1] || (b && !cur[2]))) applyPatch(p, { k: { x: { [key]: 0 } } });
 return p;
 }
 function setStock(key, r, o, b, msg) { const p = stockPart(key, r, o, b); if (msg) changeU(p, msg); else change(p); }
@@ -2146,11 +2158,10 @@ if (isObj(u) && !u.z && typeof u.n === 'string' && u.n.trim()) out.push({ id, n:
 }
 return out.sort((a, b) => fold(a.n).localeCompare(fold(b.n)));
 }
-const supNum = v => { const n = +String(v == null ? '' : v).replace(',', '.'); return n > 0 && n < 10000 ? Math.round(n * 100) / 100 : 0; };
+const supNum = v => parseAmount(v, 10000).v;
 const supLink = l => (typeof l === 'string' && /^https?:\/\/\S+$/i.test(l.trim()) ? l.trim().slice(0, 500) : '');
 function supRec(rec) {
-const pr = Array.isArray(rec) ? +String(rec[0]).replace(',', '.') : 0;
-return { pr: pr > 0 && pr < 100000 ? Math.round(pr * 100) / 100 : 0, ln: Array.isArray(rec) ? supLink(rec[1]) : '' };
+return { pr: Array.isArray(rec) ? parseAmount(rec[0], 100000).v : 0, ln: Array.isArray(rec) ? supLink(rec[1]) : '' };
 }
 function supQuote(m, sid) {
 const k = S.k || {}, own = isObj(k.f) && isObj(k.f[m.key]) ? supRec(k.f[m.key][sid]) : { pr: 0, ln: '' };
@@ -2212,6 +2223,15 @@ if (!s) return { v: 0 };
 const m = /^(\d{1,5})(?:[.,](\d{1,2}))?$/.exec(s.replace(/[^\d.,]/g, ''));
 return m ? { v: r2(+(m[1] + '.' + (m[2] || '0'))) } : { err: 1 };
 }
+function parseAmount(s, max) {
+let t = String(s == null ? '' : s).replace(/[\s\u00a0\u202f€$£¥]|eur|usd|gbp|chf/gi, '');
+if (!t) return { v: 0, err: 0 };
+const dec = Math.max(t.lastIndexOf(','), t.lastIndexOf('.'));
+if (dec >= 0 && t.split(t[dec]).length > 2) return { v: 0, err: 1 };              /* « 1,2,3 »: no decimal point */
+if (dec >= 0) t = t.slice(0, dec).replace(/[.,]/g, '') + '.' + t.slice(dec + 1);
+const n = /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN;
+return n >= 0 && n < max ? { v: Math.round(n * 100) / 100, err: 0 } : { v: 0, err: 1 };
+}
 function parseLink(s) {
 let t = String(s == null ? '' : s).trim();
 if (!t) return { v: '' };
@@ -2225,7 +2245,7 @@ return (t.length > 600 || /\s/.test(t) || !/^https?:\/\/[^/?#]+\.[^/?#]+/i.test(
 function cartGroups() {
 const gs = [];
 for (const P of M.prods) for (const s of P.sets) {
-const arr = s.list.map(k => mInfo(s, k)).filter(m => m.o || m.b);
+const arr = s.list.map(k => mInfo(s, k)).filter(m => m.c);
 if (!arr.length) continue;
 arr.forEach(m => { m.q = kq(m.key); });
 const q = arr.reduce((a, m) => a + m.q, 0), pr = kPrice(s.id);
@@ -5301,7 +5321,7 @@ setR(L.el, 'body', h || `<p class="empty">${md === 'out' ? T('Aucun feutre épui
 
 function cartItemHTML(g, m) {
 const c = m.color, sid = esc(g.s.id), num = esc(m.num), at = `data-set="${sid}" data-num="${num}"`;
-const qs = `<span class="qs"><button class="qb" data-act="cqty" ${at} data-d="-1" aria-label="${T('Acheter un de moins')}"${m.q <= 1 ? ' disabled' : ''}>${ic('minus')}</button><i>${m.q}</i><button class="qb" data-act="cqty" ${at} data-d="1" aria-label="${T('Acheter un de plus')}">${ic('plus')}</button>${g.pr ? `<em>${fmtMoney(r2(g.pr * m.q))}</em>` : ''}${m.b ? `<button class="qb rm" data-act="cunbuy" ${at} aria-label="${T('Retirer de la liste')}">${ic('x')}</button>` : ''}</span>`;
+const qs = `<span class="qs"><button class="qb" data-act="cqty" ${at} data-d="-1" aria-label="${T('Acheter un de moins')}"${m.q <= 1 ? ' disabled' : ''}>${ic('minus')}</button><i>${m.q}</i><button class="qb" data-act="cqty" ${at} data-d="1" aria-label="${T('Acheter un de plus')}">${ic('plus')}</button>${g.pr ? `<em>${fmtMoney(r2(g.pr * m.q))}</em>` : ''}<button class="qb rm" data-act="cunbuy" ${at} aria-label="${T('Retirer de la liste')}">${ic('x')}</button></span>`;
 return `<div class="li"><span class="dot${c ? ccs(c) : ' unk'}">${numHTML(m.num)}</span>
     <div class="tx"><b>${esc(g.P.brand)} ${esc(m.num)}</b><small>${m.o ? `<span class="tg o">${T('Épuisé')}</span>` : ''}${m.b ? `<span class="tg b">${T('Plus tard')}</span>` : ''}</small>${qs}</div>
     <div class="acts"><button class="pillbtn main" data-act="cbought" ${at}>${T('Acheté')}</button></div></div>`;
@@ -5702,7 +5722,7 @@ function openMenu(items, title) { openLayer('menu', { items, title: title || '' 
 
 function setLang(l) {
 if ((l !== 'fr' && l !== 'en') || l === LANG) return;
-if (l === 'en' && EN_URL && !Object.keys(EN).length) { loadEnglish(() => setLang('en')); return; }
+if (l === 'en' && EN_URL && !Object.keys(EN).length) { loadEnglish(() => { setLang('en'); keepEnglish(); }); return; }
 LANG = l; lsSet(LANG_KEY, l); applyLang();
 for (const L of layers.slice()) { if (L.kind === 'help') KINDS.help.draw(L); else closeLayer(L); }
 const q = ui.hq;
@@ -5747,7 +5767,7 @@ openMenu(items, set.product.brand + ' ' + m.num);
 
 function fieldHTML(f) {
 const id = 'f_' + f.id;
-if (f.options) return `<label class="field"><span>${esc(f.label)}</span><select data-f="${f.id}" id="${id}" data-in="kset">${f.options.map(([v, l]) => `<option value="${esc(v)}"${v === f.value ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>${f.hint ? `<small>${f.hint}</small>` : ''}</label>`;
+if (f.options) return `<label class="field"><span>${esc(f.label)}</span><select data-f="${f.id}" id="${id}" data-in="${f.in || 'kset'}">${f.options.map(([v, l]) => `<option value="${esc(v)}"${v === f.value ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>${f.hint ? `<small>${f.hint}</small>` : ''}</label>`;
 const common = `data-f="${f.id}" id="${id}" autocomplete="off"${f.list ? ` list="${id}_l"` : ''}${f.ph ? ` placeholder="${esc(f.ph)}"` : ''}${f.live ? ' data-in="nums"' : f.guess ? ' data-in="kguess"' : ''}${f.im ? ` inputmode="${f.im}"` : ''}${f.im === 'url' ? ' autocapitalize="none" autocorrect="off" spellcheck="false"' : ''}${f.max ? ` maxlength="${f.max}"` : ''}`;
 const inp = f.area ? `<textarea ${common} rows="3" spellcheck="false">${esc(f.value || '')}</textarea>` : `<input type="text" ${common} value="${esc(f.value || '')}">`;
 const dl = f.list ? `<datalist id="${id}_l">${f.list.map(v => `<option value="${esc(v)}">`).join('')}</datalist>` : '';
@@ -5768,7 +5788,7 @@ update() { }
 function openForm(cfg) { return openLayer('form', cfg); }
 
 function allBrands() { return Array.from(new Set(M.prods.map(p => p.brand).filter(Boolean))); }
-function numsHint() { return T('Exemples : <b>1-120</b> · <b>600-959</b> · <b>001-010, 013-166</b> · <b>5, 8, 12</b> · <b>BG101, BG102</b>'); }
+function numsHint() { return T('Exemples : <b>1-120</b> · <b>600-959</b> · <b>001-010, 013-166</b> · <b>5, 8, 12</b> · <b>BG101, BG102</b> · <b>BG101-BG120</b>'); }
 function openNewSet(P, after) {
 const fields = [];
 if (!P) {
@@ -6102,10 +6122,15 @@ changeU(boughtPatch([mInfo(set, t.dataset.num)]), T('Noté comme acheté'));
 },
 cboughtall(t) {
 const set = M.smap[t.dataset.set]; if (!set) return;
-const ms = set.list.map(k => mInfo(set, k)).filter(m => m.o || m.b), n = plural(ms.length, T('feutre'), T('feutres'));
+const ms = set.list.map(k => mInfo(set, k)).filter(m => m.c), n = plural(ms.length, T('feutre'), T('feutres'));
 if (ms.length) changeU(boughtPatch(ms), T('Achats notés : {0}', n));
 },
-cunbuy(t) { const set = M.smap[t.dataset.set]; if (!set) return; const m = mInfo(set, t.dataset.num); setStock(m.key, m.r, m.o, 0, T('Retiré de la liste')); },
+cunbuy(t) {
+const set = M.smap[t.dataset.set]; if (!set) return;
+const m = mInfo(set, t.dataset.num), p = stockPart(m.key, m.r, m.o, 0);
+if (m.o) applyPatch(p, { k: Object.assign({ x: { [m.key]: 1 } }, S.k && S.k.q && S.k.q[m.key] ? { q: { [m.key]: 0 } } : {}) });
+changeU(p, T('Retiré de la liste'));
+},
 cprice(t) {
 const set = M.smap[t.dataset.set]; if (!set) return;
 const pr = kPrice(set.id), ln = kLink(set.id), eg = LANG === 'en' ? '1.20' : '1,20';
@@ -6399,25 +6424,31 @@ const n = v.sname.trim().slice(0, 40), w = v.ssite.trim();
 if (!n) return T('Donne un nom au fournisseur.');
 if (w && !supLink(w)) return T('Le site doit commencer par http:// ou https://');
 if (supList().some(s => s.id !== id && fold(s.n) === fold(n))) return T('Ce fournisseur existe déjà.');
+if (parseAmount(v.sship, 10000).err) return T('Frais de port non reconnus (ex. {0})', supEg());
+if (parseAmount(v.sfree, 10000).err) return T('Montant du port offert non reconnu (ex. {0})', '50');
 change({ u: { [id || rid()]: { n, w, sp: supNum(v.sship), fr: supNum(v.sfree) } } });
 toast(u ? T('Fournisseur enregistré') : T('Fournisseur ajouté'));
 }
 });
 }
+const supEg = () => (LANG === 'en' ? '1.20' : '1,20');
+const supSetRec = (setId, sid) => { const h = S.k && isObj(S.k.h) && isObj(S.k.h[setId]) ? S.k.h[setId] : {}; return supRec(h[sid]); };
 function openSupSet(set) {
 const list = supList(); if (!list.length) return;
+const first = (list.find(s => { const r = supSetRec(set.id, s.id); return r.pr || r.ln; }) || list[0]).id, cur = supSetRec(set.id, first);
 openForm({
-title: T('Même prix pour tout le coffret'), sub: set.product.brand + ' · ' + set.name, submit: T('Appliquer'),
+title: T('Même prix pour tout le coffret'), sub: set.product.brand + ' · ' + set.name, submit: T('Appliquer'), setId: set.id,
 fields: [
-{ id: 'ssup', label: T('Fournisseur'), value: list[0].id, options: list.map(s => [s.id, s.n]) },
-{ id: 'sprice', label: T('Prix d’un feutre'), im: 'decimal', ph: '1,50' },
-{ id: 'slink', label: T('Lien (facultatif)'), ph: 'https://', im: 'url' }],
+{ id: 'ssup', label: T('Fournisseur'), value: first, options: list.map(s => [s.id, s.n]), in: 'supsetpick' },
+{ id: 'sprice', label: T('Prix d’un feutre'), value: supPriceText(cur.pr), im: 'decimal', ph: supEg(), hint: T('Laisse le prix et le lien vides pour retirer le prix du coffret chez ce fournisseur.') },
+{ id: 'slink', label: T('Lien (facultatif)'), value: cur.ln, ph: 'https://', im: 'url' }],
 onSubmit(v) {
-const r = supRec([v.sprice, v.slink]);
-if (!r.pr && !r.ln) return T('Indique un prix ou un lien.');
+const a = parseAmount(v.sprice, 100000), r = supRec([a.v, v.slink]), old = supSetRec(set.id, v.ssup);
+if (a.err) return T('Prix non reconnu (ex. {0})', supEg());
 if (v.slink.trim() && !r.ln) return T('Le lien doit commencer par http:// ou https://');
+if (!r.pr && !r.ln && !old.pr && !old.ln) return T('Indique un prix ou un lien.');
 change({ k: { h: { [set.id]: { [v.ssup]: [r.pr, r.ln] } } } });
-toast(T('Prix du coffret enregistré'));
+toast(r.pr || r.ln ? T('Prix du coffret enregistré') : T('Prix du coffret retiré'));
 }
 });
 }
@@ -6446,7 +6477,18 @@ changeU({ u: { [id]: { z: 1 } } }, T('Fournisseur supprimé'));
 }
 });
 Object.assign(IN, {
-supprice(el) { supSave(el.dataset.k, el.dataset.s, { pr: supRec([el.value, '']).pr }); supDone(el); },
+supprice(el) {
+const a = parseAmount(el.value, 100000);
+if (a.err) { toast(T('Prix non reconnu (ex. {0})', supEg())); return; }
+supSave(el.dataset.k, el.dataset.s, { pr: a.v }); supDone(el);
+},
+supsetpick(el) {
+const L = layerOf(el); if (!L) return;
+const r = supSetRec(L.props.setId, el.value), pf = $('[data-f="sprice"]', L.el), lf = $('[data-f="slink"]', L.el);
+if (pf) pf.value = supPriceText(r.pr);
+if (lf) lf.value = r.ln;
+setR(L.el, 'ferr', '');
+},
 suplink(el) {
 const v = el.value.trim(), ln = supLink(v);
 if (v && !ln) { toast(T('Le lien doit commencer par http:// ou https://')); return; }
@@ -8167,8 +8209,14 @@ function registerSW() {
 try {
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
 listenForUpdate();
-navigator.serviceWorker.register('sw.js').then(recheckOnReturn).catch(() => { });
+navigator.serviceWorker.register('sw.js').then(reg => { recheckOnReturn(reg); keepEnglish(); }).catch(() => { });
 }
+} catch (e) { /* ignore */ }
+}
+function keepEnglish() {
+try {
+if (!EN_URL || LANG !== 'en' || !('serviceWorker' in navigator)) return;
+navigator.serviceWorker.ready.then(reg => { if (reg.active) reg.active.postMessage({ keep: EN_URL }); }).catch(() => { });
 } catch (e) { /* ignore */ }
 }
 
