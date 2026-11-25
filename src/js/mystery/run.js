@@ -51,7 +51,8 @@ function mysRun(st, name) {
 /**
  * Collect the outputs of a finished run.
  * @param {Object} st state after the last stage
- * @returns {Object} {svg, draw, stats, palette, labels, w, h, k} (k: millimetres per grid pixel)
+ * @returns {Object} {svg, draw, stats, palette, labels, w, h, k, sz}: k is millimetres per grid
+ *   pixel, sz the size preview (size mode only)
  */
 function mysResult(st) {
   const d = st.draw, ms = Object.values(st.t).reduce((a, b) => a + b, 0);
@@ -63,7 +64,8 @@ function mysResult(st) {
     mergePasses: st.passes, ms: st.t, total: Math.round(ms),
   };
   const palette = st.pal.map((c, i) => ({ n: i + 1, id: c.id, name: c.name, hex: c.hex }));
-  return { svg: st.svg, draw: d, stats, palette, labels: st.lab, w: st.w, h: st.h, k: st.plan.s };
+  return { svg: st.svg, draw: d, stats, palette, labels: st.lab, w: st.w, h: st.h, k: st.plan.s,
+    sz: st.sz ? mysSizePreview(st) : null };
 }
 
 /**

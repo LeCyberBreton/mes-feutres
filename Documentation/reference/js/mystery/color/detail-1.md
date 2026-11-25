@@ -42,7 +42,7 @@ CIEDE2000 colour difference (Sharma, Wu, Dalal 2005), kL = kC = kH = 1.
 Normalise the user's marker collection into the form the colour stages need.
 
 - **`mysCatalog(items)`** → `Array<{id: *, name: string, hex: string, rgb: number[], lab: number[]}>` — Keep the entries with a valid hex colour and add their RGB and Lab values.
-  - `items` `Array<{id?: *, name?: string, code?: string, hex: string}>` — owned markers
+  - `items` `Array<{id?: *, name?: string, code?: string, hex: string, grp?: string}>` — owned markers (grp: "s" small zones or "b" large zones, in size mode)
 
 ### `hist.js`
 

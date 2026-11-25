@@ -2,8 +2,24 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
-### `confidence.js` (continued)
+### `reread.js`
 
+Reading the colours of a project again at the same places, and telling the paper from a colour.
+
+- **`pjReread(p, m, white)`** → `Array<Array>` — The colours of a project read again where they were first read, for another reading mode. A colour that has no place on the photo and the markers chosen by hand are kept as they are.
+  - `p` `Object` — the project
+  - `m` `number` — the new reading mode
+  - `white` `string` — the reference white of mode HAND ("" otherwise)
+- **`pjIsPaper(sm, det)`** → `boolean` — True when what was read under a tap is the paper (or the background of a screenshot), not a colour.
+  - `sm` `{hex: string, raw: string}` — the point, as the photo reader returns it
+  - `det` `Detection` — the reading it comes from
+
+### `confidence.js`
+
+How sure the proposal for a colour is: the second choice, and whether it comes as close as the first.
+
+- **`PJ_CLOSE`** — Two markers that are not told apart by the colour read when the second is less than this farther away (CIEDE2000).
+- **`PJ_TWIN`** — Two markers closer to each other than this (CIEDE2000) are interchangeable: no need to choose.
 - **`pjConfidence(use, ok, exact)`** → `{alt: ?Object, gap: number, sep: number, conf: string}` — The second choice for a colour, and what it means for the first one: when two markers that do not look alike are nearly as close to the colour read, the proposal is a hesitation (conf "close").
   - `use` `{m: Marker, d: number}` — the marker proposed
   - `ok` `Array<{m: Marker, d: number}>` — the markers you still have, nearest first
@@ -77,22 +93,6 @@ Markup of a project: one colour row and the « à racheter » card.
   - `rows` `Array` — rows from pjRows()
 - **`pjStockHTML(rows)`** → `string` — The « à racheter pour ce projet » card (or « tout est en stock »).
   - `rows` `Array` — rows from pjRows()
-
-### `read-html.js`
-
-The card « Lecture des couleurs » of a project: source of the picture, white balance and what each choice means.
-
-- **`pjModeNames()`** → `string[]` — The name of each reading mode, in the order of PJ_MODE.
-- **`pjSeg(act, cur, items)`** → `string` — A group of buttons (a segmented control) that sends data-v to a handler.
-  - `act` `string` — data-act of the buttons
-  - `cur` `number` — value of the button that is on
-  - `items` `Array<Array>` — [value, label] of each button
-- **`pjReadNote(p, L)`** → `string` — The sentence that explains the current reading mode, with the colour it relies on when there is one.
-  - `p` `Object` — the project
-  - `L` `Layer` — the sheet of the project (L.props.wbPick: waiting for a tap on something white)
-- **`pjReadHTML(p, L)`** → `string` — The card « Lecture des couleurs »: a line that says how the colours were read and, when the photo is still in memory, the controls to change it.
-  - `p` `Object` — the project
-  - `L` `Layer` — the sheet of the project (L.props.rdOpen: the controls are shown)
 
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)

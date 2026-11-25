@@ -15,5 +15,6 @@ Photo reader: finds the printed colour swatches of a photographed page (or of a 
 - [`scan.js`](detail-1.md) — detectPalette(): the photo reader, from pixels to the list of swatches and their colours.
 - [`exact.js`](detail-1.md) — The reader for digital sources (screenshot, PDF page): same steps, but nothing to correct.
 - [`strokes.js`](detail-1.md) — detectStrokes(): the reader for strokes of felt-tip on white paper, used to measure the real ink of your own markers.
+- [`size.js`](detail-1.md) — Zone sizes: how big the areas of each palette colour are on a photo of the whole coloring page.
 
 [detail-1.md →](detail-1.md)

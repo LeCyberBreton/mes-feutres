@@ -31,8 +31,8 @@ function mysSplit(st) {
     z = mysSubZones(key, z0.zid, z0.lab, w, h);
     spots = mysSpots(st, z, mysPoles(st, z));
   }
-  st.zones = { zid: z.zid, Z: z.Z, area: z.area, lab: z.lab };
-  st.spots = spots;
+  st.zones = { zid: z.zid, Z: z.Z, area: z.area, lab: z.lab, up: z.up };
+  st.zones0 = z0; st.spots = spots;
 }
 
 /**

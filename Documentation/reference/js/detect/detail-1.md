@@ -26,5 +26,18 @@ detectStrokes(): the reader for strokes of felt-tip on white paper, used to meas
   - `img` `{data: Uint8ClampedArray, width: number, height: number}` — RGBA pixels
   - `opt` `{max?: number, te?: number, ti?: number, expect?: number}` — size and sensitivity tuning (ti is 5: pale inks count; te is 12: the streaks of a stroke are not edges); expect: how many strokes there should be
 
+### `size.js`
+
+Zone sizes: how big the areas of each palette colour are on a photo of the whole coloring page.
+
+- **`detSizeLabels(img, hexes, o)`** → `{lab: Int16Array, w: number, h: number}` — Gives every pixel of a small copy of the picture to the palette colour it looks like (within `tol` in CIELAB), or to none.
+  - `img` `{data: Uint8ClampedArray, width: number, height: number}` — RGBA pixels
+  - `hexes` `string[]` — the palette colours, "RRGGBB"
+  - `o` `{max: number, tol: number}` — size of the copy (longest side) and tolerance
+- **`detZoneSizes(img, hexes, opt)`** → `Array<?number>` — The sizes of the areas of each palette colour on a photo of the whole coloring page (taken as an A4 page that the photo frames): for each colour, the size in mm² of the area that holds the middle of its coloured surface (areas under a few pixels, dust and print noise, are left out).
+  - `img` `{data: Uint8ClampedArray, width: number, height: number}` — RGBA pixels of the photo
+  - `hexes` `string[]` — the palette colours, "RRGGBB"
+  - `opt` `Object` — max: longest side of the working copy (320); tol: tolerance in CIELAB (14); minPx: smallest area kept, in pixels (6); pageMm2: size of the page (A4)
+
 
 [← index.md](index.md)

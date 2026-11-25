@@ -18,9 +18,11 @@
     "test_page_a4_warp.py",
     "test_page_a4_project.py",
     "test_page_a4_solution.py",
+    "test_page_a4_size.py",
     "test_product_kinds.py",
     "test_range.py",
     "test_projects.py",
+    "test_project_size.py",
     "test_thumbnail.py",
     "test_update.py"
   ]

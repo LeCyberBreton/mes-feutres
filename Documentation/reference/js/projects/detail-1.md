@@ -49,6 +49,25 @@ The ranges (« gammes ») a project combines: several kinds of markers on one co
 - **`ACT.pjgam(t, L)`** — Adds a range to the project, or takes it out (one at least stays), with undo.
 - **`ACT.pjtouch(t, L)`** — Switches the option « Pailleté en touches » of the project, with undo.
 
+### `size.js`
+
+The mode « Par taille » of a project made from a photo: a range for the small areas of the coloring, another for the large ones, from the size of each colour measured on a photo of the whole page.
+
+- **`PJ_SIZE_TH`** — The threshold between a small and a large area, in mm² (a felt tip of about 5 mm covers it in a few strokes).
+- **`pjRp(p)`** → `{mode: string, th: number, sm: string, bg: string}` — The size settings of a project: its mode, its threshold, and the ranges of the small and of the large areas (its choice when it is one of the ranges it combines, else gel for the small areas and the first other one for the large ones).
+  - `p` `Object` — the project (rp: {mode, th, sm, bg})
+- **`pjSizeOn(p)`** → `boolean` — Whether the project chooses its markers by size of area: that mode is chosen, two ranges are combined, and it is a project made from a photo (a page made by the app already has one marker for each zone).
+  - `p` `Object` — the project
+- **`pjSizeClass(p, e)`** → `string` — The size class of a colour of the project: what the person set ("s" small, "b" large), else what its measured area says at the threshold, else "" (not measured).
+  - `p` `Object` — the project
+  - `e` `Array` — the colour: [hex, key, x, y, number, , class, area]
+- **`pjEntryKinds(p, e)`** → `string[]` — The kinds of markers proposed for one colour: only the range of its size class in the mode « Par taille », all the ranges of the project otherwise (and for a colour that was not measured).
+  - `p` `Object` — the project
+  - `e` `Array` — the colour
+- **`pjSizeRead(p, cv)`** → `Array` — Measures the size of the areas of each colour of a project on a photo of the whole coloring.
+  - `p` `Object` — the project
+  - `cv` `HTMLCanvasElement` — the photo
+
 ### `mode.js`
 
 How the colours of a project were read: automatic white balance, none, a white chosen by hand, or exactly.
@@ -75,23 +94,5 @@ Running the photo reader on the picture kept in memory: the reading as a photogr
 - **`pjDetFor(m)`** → `?Detection` — The reading of the open project's picture that goes with a reading mode, made the first time it is needed.
   - `m` `number` — reading mode
 
-### `reread.js`
-
-Reading the colours of a project again at the same places, and telling the paper from a colour.
-
-- **`pjReread(p, m, white)`** → `Array<Array>` — The colours of a project read again where they were first read, for another reading mode. A colour that has no place on the photo and the markers chosen by hand are kept as they are.
-  - `p` `Object` — the project
-  - `m` `number` — the new reading mode
-  - `white` `string` — the reference white of mode HAND ("" otherwise)
-- **`pjIsPaper(sm, det)`** → `boolean` — True when what was read under a tap is the paper (or the background of a screenshot), not a colour.
-  - `sm` `{hex: string, raw: string}` — the point, as the photo reader returns it
-  - `det` `Detection` — the reading it comes from
-
-### `confidence.js`
-
-How sure the proposal for a colour is: the second choice, and whether it comes as close as the first.
-
-- **`PJ_CLOSE`** — Two markers that are not told apart by the colour read when the second is less than this farther away (CIEDE2000).
-- **`PJ_TWIN`** — Two markers closer to each other than this (CIEDE2000) are interchangeable: no need to choose.
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

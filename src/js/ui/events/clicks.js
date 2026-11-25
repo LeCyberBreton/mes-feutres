@@ -5,7 +5,7 @@
  */
 
 /** The input handlers that run while typing (the others run when the value is committed). */
-const LIVE = new Set(['hq', 'pq', 'nums', 'hex', 'sl', 'note', 'kguess']);
+const LIVE = new Set(['hq', 'pq', 'nums', 'hex', 'sl', 'note', 'kguess', 'pasizeth', 'pjth']);
 
 /**
  * Sends a click to the handler of its data-act (a click on the dimmed background closes the sheet).

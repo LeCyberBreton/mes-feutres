@@ -25,6 +25,7 @@ KINDS.pa = {
     const p = L.props;
     setR(L.el, 'body', p.step === 'busy' ? paBusyHTML(p) : p.step === 'done' ? paDoneHTML(p) : p.step === 'warp' ? paWarpHTML(p) : paSetHTML(p));
     if (p.step === 'warp') paWarpWire(L);
+    if (p.step === 'done') paSizeDraw(L);
   },
   close(L) { paStop(L); paFree(L); }
 };

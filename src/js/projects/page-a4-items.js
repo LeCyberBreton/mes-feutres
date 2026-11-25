@@ -5,7 +5,7 @@
  */
 
 /** The settings a new « Page A4 » sheet starts with (the mystery module's own names). */
-const PA_OPT = { orient: 'auto', preset: 'normal', colors: 14, stock: true, cell: 0 };
+const PA_OPT = { orient: 'auto', preset: 'normal', colors: 14, stock: true, cell: 0, mode: 'color', th: 200 };
 
 /** Cell sizes of the mystery cut (mm): small cells hide the picture best. */
 const PA_CELLS = [4, 6, 8, 10, 12];
@@ -36,14 +36,16 @@ const PA_MIN_ITEMS = 3;
  * out, optionally only the ones you still have.
  * @param {string[]} kinds - values of MKINDS
  * @param {boolean} stock - leave out the markers that are épuisé
- * @returns {Array<{id: string, name: string, hex: string}>} the list for mysBuildAsync
+ * @param {?{sm: string, bg: string}} [size] - size mode: the kind for the small zones and the one for the large ones (only those two are used, each marker tagged "s" or "b")
+ * @returns {Array<{id: string, name: string, hex: string, grp?: string}>} the list for mysBuildAsync
  */
-function paItems(kinds, stock) {
+function paItems(kinds, stock, size) {
   const out = [];
   for (const e of colIndex()) {
     const m = e.m;
-    if (!kinds.includes(m.set.product.kind) || isGlit(m) || (stock && m.o)) continue;
-    out.push({ id: m.key, name: m.set.product.brand + ' ' + m.num, hex: m.color });
+    const k = m.set.product.kind;
+    if (!kinds.includes(k) || (size && k !== size.sm && k !== size.bg) || isGlit(m) || (stock && m.o)) continue;
+    out.push({ id: m.key, name: m.set.product.brand + ' ' + m.num, hex: m.color, grp: size ? (k === size.sm ? 's' : 'b') : '' });
   }
   return out;
 }
@@ -53,7 +55,7 @@ function paItems(kinds, stock) {
  * @param {Object} p - the props of the sheet
  * @returns {Object} preset, orient, colors, cellMm and the legend words (penNote, paperName, paperNote)
  */
-const paOptions = p => ({ preset: p.preset, orient: p.orient, colors: p.colors, cellMm: p.cell || 0, penNote: T('zones sans numéro'),
+const paOptions = p => ({ preset: p.preset, orient: p.orient, colors: p.colors, cellMm: p.cell || 0, sizeTh: paSizeOn(p) ? p.th : 0, penNote: T('zones sans numéro'),
   paperName: T('Papier'), paperNote: T('laisser en blanc') });
 
 /**

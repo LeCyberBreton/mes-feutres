@@ -62,6 +62,14 @@ Rule: the solution of a page (the picture already coloured) is shown only after 
 - « Non » closes the gate; a wrong sum asks another one; the right sum shows the coloured page with no numbers.
 - The project of the page opens the same gate and shows the solution.
 
+### `test_page_a4_size.py`
+
+Rule: the A4 page can combine ranges and choose the markers by size of area (gel for the small areas, acrylic for the large ones), with a threshold that can change.
+
+- « Par taille » shows the range of the small areas (gel), the one of the large areas, and the threshold.
+- The picture is drawn, the counts follow the slider, and the page is made again for the new threshold without a calculation.
+- « Créer un projet » keeps the two ranges, so the project opens on both.
+
 ### `test_product_kinds.py`
 
 Rule: the kind of a product (acrylic, alcohol, gel) can be changed, and a new product takes it from its name.
@@ -85,14 +93,6 @@ Rule: a page scanned from the bottom bar is read the right way (exact for a scre
 - Photo, then Capture d’écran: the line changes; « Annuler » brings the first reading back.
 - « Aucune » reads the colours as photographed; « Manuelle » waits for a tap on something white.
 - The row says the second marker is almost as close; « Comparer » shows both; choosing one keeps it.
-
-### `test_thumbnail.py`
-
-Rule: the thumbnail of a project opens enlarged when it is touched, and one tap brings the project back.
-
-- While the photo is in memory the photo itself is shown; once saved the thumbnail is about 360 pixels and under 36 000 characters.
-- The enlarged picture fills the sheet; a tap, the cross and Escape all bring the project back.
-- A 150-pixel thumbnail still opens (it is only less sharp).
 
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)

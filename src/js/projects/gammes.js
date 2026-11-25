@@ -63,7 +63,7 @@ function pjGammesHTML(p) {
   const on = pjGroups(p), n = on.reduce((a, k) => a + pjGammeCount(k), 0);
   const rows = ks.length < 2 ? '' : ks.map(k => pjGamRow('pjgam', k, on.includes(k), esc(kindLabel(k)), plural(pjGammeCount(k), T('feutre'), T('feutres')))).join('');
   const touch = glit ? pjGamRow('pjtouch', '1', pjTouches(p), T('Pailleté en touches'), T('Jamais choisi tout seul : tu remplaces toi-même un feutre')) : '';
-  return `<div class="cardbox pj-gam"><div class="rowx"><span class="lbl">${ks.length < 2 ? T('Pailleté') : T('Gammes à combiner')}<small>${plural(n, T('feutre pris en compte'), T('feutres pris en compte'))}</small></span></div>${rows}${touch}</div>`;
+  return `<div class="cardbox pj-gam"><div class="rowx"><span class="lbl">${ks.length < 2 ? T('Pailleté') : T('Gammes à combiner')}<small>${plural(n, T('feutre pris en compte'), T('feutres pris en compte'))}</small></span></div>${rows}${touch}</div>${pjSizeHTML(p)}`;
 }
 
 Object.assign(ACT, {

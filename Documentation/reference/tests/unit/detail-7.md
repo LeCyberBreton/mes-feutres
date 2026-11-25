@@ -2,6 +2,18 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
+### `projects-confidence.test.js`
+
+How sure a proposal is: second choice, hesitation between two markers that differ, and the words for the distance.
+
+- the second choice is the next marker you still have; with nothing else the proposal is sure
+- two markers that differ and are nearly as close to the colour are a hesitation
+- a second marker clearly farther away is not a hesitation
+- two markers that nobody tells apart are interchangeable: no need to choose
+- an exact colour is held to a finer scale than a photographed one
+- the same marker is never its own second choice, and a nearer one is not a second choice
+- the words for a distance: generous for a photo, the usual scale for an exact colour
+
 ### `projects-group.test.js`
 
 The kind of markers of a project: which one it starts with, and that its proposals never mix two kinds.
@@ -60,6 +72,18 @@ The rows of a project: the marker to use for each colour, the one it replaces, a
 - two colours of the page do not claim the same marker when a close one is free
 - nothing in stock gives a row without a marker; a bad colour is skipped
 
+### `projects-size.test.js`
+
+The mode « Par taille » of a project made from a photo: zone sizes read on a photo of the whole page, the size class of each colour, and the ranges each class proposes.
+
+- the size of the areas of each colour is read on a photo of the whole page, in mm² of an A4 page
+- the typical size follows the area that holds the middle of the surface, not the dust
+- the size class of a colour: the person\'s choice first, then the measured area at the threshold
+- the ranges of the small and large areas: the choice when valid, else gel for the small ones
+- in the mode « Par taille » each colour is proposed a marker of the range of its size only
+- a page made by the app has no size mode: its markers were chosen with its zones
+- measuring a photo writes the area of each colour into the project and clears the size choices
+
 ### `projects-solution.test.js`
 
 The solution of a page: the painted label map, its place on the page, and the small sum that guards it.
@@ -68,31 +92,5 @@ The solution of a page: the painted label map, its place on the page, and the sm
 - the picture goes just after the white page and the numbers are taken away
 - the sum uses two numbers from 2 to 9, and only the right total opens the solution
 
-### `ui-bottombar.test.js`
-
-The bottom bar of the home screen: its four buttons and the handlers behind them.
-
-- the bar has Collection, Scanner, Courses and Menu, in that order
-- Scanner is the large button, and Courses opens the shopping list
-- every button of the bar has a handler
-- the bar is a labelled navigation, and the page it shows is the current one
-- in English the bar speaks English
-
-### `ui-home-tabs.test.js`
-
-The title of the home screen and the switch between the collection and the projects.
-
-- the title is the mark, then « Mes » and « feutres » as two words
-- the switch has two buttons, the shown section is pressed, and each shows its count
-- the switch has a handler, and a search always shows the collection
-- in English the switch and the title speak English
-- the counters keep their three buttons
-
-### `ui-update.test.js`
-
-The « new version available » banner: when it is offered, only once, and what its two buttons do.
-
-- the page knows the build it was made with, and says nothing when it has none
-- a service worker of another build makes the banner appear, with its two buttons
 
 [← detail-6.md](detail-6.md) · [detail-8.md →](detail-8.md)

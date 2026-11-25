@@ -2,8 +2,43 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
-### `buy-html.js` (continued)
+### `actions-read.js` (continued)
 
+- **`ACT.pjsrc(t, L)`** — Chooses the source of the picture: a photograph (data-v 0) or a screenshot / PDF page, read exactly (1).
+- **`ACT.pjwb(t, L)`** — Chooses the white balance of a photograph: automatic (data-v 0), none (1) or a white pointed on the photo (2).
+- **`ACT.pjwhite(t, L)`** — Asks for another white: the next tap on the photo is taken as the white.
+- **`ACT.pjredo(t, L)`** — Runs the photo reader again and replaces the colours of the project with what it finds (undoable).
+
+### `size-actions.js`
+
+Handlers of the mode « Par taille » of a project made from a photo.
+
+- **`ACT.pjrp(t, L)`** — Chooses how the markers are chosen: « Par couleur » or « Par taille » (with undo).
+- **`ACT.pjsm(t, L)`** — Chooses the range of the small areas.
+- **`ACT.pjbg(t, L)`** — Chooses the range of the large areas.
+- **`ACT.pjszt(t, L)`** — Swaps the size of a colour (small and large): the choice of the person, kept over the threshold.
+- **`IN.pjfull(el)`** — A photo of the whole coloring: the size of the areas of each colour is measured on it.
+- **`IN.pjth(el, e)`** — The threshold slider of a project: the sizes follow while it moves.
+
+### `actions-cmp.js`
+
+Handlers of the comparison of two markers.
+
+- **`ACT.pjcmp(t, L)`** — Opens the comparison of the first two markers of a colour of the project (data-i).
+- **`ACT.pjuse(t, L)`** — Takes the marker of the comparison (data-key) for that colour, and closes the comparison.
+
+### `viewer.js`
+
+The picture of a project enlarged: the sheet that opens when its thumbnail is touched.
+
+- **`ACT.pjimg(t, L)`** — Opens the thumbnail of the open project, enlarged (the blank page itself for a page project kept on this device).
+
+### `buy-html.js`
+
+Markup of « Quoi acheter » : the card of the project, the sets to buy and the colours nothing covers.
+
+- **`pjGapHTML(rows)`** → `string` — The card of the project sheet that leads to « Quoi acheter » when some colours have no good marker.
+  - `rows` `Array<Object>` — rows from pjRows()
 - **`pjHitHTML(h)`** → `string` — One colour covered by a set to buy: the colour read, then the marker of that set and how close it is.
   - `h` `{r: Object, m: Marker, d: number}` — a hit of pjBuyPlan()
 - **`pjPickHTML(pk, total)`** → `string` — A set to buy: what it is, how many open colours it covers with which markers, and the buttons (on the list, or already mine).
@@ -39,9 +74,10 @@ Input handlers of the project sheet.
 - **`paTip(k)`** → `string` — What a level of detail is for (shown under the switch).
   - `k` `string` — the preset
 - **`PA_MIN_ITEMS`** — The fewest markers the module needs to build a page.
-- **`paItems(kinds, stock)`** → `Array<{id: string, name: string, hex: string}>` — The markers the page may use: those of the chosen kinds that have a known colour, glitter sets left out, optionally only the ones you still have.
+- **`paItems(kinds, stock, size)`** → `Array<{id: string, name: string, hex: string, grp?: string}>` — The markers the page may use: those of the chosen kinds that have a known colour, glitter sets left out, optionally only the ones you still have.
   - `kinds` `string[]` — values of MKINDS
   - `stock` `boolean` — leave out the markers that are épuisé
+  - `size` `?{sm: string, bg: string}` — size mode: the kind for the small zones and the one for the large ones (only those two are used, each marker tagged "s" or "b")
 - **`paOptions(p)`** → `Object` — The options given to the module from the settings of the sheet.
   - `p` `Object` — the props of the sheet
 - **`paFileName(ext)`** → `string` — A file name for the page: the language and today's date.
@@ -56,40 +92,6 @@ Input handlers of the project sheet.
   - `p` `Object` — the props of the sheet (kinds, touch)
 - **`ACT.pagam(t, L)`** — Adds a range to the page, or takes it out (one at least stays).
 - **`ACT.patouch(t, L)`** — Switches the option « Pailleté en touches » of the page.
-
-### `page-a4-html.js`
-
-« Page A4 à colorier » : what the sheet shows at each step (settings, calculation, result).
-
-- **`paRow(label, seg)`** → `string` — One line of settings: a label and a switch between choices.
-  - `label` `string` — the setting
-  - `seg` `string` — the switch (HTML)
-- **`paSetHTML(p)`** → `string` — The settings step: ranges, orientation, fineness, number of colours, stock, photo, start.
-  - `p` `Object` — the props of the sheet
-- **`paBusyHTML(p)`** → `string` — The calculation step: a progress bar and a cancel button.
-  - `p` `Object` — the props of the sheet
-- **`paDoneHTML(p)`** → `string` — The result step: the page, what it contains and the actions.
-  - `p` `Object` — the props of the sheet
-
-### `page-a4-warp.js`
-
-« Page A4 à colorier » : straightening a photo taken at an angle (four corners to drag).
-
-- **`PA_WARP`** — Longest side of the photo read for straightening, and of the straightened picture (pixels).
-- **`paSmall(src, side)`** → `HTMLCanvasElement` — A small copy of a picture: a canvas whose longest side is at most `side` pixels.
-  - `src` `CanvasImageSource` — the picture
-  - `side` `number` — the longest side
-- **`paAutoQuad(cv)`** → `number[]` — The corners proposed for a photo, in fractions of its size: the picture found on a plain background, otherwise the whole photo with a small margin.
-  - `cv` `HTMLCanvasElement` — a small copy of the photo
-- **`paWarpHTML(p)`** → `string` — The straightening step: the photo, the four corners to drag and the actions.
-  - `p` `Object` — the props of the sheet
-- **`paWarpPlace(p, i)`** — Puts handle i at its corner (a run-time rule, as the style rules of the app want).
-  - `p` `Object` — the props of the sheet
-  - `i` `number` — the corner, 0 to 3
-- **`paWarpWire(L)`** — Lets the corners be dragged (pointer events, so mouse, finger and pen all work).
-  - `L` `Layer` — the sheet
-- **`paWarpApply(L)`** — Straightens the photo with the chosen corners; the result replaces the photo of the page.
-  - `L` `Layer` — the sheet
 
 
 [← detail-3.md](detail-3.md) · [detail-5.md →](detail-5.md)

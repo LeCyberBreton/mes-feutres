@@ -31,7 +31,7 @@ function paDone(L, tok, res) {
   const p = L.props;
   if (p.tok !== tok || !L.el.isConnected) return;
   if (!res.sol && res.labels && res.draw) res.sol = mysSolution(res);       /* computed on the main thread */
-  Object.assign(p, { res, solSvg: '', saved: false, step: 'done', url: URL.createObjectURL(new Blob([res.svg], { type: 'image/svg+xml' })) });
+  Object.assign(p, { res, retune: false, solSvg: '', saved: false, step: 'done', url: URL.createObjectURL(new Blob([res.svg], { type: 'image/svg+xml' })) });
   KINDS.pa.update(L);
 }
 
@@ -59,7 +59,7 @@ function paRunMain(L, items, tok) {
  * @param {Layer} L - the sheet
  */
 function paRun(L) {
-  const p = L.props, items = paItems(p.kinds, p.stock);
+  const p = L.props, items = paItems(p.kinds, p.stock, paSizeOn(p) ? paSizeKinds(p) : null);
   if (items.length < PA_MIN_ITEMS) { toast(T('Il faut au moins 3 feutres de ce type avec une couleur connue')); return; }
   paStop(L); const tok = ++p.tok;
   Object.assign(p, { step: 'busy', n: 1, of: mysStages().length }); paFree(L); KINDS.pa.update(L);

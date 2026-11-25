@@ -2,6 +2,31 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
+### `size-html.js`
+
+The mode « Par taille » in the project sheet: the card under the ranges, and the size of each colour in its row.
+
+- **`pjSizeHTML(p)`** → `string` — The card of the mode « Par taille »: the choice between « Par couleur » and « Par taille », for the second one the two ranges, the photo of the whole coloring and the threshold; nothing for a page made by the app, or with one range.
+  - `p` `Object` — the project
+- **`pjSizeChip(r)`** → `string` — The size of a colour in its row: « petite » or « grande », a button that changes it; nothing outside the mode.
+  - `r` `Object` — a row of pjRows()
+
+### `read-html.js`
+
+The card « Lecture des couleurs » of a project: source of the picture, white balance and what each choice means.
+
+- **`pjModeNames()`** → `string[]` — The name of each reading mode, in the order of PJ_MODE.
+- **`pjSeg(act, cur, items)`** → `string` — A group of buttons (a segmented control) that sends data-v to a handler.
+  - `act` `string` — data-act of the buttons
+  - `cur` `number` — value of the button that is on
+  - `items` `Array<Array>` — [value, label] of each button
+- **`pjReadNote(p, L)`** → `string` — The sentence that explains the current reading mode, with the colour it relies on when there is one.
+  - `p` `Object` — the project
+  - `L` `Layer` — the sheet of the project (L.props.wbPick: waiting for a tap on something white)
+- **`pjReadHTML(p, L)`** → `string` — The card « Lecture des couleurs »: a line that says how the colours were read and, when the photo is still in memory, the controls to change it.
+  - `p` `Object` — the project
+  - `L` `Layer` — the sheet of the project (L.props.rdOpen: the controls are shown)
+
 ### `photo.js`
 
 The photo kept above the list, with a ring on every colour read.
@@ -69,29 +94,5 @@ Handlers of the card « Lecture des couleurs »: source, white balance, white po
   - `xn` `number` — x of the tap, 0–1
   - `yn` `number` — y of the tap, 0–1
 - **`ACT.pjrd(t, L)`** — Opens or closes the controls of the card « Lecture des couleurs ».
-- **`ACT.pjsrc(t, L)`** — Chooses the source of the picture: a photograph (data-v 0) or a screenshot / PDF page, read exactly (1).
-- **`ACT.pjwb(t, L)`** — Chooses the white balance of a photograph: automatic (data-v 0), none (1) or a white pointed on the photo (2).
-- **`ACT.pjwhite(t, L)`** — Asks for another white: the next tap on the photo is taken as the white.
-- **`ACT.pjredo(t, L)`** — Runs the photo reader again and replaces the colours of the project with what it finds (undoable).
-
-### `actions-cmp.js`
-
-Handlers of the comparison of two markers.
-
-- **`ACT.pjcmp(t, L)`** — Opens the comparison of the first two markers of a colour of the project (data-i).
-- **`ACT.pjuse(t, L)`** — Takes the marker of the comparison (data-key) for that colour, and closes the comparison.
-
-### `viewer.js`
-
-The picture of a project enlarged: the sheet that opens when its thumbnail is touched.
-
-- **`ACT.pjimg(t, L)`** — Opens the thumbnail of the open project, enlarged (the blank page itself for a page project kept on this device).
-
-### `buy-html.js`
-
-Markup of « Quoi acheter » : the card of the project, the sets to buy and the colours nothing covers.
-
-- **`pjGapHTML(rows)`** → `string` — The card of the project sheet that leads to « Quoi acheter » when some colours have no good marker.
-  - `rows` `Array<Object>` — rows from pjRows()
 
 [← detail-2.md](detail-2.md) · [detail-4.md →](detail-4.md)

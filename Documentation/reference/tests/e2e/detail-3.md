@@ -2,6 +2,21 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
+### `test_project_size.py`
+
+Rule: a project made from a photo can choose its markers by size of area, from a photo of the whole coloring, with a threshold and a size you can correct.
+
+- Without a photo of the whole coloring no row has a size; the card says what to add.
+- The big circles are large areas; a threshold above their size makes them small; a tap on a size changes one row.
+
+### `test_thumbnail.py`
+
+Rule: the thumbnail of a project opens enlarged when it is touched, and one tap brings the project back.
+
+- While the photo is in memory the photo itself is shown; once saved the thumbnail is about 360 pixels and under 36 000 characters.
+- The enlarged picture fills the sheet; a tap, the cross and Escape all bring the project back.
+- A 150-pixel thumbnail still opens (it is only less sharp).
+
 ### `test_update.py`
 
 Rule: when a new version of the app is published, the page that is open says so once, and offers to reload.
