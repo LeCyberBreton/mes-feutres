@@ -18,7 +18,7 @@ function colIndex() {
 /**
  * The markers closest to a colour (CIEDE2000), nearest first.
  * @param {string} hex - colour as "RRGGBB" (no #)
- * @param {{skip?: string, stock?: boolean, kind?: string, pool?: string, max?: number, n?: number}} [o] - skip: a key to leave out; stock: only markers you still have; kind: only markers of that kind (see MKINDS); pool: "own" (your sets, the default), "gone" (the sets you do not have: what you could buy) or "all"; max: largest distance; n: how many (default 5)
+ * @param {{skip?: string, stock?: boolean, kind?: string, kinds?: string[], type?: string, notType?: string, pool?: string, max?: number, n?: number}} [o] - skip: a key to leave out; stock: only markers you still have; kind: only markers of that kind (see MKINDS); kinds: only markers of one of these kinds; type: only markers of sets of that type (see MTYPES); notType: leave out the markers of sets of that type; pool: "own" (your sets, the default), "gone" (the sets you do not have: what you could buy) or "all"; max: largest distance; n: how many (default 5)
  * @returns {Array<{m: Marker, d: number}>}
  */
 function nearest(hex, o) {
@@ -26,7 +26,7 @@ function nearest(hex, o) {
   const lab = hex2lab(hex), out = [];
   const pool = o.pool === 'gone' ? goneIndex() : o.pool === 'all' ? colIndex().concat(goneIndex()) : colIndex();
   for (const e of pool) {
-    if ((o.skip && e.m.key === o.skip) || (o.stock && e.m.o && !e.m.set.gone) || (o.kind && e.m.set.product.kind !== o.kind)) continue;
+    if ((o.skip && e.m.key === o.skip) || (o.stock && e.m.o && !e.m.set.gone) || (o.kind && e.m.set.product.kind !== o.kind) || (o.kinds && !o.kinds.includes(e.m.set.product.kind)) || (o.type && e.m.set.type !== o.type) || (o.notType && e.m.set.type === o.notType)) continue;
     const d = dE00(lab, e.lab);
     if (o.max != null && d > o.max) continue;
     out.push({ m: e.m, d });

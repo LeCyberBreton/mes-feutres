@@ -2,7 +2,18 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `mystery-out.test.js` (continued)
+### `mystery-lines.test.js`
+
+Light lines kept as white zones, texture left alone, corners kept sharp.
+
+- light mask: the frets are found, the weave and the plain areas are not
+- the frets become white "paper" zones without a number, the cells between keep theirs
+- extent filter: a long line stays, a compact speck goes
+- corners: a square is cut at its four corners, a circle is not cut
+
+### `mystery-out.test.js`
+
+Output tests: number formatting, relative path data, digit font, XML escaping.
 
 - mysFmt writes short decimals from hundredths
 - path data reads back to the rounded input, with no drift along the path
@@ -29,6 +40,17 @@ Border noise: the vote filter on labels and the Gaussian smoothing of chains.
 - gauss: ends stay, a straight chain stays straight, a noisy one gets calmer
 - gauss: a small loop keeps most of its size (sigma capped at a twelfth of its length)
 - the whole run: shorter borders, every zone numbered, the page still valid
+
+### `mystery-size.test.js`
+
+Size mode of the A4 page: a marker of one group for the small zones, another for the large ones.
+
+- without a threshold nothing changes: no preview and every marker is a free choice
+- size mode gives a preview, keeps every zone numbered and the palette within its limit
+- a very high threshold makes every zone small, a very low one makes every zone large
+- a threshold in the middle uses both groups, and a small zone never carries a large-zone marker
+- the threshold can change without computing the page again
+- with the mystery cut a cell takes the size of its whole shape, not of the cell
 
 ### `mystery-style.test.js`
 
@@ -69,29 +91,6 @@ Zone clean-up tests: merging, number spots, thin parts, palette compaction.
 - a number spot exists for a 6 mm zone and not for a 2 mm one
 - thin tails are cut, wide shapes keep their outline
 - compaction renumbers the labels that are still used
-
-### `projects-buy.test.js`
-
-« Quoi acheter » : the colours of a project that nothing you own covers, and the sets of the catalogue that would.
-
-- a colour counts as covered when a marker you own is « proche » of it on a photo, « très proche » on an exact colour
-- a marker picked by hand always counts as covering the colour
-- the set to buy is the one of your catalogue that covers the open colours, with the marker for each
-- only the sets of the kind of the project are proposed: nothing to buy when the project is on another kind
-- a colour that no set of the catalogue is close to is left without an answer
-- with several sets to choose from, the ones that cover the most open colours come first, each colour once
-
-### `projects-confidence.test.js`
-
-How sure a proposal is: second choice, hesitation between two markers that differ, and the words for the distance.
-
-- the second choice is the next marker you still have; with nothing else the proposal is sure
-- two markers that differ and are nearly as close to the colour are a hesitation
-- a second marker clearly farther away is not a hesitation
-- two markers that nobody tells apart are interchangeable: no need to choose
-- an exact colour is held to a finer scale than a photographed one
-- the same marker is never its own second choice, and a nearer one is not a second choice
-- the words for a distance: generous for a photo, the usual scale for an exact colour
 
 
 [← detail-5.md](detail-5.md) · [detail-7.md →](detail-7.md)

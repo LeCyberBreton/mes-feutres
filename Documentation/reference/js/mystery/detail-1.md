@@ -49,7 +49,7 @@ The pipeline stages. Each one reads and writes fields of the shared state `st`.
   - `st` `Object` — state
 - **`mysStMode(st)`** — Majority filter on the labels.
   - `st` `Object` — state
-- **`mysStMerge(st)`** — Merge zones that cannot carry a number, then drop unused palette colours.
+- **`mysStMerge(st)`** — Merge zones that cannot carry a number, drop unused palette colours, cut into cells, then (size mode) give each zone the marker of the group that suits its size.
   - `st` `Object` — state
 - **`mysStTrace(st)`** — Trace each shared border once on the crack-edge lattice.
   - `st` `Object` — state

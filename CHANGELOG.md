@@ -2,6 +2,22 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.18 — 2026-11-25
+
+### New
+- **Several ranges on one coloring.** On an A4 page and in a project you tick the ranges to combine (acrylic, gel pens, alcohol…); the proposals come from all of them, one at least stays ticked, and your choice carries over to the next project. **Glitter** is never chosen by itself: with *Glitter as accents* a marker can be swapped for a glitter one by hand, and that choice is kept.
+- **By color or by size.** *By color* takes the closest marker of every ticked range. *By size* uses one range for the small areas (gel by default) and another for the large ones (acrylic), with a threshold in mm². On an A4 page (mystery cut included: a cell counts for its whole shape) the result shows the whole drawing with the small areas hatched, and moving the threshold updates the legend, the PDF and the SVG without computing the page again. On a classic project you add a photo of the whole coloring: the size of the areas of each color is measured on it, and you can correct each row.
+- **Types of set.** Standard, glitter, metallic, neon, pastel, or a type of your own, in the form of a set. The catalogue types the glitter gel set.
+- **Suppliers.** *Menu › Suppliers*: a list of your own (a shop or a site, not a brand). On each marker, a price, a link and a button that opens it per supplier, the cheapest marked; *Same price for the whole set* fills a set, and a marker with its own price keeps it. The prices and links of the shopping list per set become a first supplier, « My shop ».
+- **Guided tours by theme.** *Menu › Guided tours*: the discovery, the A4 page, ranges and sizes, suppliers. The discovery tour mentions the new features.
+
+### Changed
+- The build test allows a page of 640 kB (it was 500 kB): the app now holds the size mode and the suppliers.
+
+### Under the hood
+- New saved sections `t` (types) and `u` (suppliers), `S.k.f` / `S.k.h` (prices), project fields `gr`, `pa`, `rp`, and colour values `[hex, key, x, y, n, , class, area]`; backups and merges handle them.
+- `mystery/size/` (`mysSizeApply`, `mysTwin`, `mysSizePreview`): the Worker stays open in size mode and answers `{ th }`. `detect/size.js` (`detZoneSizes`). `projects/gammes.js`, `size*.js`, `page-a4-gam.js`, `page-a4-size*.js`; `model/types.js`, `model/suppliers.js`; `ui/prices/`; `tour/steps-*.js`, `tour/choose.js`. Tests: unit `projects-gammes`, `mystery-size`, `projects-size`, `model-suppliers`; e2e `page_a4_size`, `project_size`, `suppliers`, `tour_themes`.
+
 ## 2.17 — 2026-11-23
 
 ### Changed

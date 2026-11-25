@@ -5,7 +5,7 @@
  */
 
 /** The parts of a state a backup can bring over (flags like « welcome shown » stay local). */
-const MG_KEYS = ['s', 'c', 'e', 'p', 'j', 'k', 'm'];          /* the parts of a state a backup can bring over (flags like "welcome shown" stay local) */
+const MG_KEYS = ['s', 'c', 'e', 'p', 'j', 'k', 'm', 't', 'u'];          /* the parts of a state a backup can bring over (flags like "welcome shown" stay local) */
 
 /**
  * True for a value that carries nothing (null, "", 0, false, an array of empty values).

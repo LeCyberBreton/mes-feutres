@@ -76,13 +76,13 @@ class DeleteSet(helpers.AppCase):
         page.wait_for_selector('.pcard[data-pid="chenrui-alcool"]')
 
     def test_a_deleted_set_is_no_longer_proposed_in_a_project(self):
-        """The colours of a deleted alcohol set are not offered any more; the kind switch has gone with it."""
+        """The colours of a deleted alcohol set are not offered any more; the card of ranges has gone with it."""
         project = {'n': 'Un coloriage', 'st': 0, 'at': 1, 'p': [['E8352B', '', 100, 100], ['2E9E4F', '', 300, 100]]}
         page = self.open_page(nb=helpers.notebook(j={'old': project}, e={'cr-80': {'z': 1}, 'lgel-144': {'z': 1}, 'lgel-72': {'z': 1}}, p={'chenrui-alcool': {'z': 1}, 'languo-gel': {'z': 1}}))
         page.click('[data-act="tab"][data-k="pro"]')
         page.click('.pj-card')
         page.wait_for_selector('.pjr')
-        self.assertEqual(page.locator('.pj-fam .seg button').count(), 0)
+        self.assertEqual(page.locator('.pj-gam').count(), 0)
         self.assertNotIn('Chen Rui', page.inner_text('[data-r="prows"]'))
 
 

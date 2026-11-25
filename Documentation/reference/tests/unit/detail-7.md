@@ -2,6 +2,29 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
+### `projects-buy.test.js`
+
+« Quoi acheter » : the colours of a project that nothing you own covers, and the sets of the catalogue that would.
+
+- a colour counts as covered when a marker you own is « proche » of it on a photo, « très proche » on an exact colour
+- a marker picked by hand always counts as covering the colour
+- the set to buy is the one of your catalogue that covers the open colours, with the marker for each
+- only the sets of the kind of the project are proposed: nothing to buy when the project is on another kind
+- a colour that no set of the catalogue is close to is left without an answer
+- with several sets to choose from, the ones that cover the most open colours come first, each colour once
+
+### `projects-confidence.test.js`
+
+How sure a proposal is: second choice, hesitation between two markers that differ, and the words for the distance.
+
+- the second choice is the next marker you still have; with nothing else the proposal is sure
+- two markers that differ and are nearly as close to the colour are a hesitation
+- a second marker clearly farther away is not a hesitation
+- two markers that nobody tells apart are interchangeable: no need to choose
+- an exact colour is held to a finer scale than a photographed one
+- the same marker is never its own second choice, and a nearer one is not a second choice
+- the words for a distance: generous for a photo, the usual scale for an exact colour
+
 ### `projects-group.test.js`
 
 The kind of markers of a project: which one it starts with, and that its proposals never mix two kinds.
@@ -13,6 +36,20 @@ The kind of markers of a project: which one it starts with, and that its proposa
 - the exact marker of another kind is not proposed, but is when the project is on that kind
 - a marker picked by hand in another kind is left out while the project is on a kind, and comes back with it
 - what is épuisé in the kind shows as the missing ideal one, never a marker of another kind
+
+### `projects-gammes.test.js`
+
+The types of set, the ranges a project combines, and the glitter option: glitter is never proposed by itself.
+
+- the glitter set of the catalogue is typed, the others are standard, and the person can change a type
+- the person can add types of their own, which a deleted type no longer offers
+- nearest() can keep or leave out a type, and takes several kinds
+- a project combines the kinds it lists; without a list it keeps its single kind
+- the proposals come from every kind of the project, and never from a glitter set by themselves
+- with the glitter option on, glitter markers are offered to swap in; a swap you chose is kept whatever the ranges
+- a new project starts with the ranges and the glitter option of the latest one
+- the A4 page uses the chosen kinds without the glitter set, and only what you have when asked
+- a backup keeps the types and the suppliers, and the merge counts them
 
 ### `projects-mode.test.js`
 
@@ -46,53 +83,16 @@ The rows of a project: the marker to use for each colour, the one it replaces, a
 - two colours of the page do not claim the same marker when a close one is free
 - nothing in stock gives a row without a marker; a bad colour is skipped
 
-### `projects-solution.test.js`
+### `projects-size.test.js`
 
-The solution of a page: the painted label map, its place on the page, and the small sum that guards it.
+The mode « Par taille » of a project made from a photo: zone sizes read on a photo of the whole page, the size class of each colour, and the ranges each class proposes.
 
-- the solution paints each pixel with the colour of its legend row, and paper where a label has no row
-- the picture goes just after the white page and the numbers are taken away
-- the sum uses two numbers from 2 to 9, and only the right total opens the solution
-
-### `ui-bottombar.test.js`
-
-The bottom bar of the home screen: its four buttons and the handlers behind them.
-
-- the bar has Collection, Scanner, Courses and Menu, in that order
-- Scanner is the large button, and Courses opens the shopping list
-- every button of the bar has a handler
-- the bar is a labelled navigation, and the page it shows is the current one
-- in English the bar speaks English
-
-### `ui-home-tabs.test.js`
-
-The title of the home screen and the switch between the collection and the projects.
-
-- the title is the mark, then « Mes » and « feutres » as two words
-- the switch has two buttons, the shown section is pressed, and each shows its count
-- the switch has a handler, and a search always shows the collection
-- in English the switch and the title speak English
-- the counters keep their three buttons
-
-### `ui-update.test.js`
-
-The « new version available » banner: when it is offered, only once, and what its two buttons do.
-
-- the page knows the build it was made with, and says nothing when it has none
-- a service worker of another build makes the banner appear, with its two buttons
-- the same build, an empty message or a page without a build do not bother anyone
-- the banner is shown once per visit, even if the worker speaks again
-- « Plus tard » takes the banner off, « Recharger » reloads the page
-- the app looks for a new version each time it comes back to the screen, never while hidden
-- a failing update check is ignored
-
-### `util.test.js`
-
-Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, ids, URLs and dates.
-
-- esc escapes the five HTML characters and tolerates null
-- clone makes an independent deep copy
-- isObj is true for plain objects only
-- unsafeKey blocks the names that reach the prototype
+- the size of the areas of each colour is read on a photo of the whole page, in mm² of an A4 page
+- the typical size follows the area that holds the middle of the surface, not the dust
+- the size class of a colour: the person\'s choice first, then the measured area at the threshold
+- the ranges of the small and large areas: the choice when valid, else gel for the small ones
+- in the mode « Par taille » each colour is proposed a marker of the range of its size only
+- a page made by the app has no size mode: its markers were chosen with its zones
+- measuring a photo writes the area of each colour into the project and clears the size choices
 
 [← detail-6.md](detail-6.md) · [detail-8.md →](detail-8.md)

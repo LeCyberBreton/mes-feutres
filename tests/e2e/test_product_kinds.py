@@ -26,7 +26,7 @@ class ProductKinds(helpers.AppCase):
         page.click('[data-act="tab"][data-k="pro"]')
         page.click('.pj-card')
         page.wait_for_selector('.pjr')
-        self.assertEqual(page.locator('.pj-fam .seg button').all_inner_texts(), ['Acryliques', 'Alcool'])
+        self.assertEqual(page.eval_on_selector_all('.pj-gam .sw[data-act="pjgam"]', 'els => els.map(e => e.getAttribute("aria-label"))'), ['Acryliques', 'Alcool'])
 
     def test_a_new_product_takes_its_kind_from_its_name_until_you_choose_one(self):
         """« alcool » in the name selects Alcool; once you pick a kind yourself the name no longer changes it."""

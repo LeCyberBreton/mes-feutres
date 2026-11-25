@@ -2,8 +2,57 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `util.test.js` (continued)
+### `projects-size.test.js` (continued)
 
+
+### `projects-solution.test.js`
+
+The solution of a page: the painted label map, its place on the page, and the small sum that guards it.
+
+- the solution paints each pixel with the colour of its legend row, and paper where a label has no row
+- the picture goes just after the white page and the numbers are taken away
+- the sum uses two numbers from 2 to 9, and only the right total opens the solution
+
+### `ui-bottombar.test.js`
+
+The bottom bar of the home screen: its four buttons and the handlers behind them.
+
+- the bar has Collection, Scanner, Courses and Menu, in that order
+- Scanner is the large button, and Courses opens the shopping list
+- every button of the bar has a handler
+- the bar is a labelled navigation, and the page it shows is the current one
+- in English the bar speaks English
+
+### `ui-home-tabs.test.js`
+
+The title of the home screen and the switch between the collection and the projects.
+
+- the title is the mark, then « Mes » and « feutres » as two words
+- the switch has two buttons, the shown section is pressed, and each shows its count
+- the switch has a handler, and a search always shows the collection
+- in English the switch and the title speak English
+- the counters keep their three buttons
+
+### `ui-update.test.js`
+
+The « new version available » banner: when it is offered, only once, and what its two buttons do.
+
+- the page knows the build it was made with, and says nothing when it has none
+- a service worker of another build makes the banner appear, with its two buttons
+- the same build, an empty message or a page without a build do not bother anyone
+- the banner is shown once per visit, even if the worker speaks again
+- « Plus tard » takes the banner off, « Recharger » reloads the page
+- the app looks for a new version each time it comes back to the screen, never while hidden
+- a failing update check is ignored
+
+### `util.test.js`
+
+Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, ids, URLs and dates.
+
+- esc escapes the five HTML characters and tolerates null
+- clone makes an independent deep copy
+- isObj is true for plain objects only
+- unsafeKey blocks the names that reach the prototype
 - fold removes accents and case, for searching
 - plural follows French (0 and 1 are singular) and English (only 1) rules
 - r2 rounds to two decimals; fmtNum formats with the language of the page

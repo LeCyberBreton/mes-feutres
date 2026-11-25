@@ -6,9 +6,9 @@ Every file of the application is described here: what the folder is for, what ea
 
 ## Sections
 
-- [js](js/index.md) — The JavaScript of the application, by theme *(295 files, 813 items)*
-- [css](css/index.md) — The style sheets, by theme *(56 files, 0 items)*
-- [data](data/index.md) — The catalogue of markers and the English dictionary *(45 files, 0 items)*
+- [js](js/index.md) — The JavaScript of the application, by theme *(317 files, 905 items)*
+- [css](css/index.md) — The style sheets, by theme *(57 files, 0 items)*
+- [data](data/index.md) — The catalogue of markers and the English dictionary *(48 files, 0 items)*
 - [html](html/index.md) — The page templates the build fills in *(5 files, 2 items)*
 - [tools](tools/index.md) — The build and the maintenance tools (and build.py at the root) *(65 files, 192 items)*
-- [tests](tests/index.md) — The unit, structure and end-to-end tests *(98 files, 463 items)*
+- [tests](tests/index.md) — The unit, structure and end-to-end tests *(106 files, 507 items)*

@@ -21,12 +21,12 @@ const pjGaps = rows => rows.filter(r => !(r.use && (r.pick || r.use.d <= pjOkDis
 /**
  * For each set you do not have (of the kind of the project), the markers that cover the colours your own markers leave open.
  * @param {Array<Object>} gaps - rows from pjGaps()
- * @param {string} kind - the kind of marker of the project ("" for any)
+ * @param {string[]} kinds - the kinds of marker of the project ([] for any)
  * @returns {Map<MarkerSet, Map<number, {r: Object, m: Marker, d: number}>>} per set: the best marker for each colour it covers (by row index)
  */
-function pjCoverage(gaps, kind) {
+function pjCoverage(gaps, kinds) {
   const cover = new Map();
-  for (const r of gaps) for (const x of nearest(r.hex, { pool: 'gone', kind, max: pjOkDist(r.exact), n: 600 })) {
+  for (const r of gaps) for (const x of nearest(r.hex, { pool: 'gone', kinds: kinds.length ? kinds : undefined, notType: TYPE_GLIT, max: pjOkDist(r.exact), n: 600 })) {
     const s = x.m.set; if (s.custom) continue;
     if (!cover.has(s)) cover.set(s, new Map());
     if (!cover.get(s).has(r.i)) cover.get(s).set(r.i, { r, m: x.m, d: x.d });          /* nearest first: the first marker found is the best */
@@ -42,7 +42,7 @@ function pjCoverage(gaps, kind) {
  * @returns {{gaps: Object[], picks: Array<{set: MarkerSet, hits: Array<{r: Object, m: Marker, d: number}>}>, left: Object[]}} the colours not covered, the sets to buy with what each covers, the colours no set covers
  */
 function pjBuyPlan(p, rows) {
-  const gaps = pjGaps(rows), cover = pjCoverage(gaps, pjGroup(p)), open = new Set(gaps.map(r => r.i)), picks = [];
+  const gaps = pjGaps(rows), cover = pjCoverage(gaps, pjGroups(p)), open = new Set(gaps.map(r => r.i)), picks = [];
   while (open.size && picks.length < 3) {
     let top = null, best = 0;
     for (const [s, c] of cover) {

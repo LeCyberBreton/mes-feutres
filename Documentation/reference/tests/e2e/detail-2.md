@@ -21,15 +21,15 @@ Rule: a set leaves the collection only after two deliberate steps, and comes bac
 - Touching « Supprimer » is not enough: the sheet names the set and what goes with it, and asks for a tick.
 - The set goes, the product stays (it has another set); « Annuler » brings it back; so does the menu.
 - Chen Rui has one set: deleting it removes the card from the home screen; the list brings both back.
-- The colours of a deleted alcohol set are not offered any more; the kind switch has gone with it.
+- The colours of a deleted alcohol set are not offered any more; the card of ranges has gone with it.
 
 ### `test_kinds.py`
 
-Rule: a project proposes one kind of markers (acrylic, alcohol, gel) and never a mix; the kind of a product can be changed.
+Rule: a project proposes the ranges (acrylic, alcohol, gel) you tick, one at least, glitter apart; the kind of a product can be changed.
 
-- Acrylic first (you own the most of it), then alcohol and gel: every row of a kind comes from that kind; « Annuler » goes back.
-- After a reload the project is still on its kind; the next project starts on it.
-- No kind in the project: the proposals are acrylic, and the switch is there.
+- Acrylic first (you own the most of it); alcohol joins it, then acrylic leaves; the last range cannot be switched off; « Annuler » goes back.
+- After a reload the project keeps its ranges; the next project starts on them.
+- No range in the project: the proposals are acrylic, and the card is there.
 
 ### `test_page_a4.py`
 
@@ -62,6 +62,14 @@ Rule: the solution of a page (the picture already coloured) is shown only after 
 - « Non » closes the gate; a wrong sum asks another one; the right sum shows the coloured page with no numbers.
 - The project of the page opens the same gate and shows the solution.
 
+### `test_page_a4_size.py`
+
+Rule: the A4 page can combine ranges and choose the markers by size of area (gel for the small areas, acrylic for the large ones), with a threshold that can change.
+
+- « Par taille » shows the range of the small areas (gel), the one of the large areas, and the threshold.
+- The picture is drawn, the counts follow the slider, and the page is made again for the new threshold without a calculation.
+- « Créer un projet » keeps the two ranges, so the project opens on both.
+
 ### `test_product_kinds.py`
 
 Rule: the kind of a product (acrylic, alcohol, gel) can be changed, and a new product takes it from its name.
@@ -77,22 +85,14 @@ Rule: « Par gamme » shows the closest marker of every range, whether you own i
 - Once the set is removed, « Tout » still shows it, marked « à acheter »; « Que j’ai » hides it; « À acheter » keeps only it.
 - The menu offers to put the set on the list or to say you have it.
 
-### `test_projects.py`
+### `test_suppliers.py`
 
-Rule: a page scanned from the bottom bar is read the right way (exact for a screenshot, white balance for a photo), and the reading can be changed and undone.
+Rule: the suppliers are a list the person edits, apart from the brands; each marker has a price and a link at each one, the cheapest is marked, and a whole set can share a price.
 
-- The first reading depends on the picture; a screenshot gives its colours exactly.
-- Photo, then Capture d’écran: the line changes; « Annuler » brings the first reading back.
-- « Aucune » reads the colours as photographed; « Manuelle » waits for a tap on something white.
-- The row says the second marker is almost as close; « Comparer » shows both; choosing one keeps it.
-
-### `test_thumbnail.py`
-
-Rule: the thumbnail of a project opens enlarged when it is touched, and one tap brings the project back.
-
-- While the photo is in memory the photo itself is shown; once saved the thumbnail is about 360 pixels and under 36 000 characters.
-- The enlarged picture fills the sheet; a tap, the cross and Escape all bring the project back.
-- A 150-pixel thumbnail still opens (it is only less sharp).
+- Two suppliers, sorted; a bad site is refused; a rename is kept; « Annuler » puts a deleted one back.
+- Prices are saved when the field is left, survive a reload, mark the best price and open links only when they are http.
+- « Même prix pour tout le coffret » fills the other markers of the set; the one with its own price keeps it.
+- Opening the suppliers brings the price and link of a set from the shopping list into « Ma boutique ».
 
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)

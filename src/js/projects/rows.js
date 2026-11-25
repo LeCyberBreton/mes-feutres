@@ -16,20 +16,21 @@ const photoWord = (d, exact) => exact ? closeWord(d) : d <= 5 ? T('Très proche'
 /**
  * One row per colour read on the page: the marker to use from your boxes, the ideal marker when you have
  * run out of it, and how sure the choice is (conf: sure, close, pick = chosen by hand, none). Only the
- * kind of markers of the project is proposed (pjGroup): a marker of another kind, even one picked by
- * hand earlier, is left out while the project is on another kind.
+ * kinds of markers of the project are proposed (pjGroups), glitter sets never by themselves: a marker of
+ * another kind, even one picked by hand earlier, is left out while the project does not use that kind,
+ * except a glitter one, which the person chose and is kept (glits: the glitter ones to swap in, when asked for).
  * @param {Object} p - the project
  * @returns {Array<Object>}
  */
 function pjRows(p) {
-  const rows = [], taken = new Set(), exact = pjMode(p) === PJ_MODE.EXACT, kind = pjGroup(p);
+  const rows = [], taken = new Set(), exact = pjMode(p) === PJ_MODE.EXACT, kinds = pjGroups(p);
   pjList(p).forEach((e, i) => {
     const h0 = Array.isArray(e) ? String(e[0]).replace(/^#/, '') : '';       /* a page made before 2.15 kept "#rrggbb" */
     if (!isHex(h0)) return;
-    const hex = h0.toUpperCase(), lab = hex2lab(hex), cands = nearest(hex, { n: 14, kind }), best = cands[0] || null;
+    const hex = h0.toUpperCase(), lab = hex2lab(hex), cands = nearest(hex, { n: 14, kinds: pjEntryKinds(p, e), notType: TYPE_GLIT }), best = cands[0] || null;
     let use = null, pick = false, ok = [];
     const mk = typeof e[1] === 'string' && e[1] ? markerByKey(e[1]) : null;
-    if (mk && mk.color && (!kind || mk.set.product.kind === kind)) { use = { m: mk, d: dE00(lab, hex2lab(mk.color)) }; pick = true; }
+    if (mk && mk.color && (!kinds.length || kinds.includes(mk.set.product.kind) || isGlit(mk))) { use = { m: mk, d: dE00(lab, hex2lab(mk.color)) }; pick = true; }
     else {
       ok = cands.filter(c => !c.m.o);                                /* the markers you still have */
       if (ok.length) use = ok.find(c => !taken.has(c.m.key) && c.d <= ok[0].d + 2.5) || ok[0];   /* two colours of the page should not claim the same marker */
@@ -38,7 +39,7 @@ function pjRows(p) {
     if (use) taken.add(use.m.key);
     const miss = !pick && best && best.m.o && best.d <= 16 && !(use && use.m.key === best.m.key) ? best : null;
     const cf = use && !pick ? pjConfidence(use, ok, exact) : { alt: null, gap: 99, sep: 0, conf: pick ? 'pick' : 'none' };
-    rows.push({ i, n: e[4] | 0, hex, x: e[2], y: e[3], use, best, miss, pick, cands, exact, alt: cf.alt, gap: cf.gap, sep: cf.sep, conf: cf.conf });
+    rows.push({ i, n: e[4] | 0, sz: pjSizeOn(p) ? pjSizeClass(p, e) : '', hex, x: e[2], y: e[3], use, best, miss, pick, cands, glits: pjTouches(p) ? nearest(hex, { n: 4, type: TYPE_GLIT }) : [], exact, alt: cf.alt, gap: cf.gap, sep: cf.sep, conf: cf.conf });
   });
   return rows;
 }

@@ -18,15 +18,19 @@ End-to-end tests: the public site is built, served on a local port and driven in
 - [`test_collection.py`](detail-1.md) — Rule: counting markers, running out of one and finding it on the shopping list works, and survives a reload.
 - [`test_backup.py`](detail-2.md) — Rule: a backup saved from one notebook restores the same stock into another one.
 - [`test_delete_set.py`](detail-2.md) — Rule: a set leaves the collection only after two deliberate steps, and comes back from the list of deleted sets.
-- [`test_kinds.py`](detail-2.md) — Rule: a project proposes one kind of markers (acrylic, alcohol, gel) and never a mix; the kind of a product can be changed.
+- [`test_kinds.py`](detail-2.md) — Rule: a project proposes the ranges (acrylic, alcohol, gel) you tick, one at least, glitter apart; the kind of a product can be changed.
 - [`test_page_a4.py`](detail-2.md) — Rule: « Page A4 à colorier » turns a photo into a numbered page, which can be saved as a PDF or an SVG and kept as a project.
 - [`test_page_a4_warp.py`](detail-2.md) — Rule: a photo taken at an angle can be straightened before the page is made (four corners, found by themselves on a plain background).
 - [`test_page_a4_project.py`](detail-2.md) — Rule: a project made from a « Page A4 à colorier » shows the blank page, saves it again and reads its colours from the page legend; a phone downloads the files.
 - [`test_page_a4_solution.py`](detail-2.md) — Rule: the solution of a page (the picture already coloured) is shown only after « are you sure? » and a right sum, from the page and from its project.
+- [`test_page_a4_size.py`](detail-2.md) — Rule: the A4 page can combine ranges and choose the markers by size of area (gel for the small areas, acrylic for the large ones), with a threshold that can change.
 - [`test_product_kinds.py`](detail-2.md) — Rule: the kind of a product (acrylic, alcohol, gel) can be changed, and a new product takes it from its name.
 - [`test_range.py`](detail-2.md) — Rule: « Par gamme » shows the closest marker of every range, whether you own it or could buy it.
-- [`test_projects.py`](detail-2.md) — Rule: a page scanned from the bottom bar is read the right way (exact for a screenshot, white balance for a photo), and the reading can be changed and undone.
-- [`test_thumbnail.py`](detail-2.md) — Rule: the thumbnail of a project opens enlarged when it is touched, and one tap brings the project back.
+- [`test_suppliers.py`](detail-2.md) — Rule: the suppliers are a list the person edits, apart from the brands; each marker has a price and a link at each one, the cheapest is marked, and a whole set can share a price.
+- [`test_projects.py`](detail-3.md) — Rule: a page scanned from the bottom bar is read the right way (exact for a screenshot, white balance for a photo), and the reading can be changed and undone.
+- [`test_project_size.py`](detail-3.md) — Rule: a project made from a photo can choose its markers by size of area, from a photo of the whole coloring, with a threshold and a size you can correct.
+- [`test_thumbnail.py`](detail-3.md) — Rule: the thumbnail of a project opens enlarged when it is touched, and one tap brings the project back.
+- [`test_tour_themes.py`](detail-3.md) — Rule: besides the discovery, the guided tour has one tour on each theme (A4 page, ranges of a project, suppliers), chosen from the menu, which never changes the data.
 - [`test_update.py`](detail-3.md) — Rule: when a new version of the app is published, the page that is open says so once, and offers to reload.
 
 [detail-1.md →](detail-1.md)

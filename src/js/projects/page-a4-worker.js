@@ -4,14 +4,22 @@
  * @file « Page A4 à colorier » : the calculation in a Web Worker, built from the module's own source text.
  */
 
-/** What the Worker runs after the module: every stage, a message before each one, then the result, the PDF and the solution. */
+/** What the Worker runs after the module: every stage, a message before each one, then the result, the PDF and the solution; in size mode it stays open and answers a new threshold without computing the zones again. */
 const PA_GLUE = `
-onmessage = e => {
-  const m = e.data, st = mysStart(m.grid, m.items, m.over), names = mysStages();
-  names.forEach((n, i) => { postMessage({ p: i + 1, of: names.length }); mysRun(st, n); });
-  const r = mysResult(st), pdf = mysPdf(r.draw), sol = mysSolution(r);
-  postMessage({ done: true, svg: r.svg, stats: r.stats, palette: r.palette, pdf, sol }, [pdf.buffer, sol.rgba.buffer]);
-};`;
+  let st = null;
+  const send = (re) => {
+    const r = mysResult(st), pdf = mysPdf(r.draw), sol = mysSolution(r), sz = r.sz, tr = [pdf.buffer, sol.rgba.buffer];
+    if (sz) tr.push(sz.rgba.buffer, sz.mm2.buffer, sz.zones.buffer);
+    postMessage({ done: true, re, keep: !!st.sz, svg: r.svg, stats: r.stats, palette: r.palette, pdf, sol, sz }, tr);
+  };
+  onmessage = e => {
+    const m = e.data;
+    if (m.th != null && st && st.sz) { mysSizeApply(st, m.th); mysRun(st, 'draw'); mysRun(st, 'svg'); send(true); return; }
+    st = mysStart(m.grid, m.items, m.over);
+    const names = mysStages();
+    names.forEach((n, i) => { postMessage({ p: i + 1, of: names.length }); mysRun(st, n); });
+    send(false);
+  };`;
 
 /**
  * The source text of the module as found in the page script (from its first function to the end of its
@@ -53,7 +61,9 @@ function paWorker(L, items, tok) {
     w.onmessage = e => {
       if (p.tok !== tok) return;
       if (!e.data.done) { p.n = e.data.p; p.of = e.data.of; KINDS.pa.update(L); return; }
-      p.worker = null; w.terminate(); paDone(L, tok, e.data);
+      if (e.data.re) { paRetuned(L, e.data); return; }
+      if (!e.data.keep) { p.worker = null; w.terminate(); }
+      paDone(L, tok, e.data);
     };
     w.onerror = () => { if (p.tok === tok) { w.terminate(); p.worker = null; paRunMain(L, items, tok); } };
     w.postMessage({ grid: mysImageToGrid(p.img, plan.gw, plan.gh), items, over });

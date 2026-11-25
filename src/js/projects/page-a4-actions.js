@@ -10,8 +10,6 @@ Object.assign(ACT, {
     if (!pjKinds().length) { toast(T('Ajoute d’abord des feutres avec une couleur connue')); return; }
     openLayer('pa', {});
   },
-  /** Chooses the kind of markers. */
-  pakind(t, L) { L.props.kind = t.dataset.v; KINDS.pa.update(L); },
   /** Chooses the orientation of the page. */
   paori(t, L) { L.props.orient = t.dataset.v; KINDS.pa.update(L); },
   /** Chooses the fineness of the drawing. */
@@ -37,7 +35,7 @@ Object.assign(ACT, {
   /** Cancels the calculation. */
   pacancel(t, L) { paStop(L); L.props.step = 'set'; KINDS.pa.update(L); },
   /** Back to the settings, keeping the photo. */
-  paagain(t, L) { L.props.step = 'set'; paFree(L); KINDS.pa.update(L); },
+  paagain(t, L) { paStop(L); L.props.step = 'set'; paFree(L); KINDS.pa.update(L); },
   /** Saves the page as a PDF. */
   papdf(t, L) { const r = L.props.res; deliver(paFileName('pdf'), 'application/pdf', r.pdf || mysPdf(r.draw)); },
   /** Puts the markers of the page that are épuisé on the shopping list. */

@@ -12,7 +12,7 @@
 function parseBackup(txt) {
   let o; try { o = JSON.parse(txt, (k, v) => (unsafeKey(k) ? undefined : v)); } catch (e) { return null; }
   if (isObj(o) && isObj(o.state)) o = o.state;
-  if (!isObj(o) || !(isObj(o.s) || isObj(o.c) || isObj(o.e) || isObj(o.p) || isObj(o.j) || isObj(o.k) || isObj(o.m))) return null;
+  if (!isObj(o) || !(isObj(o.s) || isObj(o.c) || isObj(o.e) || isObj(o.p) || isObj(o.j) || isObj(o.k) || isObj(o.m) || isObj(o.t) || isObj(o.u))) return null;
   return o;
 }
 

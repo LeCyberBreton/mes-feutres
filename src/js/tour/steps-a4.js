@@ -1,0 +1,62 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file The tour on the A4 page to colour: from the photo to the solution.
+ */
+
+/**
+ * Puts the sheet « Page A4 à colorier » on screen; in size mode it also ticks two ranges (when you have two) and
+ * chooses « Par taille », for the sheet only (nothing is saved), so that the controls of that mode are there.
+ * @param {boolean} size - show the settings of the mode « Par taille »
+ * @returns {boolean} true when a sheet was opened or changed (the step then waits for the animation)
+ */
+function tourScenePa(size) {
+  const top = layers.length ? layers[layers.length - 1] : null, had = !!(top && top.kind === 'pa');
+  if (!had) { tourCloseAll(); if (!pjKinds().length) return true; openLayer('pa', {}); }
+  const P = layers[layers.length - 1];
+  if (!P || P.kind !== 'pa') return true;
+  if (size && P.props.kinds.length < 2 && pjKinds().length >= 2) P.props.kinds = pjKinds().slice(0, 2);
+  if (size) P.props.mode = 'size';
+  KINDS.pa.update(P);
+  return !had;
+}
+
+/**
+ * A row of the settings of the page, found by its title.
+ * @param {string} title - the French title of the row
+ * @returns {?Element}
+ */
+const tourPaRow = title => $$('.pa-row', tourTop()).find(r => { const b = $('b', r); return b && b.textContent.trim().indexOf(T(title)) === 0; }) || null;
+
+/**
+ * The steps of the tour « Page A4 à colorier ».
+ * @returns {Array<Object>}
+ */
+function tourStepsA4() {
+  const A = [];
+  A.push({ scene: 'projects', el: () => tourQ('.pj-new[data-act="pa"], .pj-cl[data-act="pa"]'), ok: T('Commencer'),
+    title: T('Une photo, une page à colorier'),
+    text: T('« Page A4 » transforme une photo en page numérotée à imprimer, avec la légende des feutres que tu as. Le calcul se fait sur ton téléphone et la photo ne le quitte pas.') });
+  A.push({ scene: 'pa', el: () => tourPaRow('Finesse'),
+    title: T('Le niveau de détail'),
+    text: T('De Rapide (grandes zones) à Précis (beaucoup de petites zones, traits fins gardés). Vitrail transforme les plombs d’un vitrail en zones à colorier avec ton feutre le plus foncé.') });
+  A.push({ scene: 'pa', el: () => tourPaRow('Nombre de couleurs'),
+    title: T('Le nombre de couleurs'),
+    text: T('De 10 à 30 numéros sur la page : plus il y en a, plus la page ressemble à la photo, et plus elle est longue à colorier.') });
+  A.push({ scene: 'pa', el: () => tourPaRow('Coloriage mystère (cellules en mm)'),
+    title: T('Le coloriage mystère'),
+    text: T('Chaque zone est découpée en cellules de la taille choisie : le dessin ne se devine qu’une fois colorié.') });
+  A.push({ scene: 'pa', el: () => tourQ('.pj-gam', tourTop()),
+    title: T('Plusieurs gammes sur une page'),
+    text: T('Coche les gammes à combiner, par exemple acryliques et gel pens. Le pailleté reste à part : il n’est jamais choisi tout seul. Avec « Pailleté en touches », tu remplaces toi-même un feutre par un pailleté dans le projet.') });
+  A.push({ scene: 'pa-size', el: () => tourPaRow('Choisir les feutres'),
+    title: T('Par couleur ou par taille'),
+    text: T('Par couleur : chaque couleur prend le feutre le plus proche. Par taille : une gamme pour les petites zones (le gel, plus fin), une autre pour les grandes (l’acrylique, plus large).') });
+  A.push({ scene: 'pa-size', el: () => tourQ('input[data-in="pasizeth"]', tourTop()),
+    title: T('Le seuil de taille'),
+    text: T('Une zone plus petite que ce seuil, en mm², prend un feutre des petites zones. Sur le résultat, le dessin entier s’affiche avec les petites zones hachurées, et tu peux déplacer le seuil sans refaire le calcul.') });
+  A.push({ scene: 'pa', ok: T('Terminer'),
+    title: T('Le résultat et la solution'),
+    text: T('Enregistre la page en PDF ou en SVG, crée un projet pour la garder, puis « Voir la solution » montre le dessin déjà colorié : une question et un petit calcul t’évitent de gâcher la surprise.') });
+  return A;
+}

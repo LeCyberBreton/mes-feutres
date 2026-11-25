@@ -31,15 +31,9 @@ The card « Lecture des couleurs » lets the person choose how colours are read.
 
 `pjReread(project, mode, white)` reads the colours again at the same places; colours without a place and markers chosen by hand are kept. It needs the picture in memory (`pjCanRead`). `pjDetFor(mode)` makes the reading the first time it is needed and keeps it in `PJ.det` (photograph) or `PJ.dex` (exact). `pjIsPaper` tells the paper from a colour when the person taps the photo.
 
-## One kind at a time
+## Ranges and size
 
-A project proposes markers of **one kind** (`acrylic`, `alcohol`, `gel`, `other`: see the [data model](data-model.md)), never a mix. The kind is stored in `g` and chosen with the switch above the list (`pjfam`, undoable).
-
-- `pjKinds()`: the kinds you have markers of with a known colour. With fewer than two, there is no switch.
-- `pjGroup(project)`: `g` while you still have markers of that kind; otherwise the kind of the first marker picked by hand; otherwise the kind of which you have the most in stock. A project saved before the kinds existed has no `g` and gets that last rule, so it never changes when other projects do.
-- `pjStartGroup()`: the kind of a new project: the latest project that has one, otherwise the one you own the most of.
-- `pjRows()` calls `nearest(hex, { n: 14, kind })`, so the proposals, the second choice, the « Comparer » sheet, the menu « Choisir un autre feutre » and the « à racheter » card are all of that kind. A marker picked by hand in another kind is ignored, not deleted: it comes back when the project returns to that kind.
-- Searching by colour and « Couleurs proches » are not projects: they still look across every set.
+A project can combine several kinds of markers (acrylic, alcohol, gel), keeps glitter sets apart, and can choose the marker of each colour by the size of its areas: see [ranges and size](projects-ranges.md).
 
 ## A project made from an A4 page
 

@@ -13,6 +13,8 @@ Object.assign(ACT, {
     if (err) { setR(L.el, 'ferr', esc(err)); return; }
     closeLayer(L);
   },
+  /** Opens the form that adds a type of set, from the form of a set. */
+  newtype(t, L) { openNewType(L); },
   /** Shows again the hidden numbers of a set. */
   unhide(t, L) { change({ e: { [L.props.sid]: { x: [] } } }); closeLayer(L); toast(T('Numéros réaffichés')); },
   /** Closes the « edit set » form and opens the sheet that asks twice before the set is deleted. */

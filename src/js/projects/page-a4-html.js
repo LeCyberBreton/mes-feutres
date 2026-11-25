@@ -13,14 +13,14 @@
 const paRow = (label, seg) => `<div class="pa-row"><b>${label}</b>${seg}</div>`;
 
 /**
- * The settings step: kind, orientation, fineness, number of colours, stock, photo, start.
+ * The settings step: ranges, orientation, fineness, number of colours, stock, photo, start.
  * @param {Object} p - the props of the sheet
  * @returns {string}
  */
 function paSetHTML(p) {
-  const ks = pjKinds(), on = p.stock ? 'true' : 'false', ready = !!p.img;
+  const on = p.stock ? 'true' : 'false', ready = !!p.img;
   return '<div class="pa-set">' +
-    (ks.length > 1 ? paRow(T('Type de feutres'), pjSeg('pakind', p.kind, ks.map(k => [k, kindLabel(k)]))) : '') +
+    paGammesHTML(p) +
     paRow(T('Orientation'), pjSeg('paori', p.orient, [['auto', T('Auto')], ['port', T('Portrait')], ['land', T('Paysage')]])) +
     paRow(T('Finesse'), pjSeg('papre', p.preset, [['fast', T('Rapide')], ['normal', T('Normal')], ['fine', T('Fin')], ['precise', T('Précis')], ['lead', T('Vitrail')]])) +
     paRow('', `<small class="pa-tip">${paTip(p.preset)}</small>`) +
@@ -54,6 +54,7 @@ function paDoneHTML(p) {
     <div class="pad"><button class="btn" data-act="papdf">${T('Enregistrer le PDF')}</button></div>
     <div class="pad"><button class="btn ghost" data-act="pasvg">${T('Enregistrer le SVG')}</button></div>
     <div class="pad"><button class="btn ghost" data-act="pasol">${ic('spark')}${T('Voir la solution')}</button></div>
+    ${paSizeDoneHTML(p)}
     ${paCartHTML(p)}
     <div class="pad"><button class="btn ghost" data-act="paproj"${p.saved ? ' disabled' : ''}>${p.saved ? T('Projet créé') : T('Créer un projet')}</button></div>
     <div class="pad"><button class="btn ghost" data-act="paagain">${T('Autres réglages')}</button></div>`;

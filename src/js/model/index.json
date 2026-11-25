@@ -3,6 +3,7 @@
   "order": [
     "build.js",
     "set.js",
+    "types.js",
     "kinds.js",
     "spec.js",
     "marker.js",
@@ -13,6 +14,7 @@
     "nearest.js",
     "gone.js",
     "wish.js",
+    "suppliers.js",
     "filter.js",
     "cart/"
   ]

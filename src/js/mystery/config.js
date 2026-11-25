@@ -38,7 +38,8 @@ function mysOptions(over) {
     sigma: 30, modePasses: 2, maxMerge: 5, minWidthMm: 1.6,
     chromaW: 0, vivid: 0, ink: 0, inkZone: 0, penNote: '', lineLight: 0, lineMm: 0.8,
     lineHat: 35, lineLenMm: 1.5, paperName: 'Paper', paperNote: '', inkDotMm2: 0.4, inkLo: 0.7,
-    inkHi: 0.83, inkFine: 32, inkMinMm2: 0.25, inkLenMm: 1.2, inkSwallowMm2: 0.5, inkShare: 0.3,
+    sizeTh: 0, inkHi: 0.83, inkFine: 32, inkMinMm2: 0.25, inkLenMm: 1.2, inkSwallowMm2: 0.5,
+    inkShare: 0.3,
   };
   const name = (over && over.preset) || base.preset;
   return Object.assign(base, mysPresets()[name] || {}, over || {});

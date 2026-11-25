@@ -4,6 +4,7 @@
     "field.js",
     "kind.js",
     "new-set.js",
-    "edit-set.js"
+    "edit-set.js",
+    "new-type.js"
   ]
 }

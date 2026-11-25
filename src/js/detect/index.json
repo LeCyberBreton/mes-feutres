@@ -6,6 +6,7 @@
     "result/",
     "scan.js",
     "exact.js",
-    "strokes.js"
+    "strokes.js",
+    "size.js"
   ]
 }

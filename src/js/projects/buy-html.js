@@ -40,12 +40,12 @@ function pjPickHTML(pk, total) {
 /**
  * The whole sheet « Quoi acheter » : the sets to buy, one card each, then the colours that no set of the catalogue covers.
  * @param {Object} plan - from pjBuyPlan()
- * @param {string} kind - the kind of marker of the project
+ * @param {string[]} kinds - the kinds of marker of the project
  * @returns {string}
  */
-function pjBuyHTML(plan, kind) {
+function pjBuyHTML(plan, kinds) {
   if (!plan.gaps.length) return `<p class="empty">${T('Chaque couleur de ce coloriage a un feutre assez proche dans ta collection : rien à acheter pour le couvrir.')}</p>`;
-  const any = goneSets().some(s => !s.custom && (!kind || s.product.kind === kind));
+  const any = goneSets().some(s => !s.custom && (!kinds.length || kinds.includes(s.product.kind)));
   const note = !any ? `<p class="hint">${T('Je n’ai aucun coffret à te proposer : le catalogue ne contient que des coffrets déjà dans ta collection. Si tu n’en as pas certains, supprime-les (⋯ › Supprimer ce coffret) : ils seront proposés ici.')}</p>`
     : !plan.picks.length ? `<p class="hint">${T('Aucun coffret du catalogue ne couvre ces couleurs.')}</p>` : '';
   const left = plan.picks.length && plan.left.length || !plan.picks.length && any ? `<div class="bp-left"><h4>${T('Sans solution dans le catalogue')}</h4><div class="nrow">${plan.left.map(r => `<div class="nb"><i class="mini lg${ccs(r.hex)}"></i></div>`).join('')}</div></div>` : '';

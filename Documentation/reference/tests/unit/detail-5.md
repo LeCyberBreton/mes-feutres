@@ -2,8 +2,20 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `model-wish.test.js` (continued)
+### `model-suppliers.test.js` (continued)
 
+- a link is kept only when it is an http or https address; a price only when it is a positive number
+- a marker has its own price and link at a supplier, else the price of its set
+- the cheapest supplier is marked, only when there are at least two prices to compare
+- the price counts: prices of markers and of sets, per supplier
+- the prices of the shopping list per set become the supplier « Ma boutique », once
+- the price text uses the decimal separator of the language, nothing without a price
+
+### `model-wish.test.js`
+
+Sets to buy: the shopping list takes whole sets, its badge and its text, and how a set leaves the list.
+
+- a set on the shopping list counts as something to buy; coming back to the collection takes it off the list
 - a set to buy is listed after the markers to buy, with its shop link
 - only catalogue sets can be on the list: a deleted set of your own never is
 
@@ -80,19 +92,6 @@ Stained glass and precise modes: vivid colours, leads as zones, smaller numbers.
 - precise: finer than fine, no ink, every zone numbered
 - small numbers: a scaled number is drawn with a matrix in the SVG and fits its zone
 - chroma weight: a small saturated area wins a palette slot over one more grey
-
-### `mystery-lines.test.js`
-
-Light lines kept as white zones, texture left alone, corners kept sharp.
-
-- light mask: the frets are found, the weave and the plain areas are not
-- the frets become white "paper" zones without a number, the cells between keep theirs
-- extent filter: a long line stays, a compact speck goes
-- corners: a square is cut at its four corners, a circle is not cut
-
-### `mystery-out.test.js`
-
-Output tests: number formatting, relative path data, digit font, XML escaping.
 
 
 [← detail-4.md](detail-4.md) · [detail-6.md →](detail-6.md)

@@ -2,7 +2,62 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
-### `inputs.js` (continued)
+### `actions-read.js` (continued)
+
+- **`ACT.pjsrc(t, L)`** — Chooses the source of the picture: a photograph (data-v 0) or a screenshot / PDF page, read exactly (1).
+- **`ACT.pjwb(t, L)`** — Chooses the white balance of a photograph: automatic (data-v 0), none (1) or a white pointed on the photo (2).
+- **`ACT.pjwhite(t, L)`** — Asks for another white: the next tap on the photo is taken as the white.
+- **`ACT.pjredo(t, L)`** — Runs the photo reader again and replaces the colours of the project with what it finds (undoable).
+
+### `size-actions.js`
+
+Handlers of the mode « Par taille » of a project made from a photo.
+
+- **`ACT.pjrp(t, L)`** — Chooses how the markers are chosen: « Par couleur » or « Par taille » (with undo).
+- **`ACT.pjsm(t, L)`** — Chooses the range of the small areas.
+- **`ACT.pjbg(t, L)`** — Chooses the range of the large areas.
+- **`ACT.pjszt(t, L)`** — Swaps the size of a colour (small and large): the choice of the person, kept over the threshold.
+- **`IN.pjfull(el)`** — A photo of the whole coloring: the size of the areas of each colour is measured on it.
+- **`IN.pjth(el, e)`** — The threshold slider of a project: the sizes follow while it moves.
+
+### `actions-cmp.js`
+
+Handlers of the comparison of two markers.
+
+- **`ACT.pjcmp(t, L)`** — Opens the comparison of the first two markers of a colour of the project (data-i).
+- **`ACT.pjuse(t, L)`** — Takes the marker of the comparison (data-key) for that colour, and closes the comparison.
+
+### `viewer.js`
+
+The picture of a project enlarged: the sheet that opens when its thumbnail is touched.
+
+- **`ACT.pjimg(t, L)`** — Opens the thumbnail of the open project, enlarged (the blank page itself for a page project kept on this device).
+
+### `buy-html.js`
+
+Markup of « Quoi acheter » : the card of the project, the sets to buy and the colours nothing covers.
+
+- **`pjGapHTML(rows)`** → `string` — The card of the project sheet that leads to « Quoi acheter » when some colours have no good marker.
+  - `rows` `Array<Object>` — rows from pjRows()
+- **`pjHitHTML(h)`** → `string` — One colour covered by a set to buy: the colour read, then the marker of that set and how close it is.
+  - `h` `{r: Object, m: Marker, d: number}` — a hit of pjBuyPlan()
+- **`pjPickHTML(pk, total)`** → `string` — A set to buy: what it is, how many open colours it covers with which markers, and the buttons (on the list, or already mine).
+  - `pk` `{set: MarkerSet, hits: Array}` — a pick of pjBuyPlan()
+  - `total` `number` — how many colours are open
+- **`pjBuyHTML(plan, kinds)`** → `string` — The whole sheet « Quoi acheter » : the sets to buy, one card each, then the colours that no set of the catalogue covers.
+  - `plan` `Object` — from pjBuyPlan()
+  - `kinds` `string[]` — the kinds of marker of the project
+
+### `buy.js`
+
+Layer kind « pjbuy » : the sets of the catalogue to buy to cover a project.
+
+- **`ACT.pjbuy(t, L)`** — Opens « Quoi acheter » for the open project.
+- **`ACT.bpwish(t)`** — Puts a set to buy on the shopping list, or takes it off (data-set), with undo.
+
+### `inputs.js`
+
+Input handlers of the project sheet.
 
 - **`IN.pjfile(el)`** — A photo chosen to start a project.
 - **`IN.pjname(el)`** — Project name field.
@@ -19,78 +74,24 @@
 - **`paTip(k)`** → `string` — What a level of detail is for (shown under the switch).
   - `k` `string` — the preset
 - **`PA_MIN_ITEMS`** — The fewest markers the module needs to build a page.
-- **`paItems(kind, stock)`** → `Array<{id: string, name: string, hex: string}>` — The markers the page may use: those of one kind that have a known colour, optionally only the ones you still have.
-  - `kind` `string` — a value of MKINDS
+- **`paItems(kinds, stock, size)`** → `Array<{id: string, name: string, hex: string, grp?: string}>` — The markers the page may use: those of the chosen kinds that have a known colour, glitter sets left out, optionally only the ones you still have.
+  - `kinds` `string[]` — values of MKINDS
   - `stock` `boolean` — leave out the markers that are épuisé
+  - `size` `?{sm: string, bg: string}` — size mode: the kind for the small zones and the one for the large ones (only those two are used, each marker tagged "s" or "b")
 - **`paOptions(p)`** → `Object` — The options given to the module from the settings of the sheet.
   - `p` `Object` — the props of the sheet
 - **`paFileName(ext)`** → `string` — A file name for the page: the language and today's date.
   - `ext` `string` — "pdf" or "svg"
 
-### `page-a4-html.js`
+### `page-a4-gam.js`
 
-« Page A4 à colorier » : what the sheet shows at each step (settings, calculation, result).
+« Page A4 à colorier » : the card « Gammes à combiner » of the settings (several kinds of markers on one page).
 
-- **`paRow(label, seg)`** → `string` — One line of settings: a label and a switch between choices.
-  - `label` `string` — the setting
-  - `seg` `string` — the switch (HTML)
-- **`paSetHTML(p)`** → `string` — The settings step: kind, orientation, fineness, number of colours, stock, photo, start.
-  - `p` `Object` — the props of the sheet
-- **`paBusyHTML(p)`** → `string` — The calculation step: a progress bar and a cancel button.
-  - `p` `Object` — the props of the sheet
-- **`paDoneHTML(p)`** → `string` — The result step: the page, what it contains and the actions.
-  - `p` `Object` — the props of the sheet
+- **`paStartKinds()`** → `string[]` — The kinds a new page starts with: those of the latest project that combines some, else its single kind.
+- **`paGammesHTML(p)`** → `string` — The card of the settings: a switch for each kind of marker you have, and the glitter option; nothing when you have one kind and no glitter set.
+  - `p` `Object` — the props of the sheet (kinds, touch)
+- **`ACT.pagam(t, L)`** — Adds a range to the page, or takes it out (one at least stays).
+- **`ACT.patouch(t, L)`** — Switches the option « Pailleté en touches » of the page.
 
-### `page-a4-warp.js`
-
-« Page A4 à colorier » : straightening a photo taken at an angle (four corners to drag).
-
-- **`PA_WARP`** — Longest side of the photo read for straightening, and of the straightened picture (pixels).
-- **`paSmall(src, side)`** → `HTMLCanvasElement` — A small copy of a picture: a canvas whose longest side is at most `side` pixels.
-  - `src` `CanvasImageSource` — the picture
-  - `side` `number` — the longest side
-- **`paAutoQuad(cv)`** → `number[]` — The corners proposed for a photo, in fractions of its size: the picture found on a plain background, otherwise the whole photo with a small margin.
-  - `cv` `HTMLCanvasElement` — a small copy of the photo
-- **`paWarpHTML(p)`** → `string` — The straightening step: the photo, the four corners to drag and the actions.
-  - `p` `Object` — the props of the sheet
-- **`paWarpPlace(p, i)`** — Puts handle i at its corner (a run-time rule, as the style rules of the app want).
-  - `p` `Object` — the props of the sheet
-  - `i` `number` — the corner, 0 to 3
-- **`paWarpWire(L)`** — Lets the corners be dragged (pointer events, so mouse, finger and pen all work).
-  - `L` `Layer` — the sheet
-- **`paWarpApply(L)`** — Straightens the photo with the chosen corners; the result replaces the photo of the page.
-  - `L` `Layer` — the sheet
-
-### `page-a4-kind.js`
-
-Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered colouring page).
-
-- **`paFree(L)`** — Frees what a result holds (the address of the page picture).
-  - `L` `Layer` — the sheet
-
-### `page-a4-worker.js`
-
-« Page A4 à colorier » : the calculation in a Web Worker, built from the module's own source text.
-
-- **`PA_GLUE`** — What the Worker runs after the module: every stage, a message before each one, then the result, the PDF and the solution.
-- **`paWorkerSource()`** → `string` — The source text of the module as found in the page script (from its first function to the end of its last one) followed by the Worker code; "" when the page does not hold it in that form.
-- **`paStop(L)`** — Stops the calculation of a sheet: a new token and the Worker, if any, ended at once.
-  - `L` `Layer` — the sheet
-- **`paWorker(L, items, tok)`** → `boolean` — Starts the calculation in a Worker.
-  - `L` `Layer` — the sheet
-  - `items` `Array` — the markers
-  - `tok` `number` — the token of the run
-
-### `page-a4-run.js`
-
-« Page A4 à colorier » : loading the photo and running the calculation.
-
-- **`paLoad(file, L)`** — Loads a photo for the page: decodes it, keeps a small thumbnail and warns when it is small.
-  - `L` `Layer` — the sheet
-  - `file` `File` — the image
-- **`paDone(L, tok, res)`** — Shows the result of a calculation (from the Worker or from the main thread), unless it was cancelled.
-  - `L` `Layer` — the sheet
-  - `tok` `number` — the token of the run
-  - `res` `Object` — svg, stats, palette, sol (from the Worker) and either pdf (bytes) or draw
 
 [← detail-3.md](detail-3.md) · [detail-5.md →](detail-5.md)

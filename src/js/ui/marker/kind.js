@@ -12,7 +12,7 @@ KINDS.marker = {
   draw(L) {
     const m = markerOf(L);
     if (!m) { closeLayer(L); return; }
-    if (!$('[data-r="mka"]', L.sheet)) L.sheet.innerHTML = '<div class="grab"></div><div class="sh-scroll"><div data-r="mka"></div><div data-r="mkn"></div><div data-r="mkb"></div></div>';
+    if (!$('[data-r="mka"]', L.sheet)) L.sheet.innerHTML = '<div class="grab"></div><div class="sh-scroll"><div data-r="mka"></div><div data-r="mkn"></div><div data-r="mko"></div><div data-r="mkb"></div></div>';
     const moved = L.props.shown !== m.key;
     L.props.shown = m.key;
     const set = m.set, P = set.product, i = set.list.indexOf(m.num), c = m.color, cn = c ? colorName(c) : '';
@@ -37,6 +37,7 @@ KINDS.marker = {
     <div class="pad">${m.o ? `<button class="btn teal" data-act="unout">${T('Je l’ai de nouveau')}</button>` : `<button class="btn out" data-act="out">${T('Je ne l’ai plus')}</button>`}</div>`);
     if (moved || !$('[data-in="note"]', L.sheet)) setR(L.sheet, 'mkn', noteHTML(m));
     else { const ta = $('[data-in="note"]', L.sheet); if (ta && document.activeElement !== ta && ta.value !== m.note) ta.value = m.note; }
+    supSectionDraw(L, m);
     setR(L.sheet, 'mkb', `${nearHTML(m)}
     <div class="navrow"><button data-act="mnav" data-d="-1"${i < 1 ? ' disabled' : ''}>${ic('back')}${T('Précédent')}</button><button data-act="rmnum" class="mid">${T('Retirer du coffret')}</button><button data-act="mnav" data-d="1"${i >= set.list.length - 1 ? ' disabled' : ''}>${T('Suivant')}${ic('next')}</button></div>`);
     if (moved) { const sc = $('.sh-scroll', L.sheet); if (sc) sc.scrollTop = 0; }

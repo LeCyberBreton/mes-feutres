@@ -7,8 +7,9 @@
 /**
  * Starts the tour: dims the screen and shows the first step.
  * @param {boolean} auto - true when it started by itself (first visit)
+ * @param {string} [theme] - "a4", "ranges" or "shop" for a tour on one theme
  */
-function tourStart(auto) {
+function tourStart(auto, theme) {
   if (TOUR.on) return;
   tourCloseAll();
   if (ui.hq) { ui.hq = ''; const q = $('[data-in="hq"]'); if (q) q.value = ''; }
@@ -17,7 +18,8 @@ function tourStart(auto) {
   renderHome();                                                  /* the home as it normally is (no search, no invitation) */
   window.scrollTo(0, 0);
   const pc = tourQ('.pcard'); TOUR.pid = pc ? pc.dataset.pid : '';
-  TOUR.steps = tourSteps();
+  TOUR.theme = theme || 'main';
+  TOUR.steps = tourSteps(theme);
   const root = document.createElement('div');
   root.id = 'tour'; root.className = 'tour wait c';
   root.innerHTML = `<div class="tour-hole"></div><div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-t" aria-describedby="tour-d" tabindex="-1">
@@ -51,7 +53,7 @@ function tourStop(fromPop) {
   for (const id of ['app', 'layers']) { const e = document.getElementById(id); if (e) e.inert = false; }
   for (const L of layers.slice().reverse()) closeLayer(L, fromPop === true);
   window.scrollTo(0, TOUR.y);
-  if (!flag('t') || !flag('w')) change({ f: { t: 1, w: 1 } }); else renderHome();
+  if (TOUR.theme === 'main' && (!flag('t') || !flag('w'))) change({ f: { t: 1, w: 1 } }); else renderHome();
   if (TOUR.auto) toast(T('Visite guidée : relance-la depuis le menu ⋯'));
   const b = TOUR.back; TOUR.back = null;
   try { if (b && b.isConnected && b.focus) b.focus({ preventScroll: true }); } catch (e) { /* ignore */ }

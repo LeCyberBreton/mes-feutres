@@ -15,7 +15,7 @@ KINDS.pjbuy = {
     const p = pjGet(L.props.id); if (!p) { closeLayer(L); return; }
     const plan = pjBuyPlan(p, pjRows(p));
     setR(L.el, 'sub', esc(pjName(p)) + ' · ' + (plan.gaps.length ? T('{0} à couvrir', plural(plan.gaps.length, T('couleur'), T('couleurs'))) : T('tout est couvert')));
-    setR(L.el, 'body', pjBuyHTML(plan, pjGroup(p)));
+    setR(L.el, 'body', pjBuyHTML(plan, pjGroups(p)));
   }
 };
 

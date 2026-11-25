@@ -14,7 +14,7 @@ How Mes feutres is built, from the first line of the page to the pixels. Read th
 | [Translations](i18n.md) | How does a French sentence become English? |
 | [Photo reader](photo-reader.md) | How are colours found on a photograph or a screenshot? |
 | [The bench](bench.md) | How well does the reader read photos taken in bad conditions? |
-| [Projects](projects.md) | How does a photo become a list of markers? Reading modes, confidence, comparison, what to buy. |
+| [Projects](projects.md) | How does a photo become a list of markers? Reading modes, confidence, comparison, what to buy, [ranges and size](projects-ranges.md). |
 | [Mystery page](mystery.md) | How does a photo become a numbered A4 colouring page? Options, pipeline ([stages](mystery-pipeline.md), [precise, stained glass, straightening](mystery-ink.md)), tests and measures ([bench](mystery-bench.md)). |
 | [Measuring your own range](calibration.md) | How is the real colour of your markers read from a photo of strokes? |
 | [Build and offline use](build-and-pwa.md) | How are the single page, the service worker and the update banner made? |

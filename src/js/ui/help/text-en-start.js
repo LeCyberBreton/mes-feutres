@@ -14,8 +14,13 @@ function helpStartEN(local) {
   a.push(['book', 'What is this app for?', `
     <p><b>My markers</b> is your notebook for coloring markers: free, no account, no ads. Each set (GuangNa, Flysea, Languo, Chen Rui…) is stored with all its numbers, shown as dots in the marker’s color.</p>
     <p>For each number, you note how many spares you have <b>in stock</b>, whether it is <b>out of stock</b> (you no longer have it) and whether you want to <b>buy it again</b>. A photo of a coloring page tells you which markers in your collection come closest.</p>${local ? '\n    <p>Your data stays <b>on this device</b>: nothing is sent, nothing is tracked.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'What’s new in version 2.17', `
-    <ul><li><b>About</b>: the release notes and a link to report a problem. Reminder: the A4 pages kept with a project are not in the backup.</li>
+  a.push(['spark', 'What’s new in version 2.18', `
+    <ul><li><b>Several ranges on one coloring</b>: tick acrylic, gel pens, alcohol… to combine them on an A4 page or in a project. <b>Glitter</b> is never chosen by itself; with <b>Glitter as accents</b> you swap a marker for a glitter one yourself.</li>
+    <li><b>By color or by size</b>: the closest marker for each color, or one range for the small areas (gel) and another for the large ones (acrylic). On an A4 page the whole drawing is shown with the small areas hatched and the threshold changes without computing the page again; on a project, add the photo of the whole coloring.</li>
+    <li><b>Types of set</b> (standard, glitter, metallic, neon, pastel, or your own) in the form of a set.</li>
+    <li><b>Suppliers</b> (Menu ⋯ › Suppliers): a list of your own, apart from brands; on each marker, a price and a link per supplier, the best price marked, and “Same price for the whole set”.</li>
+    <li><b>Guided tours by theme</b>: Menu ⋯ › Guided tours, the A4 page, ranges and sizes, suppliers.</li>
+    <li><b>About</b>: the release notes and a link to report a problem. Reminder: the A4 pages kept with a project are not in the backup.</li>
     <li><b>See the solution</b> of an A4 page: the picture already colored, guarded by a question and a little sum so the surprise is not spoiled.</li>
     <li><b>Save on your phone</b>: the PDF and the SVG of the A4 page are downloaded to the phone (on an iPhone, choose « Save to Files »).</li>
     <li><b>An A4 page project opens on the blank page</b>, to enlarge or save again; <b>Color reading</b> shows the numbered palette of the page.</li>

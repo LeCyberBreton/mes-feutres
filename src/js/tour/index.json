@@ -3,6 +3,10 @@
   "order": [
     "state.js",
     "steps.js",
+    "steps-a4.js",
+    "steps-ranges.js",
+    "steps-shop.js",
+    "choose.js",
     "scene.js",
     "show.js",
     "place.js",

@@ -1,0 +1,58 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file Handlers of the suppliers: the list, the forms, and the price and link fields of the marker sheet.
+ */
+
+/**
+ * Saves the price or the link of a marker at a supplier, keeping the other half of the record.
+ * @param {string} key - the marker key
+ * @param {string} sid - the supplier id
+ * @param {{pr?: number, ln?: string}} part - what changes
+ */
+function supSave(key, sid, part) {
+  const m = markerByKey(key), cur = m ? supQuote(m, sid) : { pr: 0, ln: '' };
+  const own = S.k && isObj(S.k.f) && isObj(S.k.f[key]) ? supRec(S.k.f[key][sid]) : { pr: 0, ln: '' };
+  const pr = part.pr != null ? part.pr : own.pr, ln = part.ln != null ? part.ln : own.ln;
+  if (pr === own.pr && ln === own.ln) return;
+  if (!own.pr && !own.ln && part.pr != null && pr === cur.pr && !ln) return;          /* the price of the set, left as it was */
+  change({ k: { f: { [key]: { [sid]: [pr, ln] } } } });
+}
+
+/**
+ * After a price or a link was saved: the cheapest mark and the buttons that open the links are brought up to
+ * date in place (the fields are not replaced).
+ * @param {Element} el - the field that was saved
+ */
+function supDone(el) {
+  const L = layerOf(el), m = L && L.kind === 'marker' ? markerOf(L) : null;
+  if (m) supSectionPatch(L, m);
+}
+
+Object.assign(ACT, {
+  /** Opens the list of suppliers. */
+  supmanage() { supOpen(); },
+  /** Opens the form that adds a supplier. */
+  supadd() { openSupForm(''); },
+  /** Opens the form that edits a supplier. */
+  supedit(t) { openSupForm(t.dataset.id); },
+  /** Opens the form that gives the same price to the whole set of the open marker. */
+  supset(t, L) { const m = markerOf(L); if (m) openSupSet(m.set); },
+  /** Deletes the supplier of the open form (its prices stay and come back with it; « Annuler » puts it back). */
+  supdel(t, L) {
+    const id = L.props.sid; if (!id) return;
+    closeLayer(L);
+    changeU({ u: { [id]: { z: 1 } } }, T('Fournisseur supprimé'));
+  }
+});
+
+Object.assign(IN, {
+  /** The price field of a supplier on the marker sheet: saved when the field is left. */
+  supprice(el) { supSave(el.dataset.k, el.dataset.s, { pr: supRec([el.value, '']).pr }); supDone(el); },
+  /** The link field of a supplier on the marker sheet: saved when the field is left, refused unless it starts with http. */
+  suplink(el) {
+    const v = el.value.trim(), ln = supLink(v);
+    if (v && !ln) { toast(T('Le lien doit commencer par http:// ou https://')); return; }
+    supSave(el.dataset.k, el.dataset.s, { ln }); supDone(el);
+  }
+});

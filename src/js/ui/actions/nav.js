@@ -15,6 +15,8 @@ Object.assign(ACT, {
   help() { openLayer('help'); },
   /** Starts the guided tour. */
   tour() { tourStart(false); },
+  /** Opens the choice of guided tours. */
+  tours() { tourChoose(); },
   /** Opens the About sheet. */
   about() { openLayer('about'); },
   /** Dismisses the tour invitation for good (flags t and w). */

@@ -61,7 +61,7 @@ Handlers are registered as `ACT.name = function …` and `IN.name = …`, groupe
 - `toast(message, undo)`: a message at the bottom, with an optional « Annuler » button.
 - `head(title, sub, extra)`: the header shared by the sheets (grab bar, title, close button).
 - `ui/update/`: the « new version available » banner (see [build and offline use](build-and-pwa.md)).
-- `tour/`: the guided tour outlines real controls and never changes the data.
+- `tour/`: the guided tours outline real controls and never change the data: the discovery of the app (`steps.js`) and one tour by theme (`steps-a4.js`, `steps-ranges.js`, `steps-shop.js`), chosen from Menu › Visites guidées (`choose.js`). A step names the scene it needs (`scene.js`: home, product, marker, projects, pa, pa-size, proj, editset, sup); a step whose control is not there is passed.
 
 ## Writing markup
 

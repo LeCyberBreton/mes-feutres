@@ -43,7 +43,8 @@ function mysStMode(st) {
 }
 
 /**
- * Merge zones that cannot carry a number, then drop unused palette colours.
+ * Merge zones that cannot carry a number, drop unused palette colours, cut into cells, then (size
+ * mode) give each zone the marker of the group that suits its size.
  * @param {Object} st state
  */
 function mysStMerge(st) {
@@ -52,6 +53,7 @@ function mysStMerge(st) {
   mysCompact(st);
   mysInkSettle(st);
   mysSplit(st);
+  mysSizeInit(st);
 }
 
 /**

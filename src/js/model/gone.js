@@ -28,7 +28,7 @@ function goneSets() {
   const add = (id, name, nums, o) => { const s = makeSet(eov[id], id, name, nums, o); s.gone = true; out.push(s); };
   for (const p of CAT.products) for (const s of p.sets) {
     inCat.add(s.id);
-    if (eov[s.id] && eov[s.id].z) add(s.id, T(s.name), s.nums, { colors: s.colors, est: s.est, tag: s.tag && T(s.tag), src: s.src && T(s.src), product: goneProduct(p.id) });
+    if (eov[s.id] && eov[s.id].z) add(s.id, T(s.name), s.nums, { colors: s.colors, est: s.est, tag: s.tag && T(s.tag), src: s.src && T(s.src), type: s.type, product: goneProduct(p.id) });
   }
   for (const id in eov) if (!inCat.has(id) && eov[id].z && eov[id].p) add(id, eov[id].n || T('Coffret'), eov[id].u || '', { custom: true, product: goneProduct(eov[id].p) });
   return (M.gone = out);

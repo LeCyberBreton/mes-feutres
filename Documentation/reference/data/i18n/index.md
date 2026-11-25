@@ -6,7 +6,7 @@ Translations. French is the language of the code; each language folder maps a Fr
 
 ## Sub-folders
 
-- [`en/`](en/index.md) — English text of every French sentence of the application (the French sentence is the key). One file per theme; the order does not matter. *(33 files, 0 items)*
+- [`en/`](en/index.md) — English text of every French sentence of the application (the French sentence is the key). One file per theme; the order does not matter. *(36 files, 0 items)*
 
 
 [detail-1.md →](detail-1.md)

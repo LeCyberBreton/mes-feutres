@@ -26,6 +26,7 @@
  * @property {Object<string, string>} colors - catalogue colour of each number
  * @property {Set<string>} est - numbers whose catalogue colour is only an estimate
  * @property {string} tag - short label such as "SG"
+ * @property {string} type - the type of the set: "std", "glit" (glitter), "metal", "fluo", "pastel" or the id of a type of the person (see types.js)
  * @property {string} src - where the catalogue colours come from
  * @property {boolean} custom - added by the person
  * @property {Product} product

@@ -9,7 +9,7 @@ function tourCloseAll() { for (const L of layers.slice().reverse()) closeLayer(L
 
 /**
  * Puts the app in the state a step needs.
- * @param {string} sc - home | product | marker
+ * @param {string} sc - home | product | marker | projects | pa | pa-size | proj | editset | sup
  * @returns {boolean} true when a sheet was opened or closed (the step then waits for the animation)
  */
 function tourScene(sc) {
@@ -20,6 +20,22 @@ function tourScene(sc) {
     if (n === 2 && layers[0].kind === 'product') { closeLayer(layers[1]); return true; }
     tourCloseAll(); openProduct(TOUR.pid); return true;
   }
+  if (sc === 'projects') {
+    if (!n && ui.tab === 'pro') return false;
+    tourCloseAll(); ui.tab = 'pro'; renderHome(); return true;
+  }
+  if (sc === 'pa' || sc === 'pa-size') return tourScenePa(sc === 'pa-size');
+  if (sc === 'proj') {
+    const p = pjAll().find(x => !x.a) || pjAll()[0];
+    if (!p || (k === 'proj' && layers[n - 1].props.id === p.id)) return false;
+    tourCloseAll(); openLayer('proj', { id: p.id }); return true;
+  }
+  if (sc === 'editset') {
+    const P = M.pmap[TOUR.pid], s = P && P.sets[0];
+    if (k === 'form' || !s) return false;
+    tourCloseAll(); openEditSet(s); return true;
+  }
+  if (sc === 'sup') { if (k === 'sup') return false; tourCloseAll(); openLayer('sup'); return true; }
   if (sc === 'marker') {
     if (k === 'marker') return false;
     if (!(n && layers[0].kind === 'product')) { tourCloseAll(); openProduct(TOUR.pid); }

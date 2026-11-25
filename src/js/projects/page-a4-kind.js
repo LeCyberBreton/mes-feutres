@@ -17,7 +17,7 @@ function paFree(L) {
 KINDS.pa = {
   draw(L) {
     L.sheet.classList.add('mid');
-    L.props = Object.assign({ step: 'set', kind: pjStartGroup(), img: null, thumb: '', tok: 0, url: '', res: null, saved: false }, PA_OPT, L.props);
+    L.props = Object.assign({ step: 'set', kinds: paStartKinds(), touch: !!pjStartExtra().pa, img: null, thumb: '', tok: 0, url: '', res: null, saved: false }, PA_OPT, L.props);
     L.sheet.innerHTML = head(T('Page A4 à colorier'), '') + '<div class="sh-scroll" data-r="body"></div>';
     this.update(L);
   },
@@ -25,6 +25,7 @@ KINDS.pa = {
     const p = L.props;
     setR(L.el, 'body', p.step === 'busy' ? paBusyHTML(p) : p.step === 'done' ? paDoneHTML(p) : p.step === 'warp' ? paWarpHTML(p) : paSetHTML(p));
     if (p.step === 'warp') paWarpWire(L);
+    if (p.step === 'done') paSizeDraw(L);
   },
   close(L) { paStop(L); paFree(L); }
 };

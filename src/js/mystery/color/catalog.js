@@ -6,7 +6,8 @@
 
 /**
  * Keep the entries with a valid hex colour and add their RGB and Lab values.
- * @param {Array<{id?: *, name?: string, code?: string, hex: string}>} items owned markers
+ * @param {Array<{id?: *, name?: string, code?: string, hex: string, grp?: string}>} items owned
+ *   markers (grp: "s" small zones or "b" large zones, in size mode)
  * @returns {Array<{id: *, name: string, hex: string, rgb: number[], lab: number[]}>} catalogue
  */
 function mysCatalog(items) {
@@ -21,6 +22,7 @@ function mysCatalog(items) {
       hex,
       rgb,
       lab: mysLab(rgb[0], rgb[1], rgb[2]),
+      grp: it.grp === 's' || it.grp === 'b' ? it.grp : '',
     });
   });
   return out;

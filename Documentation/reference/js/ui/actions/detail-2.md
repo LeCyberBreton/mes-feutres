@@ -4,6 +4,7 @@
 
 ### `editor.js` (continued)
 
+- **`ACT.phtap(t, L, e)`** — Reads the colour where the photo was touched.
 - **`ACT.csave(t, L)`** — Saves the editor colour as the colour of the marker.
 - **`ACT.creset(t, L)`** — Removes the personal colour of the marker (catalogue colour or none again).
 - **`ACT.qpick(t, L)`** — Quick mode: picks a palette colour for the current number and moves on.
@@ -39,6 +40,7 @@ Handlers of the export sheet.
 Handlers of the form sheets.
 
 - **`ACT.fsubmit(t, L)`** — Submits a form: reads the fields, shows the error or closes the sheet.
+- **`ACT.newtype(t, L)`** — Opens the form that adds a type of set, from the form of a set.
 - **`ACT.unhide(t, L)`** — Shows again the hidden numbers of a set.
 - **`ACT.delset(t, L)`** — Closes the « edit set » form and opens the sheet that asks twice before the set is deleted.
 

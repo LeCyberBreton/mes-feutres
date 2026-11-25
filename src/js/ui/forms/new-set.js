@@ -26,10 +26,11 @@ function openNewSet(P, after) {
   if (!P) {
     fields.push({ id: 'brand', label: T('Marque'), ph: T('Ex. GuangNa'), list: allBrands() });
     fields.push({ id: 'pname', label: T('Produit'), ph: T('Ex. Marqueurs acryliques'), list: Array.from(new Set(M.prods.map(p => p.name))), guess: 1 });
-    fields.push({ id: 'kind', label: T('Type de feutres'), value: 'other', options: kindOptions(), hint: T('Un seul type de feutres par coloriage, sans mélange.') });
+    fields.push({ id: 'kind', label: T('Type de feutres'), value: 'other', options: kindOptions(), hint: T('Une gamme se combine avec d’autres dans un coloriage ; le pailleté se règle au niveau du coffret.') });
   }
   fields.push({ id: 'name', label: T('Nom du coffret'), ph: T('Ex. 120 couleurs') });
   fields.push({ id: 'nums', label: T('Numéros sur les capuchons'), area: true, live: true, ph: '1-120', hint: numsHint() });
+  fields.push({ id: 'stype', label: T('Type du coffret'), value: 'std', options: typeOptions(), hint: T('Un coffret pailleté n’est jamais proposé tout seul dans un coloriage : tu choisis où le mettre.') });
   openForm({
     title: P ? T('Ajouter un coffret') : T('Nouveau coffret'), sub: P ? P.brand + ' · ' + P.name : T('Une marque, un produit et son coffret.'), fields, submit: T('Ajouter'),
     onSubmit(v) {
@@ -46,6 +47,7 @@ function openNewSet(P, after) {
       }
       const sid = rid();
       patch.e = { [sid]: { p: pid, n: v.name, u: v.nums } };
+      if (v.stype && v.stype !== 'std') patch.e[sid].t = v.stype;
       change(patch);
       toast(T('Coffret ajouté'));
       if (after) after(pid, sid);

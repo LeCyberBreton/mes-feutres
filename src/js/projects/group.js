@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file The kind of markers a project proposes: one at a time, acrylics are never mixed with alcohol markers.
+ * @file The first kind of markers a project proposes (its field g); the kinds it combines are in gammes.js.
  */
 
 /**
@@ -43,22 +43,3 @@ function pjStartGroup() {
   const ks = pjKinds(), last = pjAll().find(p => ks.includes(p.g));
   return last ? last.g : (ks.length ? pjMostOwned(ks) : '');
 }
-
-/**
- * The switch between the kinds of markers, with a line that says they are not mixed; nothing when
- * there is only one kind to choose from.
- * @param {Object} p - the project
- * @returns {string}
- */
-function pjGroupHTML(p) {
-  const ks = pjKinds(); if (ks.length < 2) return '';
-  return pjSeg('pjfam', pjGroup(p), ks.map(k => [k, esc(kindLabel(k))])) + `<p class="hint tight">${T('Un seul type de feutres par coloriage, sans mélange.')}</p>`;
-}
-
-Object.assign(ACT, {
-  /** Chooses the kind of markers the project proposes (data-v), with undo. */
-  pjfam(t, L) {
-    const p = pjGet(L.props.id), k = t.dataset.v;
-    if (p && pjKinds().includes(k) && k !== pjGroup(p)) pjSet(L, { g: k }, T('Type de feutres modifié'));
-  }
-});

@@ -13,6 +13,7 @@
     "ui-shared.json",
     "ui-home.json",
     "ui-product.json",
+    "ui-prices.json",
     "ui-marker.json",
     "ui-photo.json",
     "ui-editor.json",
@@ -30,7 +31,9 @@
     "ui-actions.json",
     "projects.json",
     "projects-a4.json",
+    "projects-gammes.json",
     "tour.json",
+    "tour-themes.json",
     "calibrate.json",
     "dynamic.json",
     "catalog.json"

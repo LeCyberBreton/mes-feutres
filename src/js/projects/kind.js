@@ -33,7 +33,7 @@ KINDS.proj = {
     setR(L.el, 'ptitle', esc(pjName(p)));
     setR(L.el, 'sub', plural(rows.length, T('couleur'), T('couleurs')) + (needs.length ? ' · ' + T('{0} à racheter', needs.length) : ''));
     setR(L.el, 'pthumb', hasPhoto || !p.t || p.a ? '' : `<button class="pj-tb" data-act="pjimg" aria-label="${esc(T('Agrandir la photo'))}"><img src="${esc(p.t)}" alt="">${ic('expand')}</button>`);
-    setR(L.el, 'pfam', pjGroupHTML(p));
+    setR(L.el, 'pfam', pjGammesHTML(p));
     setR(L.el, 'pst', [[0, T('En cours')], [1, T('Terminé')]].map(([v, l]) => `<button class="${(p.st | 0) === v ? 'on' : ''}" data-act="pjst" data-v="${v}">${l}</button>`).join(''));
     setR(L.el, 'pread', pjReadHTML(p, L));
     setR(L.el, 'phint', hasPhoto && !L.props.phHide ? esc(T('Touche la photo pour ajouter une couleur, ✕ pour en retirer.')) : '');
