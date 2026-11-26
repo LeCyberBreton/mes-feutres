@@ -45,7 +45,7 @@ All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.m
 - The leafy backdrop no longer runs behind the palette button.
 
 ### Under the hood
-- `searchRest()` (`model/filter.js`), `cartQtyHTML()` and `cartUnpricedHTML()` (`ui/cart/html.js`), `themeLabel()`, menu headings `{ h }` (`.mgh`), a choice field with its own handler (`f.in`). Light theme tokens: `--mute`, `--accent`, `--accent-d`, `--reserve`, `--out`. Tests: `model-search`, `ui-home-tabs`, `ui-bottombar`, end-to-end `test_ergonomics`, `test_cart_suppliers`. The screenshots of `docs/img` still show the old colours.
+- `searchRest()` (`model/filter.js`), `cartQtyHTML()` and `cartUnpricedHTML()` (`ui/cart/html.js`), `themeLabel()`, menu headings `{ h }` (`.mgh`), a choice field with its own handler (`f.in`). Light theme tokens: `--mute`, `--accent`, `--accent-d`, `--reserve`, `--out`. Tests: `model-search`, `ui-home-tabs`, `ui-bottombar`, end-to-end `test_ergonomics`, `test_cart_suppliers`.
 
 ## 2.21 — 2026-11-26
 
