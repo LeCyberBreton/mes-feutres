@@ -13,7 +13,7 @@
  * @param {string} text - what it does
  * @returns {string}
  */
-const pjnChoice = (act, icon, title, text) => `<div class="pj-cta"><button class="pj-cl" data-act="${act}"><span class="pj-ci">${ic(icon)}</span><span class="pj-ct"><b>${title}</b><small>${text}</small></span><span class="chev">${ic('next')}</span></button></div>`;
+const pjnChoice = (act, icon, title, text) => `<button class="pj-cl" data-act="${act}"><span class="pj-ci">${ic(icon)}</span><span class="pj-ct"><b>${title}</b><small>${text}</small></span><span class="chev">${ic('next')}</span></button>`;
 
 /** Layer kind "pjnew": the chosen picture and the two things the app can make of it (props: file). */
 KINDS.pjnew = {
@@ -21,9 +21,9 @@ KINDS.pjnew = {
     L.props.url = URL.createObjectURL(L.props.file);
     L.sheet.innerHTML = head(T('Que faire de cette image ?'), '') + '<div class="sh-scroll">' +
       `<div class="pjn-img"><img src="${esc(L.props.url)}" alt="${esc(T('Image choisie'))}"></div>` +
-      pjnChoice('pjnfind', 'camera', T('Trouver les feutres d’un coloriage'), T('Prends en photo la palette de couleurs imprimée sur la page : l’appli cherche les feutres les plus proches dans tous tes coffrets.')) +
+      '<div class="pjn-ch">' + pjnChoice('pjnfind', 'camera', T('Trouver les feutres d’un coloriage'), T('Prends en photo la palette de couleurs imprimée sur la page : l’appli cherche les feutres les plus proches dans tous tes coffrets.')) +
       pjnChoice('pjnpa', 'palette', T('Page A4 à colorier'), T('Transforme une photo en page numérotée à colorier, avec les feutres que tu as.')) +
-      '<div class="pad"></div></div>';
+      '</div></div>';
   },
   update() {},
   close(L) { if (L.props.url) URL.revokeObjectURL(L.props.url); L.props.url = ''; }
