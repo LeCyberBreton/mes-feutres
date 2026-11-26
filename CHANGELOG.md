@@ -7,6 +7,9 @@ All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.m
 ### New
 - **« Sold here » on a marker’s card.** Each supplier has a switch: off, that supplier does not sell this marker. The price of the set no longer counts there for this marker, and the list sends it elsewhere (or sets it apart with « One supplier only »). On again, the price of the set is back. « Undo » works as everywhere.
 
+### Fixed
+- **« 4 numbers · 5 markers » in English.** The header of the shopping list (and of the list of spares) said « numbers » for distinct markers; it now says « 4 items · 5 markers ». French does not change.
+
 ### Changed
 - **Clearer names for reading the shopping list**, with a sentence below that says what the choice does:
   - *Set prices* (was « By set »): each set keeps the price and link you gave it; the suppliers are not used.

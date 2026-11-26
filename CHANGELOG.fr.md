@@ -7,6 +7,9 @@ Tous les changements notables de **Mes feutres · My markers**. [English](CHANGE
 ### Nouveau
 - **« Vendu ici » sur la fiche d’un feutre.** Chaque fournisseur a un interrupteur : décoché, ce fournisseur ne vend pas ce feutre. Le prix du coffret ne compte plus chez lui pour ce feutre, et la liste l’envoie ailleurs (ou le met à part en « Un seul fournisseur »). Recoché, le prix du coffret revient. « Annuler » marche comme partout.
 
+### Corrigé
+- **« 4 numbers · 5 markers » en anglais.** L’en-tête de la liste à racheter (et celui de la liste de réserve) disait « numbers » pour des feutres distincts ; il dit maintenant « 4 items · 5 markers ». Le français ne change pas.
+
 ### Modifié
 - **Des noms plus clairs pour lire la liste à racheter**, et une phrase dessous qui dit ce que fait le choix :
   - *Prix des coffrets* (avant « Par coffret ») : chaque coffret garde le prix et le lien que tu lui as donnés ; les fournisseurs ne servent pas.
