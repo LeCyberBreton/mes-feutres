@@ -55,8 +55,29 @@ function mysSvg(d) {
       '" stroke-width="' + sw + '" stroke-linejoin="miter"/>',
     '<path stroke-width="' + sw + '" d="' + paths + '"/>',
     '<g stroke-width="' + d.o.numStroke + '">' + mysSvgNums(d) + '</g></g>',
-    '<g font-family="Helvetica,Arial,sans-serif" stroke="#000" stroke-width="' + sw + '">' +
-      mysSvgLegend(d) + '</g>',
+    d.two ? '' : mysSvgLegG(d),
     '</svg>',
   ].join('\n');
+}
+
+/**
+ * The legend group (swatches, numbers, names) of a page model.
+ * @param {Object} d page model from mysDraw
+ * @returns {string} SVG fragment
+ */
+function mysSvgLegG(d) {
+  return '<g font-family="Helvetica,Arial,sans-serif" stroke="#000" stroke-width="' +
+    d.o.stroke + '">' + mysSvgLegend(d) + '</g>';
+}
+
+/**
+ * The legend page of a page model whose legend has its own page (d.two), as an SVG document.
+ * @param {Object} d page model from mysDraw
+ * @returns {string} SVG text, "" when the legend is on the page of the picture
+ */
+function mysSvgLeg(d) {
+  const W = d.page.w, H = d.page.h;
+  return d.two ? '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + 'mm" height="' + H +
+    'mm" viewBox="0 0 ' + W + ' ' + H + '">\n<rect width="' + W + '" height="' + H +
+    '" fill="#fff"/>\n' + mysSvgLegG(d) + '\n</svg>' : '';
 }

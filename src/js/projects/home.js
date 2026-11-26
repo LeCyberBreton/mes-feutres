@@ -19,5 +19,5 @@ function projHomeHTML() {
     const n = pjList(p).length, done = p.st === 1;
     return `<button class="pj-card" data-act="pj" data-id="${esc(p.id)}"><span class="pj-th">${p.t ? `<img src="${esc(p.t)}" alt="">` : ic('palette')}${done ? `<i class="pj-ok">${ic('check')}</i>` : ''}</span><b>${esc(pjName(p))}</b><small>${plural(n, T('couleur'), T('couleurs'))}</small></button>`;
   };
-  return `<section class="pj-strip"><div class="pj-h"><h2>${T('Mes projets')}</h2><span class="pj-btns"><button class="pj-new" data-act="pa">${ic('palette')}${T('Page A4')}</button><label class="pj-new">${ic('camera')}${T('Nouveau')}${file}</label></span></div><div class="pj-scroll">${list.map(card).join('')}</div></section>`;
+  return `<section class="pj-strip"><div class="pj-h"><h2>${T('Mes projets')}</h2></div><div class="pj-scroll">${list.map(card).join('')}</div></section>`;
 }

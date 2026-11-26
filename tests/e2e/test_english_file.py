@@ -16,14 +16,14 @@ class EnglishFile(helpers.AppCase):
         """No request for en.js, and the page is in French."""
         page = self.open_page(locale='fr-FR')
         self.assertNotIn('en.js', self.loaded(page))
-        self.assertIn('Scanner', page.inner_text('.bbar'))
+        self.assertIn('À racheter', page.inner_text('.bbar'))
 
     def test_an_english_reader_gets_the_file_before_the_page_starts(self):
         """en.js is loaded and the page is in English from the first screen."""
         page = self.open_page(locale='en-US')
         self.assertIn('en.js', self.loaded(page))
-        self.assertIn('Scan', page.inner_text('.bbar'))
-        self.assertNotIn('Scanner', page.inner_text('.bbar'))
+        self.assertIn('Shopping list', page.inner_text('.bbar'))
+        self.assertNotIn('À racheter', page.inner_text('.bbar'))
 
     def switch(self, page):
         """Menu, then English."""
@@ -37,12 +37,12 @@ class EnglishFile(helpers.AppCase):
         self.switch(page)
         page.wait_for_function("document.documentElement.lang === 'en'")
         self.assertIn('en.js', self.loaded(page))
-        self.assertNotIn('Scanner', page.inner_text('.bbar'))
+        self.assertNotIn('À racheter', page.inner_text('.bbar'))
         page.wait_for_timeout(300)
         page.reload()
         page.wait_for_selector('.bbar')
         self.assertEqual(page.evaluate("document.documentElement.lang"), 'en')
-        self.assertNotIn('Scanner', page.inner_text('.bbar'))
+        self.assertNotIn('À racheter', page.inner_text('.bbar'))
 
     def test_without_a_connection_the_switch_says_so_and_stays_in_french(self):
         """A failed load shows a message in French and changes nothing."""
@@ -63,4 +63,4 @@ class EnglishFile(helpers.AppCase):
         page.context.set_offline(True)
         page.reload()
         page.wait_for_selector('.bbar')
-        self.assertNotIn('Scanner', page.inner_text('.bbar'))
+        self.assertNotIn('À racheter', page.inner_text('.bbar'))

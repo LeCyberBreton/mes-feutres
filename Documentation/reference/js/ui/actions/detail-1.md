@@ -33,9 +33,8 @@ Handlers for navigation: open a sheet, close, tiles, language.
 - **`ACT.bkopen()`** — Opens the backup sheet.
 - **`ACT.tile(t)`** — Opens the list behind a home tile (data-k: out, res or cart).
 - **`ACT.find()`** — Opens « Trouver par couleur ».
-- **`ACT.bhome()`** — Bottom bar « Collection »: clears the search and goes back to the top of the home screen.
-- **`ACT.tab(t)`** — The switch under the title: shows the collection or the projects (data-k: col or pro) and goes back to the top.
-- **`ACT.scan()`** — Bottom bar « Scanner »: opens the photo chooser, then the project made from the photo.
+- **`ACT.tab(t)`** — Bottom bar « Projets » or « Collection » (data-k: pro or col): clears the search, shows the section, back to the top.
+- **`ACT.pjadd()`** — The button of the Projets page: chooses a picture, then what to do with it.
 - **`ACT.lang()`** — Opens the language menu.
 - **`ACT.mi(t, L)`** — Closes the menu and runs the action of the item that was touched (data-i).
 - **`ACT.newset()`** — Opens the « new set » form, then the sheet of the new product.
@@ -94,5 +93,6 @@ Handlers of the colour editor and the quick colour mode.
 - **`ACT.cpal(t, L)`** — Picks a palette colour in the editor (data-hex).
 - **`ACT.crestore(t, L)`** — Puts back the colour the editor started with.
 - **`ACT.phz(t, L)`** — Zooms the photo in or out (data-d).
+- **`ACT.phtap(t, L, e)`** — Reads the colour where the photo was touched.
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

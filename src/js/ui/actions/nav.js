@@ -27,17 +27,15 @@ Object.assign(ACT, {
   tile(t) { const k = t.dataset.k; if (k === 'cart') openLayer('cart'); else openLayer('list', { mode: k }); },
   /** Opens « Trouver par couleur ». */
   find() { openLayer('find', {}); },
-  /** Bottom bar « Collection »: clears the search and goes back to the top of the home screen. */
-  bhome() {
+  /** Bottom bar « Projets » or « Collection » (data-k: pro or col): clears the search, shows the section, back to the top. */
+  tab(t) {
     const q = $('[data-in="hq"]');
-    if (q && q.value) { q.value = ''; ui.hq = ''; }
-    ui.tab = 'col'; renderHome();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (q && q.value) q.value = '';
+    ui.hq = ''; ui.tab = t.dataset.k === 'pro' ? 'pro' : 'col'; renderHome();
+    window.scrollTo({ top: 0 });
   },
-  /** The switch under the title: shows the collection or the projects (data-k: col or pro) and goes back to the top. */
-  tab(t) { ui.tab = t.dataset.k === 'pro' ? 'pro' : 'col'; renderHome(); window.scrollTo({ top: 0 }); },
-  /** Bottom bar « Scanner »: opens the photo chooser, then the project made from the photo. */
-  scan() { pjPick(); },
+  /** The button of the Projets page: chooses a picture, then what to do with it. */
+  pjadd() { pickImage(f => openLayer('pjnew', { file: f })); },
   /** Opens the language menu. */
   lang() { openLangMenu(); },
   /** Closes the menu and runs the action of the item that was touched (data-i). */

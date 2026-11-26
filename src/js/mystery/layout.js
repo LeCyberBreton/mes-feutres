@@ -33,6 +33,7 @@ function mysLegBox(k, W, H, side, o) {
  */
 function mysLayout(o, aspect) {
   const k = o.colors + (o.ink ? 2 : 0) + (o.lineLight ? 2 : 0), m = o.margin, outs = [];
+  if (o.colors > o.legOnPage) return mysLayout2(o, aspect, k);
   const lands = o.orient === 'land' ? [true] : o.orient === 'port' ? [false] : [false, true];
   for (const land of lands) {
     const pw = land ? 297 : 210, ph = land ? 210 : 297, W = pw - 2 * m, H = ph - 2 * m;
@@ -44,6 +45,28 @@ function mysLayout(o, aspect) {
       outs.push({ land, pw, ph, box: { x: m, y: m, w, h }, pal: Object.assign(pal, g, { side }) });
     }
   }
+  return outs.reduce((a, b) => (b.box.w * b.box.h > a.box.w * a.box.h + 1e-6 ? b : a));
+}
+
+/**
+ * Page layout when the legend has its own page (many colours): the picture takes the whole usable
+ * area of page 1, the legend fills page 2 in balanced columns, from the top left.
+ * @param {Object} o options (orient, margin, legH)
+ * @param {number} aspect width / height of the photo
+ * @param {number} k number of legend cells
+ * @returns {Object} as mysLayout, with pal.page2 true
+ */
+function mysLayout2(o, aspect, k) {
+  const m = o.margin;
+  const lands = o.orient === 'land' ? [true] : o.orient === 'port' ? [false] : [false, true];
+  const outs = lands.map(land => {
+    const pw = land ? 297 : 210, ph = land ? 210 : 297, W = pw - 2 * m, H = ph - 2 * m;
+    const w = Math.max(10, Math.min(W, H * aspect));
+    const cols = Math.ceil(k / Math.max(1, Math.floor(H / o.legH))), rows = Math.ceil(k / cols);
+    const pal = { x: m, y: m, w: cols * o.legW, h: rows * o.legH, cols, rows, side: false };
+    pal.page2 = true;
+    return { land, pw, ph, box: { x: m, y: m, w, h: w / aspect }, pal };
+  });
   return outs.reduce((a, b) => (b.box.w * b.box.h > a.box.w * a.box.h + 1e-6 ? b : a));
 }
 

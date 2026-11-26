@@ -104,6 +104,13 @@
    "type": "image/png",
    "form_factor": "narrow",
    "label": "Page A4 à colorier, par taille · A4 coloring page, by size"
+  },
+  {
+   "src": "docs/img/fr/photo.png",
+   "sizes": "1170x2532",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Une image : ses feutres ou une page A4 · A picture: its markers or an A4 page"
   }
  ]
 }

@@ -4,6 +4,8 @@
 
 ### `dom.js` (continued)
 
+- **`mysLoadImage(file)`** → `Promise<ImageBitmap|HTMLImageElement>` — Decode a photo file. EXIF orientation is applied by the browser (imageOrientation default).
+  - `file` `Blob` — image file
 - **`mysImageToGrid(src, w, h)`** → `{w: number, h: number, rgb: Uint8ClampedArray}` — Scale an image onto a w x h grid (transparent areas become white) and drop the alpha.
   - `src` `*` — image source accepted by drawImage
   - `w` `number` — grid width

@@ -2,8 +2,17 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `projects-mode.test.js` (continued)
+### `projects-gammes.test.js` (continued)
 
+- a backup keeps the types and the suppliers, and the merge counts them
+
+### `projects-mode.test.js`
+
+Reading modes of a project (automatic, none, white by hand, exact): which colour each one keeps, and reading again.
+
+- a project without a mode was read with the automatic white balance; bad values count as automatic
+- each mode keeps its own colour: corrected, as photographed, white by hand, exact
+- the picture can be read again only while it is in memory and belongs to the project
 - the first reading of a screenshot is exact, of a photograph is not, of a blank page finds nothing
 - reading again keeps the places and changes the colours with the mode; hand-picked markers keep their key
 - without the picture, reading again returns the colours as they are
@@ -53,10 +62,10 @@ The solution of a page: the painted label map, its place on the page, and the sm
 
 The bottom bar of the home screen: its four buttons and the handlers behind them.
 
-- the bar has Collection, Scanner, À racheter and Menu, in that order
-- Scanner is the large button, and À racheter opens the shopping list
-- every button of the bar has a handler
-- the bar is a labelled navigation, and the page it shows is the current one
+- the bar has Projets, Collection, À racheter and Menu, in that order, and no Scanner
+- each section shows its number: projects, sets, markers to buy
+- every button of the bar has a handler, and the button of Projets too
+- the bar is a labelled navigation
 - in English the bar speaks English
 
 ### `ui-home-tabs.test.js`
@@ -64,9 +73,8 @@ The bottom bar of the home screen: its four buttons and the handlers behind them
 The title of the home screen and the switch between the collection and the projects.
 
 - the title is the mark, then « Mes » and « feutres » as two words
-- the switch has two buttons, the shown section is pressed, and each shows its count
-- the switch has a handler, and a search always shows the collection
-- in English the switch and the title speak English
+- the sections have a handler, and a search always shows the collection
+- in English the title speaks English
 - the counters keep their three buttons
 
 ### `ui-update.test.js`
@@ -86,13 +94,5 @@ The « new version available » banner: when it is offered, only once, and what 
 Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, ids, URLs and dates.
 
 - esc escapes the five HTML characters and tolerates null
-- clone makes an independent deep copy
-- isObj is true for plain objects only
-- unsafeKey blocks the names that reach the prototype
-- fold removes accents and case, for searching
-- plural follows French (0 and 1 are singular) and English (only 1) rules
-- r2 rounds to two decimals; fmtNum formats with the language of the page
-- rid gives distinct ids starting with u
-- hostOf returns the host without www, or the text itself when it is not a URL
 
 [← detail-7.md](detail-7.md) · [detail-9.md →](detail-9.md)

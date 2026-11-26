@@ -44,9 +44,11 @@ def project(page, path):
     """A project made from a scanned palette: acrylic for the large areas, gel for the small ones, sizes read on the photo of the whole coloring."""
     with tempfile.TemporaryDirectory() as tmp:
         picture = palette_picture(tmp)
+        page.click('.bbar [data-act="tab"][data-k="pro"]')
         with page.expect_file_chooser() as chooser:
-            page.click('.bbar .scan')
+            page.click('.fab-pj')
         chooser.value.set_files(picture)
+        page.click('[data-act="pjnfind"]')
         page.wait_for_selector('.pjr', timeout=60000)
         page.click('.pj-gam .sw[aria-label="Gel"]')
         page.click('[data-act="pjrp"][data-v="size"]')

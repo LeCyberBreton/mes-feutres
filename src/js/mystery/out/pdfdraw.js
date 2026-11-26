@@ -30,11 +30,12 @@ function mysPdfText(s) {
 }
 
 /**
- * Build the content stream of the page.
+ * Build the content stream of a page.
  * @param {Object} d page model from mysDraw
+ * @param {string} [part] "draw" (picture only), "leg" (legend only); both by default
  * @returns {string} content stream text
  */
-function mysPdfContent(d) {
+function mysPdfContent(d, part) {
   const k = 72 / 25.4, f = (v) => mysFmt(Math.round(v * 100)), b = d.box, a = [];
   const dig = (n, adv) => n.s.split('').map((ch, i) => d.glyphs.polys[ch].map((l) => l.map((p, j) =>
     f(n.x + (n.k || 1) * (i * adv + p[0])) + ' ' + f(n.y + (n.k || 1) * p[1]) +
@@ -42,12 +43,14 @@ function mysPdfContent(d) {
   ).join(' ');
   a.push('q ' + k.toFixed(6) + ' 0 0 -' + k.toFixed(6) + ' 0 ' + (d.page.h * k).toFixed(3) + ' cm');
   a.push('0 G 0 g 1 J 1 j ' + d.o.stroke + ' w 0 j');
-  a.push(f(b.x) + ' ' + f(b.y) + ' ' + f(b.w) + ' ' + f(b.h) + ' re S 1 j');
-  d.curves.forEach((c) => a.push(mysPdfPath(c.c, c.closed)));
-  a.push(d.o.numStroke + ' w');
-  d.nums.forEach((n) => a.push(dig(n, d.glyphs.adv)));
-  a.push(d.o.stroke + ' w');
-  d.rows.forEach((r) => {
+  if (part !== 'leg') {
+    a.push(f(b.x) + ' ' + f(b.y) + ' ' + f(b.w) + ' ' + f(b.h) + ' re S 1 j');
+    d.curves.forEach((c) => a.push(mysPdfPath(c.c, c.closed)));
+    a.push(d.o.numStroke + ' w');
+    d.nums.forEach((n) => a.push(dig(n, d.glyphs.adv)));
+  }
+  a.push(d.o.stroke + ' w 1 j');
+  (part === 'draw' ? [] : d.rows).forEach((r) => {
     const c = r.rgb.map((v) => (v / 255).toFixed(3)).join(' ');
     a.push(c + ' rg ' + f(r.sx) + ' ' + f(r.sy) + ' ' + f(r.sw) + ' ' + f(r.sh) + ' re B 0 g');
     const num = f(r.nx) + ' ' + f(r.ny) + ' Tm ' + mysPdfText(r.n);

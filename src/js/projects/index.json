@@ -42,6 +42,7 @@
     "page-a4-proj.js",
     "page-a4-sol.js",
     "page-a4-sol-kind.js",
-    "page-a4-actions.js"
+    "page-a4-actions.js",
+    "new.js"
   ]
 }

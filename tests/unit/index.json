@@ -45,6 +45,7 @@
     "mystery-grid.test.js",
     "mystery-ink.test.js",
     "mystery-lead.test.js",
+    "mystery-legpage.test.js",
     "mystery-lines.test.js",
     "mystery-out.test.js",
     "mystery-run.test.js",

@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres
 """The simple screens of the screenshots (no calculation): what to click, then the picture. Selectors are attributes (data-act, data-r…), never a text, so the same code shoots both languages."""
+from buildlib import config
+
 from . import screens_data
 from .screens_page import save
 
@@ -49,7 +51,18 @@ def cart(page, path):
     save(page, path)
 
 
+def photo(page, path):
+    """Projets, the picture button: the photo of the guitar, and the two things the app can make of it."""
+    with page.expect_file_chooser() as chooser:
+        page.click('.fab-pj')
+    chooser.value.set_files(config.ROOT + 'docs/img/examples/guitar-photo.jpg')
+    page.wait_for_selector('.pjn-img img')
+    page.wait_for_function("document.querySelector('.pjn-img img').complete")
+    page.wait_for_timeout(400)
+    save(page, path)
+
+
 # name, theme, notebook, deeplink, function, also in English (the README shows the English ones only)
 SIMPLE = [('home', 'neon', screens_data.collection, '', home, True), ('set', 'neon', screens_data.collection, '', set_sheet, False),
           ('marker', 'light', screens_data.collection, '', marker, True), ('find', 'neon', screens_data.collection, 'find', find, False),
-          ('cart', 'light', screens_data.shopping, 'cart', cart, True)]
+          ('cart', 'light', screens_data.shopping, 'cart', cart, True), ('photo', 'light', screens_data.collection, 'pro', photo, True)]

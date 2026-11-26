@@ -2,7 +2,20 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
-### `test_product_kinds.py` (continued)
+### `test_page_a4_solution.py` (continued)
+
+
+### `test_page_a4_size.py`
+
+Rule: the A4 page can combine ranges and choose the markers by size of area (gel for the small areas, acrylic for the large ones), with a threshold that can change.
+
+- « Par taille » shows the range of the small areas (gel), the one of the large areas, and the threshold.
+- The picture is drawn, the counts follow the slider, and the page is made again for the new threshold without a calculation.
+- « Créer un projet » keeps the two ranges, so the project opens on both.
+
+### `test_product_kinds.py`
+
+Rule: the kind of a product (acrylic, alcohol, gel) can be changed, and a new product takes it from its name.
 
 - Languo gel pens become acrylic: the product says so, and a project then offers two kinds only.
 - « alcool » in the name selects Alcool; once you pick a kind yourself the name no longer changes it.
@@ -79,13 +92,5 @@ Rule: besides the discovery, the guided tour has one tour on each theme (A4 page
 - The card « Où l'acheter », the price for a whole set, the list of suppliers, and the menu.
 - The choice and the first step are translated.
 
-### `test_update.py`
 
-Rule: when a new version of the app is published, the page that is open says so once, and offers to reload.
-
-- The banner has its text and two buttons; « Plus tard » takes it away.
-- A second new version, after « Plus tard », does not bring it back.
-- « Recharger » navigates to the same address.
-
-
-[← detail-2.md](detail-2.md)
+[← detail-2.md](detail-2.md) · [detail-4.md →](detail-4.md)

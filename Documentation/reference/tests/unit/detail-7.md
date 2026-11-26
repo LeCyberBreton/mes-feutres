@@ -2,8 +2,17 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `mystery-style.test.js` (continued)
+### `mystery-size.test.js` (continued)
 
+- the threshold can change without computing the page again
+- with the mystery cut a cell takes the size of its whole shape, not of the cell
+
+### `mystery-style.test.js`
+
+Repository rules for src/js/mystery: size, header, JSDoc, naming, index.json, offline.
+
+- every file has at most 100 lines and 100 columns
+- SPDX header and @file comment come first
 - only functions at top level, all prefixed mys, all documented, names unique
 - index.json lists every file and folder of its directory, and nothing else
 - no network access and no inline styles in the sources
@@ -85,14 +94,5 @@ The types of set, the ranges a project combines, and the glitter option: glitter
 - with the glitter option on, glitter markers are offered to swap in; a swap you chose is kept whatever the ranges
 - a new project starts with the ranges and the glitter option of the latest one
 - the A4 page uses the chosen kinds without the glitter set, and only what you have when asked
-- a backup keeps the types and the suppliers, and the merge counts them
-
-### `projects-mode.test.js`
-
-Reading modes of a project (automatic, none, white by hand, exact): which colour each one keeps, and reading again.
-
-- a project without a mode was read with the automatic white balance; bad values count as automatic
-- each mode keeps its own colour: corrected, as photographed, white by hand, exact
-- the picture can be read again only while it is in memory and belongs to the project
 
 [← detail-6.md](detail-6.md) · [detail-8.md →](detail-8.md)

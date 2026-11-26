@@ -48,6 +48,17 @@ Legend geometry: one compact cell per colour (number, swatch, marker name on one
   - `pen` `number` — palette index of the lead colour: o.penNote goes in a cell after the last colour, with the colour number
   - `paper` `number` — palette index of the paper: same with o.paperNote
 
+### `legfit.js`
+
+Legend back on page 1: the page was laid out for many colours (legend on page 2), but the run found few, and the picture leaves room for them beside or under it.
+
+- **`mysLegPlace(lay, k, o)`** → `?Object` — The page-1 place of a legend of k cells next to a picture of a fixed size, or null. The picture keeps its size and place, so zones and numbers stay as they are.
+  - `lay` `Object` — layout from mysLayout2 (pw, ph, box, pal.page2)
+  - `k` `number` — legend cells
+  - `o` `Object` — options (margin, gap, legW, legH)
+- **`mysLegFit(st)`** — Moves the legend to page 1 when the palette found has at most legOnPage colours and fits beside or under the picture (st.plan.lay changes; nothing else does).
+  - `st` `Object` — state (plan, pal, pen, paper, o)
+
 ### `draw.js`
 
 Page model in millimetres, shared by the SVG and PDF writers.
@@ -65,6 +76,10 @@ SVG writer: A4 page in millimetres, black 0.25 mm lines, <use> digits, side pale
   - `d` `Object` — page model from mysDraw
 - **`mysSvg(d)`** → `string` — Write the whole page as an SVG document.
   - `d` `Object` — page model from mysDraw
+- **`mysSvgLegG(d)`** → `string` — The legend group (swatches, numbers, names) of a page model.
+  - `d` `Object` — page model from mysDraw
+- **`mysSvgLeg(d)`** → `string` — The legend page of a page model whose legend has its own page (d.two), as an SVG document.
+  - `d` `Object` — page model from mysDraw
 
 ### `pdfdraw.js`
 
@@ -75,24 +90,9 @@ PDF page content stream. Drawing happens in millimetres, y down, through one `cm
   - `closed` `boolean` — close the sub-path
 - **`mysPdfText(s)`** → `string` — Text as a PDF string literal (WinAnsi: characters above 255 become "?").
   - `s` `string` — raw text
-- **`mysPdfContent(d)`** → `string` — Build the content stream of the page.
+- **`mysPdfContent(d, part)`** → `string` — Build the content stream of a page.
   - `d` `Object` — page model from mysDraw
+  - `part` `string` — "draw" (picture only), "leg" (legend only); both by default
 
-### `pdf.js`
-
-Hand-written single-page PDF (vector, standard Helvetica fonts, no compression).
-
-- **`mysPdf(d)`** → `Uint8Array` — Assemble the PDF file: objects, cross-reference table and trailer.
-  - `d` `Object` — page model from mysDraw
-
-### `preview.js`
-
-Colour preview of the label map (what the finished picture will look like).
-
-- **`mysPreview(lab, w, h, pal)`** → `Uint8ClampedArray` — Paint every pixel with the colour of its marker.
-  - `lab` `Uint8Array` — palette index per pixel
-  - `w` `number` — width
-  - `h` `number` — height
-  - `pal` `Array<{rgb: number[]}>` — palette
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

@@ -9,4 +9,8 @@
 }
 .fab .ic{width:28px;height:28px;stroke-width:2.2}
 .fab:active{transform:scale(.95)}
-body[data-tab=pro] .fab{display:none}
+body[data-tab=pro] .fab:not(.fab-pj),body:not([data-tab=pro]) .fab-pj{display:none}
+.fab-pj{background:var(--find);color:var(--find-ink)}
+.fab-pj>.ic{width:30px;height:30px;stroke-width:2}
+.fab-plus{position:absolute;right:-6px;top:-6px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--find);border:2px solid var(--find)}
+.fab-plus .ic{width:13px;height:13px;stroke-width:3}

@@ -2,6 +2,13 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
+### `page-a4-gam.js` (continued)
+
+- **`paGammesHTML(p)`** → `string` — The card of the settings: a switch for each kind of marker you have, and the glitter option; nothing when you have one kind and no glitter set.
+  - `p` `Object` — the props of the sheet (kinds, touch)
+- **`ACT.pagam(t, L)`** — Adds a range to the page, or takes it out (one at least stays).
+- **`ACT.patouch(t, L)`** — Switches the option « Pailleté en touches » of the page.
+
 ### `page-a4-size.js`
 
 « Page A4 à colorier » : the mode « Par taille » (one range for the small zones, another for the large ones): its settings, and on the result the picture of the whole drawing with the threshold to try.
@@ -87,12 +94,5 @@ Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered co
 
 - **`PA_GLUE`** — What the Worker runs after the module: every stage, a message before each one, then the result, the PDF and the solution; in size mode it stays open and answers a new threshold without computing the zones again.
 - **`paWorkerSource()`** → `string` — The source text of the module as found in the page script (from its first function to the end of its last one) followed by the Worker code; "" when the page does not hold it in that form.
-- **`paStop(L)`** — Stops the calculation of a sheet: a new token and the Worker, if any, ended at once.
-  - `L` `Layer` — the sheet
-- **`paWorker(L, items, tok)`** → `boolean` — Starts the calculation in a Worker.
-  - `L` `Layer` — the sheet
-  - `items` `Array` — the markers
-  - `tok` `number` — the token of the run
-
 
 [← detail-4.md](detail-4.md) · [detail-6.md →](detail-6.md)

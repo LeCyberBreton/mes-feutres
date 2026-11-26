@@ -16,14 +16,7 @@ test('the title is the mark, then « Mes » and « feutres » as two words', () 
   assert.equal((h.match(/<circle class="d\d"/g) || []).length, 6);
 });
 
-test('the switch has two buttons, the shown section is pressed, and each shows its count', () => {
-  const h = A.segHTML('pro', 5, 3);
-  assert.match(h, /data-act="tab" data-k="col" aria-pressed="false" aria-label="Collection, 5 produits">Collection<span class="seg-n" aria-hidden="true">5<\/span>/);
-  assert.match(h, /data-act="tab" data-k="pro" aria-pressed="true" aria-label="Projets, 3 projets">Projets<span class="seg-n" aria-hidden="true">3<\/span>/);
-  assert.match(h, /role="group" aria-label="Affichage"/);
-});
-
-test('the switch has a handler, and a search always shows the collection', () => {
+test('the sections have a handler, and a search always shows the collection', () => {
   assert.equal(typeof A.ACT.tab, 'function');
   A.ui.tab = 'pro'; A.ui.hq = '';
   assert.equal(A.homeTab(), 'pro');
@@ -32,10 +25,8 @@ test('the switch has a handler, and a search always shows the collection', () =>
   A.ui.hq = ''; A.ui.tab = 'col';
 });
 
-test('in English the switch and the title speak English', () => {
+test('in English the title speaks English', () => {
   const E = load({ language: 'en-US' });
-  assert.match(E.segHTML('col', 1, 0), /Projects<span/);
-  assert.match(E.segHTML('col', 1, 0), /aria-label="View"/);
   assert.match(E.brandTitle(), /<span class="w1">My<\/span> <span class="w2">markers<\/span>/);
 });
 

@@ -9,28 +9,32 @@ const assert = require('node:assert/strict');
 const { load } = require('./loader');
 const A = load();
 const html = A.bbarHTML();
-const acts = [...html.matchAll(/<button class="([^"]*)" data-act="(\w+)"/g)].map(m => ({ cls: m[1], act: m[2] }));
+const acts = [...html.matchAll(/<button class="([^"]*)" data-act="(\w+)"(?: data-k="(\w+)")?/g)].map(m => ({ cls: m[1], act: m[2], k: m[3] }));
+const names = h => [...h.matchAll(/<span>([^<]+?)\s*(?:<b|<\/span>)/g)].map(m => m[1].trim());
 
-test('the bar has Collection, Scanner, À racheter and Menu, in that order', () => {
-  assert.deepEqual([...html.matchAll(/<span>([^<]+)<\/span>/g)].map(m => m[1]), ['Collection', 'Scanner', 'À racheter', 'Menu']);
-  assert.deepEqual(acts.map(a => a.act), ['bhome', 'scan', 'tile', 'hmenu']);
+test('the bar has Projets, Collection, À racheter and Menu, in that order, and no Scanner', () => {
+  assert.deepEqual(names(html), ['Projets', 'Collection', 'À racheter', 'Menu']);
+  assert.deepEqual(acts.map(a => a.act + (a.k ? ':' + a.k : '')), ['tab:pro', 'tab:col', 'tile:cart', 'hmenu']);
+  assert.doesNotMatch(html, /scan/);
 });
 
-test('Scanner is the large button, and À racheter opens the shopping list', () => {
-  assert.deepEqual(acts.filter(a => /\bscan\b/.test(a.cls)).map(a => a.act), ['scan']);
-  assert.match(html, /data-act="tile" data-k="cart"/);
+test('each section shows its number: projects, sets, markers to buy', () => {
+  assert.match(html, /data-r="pron"/);
+  assert.match(html, /data-r="coln"/);
+  assert.match(html, /data-r="cartn"/);
 });
 
-test('every button of the bar has a handler', () => {
+test('every button of the bar has a handler, and the button of Projets too', () => {
   for (const { act } of acts) assert.equal(typeof A.ACT[act], 'function', act);
+  assert.equal(typeof A.ACT.pjadd, 'function');
+  assert.equal(typeof A.KINDS.pjnew.draw, 'function');
 });
 
-test('the bar is a labelled navigation, and the page it shows is the current one', () => {
+test('the bar is a labelled navigation', () => {
   assert.match(html, /^<nav class="bbar" aria-label="Barre du bas">/);
-  assert.match(html, /data-act="bhome" aria-current="page"/);
 });
 
 test('in English the bar speaks English', () => {
   const E = load({ language: 'en-US' });
-  assert.deepEqual([...E.bbarHTML().matchAll(/<span>([^<]+)<\/span>/g)].map(m => m[1]), ['Collection', 'Scan', 'Shopping list', 'Menu']);
+  assert.deepEqual(names(E.bbarHTML()), ['Projects', 'Collection', 'Shopping list', 'Menu']);
 });

@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file Hand-written single-page PDF (vector, standard Helvetica fonts, no compression).
+ * @file Hand-written vector PDF: 1 page, or 2 when the legend has its own page.
  */
 
 /**
@@ -10,19 +10,23 @@
  * @returns {Uint8Array} PDF bytes
  */
 function mysPdf(d) {
-  const k = 72 / 25.4, content = mysPdfContent(d);
+  const k = 72 / 25.4, parts = d.two ? ['draw', 'leg'] : [''];
   const font = (name) => '<< /Type /Font /Subtype /Type1 /BaseFont /' + name +
     ' /Encoding /WinAnsiEncoding >>';
   const objs = [
     '<< /Type /Catalog /Pages 2 0 R >>',
-    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
-    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + (d.page.w * k).toFixed(2) + ' ' +
-      (d.page.h * k).toFixed(2) + '] /Contents 4 0 R /Resources ' +
-      '<< /Font << /F1 5 0 R /F2 6 0 R >> >> >>',
-    '<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream',
+    '<< /Type /Pages /Kids [' + parts.map((_, i) => (5 + 2 * i) + ' 0 R').join(' ') + '] /Count ' +
+      parts.length + ' >>',
     font('Helvetica'),
     font('Helvetica-Bold'),
   ];
+  parts.forEach((part, i) => {
+    const content = mysPdfContent(d, part);
+    objs.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + (d.page.w * k).toFixed(2) + ' ' +
+      (d.page.h * k).toFixed(2) + '] /Contents ' + (6 + 2 * i) + ' 0 R /Resources ' +
+      '<< /Font << /F1 3 0 R /F2 4 0 R >> >> >>');
+    objs.push('<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream');
+  });
   let s = '%PDF-1.4\n%âãÏÓ\n';
   const off = [];
   objs.forEach((body, i) => {

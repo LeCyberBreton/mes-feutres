@@ -2,7 +2,17 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
-### `page-a4-sol-kind.js` (continued)
+### `page-a4-sol.js` (continued)
+
+- **`paSolOpen(svg, name)`** — Opens the gate of the solution: nothing is shown before the two checks.
+  - `svg` `string` — the solution page
+  - `name` `string` — its name, for the file
+- **`paSolOf(p)`** → `string` — The solution of the page of the sheet « pa », made the first time it is asked for.
+  - `p` `Object` — the props of the sheet (res, solSvg)
+
+### `page-a4-sol-kind.js`
+
+Layer kind « pasol »: the solution of a page, behind two checks (« sure? », then a sum).
 
 - **`paSolHTML(p)`** → `string` — What the sheet shows at each step: ask, sum, show.
   - `p` `Object` — props: step, q (the sum), miss (wrong answers), url (the solution, once shown)
@@ -32,9 +42,22 @@
 - **`ACT.papdf(t, L)`** — Saves the page as a PDF.
 - **`ACT.pacart(t, L)`** — Puts the markers of the page that are épuisé on the shopping list.
 - **`ACT.pasvg(t, L)`** — Saves the page as an SVG.
+- **`ACT.pasvgleg(t, L)`** — Saves the legend page as an SVG (pages of more than 30 colours).
 - **`ACT.pasol(t, L)`** — Opens the solution of the page, behind its two checks.
 - **`ACT.paproj(t, L)`** — Creates a project from the page.
 - **`IN.pafile(el)`** — A photo chosen for the page.
+
+### `new.js`
+
+The button of the Projets page: a picture is chosen first, then what to make of it (find the markers of a printed colour chart, or a numbered A4 page to colour).
+
+- **`pjnChoice(act, icon, title, text)`** → `string` — One choice of the sheet: icon, title, what it does.
+  - `act` `string` — the action
+  - `icon` `string` — name of the icon
+  - `title` `string` — the choice
+  - `text` `string` — what it does
+- **`ACT.pjnfind(t, L)`** — The picture is a printed colour chart: its markers are looked for (a new project).
+- **`ACT.pjnpa(t, L)`** — The picture becomes an A4 page to colour: the sheet opens with the picture already given.
 
 
 [← detail-6.md](detail-6.md)

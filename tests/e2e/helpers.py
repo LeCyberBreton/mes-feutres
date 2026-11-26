@@ -59,9 +59,11 @@ class AppCase(unittest.TestCase):
         return page
 
     def scan(self, page, path):
-        """Taps Scanner, gives the picture, waits for the colours; returns how they were read (the line of the card « Lecture des couleurs »)."""
+        """Opens Projets, taps the picture button, gives the picture, chooses « Trouver les feutres », waits for the colours; returns how they were read (the line of the card « Lecture des couleurs »)."""
+        page.click('.bbar [data-act="tab"][data-k="pro"]')
         with page.expect_file_chooser() as chooser:
-            page.click('.bbar .scan')
+            page.click('.fab-pj')
         chooser.value.set_files(path)
+        page.click('[data-act="pjnfind"]')
         page.wait_for_selector('.pjr', timeout=30000)
         return page.inner_text('.pj-rh small')

@@ -22,7 +22,7 @@ function helpToolsEN() {
     <p class="tip">For a faithful photo: daylight, no flash, camera held flat.</p>`]);
   a.push(['camera', 'Finding the markers for a coloring page', `
     <p>Many coloring pages have a <b>palette of color dots</b> printed above the drawing. Take a photo of it: the app reads the colors and looks, across <b>all your sets</b>, for the markers that come closest.</p>
-    <ul><li>Tap <b>Scan</b> in the bottom bar (or ⋯ › Photo of a color chart), then take or pick a photo.</li>
+    <ul><li>In <b>Projects</b> (bottom bar), tap the picture button, take or pick a photo, then « Find the markers for a coloring page » (or ⋯ › Photo of a color chart).</li>
     <li>Each dot that is found gets a suggested marker, with how close it is. If the closest one is <b>out of stock</b>, the app suggests the one you still have.</li>
     <li><b>⇄</b> picks another marker, <b>✕</b> removes a color, and tapping the photo adds a dot that was missed.</li>
     <li><b>Color reading</b>, under the project name: <b>Auto</b> takes the paper as white and corrects the lamp and the shadows, <b>Manual</b> lets you tap something white on the photo, <b>None</b> keeps the camera’s colors. For a screenshot or a PDF, choose <b>Screenshot</b>: the colors are exact. These settings only work while the photo is open. For a project made from an <b>A4 page</b>, it shows the numbered palette of the page, and the blank page is shown at the top of the project, ready to be saved again.</li>
