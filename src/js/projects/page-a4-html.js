@@ -25,8 +25,10 @@ function paSetHTML(p) {
     paRow(T('Finesse'), pjSeg('papre', p.preset, [['fast', T('Rapide')], ['normal', T('Normal')], ['fine', T('Fin')], ['precise', T('Précis')], ['lead', T('Vitrail')]])) +
     paRow('', `<small class="pa-tip">${paTip(p.preset)}</small>`) +
     paRow(T('Nombre de couleurs'), pjSeg('pacol', String(p.colors), PA_COLORS.map(n => [String(n), String(n)]))) +
+    (p.colors > 30 ? paRow('', `<small class="pa-tip">${T('Au-delà de 30 couleurs, la légende passe sur une 2ᵉ page. Seules les couleurs utiles sont gardées : souvent moins que demandé.')}</small>`) : '') +
     paRow(T('Coloriage mystère (cellules en mm)'), pjSeg('pacell', String(p.cell || 0), [['0', T('Non')]].concat(PA_CELLS.map(n => [String(n), String(n)])))) +
     (p.cell ? paRow('', `<small class="pa-tip">${T('Chaque zone est découpée en cellules de cette taille : le dessin ne se devine qu’une fois colorié.')}</small>`) : '') +
+    (paDigitMm(p) < 2 ? paRow('', `<small class="pa-tip pa-loupe">${ic('search')}${T('Chiffres d’environ {0} mm : à colorier avec une loupe et un bon éclairage.', String(paDigitMm(p)).replace('.', LANG === 'en' ? '.' : ','))}</small>`) : '') +
     `<div class="cardbox"><div class="rowx"><span class="lbl">${T('Seulement mes feutres en réserve')}<small>${T('Sinon, les feutres épuisés peuvent aussi servir')}</small></span>
       <button class="sw" role="switch" aria-checked="${on}" aria-label="${T('Seulement mes feutres en réserve')}" data-act="pastock"></button></div></div>` +
     `<div class="pad"><label class="btn ghost">${ready ? T('Changer de photo') : T('Choisir une photo')}<input type="file" accept="image/*" data-in="pafile" hidden></label></div>` +
@@ -50,9 +52,10 @@ const paBusyHTML = p => `<div class="pa-busy"><p>${T('Calcul en cours · étape 
 function paDoneHTML(p) {
   const s = p.res.stats;
   return `<div class="pa-done"><img class="pa-pg" src="${esc(p.url)}" alt="${T('Page A4 à colorier')}">
-    <p class="hint2">${plural(s.colors, T('couleur'), T('couleurs'))} · ${plural(s.zones, T('zone'), T('zones'))}</p></div>
+    <p class="hint2">${plural(s.colors, T('couleur'), T('couleurs'))} · ${plural(s.zones, T('zone'), T('zones'))}${p.res.leg ? ' · ' + T('légende en page 2') : ''}</p></div>
     <div class="pad"><button class="btn" data-act="papdf">${T('Enregistrer le PDF')}</button></div>
     <div class="pad"><button class="btn ghost" data-act="pasvg">${T('Enregistrer le SVG')}</button></div>
+    ${p.res.leg ? `<div class="pad"><button class="btn ghost" data-act="pasvgleg">${T('Enregistrer la légende (SVG)')}</button></div>` : ''}
     <div class="pad"><button class="btn ghost" data-act="pasol">${ic('spark')}${T('Voir la solution')}</button></div>
     ${paSizeDoneHTML(p)}
     ${paCartHTML(p)}

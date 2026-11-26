@@ -84,7 +84,7 @@ function paSizeSettle(L) {
 function paRetuned(L, d) {
   const p = L.props; if (!L.el.isConnected) return;
   paFree(L); p.retune = false; p.solSvg = '';
-  Object.assign(p.res, { svg: d.svg, pdf: d.pdf, stats: d.stats, palette: d.palette, sol: d.sol, sz: d.sz });
+  Object.assign(p.res, { svg: d.svg, leg: d.leg || '', pdf: d.pdf, stats: d.stats, palette: d.palette, sol: d.sol, sz: d.sz });
   p.url = URL.createObjectURL(new Blob([d.svg], { type: 'image/svg+xml' }));
   KINDS.pa.update(L);
 }

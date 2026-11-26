@@ -27,6 +27,10 @@ Page layout: orientation, picture box, legend block and working grid size.
 - **`mysLayout(o, aspect)`** → `Object` — Page layout: orientation (both are tried with orient "auto") and legend place (right column or bottom band), whichever gives the largest picture; the legend sits next to the picture.
   - `o` `Object` — options (orient, margin, gap, legW, legH, colors, ink)
   - `aspect` `number` — width / height of the photo
+- **`mysLayout2(o, aspect, k)`** → `Object` — Page layout when the legend has its own page (many colours): the picture takes the whole usable area of page 1, the legend fills page 2 in balanced columns, from the top left.
+  - `o` `Object` — options (orient, margin, legH)
+  - `aspect` `number` — width / height of the photo
+  - `k` `number` — number of legend cells
 - **`mysPlan(o, w, h, g)`** → `Object` — Plan the working grid. With `g` the real grid is trusted (its size wins).
   - `o` `Object` — options
   - `w` `number` — source width in pixels
@@ -89,7 +93,5 @@ Browser glue: decode a photo, scale it to the working grid, run the pipeline in 
 
 - **`mysSrcSize(src)`** → `number[]` — Pixel size of an image source.
   - `src` `*` — ImageBitmap, HTMLImageElement or canvas
-- **`mysLoadImage(file)`** → `Promise<ImageBitmap|HTMLImageElement>` — Decode a photo file. EXIF orientation is applied by the browser (imageOrientation default).
-  - `file` `Blob` — image file
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

@@ -9,7 +9,7 @@ from .. import config
 SHOTS = [('home', 'Accueil : stock, à racheter, recherche · Home: stock, shopping list, search'), ('set', 'Un coffret : pastilles numérotées · A set of numbered dots'),
          ('marker', 'Un feutre : réserve, prix par fournisseur · One marker: stock, price per supplier'), ('find', 'Trouver par couleur · Find by color'),
          ('project', 'Un projet : gammes et tailles · A project: ranges and sizes'), ('cart', 'Liste à racheter par fournisseur · Shopping list by supplier'),
-         ('a4', 'Page A4 à colorier, par taille · A4 coloring page, by size')]
+         ('a4', 'Page A4 à colorier, par taille · A4 coloring page, by size'), ('photo', 'Une image : ses feutres ou une page A4 · A picture: its markers or an A4 page')]
 
 
 def base():

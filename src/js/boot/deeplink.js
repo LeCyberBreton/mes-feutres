@@ -6,7 +6,7 @@
 
 /**
  * Opens the page requested by ?go= (the shortcuts of the installed app): cart, out, res, fav, find,
- * search, tour.
+ * search, tour, pro (the Projets page).
  */
 function deepLink() {
   let g = '';
@@ -19,4 +19,5 @@ function deepLink() {
   else if (g === 'find') openLayer('find', {});
   else if (g === 'search') { const q = $('[data-in="hq"]'); if (q) q.focus(); }
   else if (g === 'tour') tourStart(false);
+  else if (g === 'pro') { ui.tab = 'pro'; renderHome(); }
 }

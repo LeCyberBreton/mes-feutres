@@ -37,15 +37,15 @@ function tourStepsMain() {
   A.push({ scene: 'home', ok: T('Commencer'),
     title: T('Bienvenue dans Mes feutres'),
     text: T('Ton carnet de feutres de coloriage : numéros, couleurs, réserve et courses. Cette visite dure une minute et ne modifie rien.') });
+  A.push({ scene: 'home', el: () => tourQ('.bbar'),
+    title: T('Tout part de la barre du bas'),
+    text: T('Projets, Collection, À racheter et Menu. Les chiffres comptent tes projets, tes coffrets et les feutres à racheter.') });
   A.push({ scene: 'home', el: () => tourQ('.homesearch'),
     title: T('Retrouve un feutre'),
     text: T('Tape un numéro, une couleur (« bleu ») ou un mot de tes notes : la recherche parcourt tous tes coffrets. La palette, à droite, classe tes feutres selon une couleur choisie ou photographiée.') });
   A.push({ scene: 'home', el: () => tourQ('[data-r="tiles"]'),
     title: T('Ton stock d’un coup d’œil'),
     text: T('Épuisés, en réserve, à racheter : ces trois pastilles comptent tous tes coffrets. Touches-en une pour voir la liste.') });
-  A.push({ scene: 'home', el: () => tourQ('.bbar .scan'),
-    title: T('Scanner un coloriage'),
-    text: T('Photographie la palette imprimée sur ta page, ou choisis une capture d’écran ou un PDF. L’appli corrige la lumière toute seule, lit les couleurs et cherche les feutres les plus proches dans tous tes coffrets.') });
   if (card) A.push({ scene: 'home', el: () => tourQ('.pcard'),
     title: T('Un produit, ses coffrets'),
     text: T('Touche une carte pour voir toutes les pastilles de ses coffrets. La visite en ouvre une pour toi.') });
@@ -63,9 +63,9 @@ function tourStepsMain() {
       title: T('Une note par feutre'),
       text: T('Écris ce que tu veux : elle s’enregistre toute seule et la recherche la retrouve. Dessous, « Couleurs proches » montre ses voisins dans tous tes coffrets.') });
   }
-  A.push({ scene: 'home', el: () => tourQ('.seg [data-k="pro"]'),
-    title: T('Une photo, une page à colorier'),
-    text: T('Dans l’onglet Projets, « Page A4 » transforme une photo en page numérotée prête à imprimer, avec tes feutres : plusieurs gammes sur une page, gel pour les petites zones et acrylique pour les grandes, et une solution cachée derrière un petit calcul. Des visites par thème l’expliquent (menu ⋯ › Visites guidées).') });
+  A.push({ scene: 'projects', el: () => tourQ('.fab-pj'),
+    title: T('Une image, deux usages'),
+    text: T('Dans Projets, ce bouton charge une image ou une photo. Choisis ensuite : trouver les feutres d’un coloriage (l’appli lit la palette imprimée et cherche les plus proches dans tous tes coffrets) ou en faire une page A4 numérotée à colorier. Des visites par thème l’expliquent (Menu › Visites guidées).') });
   A.push({ scene: 'home', el: () => tourQ('.bbar [data-k="cart"]'),
     title: T('Ta liste de courses'),
     text: T('Les feutres épuisés et ceux à racheter s’y retrouvent, avec quantité, prix et lien. « Acheté » remet ta réserve à jour, et tu peux partager la liste.') });

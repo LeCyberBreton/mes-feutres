@@ -40,13 +40,13 @@ function paAutoQuad(cv) {
 function paWarpHTML(p) {
   const q = p.quad, pts = [0, 1, 2, 3].map(i => `${q[2 * i] * 100},${q[2 * i + 1] * 100}`).join(' ');
   const hs = [0, 1, 2, 3].map(i => `<i class="pa-h" data-h="${i}"></i>`).join('');
-  return `<div class="pa-set"><p class="hint2">${T('Fais glisser les 4 coins sur les bords de l’image.')}</p>
-    <div class="pa-wbox" data-r="wbox"><img src="${p.view}" alt="" draggable="false">
-    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${pts}"/></svg>${hs}</div>
-    <div class="pad pj-btns"><button class="btn ghost" data-act="pawauto">${T('Détecter les bords')}</button>
-    <button class="btn ghost" data-act="pawfull">${T('Photo entière')}</button></div>
-    <div class="pad"><button class="btn" data-act="pawok">${T('Redresser')}</button></div>
-    <div class="pad"><button class="btn ghost" data-act="pawback">${T('Retour')}</button></div></div>`;
+  return `<div class="pa-warp"><p class="hint2">${T('Fais glisser les 4 coins sur les bords de l’image.')}</p>
+    <div class="pa-stage"><div class="pa-wbox" data-r="wbox"><img src="${p.view}" alt="" draggable="false">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${pts}"/></svg>${hs}</div></div>
+    <div class="pa-wacts"><button class="btn ghost" data-act="pawauto">${T('Détecter les bords')}</button>
+    <button class="btn ghost" data-act="pawfull">${T('Photo entière')}</button>
+    <button class="btn ghost" data-act="pawback">${T('Retour')}</button>
+    <button class="btn" data-act="pawok">${T('Redresser')}</button></div></div>`;
 }
 
 /**
@@ -63,7 +63,8 @@ const paWarpPlace = (p, i) => dynSet('.pa-h[data-h="' + i + '"]', { left: p.quad
 function paWarpWire(L) {
   const box = $('[data-r="wbox"]', L.el);
   if (!box) return;
-  const p = L.props, poly = $('polygon', box);
+  const p = L.props, poly = $('polygon', box), [w, h] = mysSrcSize(p.orig);
+  dynSet('.pa-wbox', { '--pa-r': String(w / h) });
   box.querySelectorAll('.pa-h').forEach(h => {
     const i = +h.dataset.h;
     paWarpPlace(p, i);

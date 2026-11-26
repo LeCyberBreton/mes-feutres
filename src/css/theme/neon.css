@@ -16,7 +16,6 @@ input,textarea{caret-color:var(--accent)}
 .setc.on{box-shadow:0 0 0 1px var(--accent),0 0 20px -6px var(--gl-accent)}
 .sw[aria-checked=true]{box-shadow:0 0 14px -3px var(--gl-accent)}
 .pj-cl{box-shadow:0 0 24px -12px var(--gl-find)}
-.bb.scan{box-shadow:0 0 26px -6px var(--gl-find)}
 :root:not([data-theme="light"]) .bbar{box-shadow:0 -12px 32px -20px var(--gl-find)}
 .tile::before{box-shadow:0 0 8px var(--k)}
 :root:not([data-theme="light"]) .dot:not(.unk):not(.out){

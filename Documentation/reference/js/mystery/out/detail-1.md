@@ -65,6 +65,10 @@ SVG writer: A4 page in millimetres, black 0.25 mm lines, <use> digits, side pale
   - `d` `Object` — page model from mysDraw
 - **`mysSvg(d)`** → `string` — Write the whole page as an SVG document.
   - `d` `Object` — page model from mysDraw
+- **`mysSvgLegG(d)`** → `string` — The legend group (swatches, numbers, names) of a page model.
+  - `d` `Object` — page model from mysDraw
+- **`mysSvgLeg(d)`** → `string` — The legend page of a page model whose legend has its own page (d.two), as an SVG document.
+  - `d` `Object` — page model from mysDraw
 
 ### `pdfdraw.js`
 
@@ -75,12 +79,13 @@ PDF page content stream. Drawing happens in millimetres, y down, through one `cm
   - `closed` `boolean` — close the sub-path
 - **`mysPdfText(s)`** → `string` — Text as a PDF string literal (WinAnsi: characters above 255 become "?").
   - `s` `string` — raw text
-- **`mysPdfContent(d)`** → `string` — Build the content stream of the page.
+- **`mysPdfContent(d, part)`** → `string` — Build the content stream of a page.
   - `d` `Object` — page model from mysDraw
+  - `part` `string` — "draw" (picture only), "leg" (legend only); both by default
 
 ### `pdf.js`
 
-Hand-written single-page PDF (vector, standard Helvetica fonts, no compression).
+Hand-written vector PDF: 1 page, or 2 when the legend has its own page.
 
 - **`mysPdf(d)`** → `Uint8Array` — Assemble the PDF file: objects, cross-reference table and trailer.
   - `d` `Object` — page model from mysDraw
@@ -89,10 +94,5 @@ Hand-written single-page PDF (vector, standard Helvetica fonts, no compression).
 
 Colour preview of the label map (what the finished picture will look like).
 
-- **`mysPreview(lab, w, h, pal)`** → `Uint8ClampedArray` — Paint every pixel with the colour of its marker.
-  - `lab` `Uint8Array` — palette index per pixel
-  - `w` `number` — width
-  - `h` `number` — height
-  - `pal` `Array<{rgb: number[]}>` — palette
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

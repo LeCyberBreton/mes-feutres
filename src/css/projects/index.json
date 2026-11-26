@@ -8,6 +8,7 @@
     "viewer.css",
     "buy.css",
     "calibrate.css",
-    "page-a4.css"
+    "page-a4.css",
+    "page-a4-warp.css"
   ]
 }

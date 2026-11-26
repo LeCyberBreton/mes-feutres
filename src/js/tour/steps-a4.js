@@ -34,18 +34,18 @@ const tourPaRow = title => $$('.pa-row', tourTop()).find(r => { const b = $('b',
  */
 function tourStepsA4() {
   const A = [];
-  A.push({ scene: 'projects', el: () => tourQ('.pj-new[data-act="pa"], .pj-cl[data-act="pa"]'), ok: T('Commencer'),
+  A.push({ scene: 'projects', el: () => tourQ('.fab-pj'), ok: T('Commencer'),
     title: T('Une photo, une page à colorier'),
-    text: T('« Page A4 » transforme une photo en page numérotée à imprimer, avec la légende des feutres que tu as. Le calcul se fait sur ton téléphone et la photo ne le quitte pas.') });
+    text: T('Touche ce bouton, choisis une photo puis « Page A4 à colorier » : elle devient une page numérotée à imprimer, avec la légende des feutres que tu as. Le calcul se fait sur ton téléphone et la photo ne le quitte pas.') });
   A.push({ scene: 'pa', el: () => tourPaRow('Finesse'),
     title: T('Le niveau de détail'),
     text: T('De Rapide (grandes zones) à Précis (beaucoup de petites zones, traits fins gardés). Vitrail transforme les plombs d’un vitrail en zones à colorier avec ton feutre le plus foncé.') });
   A.push({ scene: 'pa', el: () => tourPaRow('Nombre de couleurs'),
     title: T('Le nombre de couleurs'),
-    text: T('De 10 à 30 numéros sur la page : plus il y en a, plus la page ressemble à la photo, et plus elle est longue à colorier.') });
+    text: T('De 6 à 99 numéros sur la page : plus il y en a, plus la page ressemble à la photo, et plus elle est longue à colorier. Au-delà de 30, la légende passe sur une 2ᵉ page.') });
   A.push({ scene: 'pa', el: () => tourPaRow('Coloriage mystère (cellules en mm)'),
     title: T('Le coloriage mystère'),
-    text: T('Chaque zone est découpée en cellules de la taille choisie : le dessin ne se devine qu’une fois colorié.') });
+    text: T('Chaque zone est découpée en cellules de 18 à 3 mm : le dessin ne se devine qu’une fois colorié. Avec les plus petites, les chiffres sont minuscules : une loupe et un bon éclairage aident.') });
   A.push({ scene: 'pa', el: () => tourQ('.pj-gam', tourTop()),
     title: T('Plusieurs gammes sur une page'),
     text: T('Coche les gammes à combiner, par exemple acryliques et gel pens. Le pailleté reste à part : il n’est jamais choisi tout seul. Avec « Pailleté en touches », tu remplaces toi-même un feutre par un pailleté dans le projet.') });

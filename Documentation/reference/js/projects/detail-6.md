@@ -2,6 +2,15 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
+### `page-a4-worker.js` (continued)
+
+- **`paStop(L)`** — Stops the calculation of a sheet: a new token and the Worker, if any, ended at once.
+  - `L` `Layer` — the sheet
+- **`paWorker(L, items, tok)`** → `boolean` — Starts the calculation in a Worker.
+  - `L` `Layer` — the sheet
+  - `items` `Array` — the markers
+  - `tok` `number` — the token of the run
+
 ### `page-a4-run.js`
 
 « Page A4 à colorier » : loading the photo and running the calculation.
@@ -84,15 +93,5 @@
 - **`paSolRight(q, text)`** → `boolean` — Whether the answer typed is the sum (spaces allowed).
   - `q` `{a: number, b: number}` — the sum
   - `text` `string` — what was typed
-- **`paSolOpen(svg, name)`** — Opens the gate of the solution: nothing is shown before the two checks.
-  - `svg` `string` — the solution page
-  - `name` `string` — its name, for the file
-- **`paSolOf(p)`** → `string` — The solution of the page of the sheet « pa », made the first time it is asked for.
-  - `p` `Object` — the props of the sheet (res, solSvg)
-
-### `page-a4-sol-kind.js`
-
-Layer kind « pasol »: the solution of a page, behind two checks (« sure? », then a sum).
-
 
 [← detail-5.md](detail-5.md) · [detail-7.md →](detail-7.md)

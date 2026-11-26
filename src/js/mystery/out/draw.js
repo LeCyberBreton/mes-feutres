@@ -23,6 +23,7 @@ function mysDraw(st) {
   const nums = mysNumbers(st);
   return {
     page: { w: plan.lay.pw, h: plan.lay.ph },
+    two: !!plan.lay.pal.page2,
     box: b,
     o: st.o,
     curves,

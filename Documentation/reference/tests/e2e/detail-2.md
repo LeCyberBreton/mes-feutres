@@ -51,6 +51,13 @@ Rule: a project proposes the ranges (acrylic, alcohol, gel) you tick, one at lea
 - After a reload the project keeps its ranges; the next project starts on them.
 - No range in the project: the proposals are acrylic, and the card is there.
 
+### `test_home_nav.py`
+
+Rule: the bottom bar is the only navigation (Projets, Collection, À racheter, Menu, with their numbers), and the picture button of Projets loads a picture, then asks what to make of it.
+
+- No switch at the top; Projets and Collection are shown by the bar, with the number of projects and sets.
+- Picture button, a photo, « Page A4 à colorier »: the sheet opens with the photo, ready to straighten.
+
 ### `test_page_a4.py`
 
 Rule: « Page A4 à colorier » turns a photo into a numbered page, which can be saved as a PDF or an SVG and kept as a project.
@@ -68,6 +75,12 @@ Rule: a photo taken at an angle can be straightened before the page is made (fou
 - The four handles land within 3 % of the corners of the picture.
 - A drag moves a handle; « Redresser » keeps the new photo; the page is made from it, cut in mystery cells.
 
+### `test_page_a4_warp_fit.py`
+
+Rule: while a photo is straightened, the photo, its four corners and the buttons all show at once, without scrolling.
+
+- No scroll, handles and buttons on screen, the box keeps the shape of the photo.
+
 ### `test_page_a4_project.py`
 
 Rule: a project made from a « Page A4 à colorier » shows the blank page, saves it again and reads its colours from the page legend; a phone downloads the files.
@@ -81,18 +94,5 @@ Rule: the solution of a page (the picture already coloured) is shown only after 
 
 - « Non » closes the gate; a wrong sum asks another one; the right sum shows the coloured page with no numbers.
 - The project of the page opens the same gate and shows the solution.
-
-### `test_page_a4_size.py`
-
-Rule: the A4 page can combine ranges and choose the markers by size of area (gel for the small areas, acrylic for the large ones), with a threshold that can change.
-
-- « Par taille » shows the range of the small areas (gel), the one of the large areas, and the threshold.
-- The picture is drawn, the counts follow the slider, and the page is made again for the new threshold without a calculation.
-- « Créer un projet » keeps the two ranges, so the project opens on both.
-
-### `test_product_kinds.py`
-
-Rule: the kind of a product (acrylic, alcohol, gel) can be changed, and a new product takes it from its name.
-
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)

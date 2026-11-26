@@ -61,7 +61,11 @@ Replace these by the numbers of `phone_benchmark.html`.
 - One number per zone, even a very large one; no answer sheet (page with the colours filled).
 - The picture fits the space left by the legend (beside or under it, whichever is larger). A portrait photo of A4 proportions
   has the legend under it when that leaves a larger picture.
-- `colors` is an upper bound: 10 to 14 colours come out, fewer with a small marker set.
+- `colors` is an upper bound (the screen offers 6, 10, 20, 30, 50, 70 or 99, capped at 97 so that the lead and the paper
+  stay within two digits): fewer come out with a small marker set or a photo with few colours.
+- Above `legOnPage` colours (30), `mysLayout2` gives the picture the whole of page 1 and the legend page 2: the PDF has
+  two pages, `mysSvg` leaves the legend out and `mysSvgLeg` writes it as a second SVG. The choice follows the colours
+  asked for, not those found: a page of 50 asked colours that only uses 20 still has its legend on page 2.
 - A photo of 24 MP or more is decoded whole (4 bytes per pixel) before scaling. If memory is
   short, decode with `createImageBitmap(file, {resizeWidth: 2400})` in `mysLoadImage`.
 - The 100 column rule is checked for `src/js/mystery` only; some test lines are longer.

@@ -60,7 +60,7 @@ with this mode; area left without a number 15 % → 0.
 
 ## Mystery cut (`cellMm`, `zones/cells.js`, `zones/split.js`)
 
-With `cellMm` (the screen offers 4, 6, 8, 10 or 12 mm; 0 = off, any preset), every colour zone is
+With `cellMm` (the screen offers 18, 13, 9, 6, 4 or 3 mm; 0 = off, any preset), every colour zone is
 cut by a Voronoi tiling of about that size, so the outlines no longer show the picture and
 neighbouring cells often carry the same number. The seeds sit on a jittered square grid (fixed
 pseudo-random sequence: the same photo gives the same page) and distances are measured in a
@@ -72,6 +72,13 @@ then placed again. Before that, a cell larger than 1.5 times c x c (the waves an
 some) is cut again by a finer tiling (0.6 c, another seed): at 10 mm the largest cell went from
 169 to 148 mm2. The colour of every pixel is unchanged. A guitar photo at 10 mm: 60 zones
 become 560, all numbered, in 0.5 s more.
+
+For cells of 6 mm and less, the screen also makes the digits smaller (`PA_SMALL` in
+`projects/page-a4-items.js`): at 3 mm the digits are 1.3 mm high (0.9 mm at least), at 4 mm 1.7 mm,
+and the smallest zone allowed drops to 4 and 5 mm2, so that a number still fits nearly every cell
+instead of the cells merging back. People colouring such pages use a magnifier and good light; the
+sheet says so under the settings (`paDigitMm`). On a synthetic photo at 3 mm: about 4,000 cells, all
+numbered, an SVG of about 850 KB.
 
 ## Straightening (`warp/`)
 

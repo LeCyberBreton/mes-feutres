@@ -4,7 +4,6 @@
   "Prends en photo la palette de couleurs imprimée sur la page : l’appli cherche les feutres les plus proches dans tous tes coffrets.": "Take a photo of the color palette printed on the page: the app finds the closest markers across all your sets.",
   "Terminé": "Done",
   "Mes projets": "My projects",
-  "Nouveau": "New",
   "Projet du {0}": "Project of {0}",
   "couleur repérée": "color found",
   "couleurs repérées": "colors found",
@@ -91,5 +90,8 @@
   "{0} à couvrir": "{0} to cover",
   "tout est couvert": "everything is covered",
   "{0} sans feutre très proche dans ta collection": "{0} without a very close marker in your collection",
-  "Une gamme se combine avec d’autres dans un coloriage ; le pailleté se règle au niveau du coffret.": "A range can be combined with others in a coloring; glitter is set on the set itself."
+  "Une gamme se combine avec d’autres dans un coloriage ; le pailleté se règle au niveau du coffret.": "A range can be combined with others in a coloring; glitter is set on the set itself.",
+  "Que faire de cette image ?": "What to do with this picture?",
+  "Image choisie": "Chosen picture",
+  "Charger une image ou une photo": "Load a picture or a photo"
 }

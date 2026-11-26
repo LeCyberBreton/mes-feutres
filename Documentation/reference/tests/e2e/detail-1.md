@@ -27,7 +27,7 @@ Shared by the end-to-end tests: a test case that drives the app in Chromium (Pla
 - **`AppCase.setUp()`** — No page open, no error seen.
 - **`AppCase.tearDown()`** — Closes the pages; a test fails when the app wrote an error or a warning in the console.
 - **`AppCase.open_page(locale, nb, theme, size, wait)`** — Opens the app in a new browser profile holding the notebook `nb` (an empty one by default); returns the page.
-- **`AppCase.scan(page, path)`** — Taps Scanner, gives the picture, waits for the colours; returns how they were read (the line of the card « Lecture des couleurs »).
+- **`AppCase.scan(page, path)`** — Opens Projets, taps the picture button, gives the picture, chooses « Trouver les feutres », waits for the colours; returns how they were read (the line of the card « Lecture des couleurs »).
 
 ### `calibrate_case.py`
 
@@ -54,7 +54,7 @@ Pictures drawn for the tests: a screenshot of a palette and its photograph (warm
 
 Rule: the app starts without a single error in the console, in both languages and both themes, and serves what it needs to be installed.
 
-- Collection, Scanner, À racheter, Menu; and not one element carries a style attribute.
+- Projets, Collection, À racheter, Menu (numbers aside); and not one element carries a style attribute.
 - The language follows the browser.
 - Since 2.10 a device with no choice starts in the light theme.
 - The theme chosen on this device colours the page.

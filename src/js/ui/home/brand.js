@@ -20,19 +20,6 @@ const brandMark = () => `<svg class="bm" viewBox="0 0 44 44" aria-hidden="true">
 const brandTitle = () => `<div class="title">${brandMark()}<div class="wm"><h1><span class="w1">${T('Mes')}</span> <span class="w2">${T('feutres')}</span></h1><i class="stroke"></i></div></div>`;
 
 /**
- * The switch between the two sections of the home screen, with the number of items of each: a plain number (not a
- * badge, which would read like the number of markers to buy), named in full for screen readers.
- * @param {string} tab - « col » or « pro »
- * @param {number} nCol - number of products
- * @param {number} nPro - number of projects
- * @returns {string}
- */
-function segHTML(tab, nCol, nPro) {
-  const b = (k, label, n, what) => `<button class="seg-b" data-act="tab" data-k="${k}" aria-pressed="${tab === k}" aria-label="${esc(label + ', ' + what)}">${label}<span class="seg-n" aria-hidden="true">${n}</span></button>`;
-  return `<div class="seg" role="group" aria-label="${esc(T('Affichage'))}">${b('col', T('Collection'), nCol, plural(nCol, T('produit'), T('produits')))}${b('pro', T('Projets'), nPro, plural(nPro, T('projet'), T('projets')))}</div>`;
-}
-
-/**
  * The section that is shown: the search always shows the collection.
  * @returns {string} « col » or « pro »
  */

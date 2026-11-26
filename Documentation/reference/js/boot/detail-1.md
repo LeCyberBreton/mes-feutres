@@ -13,7 +13,7 @@ Registers the service worker (offline use) in the web and installed builds.
 
 Opens the page requested by ?go= (shortcuts of the installed app).
 
-- **`deepLink()`** — Opens the page requested by ?go= (the shortcuts of the installed app): cart, out, res, fav, find, search, tour.
+- **`deepLink()`** — Opens the page requested by ?go= (the shortcuts of the installed app): cart, out, res, fav, find, search, tour, pro (the Projets page).
 
 ### `start.js`
 

@@ -5,13 +5,35 @@
  */
 
 /** The settings a new « Page A4 » sheet starts with (the mystery module's own names). */
-const PA_OPT = { orient: 'auto', preset: 'normal', colors: 14, stock: true, cell: 0, mode: 'color', th: 200 };
+const PA_OPT = { orient: 'auto', preset: 'normal', colors: 10, stock: true, cell: 0, mode: 'color', th: 200 };
 
-/** Cell sizes of the mystery cut (mm): small cells hide the picture best. */
-const PA_CELLS = [4, 6, 8, 10, 12];
+/** Cell sizes of the mystery cut (mm), largest first: small cells hide the picture best. */
+const PA_CELLS = [18, 13, 9, 6, 4, 3];
 
-/** The numbers of colours offered: more colours, closer to the photo with a large range, or a harder page. */
-const PA_COLORS = [10, 14, 18, 22, 26, 30];
+/** The numbers of colours offered (a ceiling: only the useful ones are kept); above 30 the legend has its own page. */
+const PA_COLORS = [6, 10, 20, 30, 50, 70, 99];
+
+/** Digits made smaller for small cells (mm), so that a number still fits a cell; the person colours with a magnifier. */
+const PA_SMALL = { 3: { digitMm: 1.3, digitMinMm: 0.9, clearMm: 0.12, minAreaMm2: 4, minWidthMm: 0.8 }, 4: { digitMm: 1.7, digitMinMm: 1.1, clearMm: 0.12, minAreaMm2: 5, minWidthMm: 1 }, 6: { digitMinMm: 1.4 } };
+
+/**
+ * The digit settings for a cell size and a level of detail: those of PA_SMALL, never larger than the preset's own.
+ * @param {number} cell - the cell size (0 = no cut)
+ * @param {string} preset - the level of detail
+ * @returns {Object} options for the module (empty when nothing changes)
+ */
+function paDigits(cell, preset) {
+  const s = PA_SMALL[cell], o = mysOptions({ preset });
+  if (!s) return {};
+  return Object.assign({}, s, { digitMm: Math.min(o.digitMm, s.digitMm || o.digitMm) });
+}
+
+/**
+ * The height of the digits of the page (mm, one decimal): what the person will read.
+ * @param {Object} p - the props of the sheet
+ * @returns {number}
+ */
+const paDigitMm = p => Math.round(10 * (paDigits(p.cell, p.preset).digitMm || mysOptions({ preset: p.preset }).digitMm)) / 10;
 
 /** A photo whose shortest side is below this many pixels gives a rough page: the person is warned. */
 const PA_MIN_SIDE = 700;
@@ -53,9 +75,10 @@ function paItems(kinds, stock, size) {
 /**
  * The options given to the module from the settings of the sheet.
  * @param {Object} p - the props of the sheet
- * @returns {Object} preset, orient, colors, cellMm and the legend words (penNote, paperName, paperNote)
+ * @returns {Object} preset, orient, colors (at most 97: the lead and the paper may add two numbers), cellMm, the digits
+ *   for small cells and the legend words (penNote, paperName, paperNote)
  */
-const paOptions = p => ({ preset: p.preset, orient: p.orient, colors: p.colors, cellMm: p.cell || 0, sizeTh: paSizeOn(p) ? p.th : 0, penNote: T('zones sans numéro'),
+const paOptions = p => Object.assign(paDigits(p.cell, p.preset), { preset: p.preset, orient: p.orient, colors: Math.min(p.colors, 97), cellMm: p.cell || 0, sizeTh: paSizeOn(p) ? p.th : 0, penNote: T('zones sans numéro'),
   paperName: T('Papier'), paperNote: T('laisser en blanc') });
 
 /**

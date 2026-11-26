@@ -11,6 +11,7 @@
 - **`marker(page, path)`** — One marker: stock, then the card « Où l'acheter » with three suppliers (the third does not sell it).
 - **`find(page, path)`** — « Trouver par couleur »: a light blue typed as a code, the closest markers of the collection.
 - **`cart(page, path)`** — The shopping list, read as « Le moins cher »: two suppliers, shipping, the total.
+- **`photo(page, path)`** — Projets, the picture button: the photo of the guitar, and the two things the app can make of it.
 
 ### `screens_a4.py`
 

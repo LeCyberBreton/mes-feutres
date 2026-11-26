@@ -87,7 +87,7 @@ class PageA4Warp(helpers.AppCase):
         page.click('[data-act="pawok"]')
         page.wait_for_selector('[data-act="pastart"]:not([disabled])')
         self.assertIn('redressée', page.inner_text('[data-act="pawarp"]'))
-        page.click('[data-act="papre"][data-v="fast"]'); page.click('[data-act="pacell"][data-v="10"]')
+        page.click('[data-act="papre"][data-v="fast"]'); page.click('[data-act="pacell"][data-v="9"]')
         self.assertIn('cellules', page.inner_text('.pa-set')); page.click('[data-act="pastart"]')
         page.wait_for_selector('.pa-pg', timeout=90000)
 

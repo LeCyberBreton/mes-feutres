@@ -38,6 +38,14 @@ Stained glass and precise modes: vivid colours, leads as zones, smaller numbers.
 - small numbers: a scaled number is drawn with a matrix in the SVG and fits its zone
 - chroma weight: a small saturated area wins a palette slot over one more grey
 
+### `mystery-legpage.test.js`
+
+Many colours: above 30 the legend has its own page (PDF page 2, separate SVG).
+
+- up to 30 colours the legend stays beside the picture, on one page
+- above 30 colours the picture takes page 1 and the legend fits page 2
+- a page with 50 colours: two-page PDF, SVG of the picture and SVG of the legend
+
 ### `mystery-lines.test.js`
 
 Light lines kept as white zones, texture left alone, corners kept sharp.
@@ -86,13 +94,5 @@ Size mode of the A4 page: a marker of one group for the small zones, another for
 - a very high threshold makes every zone small, a very low one makes every zone large
 - a threshold in the middle uses both groups, and a small zone never carries a large-zone marker
 - the threshold can change without computing the page again
-- with the mystery cut a cell takes the size of its whole shape, not of the cell
-
-### `mystery-style.test.js`
-
-Repository rules for src/js/mystery: size, header, JSDoc, naming, index.json, offline.
-
-- every file has at most 100 lines and 100 columns
-- SPDX header and @file comment come first
 
 [← detail-5.md](detail-5.md) · [detail-7.md →](detail-7.md)

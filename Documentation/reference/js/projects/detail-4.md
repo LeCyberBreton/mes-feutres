@@ -68,8 +68,14 @@ Input handlers of the project sheet.
 « Page A4 à colorier » : the default settings and the markers given to the mystery module.
 
 - **`PA_OPT`** — The settings a new « Page A4 » sheet starts with (the mystery module's own names).
-- **`PA_CELLS`** — Cell sizes of the mystery cut (mm): small cells hide the picture best.
-- **`PA_COLORS`** — The numbers of colours offered: more colours, closer to the photo with a large range, or a harder page.
+- **`PA_CELLS`** — Cell sizes of the mystery cut (mm), largest first: small cells hide the picture best.
+- **`PA_COLORS`** — The numbers of colours offered (a ceiling: only the useful ones are kept); above 30 the legend has its own page.
+- **`PA_SMALL`** — Digits made smaller for small cells (mm), so that a number still fits a cell; the person colours with a magnifier.
+- **`paDigits(cell, preset)`** → `Object` — The digit settings for a cell size and a level of detail: those of PA_SMALL, never larger than the preset's own.
+  - `cell` `number` — the cell size (0 = no cut)
+  - `preset` `string` — the level of detail
+- **`paDigitMm(p)`** → `number` — The height of the digits of the page (mm, one decimal): what the person will read.
+  - `p` `Object` — the props of the sheet
 - **`PA_MIN_SIDE`** — A photo whose shortest side is below this many pixels gives a rough page: the person is warned.
 - **`paTip(k)`** → `string` — What a level of detail is for (shown under the switch).
   - `k` `string` — the preset
@@ -88,10 +94,5 @@ Input handlers of the project sheet.
 « Page A4 à colorier » : the card « Gammes à combiner » of the settings (several kinds of markers on one page).
 
 - **`paStartKinds()`** → `string[]` — The kinds a new page starts with: those of the latest project that combines some, else its single kind.
-- **`paGammesHTML(p)`** → `string` — The card of the settings: a switch for each kind of marker you have, and the glitter option; nothing when you have one kind and no glitter set.
-  - `p` `Object` — the props of the sheet (kinds, touch)
-- **`ACT.pagam(t, L)`** — Adds a range to the page, or takes it out (one at least stays).
-- **`ACT.patouch(t, L)`** — Switches the option « Pailleté en touches » of the page.
-
 
 [← detail-3.md](detail-3.md) · [detail-5.md →](detail-5.md)

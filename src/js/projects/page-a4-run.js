@@ -31,6 +31,7 @@ function paDone(L, tok, res) {
   const p = L.props;
   if (p.tok !== tok || !L.el.isConnected) return;
   if (!res.sol && res.labels && res.draw) res.sol = mysSolution(res);       /* computed on the main thread */
+  if (res.leg == null) res.leg = res.draw ? mysSvgLeg(res.draw) : '';
   Object.assign(p, { res, retune: false, solSvg: '', saved: false, step: 'done', url: URL.createObjectURL(new Blob([res.svg], { type: 'image/svg+xml' })) });
   KINDS.pa.update(L);
 }

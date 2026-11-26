@@ -2,6 +2,25 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.24 — 2026-11-26
+
+### New
+- **One navigation bar, at the bottom**: *Projects*, *Collection*, *Shopping list* and *Menu*, with the number of projects, sets and markers to buy. The « Collection | Projects » tabs at the top are gone, and so is the *Scan* button.
+- **A picture button in Projects** (in place of the +). It loads a picture or a photo, then asks what to make of it: *Find the markers for a coloring page* or *A4 coloring page* (the page opens with the photo already loaded).
+- **A4 page: 6 to 99 colors** (6, 10, 20, 30, 50, 70, 99; 10 by default). Above 30, the legend moves to a **2nd page of the PDF**, and a button also saves the legend as an SVG. The app keeps only the useful colors: often fewer than asked, and the result says how many.
+- **Mystery coloring: cells of 18, 13, 9, 6, 4 or 3 mm.** For the smallest, the digits are made smaller (about 1.3 mm at 3 mm, 1.7 mm at 4 mm) to fit each cell, and a line reminds you to color with a magnifier and good light.
+
+### Changed
+- The guided tours, the guide and the README follow the new bar; the screenshots are made again and a new one shows the choice after the photo.
+
+### Fixed
+- **Straightening a vertical photo without scrolling.** The photo fits the room left and the buttons always show below it (beside it when the phone is held sideways).
+
+### Under the hood
+- The styles of the straightening are in `css/projects/page-a4-warp.css`; the sheet takes its full height during that step. Test `test_page_a4_warp_fit`.
+- Bar: `bbarSync()` (numbers, `aria-current`); both sections go through the action `tab`; `segHTML`, `bhome` and `scan` are gone. Deep link `?go=pro`. Sheet `pjnew` (`projects/new.js`) and action `pjadd`.
+- Module: `legOnPage` (30) and `mysLayout2` (legend on page 2), a two-page PDF, `mysSvgLeg`. `PA_SMALL` and `paDigits()` make the digits of small cells smaller. Tests `mystery-legpage.test.js`, `test_home_nav.py`; `make_screens.py` adds the `photo` screenshot.
+
 ## 2.23 — 2026-11-26
 
 ### New

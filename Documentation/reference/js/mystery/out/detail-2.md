@@ -4,6 +4,11 @@
 
 ### `preview.js` (continued)
 
+- **`mysPreview(lab, w, h, pal)`** → `Uint8ClampedArray` — Paint every pixel with the colour of its marker.
+  - `lab` `Uint8Array` — palette index per pixel
+  - `w` `number` — width
+  - `h` `number` — height
+  - `pal` `Array<{rgb: number[]}>` — palette
 
 ### `solution.js`
 

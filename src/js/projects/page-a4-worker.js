@@ -10,7 +10,7 @@ const PA_GLUE = `
   const send = (re) => {
     const r = mysResult(st), pdf = mysPdf(r.draw), sol = mysSolution(r), sz = r.sz, tr = [pdf.buffer, sol.rgba.buffer];
     if (sz) tr.push(sz.rgba.buffer, sz.mm2.buffer, sz.zones.buffer);
-    postMessage({ done: true, re, keep: !!st.sz, svg: r.svg, stats: r.stats, palette: r.palette, pdf, sol, sz }, tr);
+    postMessage({ done: true, re, keep: !!st.sz, svg: r.svg, leg: mysSvgLeg(r.draw), stats: r.stats, palette: r.palette, pdf, sol, sz }, tr);
   };
   onmessage = e => {
     const m = e.data;

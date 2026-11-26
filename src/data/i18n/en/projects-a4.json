@@ -1,6 +1,5 @@
 {
   "Page A4 à colorier": "A4 coloring page",
-  "Page A4": "A4 page",
   "Transforme une photo en page numérotée à colorier, avec les feutres que tu as.": "Turns a photo into a numbered page to color, with the markers you own.",
   "Ajoute d’abord des feutres avec une couleur connue": "First add markers with a known color",
   "Orientation": "Orientation",
@@ -73,5 +72,9 @@
   "Tu veux vraiment voir la solution ?": "Do you really want to see the solution?",
   "Elle montre le dessin déjà colorié. Le plus beau, c’est de le voir apparaître sous tes feutres, zone après zone…": "It shows the picture already colored. The best part is watching it appear under your markers, area after area…",
   "Non, je garde la surprise": "No, I’ll keep the surprise",
-  "Oui, je veux voir": "Yes, show me"
+  "Oui, je veux voir": "Yes, show me",
+  "Au-delà de 30 couleurs, la légende passe sur une 2ᵉ page. Seules les couleurs utiles sont gardées : souvent moins que demandé.": "Above 30 colors, the legend moves to a 2nd page. Only the useful colors are kept: often fewer than asked.",
+  "Chiffres d’environ {0} mm : à colorier avec une loupe et un bon éclairage.": "Digits about {0} mm high: color with a magnifier and good light.",
+  "légende en page 2": "legend on page 2",
+  "Enregistrer la légende (SVG)": "Save the legend (SVG)"
 }

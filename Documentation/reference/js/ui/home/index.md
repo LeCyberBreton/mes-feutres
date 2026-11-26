@@ -8,7 +8,7 @@ The home screen: header and title, section switch, search, counters, product car
 
 - [`brand.js`](detail-1.md) — The mark and the word-mark of the home screen title, and the two-section switch under it.
 - [`skeleton.js`](detail-1.md) — The fixed structure of the home screen and the language button.
-- [`bottombar.js`](detail-1.md) — The bottom bar of the home screen: Collection, Scanner (the large button), Courses and Menu.
+- [`bottombar.js`](detail-1.md) — The bottom bar of the home screen: Projets, Collection, À racheter and Menu.
 - [`mosaic.js`](detail-1.md) — The 12-colour mosaic on a product card.
 - [`cards.js`](detail-1.md) — Product cards grouped by brand.
 - [`search.js`](detail-1.md) — Search results on the home screen (products, then markers).

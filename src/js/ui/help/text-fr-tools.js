@@ -22,7 +22,7 @@ function helpToolsFR() {
     <p class="tip">Pour une photo fidèle : lumière du jour, sans flash, appareil bien à plat.</p>`]);
   a.push(['camera', 'Trouver les feutres d’un coloriage', `
     <p>Beaucoup de coloriages ont une <b>palette de pastilles de couleur</b> imprimée au-dessus du dessin. Photographie-la : l’appli lit les couleurs et cherche, dans <b>tous tes coffrets</b>, les feutres qui s’en approchent le plus.</p>
-    <ul><li>Touche <b>Scanner</b>, dans la barre du bas (ou ⋯ › Photo d’un nuancier), puis prends ou choisis une photo.</li>
+    <ul><li>Dans <b>Projets</b> (barre du bas), touche le bouton image, prends ou choisis une photo, puis « Trouver les feutres d’un coloriage » (ou ⋯ › Photo d’un nuancier).</li>
     <li>Chaque pastille repérée reçoit un feutre proposé, avec son degré de ressemblance. Si le plus proche est <b>épuisé</b>, l’appli propose celui que tu as encore.</li>
     <li><b>⇄</b> choisit un autre feutre, <b>✕</b> retire une couleur, et toucher la photo ajoute une pastille oubliée.</li>
     <li><b>Lecture des couleurs</b>, sous le nom du projet : <b>Auto</b> prend le papier pour blanc et corrige la lampe et les ombres, <b>Manuelle</b> te laisse toucher une zone blanche de la photo, <b>Aucune</b> garde les couleurs de l’appareil. Pour une capture d’écran ou un PDF, choisis <b>Capture d’écran</b> : les couleurs sont exactes. Ces réglages ne sont possibles que tant que la photo est ouverte. Pour un projet fait depuis une <b>Page A4</b>, elle montre la palette numérotée du coloriage, et le coloriage vide s’affiche en haut du projet, prêt à être enregistré de nouveau.</li>
