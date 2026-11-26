@@ -13,9 +13,11 @@ All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.m
   - *Cheapest* (was « By suppliers »): the markers are shared between your suppliers so you pay as little as possible, shipping included. « The cheapest for each marker », without shipping, stays in the comparison with its own sentence.
   - *One supplier only* (was « One supplier »): the whole list at the chosen supplier; what it does not sell is set apart.
 - The guided tour and the guide follow these names and mention « Sold here ».
+- **Screenshots, manifest and README up to date.** The eight French and six English screenshots are made again in one size (1170 × 2532, before: two sizes) on invented data: the home screen and the « Shopping list » tab, the list and its three modes, the card of a marker with « Sold here », the light theme with more contrast. The install screen of the site shows seven screenshots (the A4 page is added) with today's words; the shortcut is called « Shopping list ». The link-preview image says « À racheter » instead of « Courses ». The README describes the three modes of the list and « Sold here ».
 
 ### Under the hood
 - `S.k.f[key][supplier] = [0, "", 1]`: that supplier does not sell this marker; `supRec()` reads it (`no`), and `supQuote()` then leaves the price of the set out. Action `supno`, switch `.sw.s`. The choice of the mode moves to `ui/cart/mode.js` (`cartModeHTML`, `cartModeNote`). Tests: `model-suppliers`, end-to-end `test_ergonomics`.
+- `tools/make_screens.py` (with `tools/artwork/screens*.py`) makes the screenshots again: site built and served locally, Playwright, invented notebooks (`screens_data.py`), the date fixed at November 25. `python3 tools/make_screens.py [fr|en] [screen…]`.
 
 ## 2.22 — 2026-11-26
 

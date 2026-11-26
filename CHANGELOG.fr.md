@@ -13,9 +13,11 @@ Tous les changements notables de **Mes feutres · My markers**. [English](CHANGE
   - *Le moins cher* (avant « Par fournisseurs ») : les feutres sont répartis entre tes fournisseurs pour payer le moins possible, frais de port compris. « Le moins cher de chaque feutre », sans le port, reste dans la comparaison et a sa propre phrase.
   - *Un seul fournisseur* (avant « Un fournisseur ») : toute la liste chez le fournisseur choisi ; ce qu’il ne vend pas est mis à part.
 - La visite guidée et la notice suivent ces noms et parlent de « Vendu ici ».
+- **Captures d’écran, manifeste et README à jour.** Les huit captures françaises et les six anglaises sont refaites au même format (1170 × 2532, avant : deux tailles) sur des données inventées : l’accueil et l’onglet « À racheter », la liste et ses trois modes, la fiche d’un feutre avec « Vendu ici », le thème clair plus contrasté. L’écran d’installation du site montre sept captures (la page A4 s’ajoute) avec les mots d’aujourd’hui ; le raccourci anglais s’appelle « Shopping list ». L’image de partage dit « À racheter » au lieu de « Courses ». Le README décrit les trois modes de la liste et « Vendu ici ».
 
 ### Sous le capot
 - `S.k.f[clé][fournisseur] = [0, "", 1]` : ce fournisseur ne vend pas ce feutre ; `supRec()` le lit (`no`), `supQuote()` ne prend alors pas le prix du coffret. Action `supno`, interrupteur `.sw.s`. Le choix du mode passe dans `ui/cart/mode.js` (`cartModeHTML`, `cartModeNote`). Tests : `model-suppliers`, bout en bout `test_ergonomics`.
+- `tools/make_screens.py` (avec `tools/artwork/screens*.py`) refait les captures : site construit et servi en local, Playwright, carnets inventés (`screens_data.py`), date fixée au 25 novembre. `python3 tools/make_screens.py [fr|en] [écran…]`.
 
 ## 2.22 — 2026-11-26
 

@@ -70,5 +70,29 @@ Preview image: the whole picture (1200x630), written to assets/preview.png.
 - **`build()`** — Draws the preview image on pure black ("Néon" theme) and returns it, reduced to 256 colours.
 - **`write_preview()`** — Writes assets/preview.png.
 
+### `screens_data.py`
 
-[← index.md](index.md)
+The invented notebooks of the screenshots: a large collection (home, sets, marker, search, pages) and a small shopping list. Nothing here is real data.
+
+- **`expand(nums)`** — The numbers of a set from its text (« 600-959 », « 001-010,013-166 », « BG902, BG903 »), in order.
+- **`catalogue()`** — Every set of the catalogue that has numbers, as {set id: [numbers]}.
+- **`stock(seed)`** — A lived-in stock: about one marker in twenty is out, two in three are in reserve (one to three spares).
+- **`collection()`** — The large notebook: stock everywhere, two favourites, a note, three suppliers and the prices of marker 602 (the one the sheet shows).
+- **`shopping()`** — The small notebook of the shopping list: three markers out, one to buy later, and two suppliers that sell different ones.
+
+### `screens_page.py`
+
+What every screenshot needs: the public site built and served on a local port, a phone-sized page that starts with a given notebook, and the PNG written with 256 colours.
+
+- **`build_site()`** — Builds the public site into a temporary folder; returns (the folder of the site, the folder to remove afterwards).
+- **`serve(folder)`** — Serves a folder on a free local port, in a thread; returns (the address, the server).
+- **`open_page(browser, url, lang, notebook, theme, go)`** — A new page in its own profile: the notebook, the theme (neon or light) and the language are in place before the app starts.
+- **`set_theme(page, theme)`** — Switches the theme of the open page (neon or light) without reloading it.
+- **`save(page, path)`** — Takes the screenshot, once the message of the last action is gone, and writes it as a PNG of 256 colours (the pictures of docs/img stay light).
+
+### `screens_flows.py`
+
+The simple screens of the screenshots (no calculation): what to click, then the picture. Selectors are attributes (data-act, data-r…), never a text, so the same code shoots both languages.
+
+
+[← index.md](index.md) · [detail-2.md →](detail-2.md)

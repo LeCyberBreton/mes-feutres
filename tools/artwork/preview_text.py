@@ -27,7 +27,7 @@ def draw_captions(im):
     for y, text, size, colour in (
             (168, 'Le carnet gratuit de tes feutres de coloriage', 34, palette.INK),
             (210, 'The free notebook for your coloring markers', 27, palette.MUTE),
-            (548, 'Numéros · Réserve · Épuisés · Courses · Photo d’un nuancier', 26, palette.INK),
+            (548, 'Numéros · Réserve · Épuisés · À racheter · Photo d’un nuancier', 26, palette.INK),
             (590, 'Sans compte, tes données restent sur ton appareil  ·  No account, your data stays on your device', 21, palette.MUTE)):
         text_centered(d, (W / 2, y * SC), text, font('Poppins-Medium.ttf', size), colour)
     return im

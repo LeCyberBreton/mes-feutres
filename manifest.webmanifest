@@ -2,7 +2,7 @@
  "id": "./",
  "name": "Mes feutres",
  "short_name": "Mes feutres",
- "description": "Carnet gratuit de feutres de coloriage : réserve, épuisés, courses, photo d’un coloriage · Free coloring-marker notebook",
+ "description": "Carnet gratuit de feutres de coloriage : réserve, épuisés, à racheter, photo d’un coloriage · Free coloring-marker notebook",
  "lang": "fr",
  "dir": "ltr",
  "start_url": "./",
@@ -35,7 +35,7 @@
  ],
  "shortcuts": [
   {
-   "name": "À racheter · To buy",
+   "name": "À racheter · Shopping list",
    "short_name": "À racheter",
    "url": "./?go=cart"
   },
@@ -58,14 +58,14 @@
  "screenshots": [
   {
    "src": "docs/img/fr/home.png",
-   "sizes": "720x1520",
+   "sizes": "1170x2532",
    "type": "image/png",
    "form_factor": "narrow",
-   "label": "Accueil : stock, courses, recherche · Home"
+   "label": "Accueil : stock, à racheter, recherche · Home: stock, shopping list, search"
   },
   {
    "src": "docs/img/fr/set.png",
-   "sizes": "720x1520",
+   "sizes": "1170x2532",
    "type": "image/png",
    "form_factor": "narrow",
    "label": "Un coffret : pastilles numérotées · A set of numbered dots"
@@ -75,11 +75,11 @@
    "sizes": "1170x2532",
    "type": "image/png",
    "form_factor": "narrow",
-   "label": "Un feutre : réserve, note, favori · One marker: stock, note, favorite"
+   "label": "Un feutre : réserve, prix par fournisseur · One marker: stock, price per supplier"
   },
   {
    "src": "docs/img/fr/find.png",
-   "sizes": "720x1520",
+   "sizes": "1170x2532",
    "type": "image/png",
    "form_factor": "narrow",
    "label": "Trouver par couleur · Find by color"
@@ -89,14 +89,21 @@
    "sizes": "1170x2532",
    "type": "image/png",
    "form_factor": "narrow",
-   "label": "Photo d’un coloriage : feutres proposés · Photo of a coloring page: suggested markers"
+   "label": "Un projet : gammes et tailles · A project: ranges and sizes"
   },
   {
    "src": "docs/img/fr/cart.png",
    "sizes": "1170x2532",
    "type": "image/png",
    "form_factor": "narrow",
-   "label": "Liste de courses · Shopping list"
+   "label": "Liste à racheter par fournisseur · Shopping list by supplier"
+  },
+  {
+   "src": "docs/img/fr/a4.png",
+   "sizes": "1170x2532",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Page A4 à colorier, par taille · A4 coloring page, by size"
   }
  ]
 }
