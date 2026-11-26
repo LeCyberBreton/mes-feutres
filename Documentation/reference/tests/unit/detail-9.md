@@ -4,6 +4,7 @@
 
 ### `util.test.js` (continued)
 
+- clone makes an independent deep copy
 - isObj is true for plain objects only
 - unsafeKey blocks the names that reach the prototype
 - fold removes accents and case, for searching

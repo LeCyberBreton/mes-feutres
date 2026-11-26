@@ -4,6 +4,7 @@
 
 ### `mystery-size.test.js` (continued)
 
+- the threshold can change without computing the page again
 - with the mystery cut a cell takes the size of its whole shape, not of the cell
 
 ### `mystery-style.test.js`
@@ -93,6 +94,5 @@ The types of set, the ranges a project combines, and the glitter option: glitter
 - with the glitter option on, glitter markers are offered to swap in; a swap you chose is kept whatever the ranges
 - a new project starts with the ranges and the glitter option of the latest one
 - the A4 page uses the chosen kinds without the glitter set, and only what you have when asked
-- a backup keeps the types and the suppliers, and the merge counts them
 
 [← detail-6.md](detail-6.md) · [detail-8.md →](detail-8.md)

@@ -59,7 +59,7 @@ The pipeline stages. Each one reads and writes fields of the shared state `st`.
   - `st` `Object` — state
 - **`mysStFit(st)`** — Smooth every chain (ends pinned) and fit Bezier curves.
   - `st` `Object` — state
-- **`mysStDraw(st)`** — Build the page model in millimetres (curves, numbers, legend).
+- **`mysStDraw(st)`** — Build the page model in millimetres (curves, numbers, legend); the legend comes back to page 1 when few colours were found and the picture leaves room (mysLegFit).
   - `st` `Object` — state
 - **`mysStSvg(st)`** — Write the SVG document.
   - `st` `Object` — state

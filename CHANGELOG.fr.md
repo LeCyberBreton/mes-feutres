@@ -7,7 +7,7 @@ Tous les changements notables de **Mes feutres · My markers**. [English](CHANGE
 ### Nouveau
 - **Une seule barre de navigation, en bas** : *Projets*, *Collection*, *À racheter* et *Menu*, avec le nombre de projets, de coffrets et de feutres à racheter. Les onglets « Collection | Projets » du haut disparaissent, comme le bouton *Scanner*.
 - **Un bouton image dans Projets** (à la place du +). Il charge une image ou une photo, puis demande quoi en faire : *Trouver les feutres d’un coloriage* ou *Page A4 à colorier* (la page s’ouvre avec la photo déjà chargée).
-- **Page A4 : de 6 à 99 couleurs** (6, 10, 20, 30, 50, 70, 99 ; 10 par défaut). Au-delà de 30, la légende passe sur une **2ᵉ page du PDF**, et un bouton enregistre aussi la légende en SVG. L’appli ne garde que les couleurs utiles : souvent moins que demandé, et le résultat dit combien.
+- **Page A4 : de 6 à 99 couleurs** (6, 10, 20, 30, 50, 70, 99 ; 10 par défaut). Au-delà de 30, la légende passe sur une **2ᵉ page du PDF**, et un bouton enregistre aussi la légende en SVG. Si la photo n’en donne finalement que 30 ou moins et laisse de la place à côté ou en dessous, la légende reste en page 1. L’appli ne garde que les couleurs utiles : souvent moins que demandé, et le résultat dit combien.
 - **Coloriage mystère : cellules de 18, 13, 9, 6, 4 ou 3 mm.** Pour les plus petites, les chiffres sont réduits (environ 1,3 mm à 3 mm, 1,7 mm à 4 mm) pour tenir dans chaque cellule, et une ligne rappelle de colorier avec une loupe et un bon éclairage.
 
 ### Modifié
@@ -19,7 +19,7 @@ Tous les changements notables de **Mes feutres · My markers**. [English](CHANGE
 ### Sous le capot
 - Styles du redressement dans `css/projects/page-a4-warp.css` ; la feuille passe en grande hauteur pendant cette étape. Test `test_page_a4_warp_fit`.
 - Barre : `bbarSync()` (nombres, `aria-current`) ; les deux sections passent par l’action `tab` ; `segHTML`, `bhome` et `scan` disparaissent. Lien profond `?go=pro`. Feuille `pjnew` (`projects/new.js`) et action `pjadd`.
-- Module : `legOnPage` (30) et `mysLayout2` (légende en page 2), PDF de deux pages, `mysSvgLeg`. `PA_SMALL` et `paDigits()` réduisent les chiffres des petites cellules. Tests `mystery-legpage.test.js`, `test_home_nav.py` ; `make_screens.py` ajoute la capture `photo`.
+- Module : `legOnPage` (30) et `mysLayout2` (légende en page 2), `mysLegFit` (retour en page 1), PDF de deux pages, `mysSvgLeg`. `PA_SMALL` et `paDigits()` réduisent les chiffres des petites cellules. Tests `mystery-legpage.test.js`, `test_home_nav.py` ; `make_screens.py` ajoute la capture `photo`.
 
 ## 2.23 — 2026-11-26
 

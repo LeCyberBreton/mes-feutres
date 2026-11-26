@@ -27,8 +27,18 @@ test('above 30 colours the picture takes page 1 and the legend fits page 2', () 
   }
 });
 
-test('a page with 50 colours: two-page PDF, SVG of the picture and SVG of the legend', () => {
-  const r = m.mysBuild(scene(330, 450, 5), collection(), { preset: 'fast', colors: 50 }), d = r.draw;
+test('few colours found, a narrow photo: the legend comes back beside the picture, on one page', () => {
+  const r = m.mysBuild(scene(200, 450, 5), collection(), { preset: 'fast', colors: 50 }), d = r.draw;
+  assert.ok(r.stats.colors <= 30 && !d.two);
+  const p = r.draw.rows[0], b = d.box;
+  assert.ok(p.nx >= b.x + b.w, 'legend right of the picture');
+  assert.strictEqual(m.mysSvgLeg(d), '');
+  assert.match(r.svg, /<text/);
+  assert.match(Buffer.from(m.mysPdf(d)).toString('latin1'), /\/Count 1 >>/);
+});
+
+test('few colours found, but the photo fills the page: the legend stays on page 2', () => {
+  const r = m.mysBuild(scene(420, 594, 5), collection(), { preset: 'fast', colors: 50 }), d = r.draw;
   assert.ok(d.two);
   const pdf = Buffer.from(m.mysPdf(d)).toString('latin1');
   assert.match(pdf, /\/Count 2 >>/);

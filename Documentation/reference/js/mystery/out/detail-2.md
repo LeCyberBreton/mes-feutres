@@ -2,7 +2,16 @@
 
 [Reference](../../../index.md) › [js](../../index.md) › [mystery](../index.md) › [out](index.md)
 
-### `preview.js` (continued)
+### `pdf.js`
+
+Hand-written vector PDF: 1 page, or 2 when the legend has its own page.
+
+- **`mysPdf(d)`** → `Uint8Array` — Assemble the PDF file: objects, cross-reference table and trailer.
+  - `d` `Object` — page model from mysDraw
+
+### `preview.js`
+
+Colour preview of the label map (what the finished picture will look like).
 
 - **`mysPreview(lab, w, h, pal)`** → `Uint8ClampedArray` — Paint every pixel with the colour of its marker.
   - `lab` `Uint8Array` — palette index per pixel

@@ -4,6 +4,7 @@
 
 ### `projects-gammes.test.js` (continued)
 
+- a backup keeps the types and the suppliers, and the merge counts them
 
 ### `projects-mode.test.js`
 
@@ -93,6 +94,5 @@ The « new version available » banner: when it is offered, only once, and what 
 Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, ids, URLs and dates.
 
 - esc escapes the five HTML characters and tolerates null
-- clone makes an independent deep copy
 
 [← detail-7.md](detail-7.md) · [detail-9.md →](detail-9.md)

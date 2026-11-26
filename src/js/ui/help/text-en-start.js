@@ -29,7 +29,7 @@ function helpStartEN(local) {
     <li><b>Save on your phone</b>: the PDF and the SVG of the A4 page are downloaded to the phone (on an iPhone, choose « Save to Files »).</li>
     <li><b>An A4 page project opens on the blank page</b>, to enlarge or save again; <b>Color reading</b> shows the numbered palette of the page.</li>
     <li><b>A more faithful Precise</b>: thin light lines (a binding, frets) are kept as areas to leave white, and corners stay sharp. It takes a little longer.</li>
-    <li><b>6 to 99 colors</b> for the A4 page (6, 10, 20, 30, 50, 70 or 99): closer to the photo with a large range, or harder to color. Up to 30, the legend goes where it leaves the most room for the drawing; above, it moves to a 2nd page of the PDF (and to a second SVG).</li>
+    <li><b>6 to 99 colors</b> for the A4 page (6, 10, 20, 30, 50, 70 or 99): closer to the photo with a large range, or harder to color. Up to 30, the legend goes where it leaves the most room for the drawing; above, it moves to a 2nd page of the PDF (and to a second SVG), unless the photo gives fewer and leaves room.</li>
     <li><b>A closer A4 page</b>: the <b>Precise</b> level of detail makes many small areas, all numbered; <b>Stained glass</b> turns the leads of a stained glass or of an outlined drawing into areas to color with your darkest marker.</li>
     <li><b>Mystery coloring</b>: every area is cut into cells of 18, 13, 9, 6, 4 or 3 mm; the picture only shows once colored. With the smallest ones the digits go down to about 1.3 mm: color with a magnifier and good light.</li>
     <li><b>Straighten the photo</b>: drag the 4 corners onto the edges of the picture; they are found by themselves on a plain background.</li>

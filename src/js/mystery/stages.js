@@ -80,10 +80,12 @@ function mysStFit(st) {
 }
 
 /**
- * Build the page model in millimetres (curves, numbers, legend).
+ * Build the page model in millimetres (curves, numbers, legend); the legend comes back to
+ * page 1 when few colours were found and the picture leaves room (mysLegFit).
  * @param {Object} st state
  */
 function mysStDraw(st) {
+  mysLegFit(st);
   st.draw = mysDraw(st);
 }
 

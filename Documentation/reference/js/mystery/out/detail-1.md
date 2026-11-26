@@ -48,6 +48,17 @@ Legend geometry: one compact cell per colour (number, swatch, marker name on one
   - `pen` `number` — palette index of the lead colour: o.penNote goes in a cell after the last colour, with the colour number
   - `paper` `number` — palette index of the paper: same with o.paperNote
 
+### `legfit.js`
+
+Legend back on page 1: the page was laid out for many colours (legend on page 2), but the run found few, and the picture leaves room for them beside or under it.
+
+- **`mysLegPlace(lay, k, o)`** → `?Object` — The page-1 place of a legend of k cells next to a picture of a fixed size, or null. The picture keeps its size and place, so zones and numbers stay as they are.
+  - `lay` `Object` — layout from mysLayout2 (pw, ph, box, pal.page2)
+  - `k` `number` — legend cells
+  - `o` `Object` — options (margin, gap, legW, legH)
+- **`mysLegFit(st)`** — Moves the legend to page 1 when the palette found has at most legOnPage colours and fits beside or under the picture (st.plan.lay changes; nothing else does).
+  - `st` `Object` — state (plan, pal, pen, paper, o)
+
 ### `draw.js`
 
 Page model in millimetres, shared by the SVG and PDF writers.
@@ -82,17 +93,6 @@ PDF page content stream. Drawing happens in millimetres, y down, through one `cm
 - **`mysPdfContent(d, part)`** → `string` — Build the content stream of a page.
   - `d` `Object` — page model from mysDraw
   - `part` `string` — "draw" (picture only), "leg" (legend only); both by default
-
-### `pdf.js`
-
-Hand-written vector PDF: 1 page, or 2 when the legend has its own page.
-
-- **`mysPdf(d)`** → `Uint8Array` — Assemble the PDF file: objects, cross-reference table and trailer.
-  - `d` `Object` — page model from mysDraw
-
-### `preview.js`
-
-Colour preview of the label map (what the finished picture will look like).
 
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

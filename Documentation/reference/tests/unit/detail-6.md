@@ -44,7 +44,8 @@ Many colours: above 30 the legend has its own page (PDF page 2, separate SVG).
 
 - up to 30 colours the legend stays beside the picture, on one page
 - above 30 colours the picture takes page 1 and the legend fits page 2
-- a page with 50 colours: two-page PDF, SVG of the picture and SVG of the legend
+- few colours found, a narrow photo: the legend comes back beside the picture, on one page
+- few colours found, but the photo fills the page: the legend stays on page 2
 
 ### `mystery-lines.test.js`
 
@@ -93,6 +94,5 @@ Size mode of the A4 page: a marker of one group for the small zones, another for
 - size mode gives a preview, keeps every zone numbered and the palette within its limit
 - a very high threshold makes every zone small, a very low one makes every zone large
 - a threshold in the middle uses both groups, and a small zone never carries a large-zone marker
-- the threshold can change without computing the page again
 
 [← detail-5.md](detail-5.md) · [detail-7.md →](detail-7.md)

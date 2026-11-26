@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Mes feutres 2.23 — carnet de feutres de coloriage · coloring-marker notebook
+  Mes feutres 2.24 — carnet de feutres de coloriage · coloring-marker notebook
   Copyright (C) 2026 LeCyberBreton
   Free software under the GNU Affero General Public License v3 (AGPL-3.0-only), without any warranty.
   Source code and license text: https://github.com/LeCyberBreton/mes-feutres
@@ -34,16 +34,16 @@
 <meta name="twitter:description" content="Carnet gratuit de feutres de coloriage : réserve, épuisés, à racheter, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.">
 <meta name="twitter:image" content="https://lecyberbreton.github.io/mes-feutres/preview.png">
 <meta name="twitter:image:alt" content="Mes feutres — My markers : une grille de pastilles de couleur numérotées, néon sur fond noir / a grid of numbered neon color dots on black.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mes feutres", "alternateName": "My markers", "softwareVersion": "2.23", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser, installable)", "description": "Carnet gratuit de feutres de coloriage : réserve, épuisés, à racheter, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.", "url": "https://lecyberbreton.github.io/mes-feutres/", "image": "https://lecyberbreton.github.io/mes-feutres/preview.png", "inLanguage": ["fr", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/agpl-3.0.html", "sameAs": "https://github.com/LeCyberBreton/mes-feutres", "author": {"@type": "Person", "name": "LeCyberBreton", "url": "https://github.com/LeCyberBreton"}, "featureList": ["Stock, out-of-stock and shopping list per marker", "Photo of a coloring page palette to closest markers (CIEDE2000)", "Find markers by color", "Notes and favorites", "PDF color chart and CSV export", "Backup and merge", "Works offline", "Neon and light themes", "French and English"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mes feutres", "alternateName": "My markers", "softwareVersion": "2.24", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser, installable)", "description": "Carnet gratuit de feutres de coloriage : réserve, épuisés, à racheter, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.", "url": "https://lecyberbreton.github.io/mes-feutres/", "image": "https://lecyberbreton.github.io/mes-feutres/preview.png", "inLanguage": ["fr", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/agpl-3.0.html", "sameAs": "https://github.com/LeCyberBreton/mes-feutres", "author": {"@type": "Person", "name": "LeCyberBreton", "url": "https://github.com/LeCyberBreton"}, "featureList": ["Stock, out-of-stock and shopping list per marker", "Photo of a coloring page palette to closest markers (CIEDE2000)", "Find markers by color", "Notes and favorites", "PDF color chart and CSV export", "Backup and merge", "Works offline", "Neon and light themes", "French and English"]}</script>
 <meta name="theme-color" content="#FBF6F1">
-<meta name="build" content="1b40655a">
+<meta name="build" content="4bd72499">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mes feutres">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<script>(function(){var s='';try{s=localStorage.getItem('feutres-lang')||''}catch(e){}if(s!=='en'&&s!=='fr'){var n='';try{n=String((navigator.languages&&navigator.languages[0])||navigator.language||'')}catch(e){}s=/^fr([-_]|$)/i.test(n)?'fr':'en'}if(s==='en')document.write('<script src="en.js?v=096c7760"><\/script>')})()</script>
+<script>(function(){var s='';try{s=localStorage.getItem('feutres-lang')||''}catch(e){}if(s!=='en'&&s!=='fr'){var n='';try{n=String((navigator.languages&&navigator.languages[0])||navigator.language||'')}catch(e){}s=/^fr([-_]|$)/i.test(n)?'fr':'en'}if(s==='en')document.write('<script src="en.js?v=fe824172"><\/script>')})()</script>
 <script>try{var t=localStorage.getItem('feutres-theme'),m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',t==='neon'||(t==='auto'&&m)?'neon':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
 <style>
 :root{
@@ -190,11 +190,15 @@ h1,h2,h3,h4,p{margin:0}
 }
 .fab .ic{width:28px;height:28px;stroke-width:2.2}
 .fab:active{transform:scale(.95)}
-body[data-tab=pro] .fab{display:none}
+body[data-tab=pro] .fab:not(.fab-pj),body:not([data-tab=pro]) .fab-pj{display:none}
+.fab-pj{background:var(--find);color:var(--find-ink)}
+.fab-pj>.ic{width:30px;height:30px;stroke-width:2}
+.fab-plus{position:absolute;right:-6px;top:-6px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--find);border:2px solid var(--find)}
+.fab-plus .ic{width:13px;height:13px;stroke-width:3}
 :root{--bbh:64px}
 .bbar{
   position:fixed;left:50%;bottom:0;z-index:6;width:100%;max-width:640px;transform:translateX(-50%);height:calc(var(--bbh) + env(safe-area-inset-bottom));
-  padding:0 8px env(safe-area-inset-bottom);display:grid;grid-template-columns:1fr 1.7fr 1fr 1fr;align-items:center;gap:2px;
+  padding:0 8px env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:2px;
   background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line)
 }
 .bb{
@@ -204,10 +208,12 @@ body[data-tab=pro] .fab{display:none}
 .bb .ic{width:24px;height:24px}
 .bb:active{background:var(--soft)}
 .bb[aria-current=page]{color:var(--ink)}
-.bb .nbadge{top:2px;right:auto;left:calc(50% + 6px)}
-.bb.scan{flex-direction:row;gap:8px;height:48px;margin:0 4px;border-radius:24px;background:var(--find);color:var(--find-ink);font-size:15px;font-weight:700}
-.bb.scan:active{background:var(--find);filter:brightness(.92);transform:scale(.97)}
-.bb.scan .ic{width:26px;height:26px}
+.bb>span{max-width:100%;padding:2px 0 1px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bb[aria-current=page]::after{content:"";position:absolute;bottom:2px;left:50%;width:18px;height:3px;margin-left:-9px;border-radius:2px;background:var(--accent)}
+.bbn{font-weight:700;font-variant-numeric:tabular-nums}
+.bbn:empty{display:none}
+.bbn.buy{display:inline-block;min-width:17px;padding:1px 4px;border-radius:9px;background:var(--accent);color:var(--accent-ink);font-size:10.5px}
+.bbn.buy:empty{display:none}
 body:has(.homesearch input:focus) :is(.bbar,.fab){display:none}
 @media (min-width:640px){
   .bbar{border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0}
@@ -704,11 +710,6 @@ a.chipb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline
 .pj-strip{padding-top:6px}
 .pj-h{display:flex;align-items:center;justify-content:space-between;padding:0 16px 8px}
 .pj-h h2{font-size:17px;font-weight:700}
-.pj-new{
-  display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:var(--soft);font-weight:650;font-size:14px;
-  cursor:pointer
-}
-.pj-new .ic{width:17px;height:17px}
 .pj-scroll{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;padding:2px 16px 6px}
 .pj-card{min-width:0;text-align:left}
 .pj-th{
@@ -723,6 +724,8 @@ a.chipb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline
 .pj-ok .ic{width:13px;height:13px;stroke-width:3}
 .pj-card b{display:block;margin-top:6px;font-size:13.5px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pj-card small{display:block;color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pjn-img{padding:4px 16px 2px}
+.pjn-img img{display:block;max-width:100%;max-height:34vh;max-height:34dvh;margin:0 auto;border-radius:12px;border:1px solid var(--line);object-fit:contain}
 .pj-busy{display:grid;place-items:center;flex:1;min-height:220px}
 .spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--accent);animation:rot .9s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
@@ -881,11 +884,8 @@ a.chipb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline
 .pj-btns{display:flex;gap:8px}
 .pj-cl[data-act=pa]{width:100%;text-align:left}
 .pa-tip{display:block;color:var(--mute);font-size:12.5px;line-height:1.35}
-.pa-wbox{position:relative;margin:10px 0 0;touch-action:none;user-select:none}
-.pa-wbox img{display:block;width:100%;height:auto;border-radius:6px}
-.pa-wbox svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.pa-wbox polygon{fill:rgba(255,255,255,.12);stroke:var(--find);stroke-width:.6;vector-effect:non-scaling-stroke}
-.pa-h{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid var(--find);background:rgba(255,255,255,.35);box-shadow:0 1px 4px rgba(0,0,0,.4);touch-action:none;cursor:grab}
+.pa-loupe{display:flex;gap:6px;align-items:flex-start}
+.pa-loupe .ic{flex:none;width:16px;height:16px;margin-top:1px}
 .pa-pj{padding:12px 16px 0}
 .pa-pv{position:relative;display:block;width:100%;padding:0;line-height:0}
 .pa-pv .pa-pg{max-height:62vh;max-height:62dvh;object-fit:contain}
@@ -911,6 +911,23 @@ a.chipb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline
 .pa-size .rowx .pa-rng{flex:1;min-width:0;max-width:150px}
 .pa-szw{padding:0 14px 6px}
 .pa-szc{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.pa-warp{display:flex;flex-direction:column;height:100%;padding:0 16px}
+.pa-warp .hint2{flex:none;padding:0;text-align:center}
+.pa-stage{flex:1;min-height:180px;margin:16px 0;container-type:size;display:flex;align-items:center;justify-content:center}
+.pa-wbox{position:relative;flex:none;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+@supports (width:1cqh){.pa-wbox{width:min(100cqw,100cqh * var(--pa-r,1))}}
+.pa-wbox img{display:block;width:100%;height:auto;border-radius:6px;-webkit-touch-callout:none}
+.pa-wbox svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pa-wbox polygon{fill:rgba(255,255,255,.12);stroke:var(--find);stroke-width:.6;vector-effect:non-scaling-stroke}
+.pa-h{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid var(--find);background:rgba(255,255,255,.35);box-shadow:0 1px 4px rgba(0,0,0,.4);touch-action:none;cursor:grab}
+.pa-wacts{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:12px}
+.pa-wacts .btn{min-height:44px;padding:8px 10px;font-size:15px;line-height:1.2}
+@media (orientation:landscape) and (max-height:520px){
+  .pa-warp{display:grid;grid-template-columns:minmax(0,1fr) 190px;grid-template-rows:auto minmax(0,1fr);column-gap:24px}
+  .pa-warp .hint2{grid-column:2;grid-row:1}
+  .pa-stage{grid-column:1;grid-row:1 / span 2;margin:15px 0;min-height:0}
+  .pa-wacts{grid-column:2;grid-row:2;grid-template-columns:1fr;align-content:end}
+}
 body{background:transparent}
 :root:not([data-theme="light"]) body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 844' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23B77DFF' stroke-opacity='0.34' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='350' cy='120' r='230'/%3E%3Ccircle cx='350' cy='120' r='197.8'/%3E%3Ccircle cx='350' cy='120' r='142.6'/%3E%3Ccircle cx='350' cy='120' r='96.6'/%3E%3Ccircle cx='350' cy='120' r='50.6'/%3E%3Ccircle cx='350' cy='120' r='20.7'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(0 350 120)' fill='%23FF6B3D' fill-opacity='0.3'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(30 350 120)' fill='%23FF6B3D' fill-opacity='0.3'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(60 350 120)'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(90 350 120)'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(120 350 120)'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(150 350 120)'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(180 350 120)'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(210 350 120)'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(240 350 120)' fill='%23B77DFF' fill-opacity='0.3'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(270 350 120)'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(300 350 120)'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(330 350 120)' fill='%2319E3FF' fill-opacity='0.3'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(7.5 350 120)' fill='%2319E3FF' fill-opacity='0.3'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(22.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(37.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(52.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(67.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(82.5 350 120)' fill='%23FF6B3D' fill-opacity='0.3'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(97.5 350 120)' fill='%23FF2E93' fill-opacity='0.3'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(112.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(127.5 350 120)' fill='%23FF6B3D' fill-opacity='0.3'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(142.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(157.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(172.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(187.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(202.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(217.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(232.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(247.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(262.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(277.5 350 120)' fill='%2319E3FF' fill-opacity='0.3'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(292.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(307.5 350 120)' fill='%23B77DFF' fill-opacity='0.3'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(322.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(337.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(352.5 350 120)'/%3E%3Ccircle cx='350' cy='-93.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='387.1' cy='-90.7' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='423.2' cy='-81' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='456.9' cy='-65.2' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='487.5' cy='-43.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='513.9' cy='-17.5' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='535.2' cy='13' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='551' cy='46.8' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='560.7' cy='82.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='563.9' cy='120' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='560.7' cy='157.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='551' cy='193.2' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='535.2' cy='226.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='513.9' cy='257.5' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='487.5' cy='283.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='456.9' cy='305.2' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='423.2' cy='321' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='387.1' cy='330.7' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='350' cy='333.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='312.9' cy='330.7' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='276.8' cy='321' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='243' cy='305.2' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='212.5' cy='283.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='186.1' cy='257.5' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='164.8' cy='227' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='149' cy='193.2' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='139.3' cy='157.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='136.1' cy='120' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='139.3' cy='82.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='149' cy='46.8' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='164.8' cy='13' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='186.1' cy='-17.5' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='212.5' cy='-43.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='243' cy='-65.2' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='276.8' cy='-81' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='312.9' cy='-90.7' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='10' cy='740' r='170'/%3E%3Ccircle cx='10' cy='740' r='146.2'/%3E%3Ccircle cx='10' cy='740' r='105.4'/%3E%3Ccircle cx='10' cy='740' r='71.4'/%3E%3Ccircle cx='10' cy='740' r='37.4'/%3E%3Ccircle cx='10' cy='740' r='15.3'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(0 10 740)' fill='%23B77DFF' fill-opacity='0.3'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(30 10 740)' fill='%23FF2E93' fill-opacity='0.3'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(60 10 740)' fill='%2319E3FF' fill-opacity='0.3'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(90 10 740)'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(120 10 740)'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(150 10 740)' fill='%23FF2E93' fill-opacity='0.3'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(180 10 740)'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(210 10 740)'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(240 10 740)'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(270 10 740)' fill='%23B77DFF' fill-opacity='0.3'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(300 10 740)' fill='%2319E3FF' fill-opacity='0.3'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(330 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(7.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(22.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(37.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(52.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(67.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(82.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(97.5 10 740)' fill='%23FF2E93' fill-opacity='0.3'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(112.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(127.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(142.5 10 740)' fill='%23FF2E93' fill-opacity='0.3'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(157.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(172.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(187.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(202.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(217.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(232.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(247.5 10 740)' fill='%23FF2E93' fill-opacity='0.3'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(262.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(277.5 10 740)' fill='%2319E3FF' fill-opacity='0.3'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(292.5 10 740)' fill='%23FF6B3D' fill-opacity='0.3'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(307.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(322.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(337.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(352.5 10 740)'/%3E%3Ccircle cx='10' cy='581.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='37.5' cy='584.3' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='64.1' cy='591.4' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='89' cy='603.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='111.6' cy='618.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='131.1' cy='638.4' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='146.9' cy='661' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='158.6' cy='685.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='165.7' cy='712.5' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='168.1' cy='740' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='165.7' cy='767.5' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='158.6' cy='794.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='146.9' cy='819' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='131.1' cy='841.6' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='111.6' cy='861.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='89' cy='876.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='64.1' cy='888.6' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='37.5' cy='895.7' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='10' cy='898.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-17.5' cy='895.7' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-44.1' cy='888.6' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-69.1' cy='876.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-91.6' cy='861.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-111.1' cy='841.6' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-126.9' cy='819.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-138.6' cy='794.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-145.7' cy='767.5' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-148.1' cy='740' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-145.7' cy='712.5' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-138.6' cy='685.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-126.9' cy='661' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-111.1' cy='638.4' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-91.6' cy='618.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-69.1' cy='603.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-44.1' cy='591.4' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-17.5' cy='584.3' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat}
 :root[data-theme="light"] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 844' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%238A6F5E' stroke-opacity='0.34' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M-10 860Q20 700 70 560'/%3E%3Cpath d='M-2.2 820.3Q-1.2 792.9 -39.6 776.3Q-29.4 816.9 -2.2 820.3Z' fill='%23D4857A' fill-opacity='0.34'/%3E%3Cpath d='M-2.2 820.3L-32.1 785.1' opacity='.7'/%3E%3Cpath d='M-2.2 820.3Q24.1 827.9 49.6 794.7Q7.7 794.8 -2.2 820.3Z' fill='%239B84C9' fill-opacity='0.34'/%3E%3Cpath d='M-2.2 820.3L39.2 799.8' opacity='.7'/%3E%3Cpath d='M6.2 781.2Q7.6 755.9 -27.6 739.9Q-18.8 777.6 6.2 781.2Z'/%3E%3Cpath d='M6.2 781.2L-20.8 748.1' opacity='.7'/%3E%3Cpath d='M6.2 781.2Q30.5 788.7 54.6 758.4Q15.9 757.8 6.2 781.2Z'/%3E%3Cpath d='M6.2 781.2L44.9 763' opacity='.7'/%3E%3Cpath d='M15.3 742.8Q17 719.5 -15.1 704.1Q-7.7 739 15.3 742.8Z' fill='%23E9B949' fill-opacity='0.34'/%3E%3Cpath d='M15.3 742.8L-9 711.9' opacity='.7'/%3E%3Cpath d='M15.3 742.8Q37.5 750.1 60.2 722.7Q24.6 721.4 15.3 742.8Z' fill='%23D4857A' fill-opacity='0.34'/%3E%3Cpath d='M15.3 742.8L51.2 726.7' opacity='.7'/%3E%3Cpath d='M25 705Q27 683.8 -2.1 669.1Q4 701.1 25 705Z'/%3E%3Cpath d='M25 705L3.3 676.3' opacity='.7'/%3E%3Cpath d='M25 705Q45.1 712.1 66.4 687.4Q33.8 685.6 25 705Z' fill='%237FAE8A' fill-opacity='0.34'/%3E%3Cpath d='M25 705L58.1 690.9' opacity='.7'/%3E%3Cpath d='M35.3 667.8Q37.5 648.6 11.4 634.9Q16.4 663.9 35.3 667.8Z'/%3E%3Cpath d='M35.3 667.8L16.2 641.5' opacity='.7'/%3E%3Cpath d='M35.3 667.8Q53.4 674.6 73.1 652.6Q43.7 650.4 35.3 667.8Z' fill='%239B84C9' fill-opacity='0.34'/%3E%3Cpath d='M35.3 667.8L65.5 655.7' opacity='.7'/%3E%3Cpath d='M46.2 631.2Q48.6 614.1 25.5 601.3Q29.4 627.4 46.2 631.2Z' fill='%23E9B949' fill-opacity='0.34'/%3E%3Cpath d='M46.2 631.2L29.6 607.3' opacity='.7'/%3E%3Cpath d='M46.2 631.2Q62.3 637.6 80.3 618.3Q54 615.8 46.2 631.2Z'/%3E%3Cpath d='M46.2 631.2L73.5 620.9' opacity='.7'/%3E%3Cpath d='M57.8 595.3Q60.2 580.2 40 568.5Q43 591.6 57.8 595.3Z' fill='%235E93A1' fill-opacity='0.34'/%3E%3Cpath d='M57.8 595.3L43.6 573.9' opacity='.7'/%3E%3Cpath d='M57.8 595.3Q71.9 601.2 88.1 584.5Q65 581.8 57.8 595.3Z' fill='%23D4857A' fill-opacity='0.34'/%3E%3Cpath d='M57.8 595.3L82.1 586.7' opacity='.7'/%3E%3Cpath d='M40 870Q70 760 190 640'/%3E%3Cpath d='M50.4 838.4Q55.1 815.2 24.8 795.7Q27.8 831.6 50.4 838.4Z'/%3E%3Cpath d='M50.4 838.4L29.9 804.2' opacity='.7'/%3E%3Cpath d='M50.4 838.4Q71.7 848.5 98 823.9Q62.4 818.1 50.4 838.4Z'/%3E%3Cpath d='M50.4 838.4L88.5 826.8' opacity='.7'/%3E%3Cpath d='M64.5 806.3Q70.7 785.7 44.7 765.3Q44.5 798.3 64.5 806.3Z' fill='%23D4857A' fill-opacity='0.34'/%3E%3Cpath d='M64.5 806.3L48.7 773.5' opacity='.7'/%3E%3Cpath d='M64.5 806.3Q83 817.3 109.1 797.1Q77.1 788.8 64.5 806.3Z' fill='%23E9B949' fill-opacity='0.34'/%3E%3Cpath d='M64.5 806.3L100.1 798.9' opacity='.7'/%3E%3Cpath d='M82.2 773.9Q89.4 755.7 67.4 735.4Q64.7 765.1 82.2 773.9Z'/%3E%3Cpath d='M82.2 773.9L70.4 743.1' opacity='.7'/%3E%3Cpath d='M82.2 773.9Q98.2 785.2 123.2 768.8Q95 759 82.2 773.9Z'/%3E%3Cpath d='M82.2 773.9L115 769.8' opacity='.7'/%3E%3Cpath d='M103.7 741Q111.3 725.2 92.9 705.6Q88.6 732.1 103.7 741Z' fill='%237FAE8A' fill-opacity='0.34'/%3E%3Cpath d='M103.7 741L95.1 712.7' opacity='.7'/%3E%3Cpath d='M103.7 741Q117.2 752.2 140.7 739.2Q116 728.5 103.7 741Z' fill='%23D4857A' fill-opacity='0.34'/%3E%3Cpath d='M103.7 741L133.3 739.5' opacity='.7'/%3E%3Cpath d='M128.8 707.8Q136.4 694.2 121.3 675.8Q115.9 699 128.8 707.8Z'/%3E%3Cpath d='M128.8 707.8L122.8 682.2' opacity='.7'/%3E%3Cpath d='M128.8 707.8Q140.1 718.4 161.6 708.2Q140.4 697.4 128.8 707.8Z' fill='%239B84C9' fill-opacity='0.34'/%3E%3Cpath d='M128.8 707.8L155 708.1' opacity='.7'/%3E%3Cpath d='M157.6 674.1Q164.8 662.7 152.6 646Q146.8 665.8 157.6 674.1Z'/%3E%3Cpath d='M157.6 674.1L153.6 651.6' opacity='.7'/%3E%3Cpath d='M157.6 674.1Q166.9 683.9 186 676.1Q168.2 665.7 157.6 674.1Z'/%3E%3Cpath d='M157.6 674.1L180.3 675.7' opacity='.7'/%3E%3Cpath d='M410 280Q398 380 330 470'/%3E%3Cpath d='M406.1 304.8Q405.5 333.1 445.3 349.7Q434.2 308 406.1 304.8Z' fill='%237FAE8A' fill-opacity='0.34'/%3E%3Cpath d='M406.1 304.8L437.5 340.8' opacity='.7'/%3E%3Cpath d='M406.1 304.8Q378.9 297.4 353.1 332Q396.2 331.3 406.1 304.8Z' fill='%237FAE8A' fill-opacity='0.34'/%3E%3Cpath d='M406.1 304.8L363.7 326.6' opacity='.7'/%3E%3Cpath d='M400.5 329.4Q398.1 355.4 433.8 373.4Q426.2 334.1 400.5 329.4Z'/%3E%3Cpath d='M400.5 329.4L427.1 364.6' opacity='.7'/%3E%3Cpath d='M400.5 329.4Q375.8 320.7 349.7 351Q389.6 353.2 400.5 329.4Z'/%3E%3Cpath d='M400.5 329.4L359.9 346.7' opacity='.7'/%3E%3Cpath d='M393.1 353.6Q389.2 377.4 420.8 396.2Q416.5 359.6 393.1 353.6Z'/%3E%3Cpath d='M393.1 353.6L415.3 387.6' opacity='.7'/%3E%3Cpath d='M393.1 353.6Q371 344 345.1 370.2Q381.6 374.8 393.1 353.6Z'/%3E%3Cpath d='M393.1 353.6L354.7 366.9' opacity='.7'/%3E%3Cpath d='M384 377.5Q378.9 398.9 406.6 418Q404.9 384.4 384 377.5Z'/%3E%3Cpath d='M384 377.5L402.1 409.9' opacity='.7'/%3E%3Cpath d='M384 377.5Q364.4 367.4 339.2 389.6Q372.2 396.1 384 377.5Z'/%3E%3Cpath d='M384 377.5L348.2 387.2' opacity='.7'/%3E%3Cpath d='M373.1 401.1Q367.3 420.1 391.1 439Q391.6 408.6 373.1 401.1Z' fill='%239B84C9' fill-opacity='0.34'/%3E%3Cpath d='M373.1 401.1L387.5 431.5' opacity='.7'/%3E%3Cpath d='M373.1 401.1Q356.1 390.8 331.9 409.4Q361.4 417.2 373.1 401.1Z'/%3E%3Cpath d='M373.1 401.1L340.2 407.7' opacity='.7'/%3E%3Cpath d='M360.5 424.4Q354.2 441.1 374.4 459.3Q376.5 432.1 360.5 424.4Z'/%3E%3Cpath d='M360.5 424.4L371.6 452.3' opacity='.7'/%3E%3Cpath d='M360.5 424.4Q345.8 414.2 323.2 429.4Q349.1 438.1 360.5 424.4Z' fill='%23E9B949' fill-opacity='0.34'/%3E%3Cpath d='M360.5 424.4L330.7 428.4' opacity='.7'/%3E%3Cpath d='M346.1 447.3Q339.7 461.7 356.5 478.9Q359.9 455.1 346.1 447.3Z' fill='%23E9B949' fill-opacity='0.34'/%3E%3Cpath d='M346.1 447.3L354.4 472.6' opacity='.7'/%3E%3Cpath d='M346.1 447.3Q333.8 437.6 313 449.8Q335.3 458.8 346.1 447.3Z'/%3E%3Cpath d='M346.1 447.3L319.6 449.3' opacity='.7'/%3E%3Cpath d='M330 -10Q300 30 200 130'/%3E%3Cpath d='M318.1 5Q307.2 23.6 327.6 49.4Q335.6 17.5 318.1 5Z' fill='%23D4857A' fill-opacity='0.34'/%3E%3Cpath d='M318.1 5L325.7 40.5' opacity='.7'/%3E%3Cpath d='M318.1 5Q302.6 -10 272.7 3.6Q301.7 19 318.1 5Z'/%3E%3Cpath d='M318.1 5L281.7 3.9' opacity='.7'/%3E%3Cpath d='M302.2 23.3Q291.9 39.7 309.6 63.5Q317.6 35 302.2 23.3Z'/%3E%3Cpath d='M302.2 23.3L308.1 55.5' opacity='.7'/%3E%3Cpath d='M302.2 23.3Q288.8 9.4 261.5 20.7Q287.1 35.5 302.2 23.3Z' fill='%23D4857A' fill-opacity='0.34'/%3E%3Cpath d='M302.2 23.3L269.6 21.3' opacity='.7'/%3E%3Cpath d='M282.5 45Q273.1 59.4 288.2 80.8Q296 55.7 282.5 45Z'/%3E%3Cpath d='M282.5 45L287.1 73.6' opacity='.7'/%3E%3Cpath d='M282.5 45Q270.8 32.4 246.4 41.9Q268.9 55.5 282.5 45Z'/%3E%3Cpath d='M282.5 45L253.6 42.5' opacity='.7'/%3E%3Cpath d='M258.9 70Q250.4 82.4 263.4 101.3Q270.5 79.5 258.9 70Z'/%3E%3Cpath d='M258.9 70L262.5 95.1' opacity='.7'/%3E%3Cpath d='M258.9 70Q248.9 58.8 227.4 66.8Q246.8 79 258.9 70Z'/%3E%3Cpath d='M258.9 70L233.7 67.4' opacity='.7'/%3E%3Cpath d='M231.4 98.3Q224 108.9 234.9 125.2Q241.2 106.6 231.4 98.3Z' fill='%237FAE8A' fill-opacity='0.34'/%3E%3Cpath d='M231.4 98.3L234.2 119.8' opacity='.7'/%3E%3Cpath d='M231.4 98.3Q222.9 88.7 204.5 95.3Q221 105.9 231.4 98.3Z' fill='%23E9B949' fill-opacity='0.34'/%3E%3Cpath d='M231.4 98.3L209.9 95.9' opacity='.7'/%3E%3Cpath d='M405 520Q390 610 330 700'/%3E%3Cpath d='M398.8 550Q397.1 570.6 425.6 584.4Q419.1 553.4 398.8 550Z'/%3E%3Cpath d='M398.8 550L420.2 577.5' opacity='.7'/%3E%3Cpath d='M398.8 550Q379.1 543.4 358.9 567.7Q390.5 568.9 398.8 550Z'/%3E%3Cpath d='M398.8 550L366.9 564.2' opacity='.7'/%3E%3Cpath d='M390 580Q387.1 598.4 411.7 612.7Q408 584.5 390 580Z'/%3E%3Cpath d='M390 580L407.3 606.1' opacity='.7'/%3E%3Cpath d='M390 580Q372.9 572.8 353.1 593.1Q381.3 596.4 390 580Z'/%3E%3Cpath d='M390 580L360.5 590.5' opacity='.7'/%3E%3Cpath d='M378.8 610Q375 626.1 395.8 640.3Q394.4 615.2 378.8 610Z'/%3E%3Cpath d='M378.8 610L392.4 634.3' opacity='.7'/%3E%3Cpath d='M378.8 610Q364.1 602.5 345.2 619.2Q370 624 378.8 610Z'/%3E%3Cpath d='M378.8 610L351.9 617.4' opacity='.7'/%3E%3Cpath d='M365 640Q360.8 653.8 378.1 667.5Q378.4 645.4 365 640Z' fill='%239B84C9' fill-opacity='0.34'/%3E%3Cpath d='M365 640L375.4 662' opacity='.7'/%3E%3Cpath d='M365 640Q352.6 632.6 335.2 646Q356.5 651.6 365 640Z'/%3E%3Cpath d='M365 640L341.2 644.8' opacity='.7'/%3E%3Cpath d='M348.8 670Q344.4 681.5 358.4 694.2Q359.8 675.4 348.8 670Z' fill='%23D4857A' fill-opacity='0.34'/%3E%3Cpath d='M348.8 670L356.5 689.3' opacity='.7'/%3E%3Cpath d='M348.8 670Q338.6 663 323 673.5Q340.9 679.5 348.8 670Z'/%3E%3Cpath d='M348.8 670L328.1 672.8' opacity='.7'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat}
@@ -927,7 +944,6 @@ input,textarea{caret-color:var(--accent)}
 .setc.on{box-shadow:0 0 0 1px var(--accent),0 0 20px -6px var(--gl-accent)}
 .sw[aria-checked=true]{box-shadow:0 0 14px -3px var(--gl-accent)}
 .pj-cl{box-shadow:0 0 24px -12px var(--gl-find)}
-.bb.scan{box-shadow:0 0 26px -6px var(--gl-find)}
 :root:not([data-theme="light"]) .bbar{box-shadow:0 -12px 32px -20px var(--gl-find)}
 .tile::before{box-shadow:0 0 8px var(--k)}
 :root:not([data-theme="light"]) .dot:not(.unk):not(.out){
@@ -1027,7 +1043,7 @@ return s;
 }
 LANG = detectLang();
 let EN = (typeof window !== 'undefined' && window.__EN) || {};
-const EN_URL = 'en.js?v=096c7760';
+const EN_URL = 'en.js?v=fe824172';
 function loadEnglish(done) {
 const s = document.createElement('script'), fail = () => toast(T('L’anglais demande une connexion la première fois.'));
 s.src = EN_URL;
@@ -1701,7 +1717,7 @@ const LS = 'feutres-v1';
 const DOC = 'inv/state';
 const STANDALONE = /*STANDALONE*/true;
 const SEED = /*SEED*/null;
-const APP_VER = '2.23';
+const APP_VER = '2.24';
 
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } };
@@ -2515,7 +2531,7 @@ lead: Object.assign({}, precise, { ink: 1, inkZone: 1, vivid: 1.4, chromaW: 20 }
 function mysOptions(over) {
 const base = {
 preset: 'normal', colors: 14, minColors: 10, minSep: 6, rare: 0.75, minGain: 0.0004,
-orient: 'auto', margin: 5, gap: 3, legW: 30, legH: 5.5, stroke: 0.25,
+orient: 'auto', legOnPage: 30, margin: 5, gap: 3, legW: 30, legH: 5.5, stroke: 0.25,
 digitMm: 2.4, digitMinMm: 0, numStroke: 0.22, clearMm: 0.2, minAreaMm2: 7, slackPx: 1.2,
 blurMm: 0, voteMm: 0, curveMm: 0.3, cornerMm: 0, cornerDeg: 60, cellMm: 0, bilateral: 1,
 sigma: 30, modePasses: 2, maxMerge: 5, minWidthMm: 1.6,
@@ -2547,6 +2563,7 @@ return { w: cols * o.legW, h: rows * o.legH, cols, rows };
 }
 function mysLayout(o, aspect) {
 const k = o.colors + (o.ink ? 2 : 0) + (o.lineLight ? 2 : 0), m = o.margin, outs = [];
+if (o.colors > o.legOnPage) return mysLayout2(o, aspect, k);
 const lands = o.orient === 'land' ? [true] : o.orient === 'port' ? [false] : [false, true];
 for (const land of lands) {
 const pw = land ? 297 : 210, ph = land ? 210 : 297, W = pw - 2 * m, H = ph - 2 * m;
@@ -2558,6 +2575,19 @@ const pal = side ? { x: m + w + o.gap, y: m } : { x: m, y: m + h + o.gap };
 outs.push({ land, pw, ph, box: { x: m, y: m, w, h }, pal: Object.assign(pal, g, { side }) });
 }
 }
+return outs.reduce((a, b) => (b.box.w * b.box.h > a.box.w * a.box.h + 1e-6 ? b : a));
+}
+function mysLayout2(o, aspect, k) {
+const m = o.margin;
+const lands = o.orient === 'land' ? [true] : o.orient === 'port' ? [false] : [false, true];
+const outs = lands.map(land => {
+const pw = land ? 297 : 210, ph = land ? 210 : 297, W = pw - 2 * m, H = ph - 2 * m;
+const w = Math.max(10, Math.min(W, H * aspect));
+const cols = Math.ceil(k / Math.max(1, Math.floor(H / o.legH))), rows = Math.ceil(k / cols);
+const pal = { x: m, y: m, w: cols * o.legW, h: rows * o.legH, cols, rows, side: false };
+pal.page2 = true;
+return { land, pw, ph, box: { x: m, y: m, w, h: w / aspect }, pal };
+});
 return outs.reduce((a, b) => (b.box.w * b.box.h > a.box.w * a.box.h + 1e-6 ? b : a));
 }
 function mysPlan(o, w, h, g) {
@@ -4313,6 +4343,26 @@ tx: t[0], ty: t[1] + ch / 2 + 0.75,
 });
 }
 
+function mysLegPlace(lay, k, o) {
+const m = o.margin, W = lay.pw - 2 * m, H = lay.ph - 2 * m, b = lay.box, e = 1e-6;
+const sg = mysLegBox(k, W, H, true, o);
+if (b.w + o.gap + sg.w <= W + e && sg.h <= H + e) {
+return Object.assign({ x: m + b.w + o.gap, y: m, side: true }, sg);
+}
+const bg = mysLegBox(k, W, H, false, o);
+if (b.h + o.gap + bg.h <= H + e && bg.w <= W + e) {
+return Object.assign({ x: m, y: m + b.h + o.gap, side: false }, bg);
+}
+return null;
+}
+function mysLegFit(st) {
+const lay = st.plan.lay, o = st.o;
+if (!lay.pal.page2 || st.pal.length > o.legOnPage) return;
+const notes = (st.pen != null && st.pen >= 0 ? 1 : 0) + (st.paper != null ? 1 : 0);
+const pal = mysLegPlace(lay, st.pal.length + notes, o);
+if (pal) lay.pal = pal;
+}
+
 function mysDraw(st) {
 const plan = st.plan, b = plan.lay.box, s = plan.s;
 const page = (cv) => {
@@ -4327,6 +4377,7 @@ const curves = st.curves.map(page);
 const nums = mysNumbers(st);
 return {
 page: { w: plan.lay.pw, h: plan.lay.ph },
+two: !!plan.lay.pal.page2,
 box: b,
 o: st.o,
 curves,
@@ -4371,10 +4422,19 @@ W + 'mm" height="' + H + 'mm" viewBox="0 0 ' + W + ' ' + H + '">',
 '" stroke-width="' + sw + '" stroke-linejoin="miter"/>',
 '<path stroke-width="' + sw + '" d="' + paths + '"/>',
 '<g stroke-width="' + d.o.numStroke + '">' + mysSvgNums(d) + '</g></g>',
-'<g font-family="Helvetica,Arial,sans-serif" stroke="#000" stroke-width="' + sw + '">' +
-mysSvgLegend(d) + '</g>',
+d.two ? '' : mysSvgLegG(d),
 '</svg>',
 ].join('\n');
+}
+function mysSvgLegG(d) {
+return '<g font-family="Helvetica,Arial,sans-serif" stroke="#000" stroke-width="' +
+d.o.stroke + '">' + mysSvgLegend(d) + '</g>';
+}
+function mysSvgLeg(d) {
+const W = d.page.w, H = d.page.h;
+return d.two ? '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + 'mm" height="' + H +
+'mm" viewBox="0 0 ' + W + ' ' + H + '">\n<rect width="' + W + '" height="' + H +
+'" fill="#fff"/>\n' + mysSvgLegG(d) + '\n</svg>' : '';
 }
 
 function mysPdfPath(c, closed) {
@@ -4389,7 +4449,7 @@ function mysPdfText(s) {
 const t = String(s).replace(/[^ -ÿ]/g, '?');
 return '(' + t.replace(/[\\()]/g, '\\$&') + ')';
 }
-function mysPdfContent(d) {
+function mysPdfContent(d, part) {
 const k = 72 / 25.4, f = (v) => mysFmt(Math.round(v * 100)), b = d.box, a = [];
 const dig = (n, adv) => n.s.split('').map((ch, i) => d.glyphs.polys[ch].map((l) => l.map((p, j) =>
 f(n.x + (n.k || 1) * (i * adv + p[0])) + ' ' + f(n.y + (n.k || 1) * p[1]) +
@@ -4397,12 +4457,14 @@ f(n.x + (n.k || 1) * (i * adv + p[0])) + ' ' + f(n.y + (n.k || 1) * p[1]) +
 ).join(' ');
 a.push('q ' + k.toFixed(6) + ' 0 0 -' + k.toFixed(6) + ' 0 ' + (d.page.h * k).toFixed(3) + ' cm');
 a.push('0 G 0 g 1 J 1 j ' + d.o.stroke + ' w 0 j');
+if (part !== 'leg') {
 a.push(f(b.x) + ' ' + f(b.y) + ' ' + f(b.w) + ' ' + f(b.h) + ' re S 1 j');
 d.curves.forEach((c) => a.push(mysPdfPath(c.c, c.closed)));
 a.push(d.o.numStroke + ' w');
 d.nums.forEach((n) => a.push(dig(n, d.glyphs.adv)));
-a.push(d.o.stroke + ' w');
-d.rows.forEach((r) => {
+}
+a.push(d.o.stroke + ' w 1 j');
+(part === 'draw' ? [] : d.rows).forEach((r) => {
 const c = r.rgb.map((v) => (v / 255).toFixed(3)).join(' ');
 a.push(c + ' rg ' + f(r.sx) + ' ' + f(r.sy) + ' ' + f(r.sw) + ' ' + f(r.sh) + ' re B 0 g');
 const num = f(r.nx) + ' ' + f(r.ny) + ' Tm ' + mysPdfText(r.n);
@@ -4419,19 +4481,23 @@ return a.join('\n');
 }
 
 function mysPdf(d) {
-const k = 72 / 25.4, content = mysPdfContent(d);
+const k = 72 / 25.4, parts = d.two ? ['draw', 'leg'] : [''];
 const font = (name) => '<< /Type /Font /Subtype /Type1 /BaseFont /' + name +
 ' /Encoding /WinAnsiEncoding >>';
 const objs = [
 '<< /Type /Catalog /Pages 2 0 R >>',
-'<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
-'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + (d.page.w * k).toFixed(2) + ' ' +
-(d.page.h * k).toFixed(2) + '] /Contents 4 0 R /Resources ' +
-'<< /Font << /F1 5 0 R /F2 6 0 R >> >> >>',
-'<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream',
+'<< /Type /Pages /Kids [' + parts.map((_, i) => (5 + 2 * i) + ' 0 R').join(' ') + '] /Count ' +
+parts.length + ' >>',
 font('Helvetica'),
 font('Helvetica-Bold'),
 ];
+parts.forEach((part, i) => {
+const content = mysPdfContent(d, part);
+objs.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + (d.page.w * k).toFixed(2) + ' ' +
+(d.page.h * k).toFixed(2) + '] /Contents ' + (6 + 2 * i) + ' 0 R /Resources ' +
+'<< /Font << /F1 3 0 R /F2 4 0 R >> >> >>');
+objs.push('<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream');
+});
 let s = '%PDF-1.4\n%âãÏÓ\n';
 const off = [];
 objs.forEach((body, i) => {
@@ -4512,6 +4578,7 @@ st.curves.push({ c: mysFitChain(sm, p.closed, st.o.fitTol), closed: p.closed });
 }
 }
 function mysStDraw(st) {
+mysLegFit(st);
 st.draw = mysDraw(st);
 }
 function mysStSvg(st) {
@@ -4753,10 +4820,6 @@ const brandMark = () => `<svg class="bm" viewBox="0 0 44 44" aria-hidden="true">
 [[12, 12], [22, 12], [32, 12], [12, 22], [22, 22], [12, 32]].map((p, i) => `<circle class="d${i + 1}" cx="${p[0]}" cy="${p[1]}" r="4"/>`).join('') +
 `<path class="pen" d="M36 22 26 33"/><path class="tip" d="M26 33 24 36"/></svg>`;
 const brandTitle = () => `<div class="title">${brandMark()}<div class="wm"><h1><span class="w1">${T('Mes')}</span> <span class="w2">${T('feutres')}</span></h1><i class="stroke"></i></div></div>`;
-function segHTML(tab, nCol, nPro) {
-const b = (k, label, n, what) => `<button class="seg-b" data-act="tab" data-k="${k}" aria-pressed="${tab === k}" aria-label="${esc(label + ', ' + what)}">${label}<span class="seg-n" aria-hidden="true">${n}</span></button>`;
-return `<div class="seg" role="group" aria-label="${esc(T('Affichage'))}">${b('col', T('Collection'), nCol, plural(nCol, T('produit'), T('produits')))}${b('pro', T('Projets'), nPro, plural(nPro, T('projet'), T('projets')))}</div>`;
-}
 const homeTab = () => (ui.hq.trim() ? 'col' : ui.tab);
 
 const SKELETON = () => `
@@ -4765,7 +4828,6 @@ const SKELETON = () => `
     ${brandTitle()}
     <button class="ibtn" data-act="help" aria-label="${T('Notice d’utilisation')}">${ic('help')}</button>
   </div>
-  <div data-r="seg"></div>
   <div class="statrow"><div class="stat" data-r="stat"></div>${langBtn()}</div>
 </header>
 <div class="homesearch"><label class="search">${ic('search')}<input type="search" data-in="hq" placeholder="${T('Numéro, couleur, note…')}" aria-label="${T('Rechercher coffrets et feutres')}" autocomplete="off" enterkeyhint="search"></label><button class="ibtn" data-act="find" aria-label="${T('Trouver par couleur')}">${ic('palette')}</button></div>
@@ -4775,15 +4837,27 @@ const SKELETON = () => `
 <div data-r="bk"></div>
 <main data-r="home"></main>
 <button class="fab" data-act="newset" aria-label="${T('Ajouter un coffret')}">${ic('plus')}</button>
+<button class="fab fab-pj" data-act="pjadd" aria-label="${T('Charger une image ou une photo')}">${ic('image')}<i class="fab-plus">${ic('plus')}</i></button>
 ${bbarHTML()}`;
 const langBtn = () => `<button class="langbtn" data-act="lang" aria-label="Langue · Language">${ic('globe')}<span>${LANG.toUpperCase()}</span></button>`;
 
+const bbTab = (k, icon, label) => `<button class="bb" data-act="tab" data-k="${k}">${ic(icon)}<span>${label} <b class="bbn" data-r="${k}n"></b></span></button>`;
 const bbarHTML = () => `<nav class="bbar" aria-label="${esc(T('Barre du bas'))}">
-  <button class="bb" data-act="bhome" aria-current="page">${ic('layers')}<span>${T('Collection')}</span></button>
-  <button class="bb scan" data-act="scan">${ic('camera')}<span>${T('Scanner')}</span></button>
-  <button class="bb" data-act="tile" data-k="cart">${ic('bag')}<span class="nbadge" data-r="cartn"></span><span>${T('À racheter')}</span></button>
+  ${bbTab('pro', 'palette', T('Projets'))}
+  ${bbTab('col', 'layers', T('Collection'))}
+  <button class="bb" data-act="tile" data-k="cart">${ic('bag')}<span>${T('À racheter')} <b class="bbn buy" data-r="cartn"></b></span></button>
   <button class="bb" data-act="hmenu">${ic('more')}<span>${T('Menu')}</span></button>
 </nav>`;
+function bbarSync(tab, n) {
+setR(document, 'pron', String(n.pro));
+setR(document, 'coln', String(n.sets));
+setR(document, 'cartn', n.cart ? String(n.cart) : '');
+$$('.bbar [data-act="tab"]').forEach(b => {
+if (b.dataset.k === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+const what = b.dataset.k === 'pro' ? plural(n.pro, T('projet'), T('projets')) : plural(n.sets, T('coffret'), T('coffrets'));
+b.setAttribute('aria-label', (b.dataset.k === 'pro' ? T('Projets') : T('Collection')) + ', ' + what);
+});
+}
 
 function mosaicHTML(set) {
 const cols = [];
@@ -4854,8 +4928,7 @@ setR(document, 'home', qn ? searchHTML(qn) : (M.prods.length ? brandsHTML(M.prod
 function renderHome() {
 const t = totals(), pro = homeTab() === 'pro';
 document.body.dataset.tab = pro ? 'pro' : 'col';
-setR(document, 'seg', segHTML(homeTab(), M.prods.length, pjAll().length));
-setR(document, 'cartn', t.cart ? String(t.cart) : '');
+bbarSync(homeTab(), { pro: pjAll().length, sets: M.prods.reduce((n, P) => n + P.sets.length, 0), cart: t.cart });
 setR(document, 'tiles', tilesHTML(t));
 setR(document, 'tour', pro ? '' : tourInviteHTML());
 setR(document, 'proj', pro ? projHomeHTML() : '');
@@ -5471,8 +5544,11 @@ const a = [];
 a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
-a.push(['spark', 'Nouveautés de la version 2.19', `
-    <ul><li><b>La liste d’achat par fournisseur</b> : en haut de « À racheter », trois choix, et une phrase dessous qui dit ce que fait celui qui est pris. <b>Prix des coffrets</b> prend le prix donné à chaque coffret dans la liste. <b>Le moins cher</b> répartit les feutres entre tes fournisseurs pour payer le moins possible, <b>frais de port</b> compris (huit fournisseurs essayés au plus) ; dans la comparaison, « Le moins cher de chaque feutre » ne compte pas le port. <b>Un seul fournisseur</b> achète tout au même endroit. Le total est toujours affiché en bas, avec le détail par fournisseur ; un bouton d’échange change le fournisseur d’un feutre ; chaque fournisseur a « Copier » et « Tout acheté ». Sur la fiche d’un feutre, décoche <b>Vendu ici</b> chez un fournisseur qui ne le vend pas.</li>
+a.push(['spark', 'Nouveautés de la version 2.24', `
+    <ul><li><b>Une seule barre, en bas</b> : <b>Projets</b>, <b>Collection</b>, <b>À racheter</b> et <b>Menu</b>, avec le nombre de projets, de coffrets et de feutres à racheter. Les onglets du haut et le bouton Scanner disparaissent.</li>
+    <li><b>Le bouton image de Projets</b> charge une image ou une photo, puis propose de trouver ses feutres ou d’en faire une page A4.</li>
+    <li><b>Redresser une photo verticale</b> sans faire défiler : la photo s’ajuste à l’écran et les boutons restent visibles.</li>
+    <li><b>La liste d’achat par fournisseur</b> : en haut de « À racheter », trois choix, et une phrase dessous qui dit ce que fait celui qui est pris. <b>Prix des coffrets</b> prend le prix donné à chaque coffret dans la liste. <b>Le moins cher</b> répartit les feutres entre tes fournisseurs pour payer le moins possible, <b>frais de port</b> compris (huit fournisseurs essayés au plus) ; dans la comparaison, « Le moins cher de chaque feutre » ne compte pas le port. <b>Un seul fournisseur</b> achète tout au même endroit. Le total est toujours affiché en bas, avec le détail par fournisseur ; un bouton d’échange change le fournisseur d’un feutre ; chaque fournisseur a « Copier » et « Tout acheté ». Sur la fiche d’un feutre, décoche <b>Vendu ici</b> chez un fournisseur qui ne le vend pas.</li>
     <li><b>Plusieurs gammes sur un coloriage</b> : coche acryliques, gel pens, alcool… pour les combiner sur une page A4 ou dans un projet. Le <b>pailleté</b> n’est jamais choisi tout seul ; avec <b>Pailleté en touches</b>, tu remplaces toi-même un feutre par un pailleté.</li>
     <li><b>Par couleur ou par taille</b> : le feutre le plus proche de chaque couleur, ou une gamme pour les petites zones (le gel) et une autre pour les grandes (l’acrylique). Sur une page A4, le dessin entier s’affiche avec les petites zones hachurées et le seuil se règle sans refaire le calcul ; sur un projet, ajoute la photo du coloriage en entier.</li>
     <li><b>Types de coffret</b> (standard, pailleté, métallisé, fluo, pastel, ou le tien) dans la fiche d’un coffret.</li>
@@ -5483,11 +5559,11 @@ a.push(['spark', 'Nouveautés de la version 2.19', `
     <li><b>Enregistrer sur le téléphone</b> : le PDF et le SVG de la page A4 sont téléchargés sur le téléphone (sur iPhone, choisis « Enregistrer dans Fichiers »).</li>
     <li><b>Un projet de page A4 s’ouvre sur le coloriage vide</b>, à agrandir ou à enregistrer de nouveau ; <b>Lecture des couleurs</b> montre la palette numérotée de la page.</li>
     <li><b>Précis, plus fidèle</b> : les traits fins et clairs (liseré, frettes) sont gardés comme zones à laisser en blanc, et les angles restent nets. Le calcul est un peu plus long.</li>
-    <li><b>De 10 à 30 couleurs</b> pour la page A4 (10, 14, 18, 22, 26 ou 30) : plus fidèle avec une grande gamme, ou plus difficile à colorier. La légende, plus compacte, se place là où elle laisse le plus de place au dessin.</li>
+    <li><b>De 6 à 99 couleurs</b> pour la page A4 (6, 10, 20, 30, 50, 70 ou 99) : plus fidèle avec une grande gamme, ou plus difficile à colorier. Jusqu’à 30, la légende se place là où elle laisse le plus de place au dessin ; au-delà, elle passe sur une 2ᵉ page du PDF (et dans un second SVG), sauf si la photo en donne moins et laisse de la place.</li>
     <li><b>Page A4 plus fidèle</b> : la finesse <b>Précis</b> fait beaucoup de petites zones, toutes numérotées ; <b>Vitrail</b> transforme les plombs d’un vitrail ou d’un dessin à contours noirs en zones à colorier avec ton feutre le plus foncé.</li>
-    <li><b>Coloriage mystère</b> : chaque zone est découpée en cellules de 4 à 12 mm ; le dessin n’apparaît qu’une fois colorié.</li>
+    <li><b>Coloriage mystère</b> : chaque zone est découpée en cellules de 18, 13, 9, 6, 4 ou 3 mm ; le dessin n’apparaît qu’une fois colorié. Avec les plus petites, les chiffres descendent vers 1,3 mm : colorie avec une loupe et un bon éclairage.</li>
     <li><b>Redresser la photo</b> : fais glisser les 4 coins sur les bords de l’image, ils sont trouvés tout seuls sur un fond uni.</li>
-    <li><b>Page A4 à colorier</b> : dans l’onglet <b>Projets</b>, transforme une photo en page numérotée prête à imprimer (PDF ou SVG), avec les feutres de ta collection. Le calcul se fait sur ton téléphone, hors connexion.</li>
+    <li><b>Page A4 à colorier</b> : dans <b>Projets</b>, touche le bouton image puis « Page A4 à colorier » pour transformer une photo en page numérotée prête à imprimer (PDF ou SVG), avec les feutres de ta collection. Le calcul se fait sur ton téléphone, hors connexion.</li>
     <li>Tu peux choisir l’orientation, la finesse, le nombre de couleurs, et ne garder que les feutres que tu as en réserve.</li>
     <li><b>Créer un projet</b> garde la liste des feutres utilisés.</li></ul>`]);
 a.push(['search', 'Retrouver un feutre', `
@@ -5526,7 +5602,7 @@ a.push(['palette', 'Les couleurs des pastilles', `
     <p class="tip">Pour une photo fidèle : lumière du jour, sans flash, appareil bien à plat.</p>`]);
 a.push(['camera', 'Trouver les feutres d’un coloriage', `
     <p>Beaucoup de coloriages ont une <b>palette de pastilles de couleur</b> imprimée au-dessus du dessin. Photographie-la : l’appli lit les couleurs et cherche, dans <b>tous tes coffrets</b>, les feutres qui s’en approchent le plus.</p>
-    <ul><li>Touche <b>Scanner</b>, dans la barre du bas (ou ⋯ › Photo d’un nuancier), puis prends ou choisis une photo.</li>
+    <ul><li>Dans <b>Projets</b> (barre du bas), touche le bouton image, prends ou choisis une photo, puis « Trouver les feutres d’un coloriage » (ou ⋯ › Photo d’un nuancier).</li>
     <li>Chaque pastille repérée reçoit un feutre proposé, avec son degré de ressemblance. Si le plus proche est <b>épuisé</b>, l’appli propose celui que tu as encore.</li>
     <li><b>⇄</b> choisit un autre feutre, <b>✕</b> retire une couleur, et toucher la photo ajoute une pastille oubliée.</li>
     <li><b>Lecture des couleurs</b>, sous le nom du projet : <b>Auto</b> prend le papier pour blanc et corrige la lampe et les ombres, <b>Manuelle</b> te laisse toucher une zone blanche de la photo, <b>Aucune</b> garde les couleurs de l’appareil. Pour une capture d’écran ou un PDF, choisis <b>Capture d’écran</b> : les couleurs sont exactes. Ces réglages ne sont possibles que tant que la photo est ouverte. Pour un projet fait depuis une <b>Page A4</b>, elle montre la palette numérotée du coloriage, et le coloriage vide s’affiche en haut du projet, prêt à être enregistré de nouveau.</li>
@@ -5594,8 +5670,11 @@ const a = [];
 a.push(['book', 'What is this app for?', `
     <p><b>My markers</b> is your notebook for coloring markers: free, no account, no ads. Each set (GuangNa, Flysea, Languo, Chen Rui…) is stored with all its numbers, shown as dots in the marker’s color.</p>
     <p>For each number, you note how many spares you have <b>in stock</b>, whether it is <b>out of stock</b> (you no longer have it) and whether you want to <b>buy it again</b>. A photo of a coloring page tells you which markers in your collection come closest.</p>${local ? '\n    <p>Your data stays <b>on this device</b>: nothing is sent, nothing is tracked.</p>' : ''}${legendHTML()}`, true]);
-a.push(['spark', 'What’s new in version 2.19', `
-    <ul><li><b>The shopping list by supplier</b>: at the top of the shopping list, three choices, and a sentence below that says what the chosen one does. <b>Set prices</b> uses the price given to each set in the list. <b>Cheapest</b> shares the markers between your suppliers to pay as little as possible, <b>shipping costs</b> included (eight suppliers tried at most); in the comparison, “The cheapest for each marker” leaves shipping out. <b>One supplier only</b> buys everything in one place. The total is always shown at the bottom, with the detail per supplier; a swap button changes the supplier of a marker; each supplier has “Copy” and “All bought”. On a marker’s card, switch off <b>Sold here</b> for a supplier that does not sell it.</li>
+a.push(['spark', 'What’s new in version 2.24', `
+    <ul><li><b>One bar, at the bottom</b>: <b>Projects</b>, <b>Collection</b>, <b>Shopping list</b> and <b>Menu</b>, with the number of projects, sets and markers to buy. The tabs at the top and the Scan button are gone.</li>
+    <li><b>The picture button of Projects</b> loads a picture or a photo, then offers to find its markers or to turn it into an A4 page.</li>
+    <li><b>Straighten a vertical photo</b> without scrolling: the photo fits the screen and the buttons stay in view.</li>
+    <li><b>The shopping list by supplier</b>: at the top of the shopping list, three choices, and a sentence below that says what the chosen one does. <b>Set prices</b> uses the price given to each set in the list. <b>Cheapest</b> shares the markers between your suppliers to pay as little as possible, <b>shipping costs</b> included (eight suppliers tried at most); in the comparison, “The cheapest for each marker” leaves shipping out. <b>One supplier only</b> buys everything in one place. The total is always shown at the bottom, with the detail per supplier; a swap button changes the supplier of a marker; each supplier has “Copy” and “All bought”. On a marker’s card, switch off <b>Sold here</b> for a supplier that does not sell it.</li>
     <li><b>Several ranges on one coloring</b>: tick acrylic, gel pens, alcohol… to combine them on an A4 page or in a project. <b>Glitter</b> is never chosen by itself; with <b>Glitter as accents</b> you swap a marker for a glitter one yourself.</li>
     <li><b>By color or by size</b>: the closest marker for each color, or one range for the small areas (gel) and another for the large ones (acrylic). On an A4 page the whole drawing is shown with the small areas hatched and the threshold changes without computing the page again; on a project, add the photo of the whole coloring.</li>
     <li><b>Types of set</b> (standard, glitter, metallic, neon, pastel, or your own) in the form of a set.</li>
@@ -5606,11 +5685,11 @@ a.push(['spark', 'What’s new in version 2.19', `
     <li><b>Save on your phone</b>: the PDF and the SVG of the A4 page are downloaded to the phone (on an iPhone, choose « Save to Files »).</li>
     <li><b>An A4 page project opens on the blank page</b>, to enlarge or save again; <b>Color reading</b> shows the numbered palette of the page.</li>
     <li><b>A more faithful Precise</b>: thin light lines (a binding, frets) are kept as areas to leave white, and corners stay sharp. It takes a little longer.</li>
-    <li><b>10 to 30 colors</b> for the A4 page (10, 14, 18, 22, 26 or 30): closer to the photo with a large range, or harder to color. The legend, more compact, goes where it leaves the most room for the drawing.</li>
+    <li><b>6 to 99 colors</b> for the A4 page (6, 10, 20, 30, 50, 70 or 99): closer to the photo with a large range, or harder to color. Up to 30, the legend goes where it leaves the most room for the drawing; above, it moves to a 2nd page of the PDF (and to a second SVG), unless the photo gives fewer and leaves room.</li>
     <li><b>A closer A4 page</b>: the <b>Precise</b> level of detail makes many small areas, all numbered; <b>Stained glass</b> turns the leads of a stained glass or of an outlined drawing into areas to color with your darkest marker.</li>
-    <li><b>Mystery coloring</b>: every area is cut into cells of 4 to 12 mm; the picture only shows once colored.</li>
+    <li><b>Mystery coloring</b>: every area is cut into cells of 18, 13, 9, 6, 4 or 3 mm; the picture only shows once colored. With the smallest ones the digits go down to about 1.3 mm: color with a magnifier and good light.</li>
     <li><b>Straighten the photo</b>: drag the 4 corners onto the edges of the picture; they are found by themselves on a plain background.</li>
-    <li><b>A4 coloring page</b>: in the <b>Projects</b> tab, turn a photo into a numbered page ready to print (PDF or SVG), using the markers of your collection. It is made on your phone, offline.</li>
+    <li><b>A4 coloring page</b>: in <b>Projects</b>, tap the picture button, then « A4 coloring page », to turn a photo into a numbered page ready to print (PDF or SVG), using the markers of your collection. It is made on your phone, offline.</li>
     <li>Choose the orientation, the level of detail, the number of colors, and keep only the markers you have in stock.</li>
     <li><b>Create a project</b> keeps the list of markers used.</li></ul>`]);
 a.push(['search', 'Finding a marker', `
@@ -5649,7 +5728,7 @@ a.push(['palette', 'The colors of the dots', `
     <p class="tip">For a faithful photo: daylight, no flash, camera held flat.</p>`]);
 a.push(['camera', 'Finding the markers for a coloring page', `
     <p>Many coloring pages have a <b>palette of color dots</b> printed above the drawing. Take a photo of it: the app reads the colors and looks, across <b>all your sets</b>, for the markers that come closest.</p>
-    <ul><li>Tap <b>Scan</b> in the bottom bar (or ⋯ › Photo of a color chart), then take or pick a photo.</li>
+    <ul><li>In <b>Projects</b> (bottom bar), tap the picture button, take or pick a photo, then « Find the markers for a coloring page » (or ⋯ › Photo of a color chart).</li>
     <li>Each dot that is found gets a suggested marker, with how close it is. If the closest one is <b>out of stock</b>, the app suggests the one you still have.</li>
     <li><b>⇄</b> picks another marker, <b>✕</b> removes a color, and tapping the photo adds a dot that was missed.</li>
     <li><b>Color reading</b>, under the project name: <b>Auto</b> takes the paper as white and corrects the lamp and the shadows, <b>Manual</b> lets you tap something white on the photo, <b>None</b> keeps the camera’s colors. For a screenshot or a PDF, choose <b>Screenshot</b>: the colors are exact. These settings only work while the photo is open. For a project made from an <b>A4 page</b>, it shows the numbered palette of the page, and the blank page is shown at the top of the project, ready to be saved again.</li>
@@ -6016,14 +6095,13 @@ tourno() { change({ f: { t: 1, w: 1 } }); },
 bkopen() { openLayer('backup'); },
 tile(t) { const k = t.dataset.k; if (k === 'cart') openLayer('cart'); else openLayer('list', { mode: k }); },
 find() { openLayer('find', {}); },
-bhome() {
+tab(t) {
 const q = $('[data-in="hq"]');
-if (q && q.value) { q.value = ''; ui.hq = ''; }
-ui.tab = 'col'; renderHome();
-window.scrollTo({ top: 0, behavior: 'smooth' });
+if (q && q.value) q.value = '';
+ui.hq = ''; ui.tab = t.dataset.k === 'pro' ? 'pro' : 'col'; renderHome();
+window.scrollTo({ top: 0 });
 },
-tab(t) { ui.tab = t.dataset.k === 'pro' ? 'pro' : 'col'; renderHome(); window.scrollTo({ top: 0 }); },
-scan() { pjPick(); },
+pjadd() { pickImage(f => openLayer('pjnew', { file: f })); },
 lang() { openLangMenu(); },
 mi(t, L) { const it = L.props.items[+t.dataset.i]; closeLayer(L); if (it) it.fn(); },
 newset() { openNewSet(null, (pid, sid) => openProduct(pid, sid)); }
@@ -6835,7 +6913,7 @@ const card = p => {
 const n = pjList(p).length, done = p.st === 1;
 return `<button class="pj-card" data-act="pj" data-id="${esc(p.id)}"><span class="pj-th">${p.t ? `<img src="${esc(p.t)}" alt="">` : ic('palette')}${done ? `<i class="pj-ok">${ic('check')}</i>` : ''}</span><b>${esc(pjName(p))}</b><small>${plural(n, T('couleur'), T('couleurs'))}</small></button>`;
 };
-return `<section class="pj-strip"><div class="pj-h"><h2>${T('Mes projets')}</h2><span class="pj-btns"><button class="pj-new" data-act="pa">${ic('palette')}${T('Page A4')}</button><label class="pj-new">${ic('camera')}${T('Nouveau')}${file}</label></span></div><div class="pj-scroll">${list.map(card).join('')}</div></section>`;
+return `<section class="pj-strip"><div class="pj-h"><h2>${T('Mes projets')}</h2></div><div class="pj-scroll">${list.map(card).join('')}</div></section>`;
 }
 
 const PJ_THUMB = { sides: [480, 360, 240, 150], max: 36000 };
@@ -7242,9 +7320,16 @@ pjname(el) { const L = layerOf(el), p = L && pjGet(L.props.id); if (!p) return; 
 pjnotes(el) { const L = layerOf(el), p = L && pjGet(L.props.id); if (!p) return; const v = el.value.slice(0, 2000); if (v !== (p.no || '')) change({ j: { [p.id]: { no: v } } }); }
 });
 
-const PA_OPT = { orient: 'auto', preset: 'normal', colors: 14, stock: true, cell: 0, mode: 'color', th: 200 };
-const PA_CELLS = [4, 6, 8, 10, 12];
-const PA_COLORS = [10, 14, 18, 22, 26, 30];
+const PA_OPT = { orient: 'auto', preset: 'normal', colors: 10, stock: true, cell: 0, mode: 'color', th: 200 };
+const PA_CELLS = [18, 13, 9, 6, 4, 3];
+const PA_COLORS = [6, 10, 20, 30, 50, 70, 99];
+const PA_SMALL = { 3: { digitMm: 1.3, digitMinMm: 0.9, clearMm: 0.12, minAreaMm2: 4, minWidthMm: 0.8 }, 4: { digitMm: 1.7, digitMinMm: 1.1, clearMm: 0.12, minAreaMm2: 5, minWidthMm: 1 }, 6: { digitMinMm: 1.4 } };
+function paDigits(cell, preset) {
+const s = PA_SMALL[cell], o = mysOptions({ preset });
+if (!s) return {};
+return Object.assign({}, s, { digitMm: Math.min(o.digitMm, s.digitMm || o.digitMm) });
+}
+const paDigitMm = p => Math.round(10 * (paDigits(p.cell, p.preset).digitMm || mysOptions({ preset: p.preset }).digitMm)) / 10;
 const PA_MIN_SIDE = 700;
 const paTip = k => ({
 fast: T('Grandes zones, vite colorié.'),
@@ -7263,7 +7348,7 @@ out.push({ id: m.key, name: m.set.product.brand + ' ' + m.num, hex: m.color, grp
 }
 return out;
 }
-const paOptions = p => ({ preset: p.preset, orient: p.orient, colors: p.colors, cellMm: p.cell || 0, sizeTh: paSizeOn(p) ? p.th : 0, penNote: T('zones sans numéro'),
+const paOptions = p => Object.assign(paDigits(p.cell, p.preset), { preset: p.preset, orient: p.orient, colors: Math.min(p.colors, 97), cellMm: p.cell || 0, sizeTh: paSizeOn(p) ? p.th : 0, penNote: T('zones sans numéro'),
 paperName: T('Papier'), paperNote: T('laisser en blanc') });
 const paFileName = ext => (LANG === 'en' ? 'coloring-page-a4-' : 'page-a4-coloriage-') + stamp() + '.' + ext;
 
@@ -7343,7 +7428,7 @@ if (p.worker) p.worker.postMessage({ th: p.th }); else paRun(L);
 function paRetuned(L, d) {
 const p = L.props; if (!L.el.isConnected) return;
 paFree(L); p.retune = false; p.solSvg = '';
-Object.assign(p.res, { svg: d.svg, pdf: d.pdf, stats: d.stats, palette: d.palette, sol: d.sol, sz: d.sz });
+Object.assign(p.res, { svg: d.svg, leg: d.leg || '', pdf: d.pdf, stats: d.stats, palette: d.palette, sol: d.sol, sz: d.sz });
 p.url = URL.createObjectURL(new Blob([d.svg], { type: 'image/svg+xml' }));
 KINDS.pa.update(L);
 }
@@ -7360,8 +7445,10 @@ paRow(T('Orientation'), pjSeg('paori', p.orient, [['auto', T('Auto')], ['port', 
 paRow(T('Finesse'), pjSeg('papre', p.preset, [['fast', T('Rapide')], ['normal', T('Normal')], ['fine', T('Fin')], ['precise', T('Précis')], ['lead', T('Vitrail')]])) +
 paRow('', `<small class="pa-tip">${paTip(p.preset)}</small>`) +
 paRow(T('Nombre de couleurs'), pjSeg('pacol', String(p.colors), PA_COLORS.map(n => [String(n), String(n)]))) +
+(p.colors > 30 ? paRow('', `<small class="pa-tip">${T('Au-delà de 30 couleurs, la légende passe sur une 2ᵉ page. Seules les couleurs utiles sont gardées : souvent moins que demandé.')}</small>`) : '') +
 paRow(T('Coloriage mystère (cellules en mm)'), pjSeg('pacell', String(p.cell || 0), [['0', T('Non')]].concat(PA_CELLS.map(n => [String(n), String(n)])))) +
 (p.cell ? paRow('', `<small class="pa-tip">${T('Chaque zone est découpée en cellules de cette taille : le dessin ne se devine qu’une fois colorié.')}</small>`) : '') +
+(paDigitMm(p) < 2 ? paRow('', `<small class="pa-tip pa-loupe">${ic('search')}${T('Chiffres d’environ {0} mm : à colorier avec une loupe et un bon éclairage.', String(paDigitMm(p)).replace('.', LANG === 'en' ? '.' : ','))}</small>`) : '') +
 `<div class="cardbox"><div class="rowx"><span class="lbl">${T('Seulement mes feutres en réserve')}<small>${T('Sinon, les feutres épuisés peuvent aussi servir')}</small></span>
       <button class="sw" role="switch" aria-checked="${on}" aria-label="${T('Seulement mes feutres en réserve')}" data-act="pastock"></button></div></div>` +
 `<div class="pad"><label class="btn ghost">${ready ? T('Changer de photo') : T('Choisir une photo')}<input type="file" accept="image/*" data-in="pafile" hidden></label></div>` +
@@ -7373,9 +7460,10 @@ const paBusyHTML = p => `<div class="pa-busy"><p>${T('Calcul en cours · étape 
 function paDoneHTML(p) {
 const s = p.res.stats;
 return `<div class="pa-done"><img class="pa-pg" src="${esc(p.url)}" alt="${T('Page A4 à colorier')}">
-    <p class="hint2">${plural(s.colors, T('couleur'), T('couleurs'))} · ${plural(s.zones, T('zone'), T('zones'))}</p></div>
+    <p class="hint2">${plural(s.colors, T('couleur'), T('couleurs'))} · ${plural(s.zones, T('zone'), T('zones'))}${p.res.leg ? ' · ' + T('légende en page 2') : ''}</p></div>
     <div class="pad"><button class="btn" data-act="papdf">${T('Enregistrer le PDF')}</button></div>
     <div class="pad"><button class="btn ghost" data-act="pasvg">${T('Enregistrer le SVG')}</button></div>
+    ${p.res.leg ? `<div class="pad"><button class="btn ghost" data-act="pasvgleg">${T('Enregistrer la légende (SVG)')}</button></div>` : ''}
     <div class="pad"><button class="btn ghost" data-act="pasol">${ic('spark')}${T('Voir la solution')}</button></div>
     ${paSizeDoneHTML(p)}
     ${paCartHTML(p)}
@@ -7398,19 +7486,20 @@ return [0.04, 0.04, 0.96, 0.04, 0.96, 0.96, 0.04, 0.96];
 function paWarpHTML(p) {
 const q = p.quad, pts = [0, 1, 2, 3].map(i => `${q[2 * i] * 100},${q[2 * i + 1] * 100}`).join(' ');
 const hs = [0, 1, 2, 3].map(i => `<i class="pa-h" data-h="${i}"></i>`).join('');
-return `<div class="pa-set"><p class="hint2">${T('Fais glisser les 4 coins sur les bords de l’image.')}</p>
-    <div class="pa-wbox" data-r="wbox"><img src="${p.view}" alt="" draggable="false">
-    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${pts}"/></svg>${hs}</div>
-    <div class="pad pj-btns"><button class="btn ghost" data-act="pawauto">${T('Détecter les bords')}</button>
-    <button class="btn ghost" data-act="pawfull">${T('Photo entière')}</button></div>
-    <div class="pad"><button class="btn" data-act="pawok">${T('Redresser')}</button></div>
-    <div class="pad"><button class="btn ghost" data-act="pawback">${T('Retour')}</button></div></div>`;
+return `<div class="pa-warp"><p class="hint2">${T('Fais glisser les 4 coins sur les bords de l’image.')}</p>
+    <div class="pa-stage"><div class="pa-wbox" data-r="wbox"><img src="${p.view}" alt="" draggable="false">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${pts}"/></svg>${hs}</div></div>
+    <div class="pa-wacts"><button class="btn ghost" data-act="pawauto">${T('Détecter les bords')}</button>
+    <button class="btn ghost" data-act="pawfull">${T('Photo entière')}</button>
+    <button class="btn ghost" data-act="pawback">${T('Retour')}</button>
+    <button class="btn" data-act="pawok">${T('Redresser')}</button></div></div>`;
 }
 const paWarpPlace = (p, i) => dynSet('.pa-h[data-h="' + i + '"]', { left: p.quad[2 * i] * 100 + '%', top: p.quad[2 * i + 1] * 100 + '%' });
 function paWarpWire(L) {
 const box = $('[data-r="wbox"]', L.el);
 if (!box) return;
-const p = L.props, poly = $('polygon', box);
+const p = L.props, poly = $('polygon', box), [w, h] = mysSrcSize(p.orig);
+dynSet('.pa-wbox', { '--pa-r': String(w / h) });
 box.querySelectorAll('.pa-h').forEach(h => {
 const i = +h.dataset.h;
 paWarpPlace(p, i);
@@ -7450,6 +7539,7 @@ this.update(L);
 },
 update(L) {
 const p = L.props;
+L.sheet.classList.toggle('tall', p.step === 'warp');
 setR(L.el, 'body', p.step === 'busy' ? paBusyHTML(p) : p.step === 'done' ? paDoneHTML(p) : p.step === 'warp' ? paWarpHTML(p) : paSetHTML(p));
 if (p.step === 'warp') paWarpWire(L);
 if (p.step === 'done') paSizeDraw(L);
@@ -7462,7 +7552,7 @@ const PA_GLUE = `
   const send = (re) => {
     const r = mysResult(st), pdf = mysPdf(r.draw), sol = mysSolution(r), sz = r.sz, tr = [pdf.buffer, sol.rgba.buffer];
     if (sz) tr.push(sz.rgba.buffer, sz.mm2.buffer, sz.zones.buffer);
-    postMessage({ done: true, re, keep: !!st.sz, svg: r.svg, stats: r.stats, palette: r.palette, pdf, sol, sz }, tr);
+    postMessage({ done: true, re, keep: !!st.sz, svg: r.svg, leg: mysSvgLeg(r.draw), stats: r.stats, palette: r.palette, pdf, sol, sz }, tr);
   };
   onmessage = e => {
     const m = e.data;
@@ -7519,6 +7609,7 @@ function paDone(L, tok, res) {
 const p = L.props;
 if (p.tok !== tok || !L.el.isConnected) return;
 if (!res.sol && res.labels && res.draw) res.sol = mysSolution(res);       /* computed on the main thread */
+if (res.leg == null) res.leg = res.draw ? mysSvgLeg(res.draw) : '';
 Object.assign(p, { res, retune: false, solSvg: '', saved: false, step: 'done', url: URL.createObjectURL(new Blob([res.svg], { type: 'image/svg+xml' })) });
 KINDS.pa.update(L);
 }
@@ -7725,11 +7816,35 @@ paagain(t, L) { paStop(L); L.props.step = 'set'; paFree(L); KINDS.pa.update(L); 
 papdf(t, L) { const r = L.props.res; deliver(paFileName('pdf'), 'application/pdf', r.pdf || mysPdf(r.draw)); },
 pacart(t, L) { paCart(L); },
 pasvg(t, L) { deliver(paFileName('svg'), 'image/svg+xml', L.props.res.svg); },
+pasvgleg(t, L) { deliver(paFileName('svg').replace('.svg', LANG === 'en' ? '-legend.svg' : '-legende.svg'), 'image/svg+xml', L.props.res.leg); },
 pasol(t, L) { paSolOpen(paSolOf(L.props), T('Page A4 à colorier')); },
 paproj(t, L) { if (!L.props.saved) paProject(L); }
 });
 Object.assign(IN, {
 pafile(el) { const f = el.files && el.files[0], L = layerOf(el); el.value = ''; if (f && L) paLoad(f, L); }
+});
+
+const pjnChoice = (act, icon, title, text) => `<div class="pj-cta"><button class="pj-cl" data-act="${act}"><span class="pj-ci">${ic(icon)}</span><span class="pj-ct"><b>${title}</b><small>${text}</small></span><span class="chev">${ic('next')}</span></button></div>`;
+KINDS.pjnew = {
+draw(L) {
+L.props.url = URL.createObjectURL(L.props.file);
+L.sheet.innerHTML = head(T('Que faire de cette image ?'), '') + '<div class="sh-scroll">' +
+`<div class="pjn-img"><img src="${esc(L.props.url)}" alt="${esc(T('Image choisie'))}"></div>` +
+pjnChoice('pjnfind', 'camera', T('Trouver les feutres d’un coloriage'), T('Prends en photo la palette de couleurs imprimée sur la page : l’appli cherche les feutres les plus proches dans tous tes coffrets.')) +
+pjnChoice('pjnpa', 'palette', T('Page A4 à colorier'), T('Transforme une photo en page numérotée à colorier, avec les feutres que tu as.')) +
+'<div class="pad"></div></div>';
+},
+update() {},
+close(L) { if (L.props.url) URL.revokeObjectURL(L.props.url); L.props.url = ''; }
+};
+Object.assign(ACT, {
+pjnfind(t, L) { const f = L.props.file; closeLayer(L); pjStart(f); },
+pjnpa(t, L) {
+const f = L.props.file;
+closeLayer(L);
+if (!pjKinds().length) { toast(T('Ajoute d’abord des feutres avec une couleur connue')); return; }
+paLoad(f, openLayer('pa', {}));
+}
 });
 
 const CAL = { max: 40, first: 12 };
@@ -7924,15 +8039,15 @@ const A = [];
 A.push({ scene: 'home', ok: T('Commencer'),
 title: T('Bienvenue dans Mes feutres'),
 text: T('Ton carnet de feutres de coloriage : numéros, couleurs, réserve et courses. Cette visite dure une minute et ne modifie rien.') });
+A.push({ scene: 'home', el: () => tourQ('.bbar'),
+title: T('Tout part de la barre du bas'),
+text: T('Projets, Collection, À racheter et Menu. Les chiffres comptent tes projets, tes coffrets et les feutres à racheter.') });
 A.push({ scene: 'home', el: () => tourQ('.homesearch'),
 title: T('Retrouve un feutre'),
 text: T('Tape un numéro, une couleur (« bleu ») ou un mot de tes notes : la recherche parcourt tous tes coffrets. La palette, à droite, classe tes feutres selon une couleur choisie ou photographiée.') });
 A.push({ scene: 'home', el: () => tourQ('[data-r="tiles"]'),
 title: T('Ton stock d’un coup d’œil'),
 text: T('Épuisés, en réserve, à racheter : ces trois pastilles comptent tous tes coffrets. Touches-en une pour voir la liste.') });
-A.push({ scene: 'home', el: () => tourQ('.bbar .scan'),
-title: T('Scanner un coloriage'),
-text: T('Photographie la palette imprimée sur ta page, ou choisis une capture d’écran ou un PDF. L’appli corrige la lumière toute seule, lit les couleurs et cherche les feutres les plus proches dans tous tes coffrets.') });
 if (card) A.push({ scene: 'home', el: () => tourQ('.pcard'),
 title: T('Un produit, ses coffrets'),
 text: T('Touche une carte pour voir toutes les pastilles de ses coffrets. La visite en ouvre une pour toi.') });
@@ -7950,9 +8065,9 @@ A.push({ scene: 'marker', el: () => tourQ('.notebox', tourTop()),
 title: T('Une note par feutre'),
 text: T('Écris ce que tu veux : elle s’enregistre toute seule et la recherche la retrouve. Dessous, « Couleurs proches » montre ses voisins dans tous tes coffrets.') });
 }
-A.push({ scene: 'home', el: () => tourQ('.seg [data-k="pro"]'),
-title: T('Une photo, une page à colorier'),
-text: T('Dans l’onglet Projets, « Page A4 » transforme une photo en page numérotée prête à imprimer, avec tes feutres : plusieurs gammes sur une page, gel pour les petites zones et acrylique pour les grandes, et une solution cachée derrière un petit calcul. Des visites par thème l’expliquent (menu ⋯ › Visites guidées).') });
+A.push({ scene: 'projects', el: () => tourQ('.fab-pj'),
+title: T('Une image, deux usages'),
+text: T('Dans Projets, ce bouton charge une image ou une photo. Choisis ensuite : trouver les feutres d’un coloriage (l’appli lit la palette imprimée et cherche les plus proches dans tous tes coffrets) ou en faire une page A4 numérotée à colorier. Des visites par thème l’expliquent (Menu › Visites guidées).') });
 A.push({ scene: 'home', el: () => tourQ('.bbar [data-k="cart"]'),
 title: T('Ta liste de courses'),
 text: T('Les feutres épuisés et ceux à racheter s’y retrouvent, avec quantité, prix et lien. « Acheté » remet ta réserve à jour, et tu peux partager la liste.') });
@@ -7975,18 +8090,18 @@ return !had;
 const tourPaRow = title => $$('.pa-row', tourTop()).find(r => { const b = $('b', r); return b && b.textContent.trim().indexOf(T(title)) === 0; }) || null;
 function tourStepsA4() {
 const A = [];
-A.push({ scene: 'projects', el: () => tourQ('.pj-new[data-act="pa"], .pj-cl[data-act="pa"]'), ok: T('Commencer'),
+A.push({ scene: 'projects', el: () => tourQ('.fab-pj'), ok: T('Commencer'),
 title: T('Une photo, une page à colorier'),
-text: T('« Page A4 » transforme une photo en page numérotée à imprimer, avec la légende des feutres que tu as. Le calcul se fait sur ton téléphone et la photo ne le quitte pas.') });
+text: T('Touche ce bouton, choisis une photo puis « Page A4 à colorier » : elle devient une page numérotée à imprimer, avec la légende des feutres que tu as. Le calcul se fait sur ton téléphone et la photo ne le quitte pas.') });
 A.push({ scene: 'pa', el: () => tourPaRow('Finesse'),
 title: T('Le niveau de détail'),
 text: T('De Rapide (grandes zones) à Précis (beaucoup de petites zones, traits fins gardés). Vitrail transforme les plombs d’un vitrail en zones à colorier avec ton feutre le plus foncé.') });
 A.push({ scene: 'pa', el: () => tourPaRow('Nombre de couleurs'),
 title: T('Le nombre de couleurs'),
-text: T('De 10 à 30 numéros sur la page : plus il y en a, plus la page ressemble à la photo, et plus elle est longue à colorier.') });
+text: T('De 6 à 99 numéros sur la page : plus il y en a, plus la page ressemble à la photo, et plus elle est longue à colorier. Au-delà de 30, la légende passe sur une 2ᵉ page.') });
 A.push({ scene: 'pa', el: () => tourPaRow('Coloriage mystère (cellules en mm)'),
 title: T('Le coloriage mystère'),
-text: T('Chaque zone est découpée en cellules de la taille choisie : le dessin ne se devine qu’une fois colorié.') });
+text: T('Chaque zone est découpée en cellules de 18 à 3 mm : le dessin ne se devine qu’une fois colorié. Avec les plus petites, les chiffres sont minuscules : une loupe et un bon éclairage aident.') });
 A.push({ scene: 'pa', el: () => tourQ('.pj-gam', tourTop()),
 title: T('Plusieurs gammes sur une page'),
 text: T('Coche les gammes à combiner, par exemple acryliques et gel pens. Le pailleté reste à part : il n’est jamais choisi tout seul. Avec « Pailleté en touches », tu remplaces toi-même un feutre par un pailleté dans le projet.') });
@@ -8272,6 +8387,7 @@ else if (g === 'out' || g === 'res' || g === 'fav') openLayer('list', { mode: g 
 else if (g === 'find') openLayer('find', {});
 else if (g === 'search') { const q = $('[data-in="hq"]'); if (q) q.focus(); }
 else if (g === 'tour') tourStart(false);
+else if (g === 'pro') { ui.tab = 'pro'; renderHome(); }
 }
 
 function boot() {
