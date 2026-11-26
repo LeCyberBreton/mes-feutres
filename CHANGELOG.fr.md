@@ -45,7 +45,7 @@ Tous les changements notables de **Mes feutres · My markers**. [English](CHANGE
 - Le décor de feuillage ne passe plus derrière le bouton palette.
 
 ### Sous le capot
-- `searchRest()` (`model/filter.js`), `cartQtyHTML()` et `cartUnpricedHTML()` (`ui/cart/html.js`), `themeLabel()`, rubriques de menu `{ h }` (`.mgh`), champ de choix avec son gestionnaire (`f.in`). Jetons du thème clair : `--mute`, `--accent`, `--accent-d`, `--reserve`, `--out`. Tests : `model-search`, `ui-home-tabs`, `ui-bottombar`, bout en bout `test_ergonomics`, `test_cart_suppliers`. Les captures de `docs/img` montrent encore les anciennes couleurs.
+- `searchRest()` (`model/filter.js`), `cartQtyHTML()` et `cartUnpricedHTML()` (`ui/cart/html.js`), `themeLabel()`, rubriques de menu `{ h }` (`.mgh`), champ de choix avec son gestionnaire (`f.in`). Jetons du thème clair : `--mute`, `--accent`, `--accent-d`, `--reserve`, `--out`. Tests : `model-search`, `ui-home-tabs`, `ui-bottombar`, bout en bout `test_ergonomics`, `test_cart_suppliers`.
 
 ## 2.21 — 2026-11-26
 
