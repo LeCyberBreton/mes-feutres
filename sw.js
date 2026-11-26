@@ -1,7 +1,7 @@
 /* Mes feutres : fonctionne aussi sans connexion après la première ouverture.
    Réseau d'abord (toujours la dernière version quand on est en ligne), cache en secours.
    SPDX-License-Identifier: AGPL-3.0-only */
-const CACHE = 'feutres-4bd72499';
+const CACHE = 'feutres-01203d00';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 /* Fichiers gardés seulement sur un appareil qui s'en sert (en.js : la page en anglais le demande) ; une mise à jour les reprend. */
 const KEEP = ['./en.js'];
@@ -16,7 +16,7 @@ self.addEventListener('message', e => {
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())
-    .then(() => self.clients.matchAll({ type: 'window' })).then(cs => cs.forEach(c => c.postMessage({ build: '4bd72499' }))));
+    .then(() => self.clients.matchAll({ type: 'window' })).then(cs => cs.forEach(c => c.postMessage({ build: '01203d00' }))));
 });
 self.addEventListener('fetch', e => {
   const r = e.request;

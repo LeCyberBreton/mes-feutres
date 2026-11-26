@@ -56,7 +56,7 @@ Rule: a project proposes the ranges (acrylic, alcohol, gel) you tick, one at lea
 Rule: the bottom bar is the only navigation (Projets, Collection, À racheter, Menu, with their numbers), and the picture button of Projets loads a picture, then asks what to make of it.
 
 - No switch at the top; Projets and Collection are shown by the bar, with the number of projects and sets.
-- Picture button, a photo, « Page A4 à colorier »: the sheet opens with the photo, ready to straighten.
+- Picture button, a photo: two choices of the same size; « Page A4 à colorier » opens the sheet with the photo, ready to straighten.
 
 ### `test_page_a4.py`
 

@@ -32,7 +32,7 @@ class HomeNav(helpers.AppCase):
         self.assertEqual(self.errors, [])
 
     def test_the_picture_button_leads_to_an_a4_page(self):
-        """Picture button, a photo, « Page A4 à colorier »: the sheet opens with the photo, ready to straighten."""
+        """Picture button, a photo: two choices of the same size; « Page A4 à colorier » opens the sheet with the photo, ready to straighten."""
         folder = tempfile.mkdtemp(prefix='feutres-nav-')
         self.addCleanup(shutil.rmtree, folder, True)
         photo = folder + '/p.png'
@@ -43,7 +43,9 @@ class HomeNav(helpers.AppCase):
             page.click('.fab-pj')
         chooser.value.set_files(photo)
         page.wait_for_selector('.pjn-img img')
-        self.assertEqual(page.locator('[data-act="pjnfind"], [data-act="pjnpa"]').count(), 2)
+        boxes = [page.locator(s).bounding_box() for s in ('[data-act="pjnfind"]', '[data-act="pjnpa"]')]
+        self.assertEqual([round(b['height']) for b in boxes][0], round(boxes[1]['height']))
+        self.assertEqual(round(boxes[0]['width']), round(boxes[1]['width']))
         page.click('[data-act="pjnpa"]')
         page.wait_for_selector('[data-act="pawarp"]')
         self.assertFalse(page.is_disabled('[data-act="pastart"]'))
