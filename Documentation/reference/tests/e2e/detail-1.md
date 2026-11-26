@@ -54,7 +54,7 @@ Pictures drawn for the tests: a screenshot of a palette and its photograph (warm
 
 Rule: the app starts without a single error in the console, in both languages and both themes, and serves what it needs to be installed.
 
-- Collection, Scanner, Courses, Menu; and not one element carries a style attribute.
+- Collection, Scanner, À racheter, Menu; and not one element carries a style attribute.
 - The language follows the browser.
 - Since 2.10 a device with no choice starts in the light theme.
 - The theme chosen on this device colours the page.
@@ -77,7 +77,7 @@ Rule: the shopping list can be read by supplier (the cheapest for each marker, o
 
 - With nothing priced the line is dimmed and asks for a price.
 - Each supplier gets its markers, its price, its shipping and its total; the footer adds them up.
-- The comparison opens with « Un fournisseur »; choosing a supplier closes it, reads the list at its prices and lists what it does not sell.
+- The comparison opens with « Un seul fournisseur »; choosing a supplier closes it, reads the list at its prices and lists what it does not sell.
 - « Meilleur total » is a row of the comparison; the swap button of a line moves that marker to another supplier, « Automatique » puts it back.
 - « Tout acheté » of a supplier restocks its markers only; the footer lists the total of each supplier.
 

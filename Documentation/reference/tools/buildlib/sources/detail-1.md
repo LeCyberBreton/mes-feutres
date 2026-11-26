@@ -35,7 +35,8 @@ The data sources: the product catalogue (one folder per product) and the English
 
 All the sources of one build, loaded once: version, style sheet, catalogue and JavaScript (with the English dictionary, or without it for the public site, which serves it as a file: js_lean and en).
 
-- **`load()`** — The parts of the page: {'version', 'css', 'cat' (JSON text), 'js'}.
+- **`load()`** — The parts of the page: {'version', 'css', 'cat' (JSON text), 'js', 'js_lean', 'en' (the dictionary), 'en_url'}.
+- **`english_url(dictionary)`** — The address of en.js, with a fingerprint of the dictionary: a changed one is fetched anew, and the page loads the same address at start-up and when the person switches to English.
 - **`seed()`** — The private sample data as JSON text, or None when the file is absent (public checkouts never have it).
 
 

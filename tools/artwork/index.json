@@ -1,5 +1,5 @@
 {
-  "about": "Generators of the artwork: the app icons (SVG, then PNG sizes), the link-preview image (1200x630) and the line-art backdrops. Run them through tools/make_icons.py, tools/make_preview.py and tools/make_backdrop.py (the line-art backdrops of the themes).",
+  "about": "Generators of the artwork: the app icons (SVG, then PNG sizes), the link-preview image (1200x630), the line-art backdrops and the screenshots of docs/img. Run them through tools/make_icons.py, tools/make_preview.py, tools/make_backdrop.py (the line-art backdrops of the themes) and tools/make_screens.py.",
   "order": [
     "palette.py",
     "icon_svg.py",
@@ -8,6 +8,11 @@
     "preview_colours.py",
     "preview_dots.py",
     "preview_text.py",
-    "preview.py"
+    "preview.py",
+    "screens_data.py",
+    "screens_page.py",
+    "screens_flows.py",
+    "screens_a4.py",
+    "screens.py"
   ]
 }

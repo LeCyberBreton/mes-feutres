@@ -2,8 +2,15 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `model-search.test.js` (continued)
+### `model-kinds.test.js` (continued)
 
+- a product that changes kind moves its markers with it
+
+### `model-search.test.js`
+
+Searching the collection: list filters, text search, sorting by hue, and the closest marker to a colour.
+
+- each filter keeps only the matching markers
 - "nocol" lists the markers whose colour is not known yet
 - a number is found whole or without its leading zeros; text is found without accents or case
 - a colour name finds the markers of that colour
@@ -11,6 +18,7 @@
 - nearest finds the marker with the same colour first, at distance 0
 - nearest can skip a marker, ignore out-of-stock ones and cap the distance
 - closeWord turns a distance into a word
+- a search that starts with a brand or a product looks for the rest in that product
 
 ### `model-spec.test.js`
 
@@ -22,6 +30,9 @@ Number lists of a set ("1-10, 12, A3"): ranges, padding, duplicates, errors and 
 - an empty or missing text gives an empty list
 - bad ranges and symbols are reported, the rest is still read
 - a huge list is cut with an ellipsis instead of freezing the page
+- spaces around the dash of a range are allowed
+- letters typed apart from their number join it, instead of becoming markers of their own
+- a range with the same letters on both ends gives every number in between
 
 ### `model-suppliers.test.js`
 
@@ -34,6 +45,8 @@ The suppliers (not brands): the list, a price and a link per marker, the price o
 - the price counts: prices of markers and of sets, per supplier
 - the prices of the shopping list per set become the supplier « Ma boutique », once
 - the price text uses the decimal separator of the language, nothing without a price
+- an amount is read with its currency and its spaces; what is not an amount is reported
+- a supplier that does not sell a marker gives it no price, not even the price of its set, and is left out of the list
 
 ### `model-wish.test.js`
 
@@ -80,18 +93,6 @@ Curve fitting tests: Douglas-Peucker, Bezier error bound, corners, closed loops.
 - open chain fit stays within the tolerance of a noisy arc and keeps its ends
 - closed loop fit returns to its start, even for a tiny loop
 - sharp corners do not overshoot
-
-### `mystery-grid.test.js`
-
-Grid stage tests: bilateral smoothing, majority filter, zones, distance transform, poles.
-
-- bilateral smoothing keeps flat areas and sharp edges, and reduces noise
-- majority filter removes isolated pixels and 1 px lines, keeps blocks, keeps the input
-- zones use 4-connectivity and report area and label
-- distance map equals brute force distance to the nearest border pixel
-- pole of a rectangle is its centre and its radius is half the short side
-- blur: 0 keeps the grid, a fine stripe texture fades, a flat colour stays flat
-- detex: a balanced weave is blurred, thin lines on a plain board stay sharp
 
 
 [← detail-4.md](detail-4.md) · [detail-6.md →](detail-6.md)

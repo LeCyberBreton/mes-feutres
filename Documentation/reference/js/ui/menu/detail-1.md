@@ -7,7 +7,7 @@
 Layer kind « menu » and openMenu().
 
 - **`openMenu(items, title)`** — Opens a menu sheet.
-  - `items` `Array<Object>` — menu items { t: text, s: sub-text, k: kind, i: icon, c: colour, dg: danger, fn: action }
+  - `items` `Array<Object>` — menu items { t: text, s: sub-text, k: kind, i: icon, c: colour, dg: danger, fn: action }, or { h: heading of a group }
   - `title` `string` — heading
 
 ### `language.js`
@@ -28,6 +28,8 @@ Theme: neon, light or automatic.
 - **`THEME_BG`** — Browser bar colour of each theme.
 - **`applyTheme()`** — Applies the chosen theme to the page (data-theme and the browser bar colour).
 - **`setTheme(t)`** — Remembers a theme for this device and applies it.
+  - `t` `string` — "neon", "light" or "auto"
+- **`themeLabel(t)`** → `string` — The name of a theme, as the theme menu shows it.
   - `t` `string` — "neon", "light" or "auto"
 - **`openThemeMenu()`** — Opens the theme menu.
 

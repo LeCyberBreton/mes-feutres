@@ -2,11 +2,18 @@
 
 [Reference](../../index.md) › [js](../index.md) › [model](index.md)
 
+### `names.js` (continued)
+
+- **`setShort(s)`** → `string` — Short set label: "72 · Glitter color (pailleté) · SG".
+  - `s` `MarkerSet`
+- **`setBrand(s)`** → `string` — A set with its brand, for the messages: "Flysea 164".
+  - `s` `MarkerSet` — a set with its product
+
 ### `stock.js`
 
 Stock patches: reserve, épuisé, buy later.
 
-- **`stockPart(key, r, o, b)`** → `Patch` — The patch for one marker's stock; leaving the shopping list also forgets the quantity that was set there.
+- **`stockPart(key, r, o, b)`** → `Patch` — The patch for one marker's stock; leaving the shopping list also forgets the quantity that was set there. An épuisé marker taken off the list (S.k.x) goes back on it when it is épuisé again or set to « acheter plus tard », and the mark is forgotten when the marker comes back.
   - `key` `string` — "setId:number"
   - `r` `number` — reserve
   - `o` `boolean` — épuisé
@@ -74,24 +81,18 @@ The sets to buy: catalogue sets that are not in the collection and that the pers
 The suppliers (shops and sites, not the brands of the markers) and the price and link of each marker at each of them.
 
 - **`supList()`** → `Array<{id: string, n: string, w: string, sp: number, fr: number}>` — The suppliers of the person that were not deleted, by name.
-- **`supNum(v)`** → `number` — An amount of money as typed or stored: a positive number under 10 000, rounded to the cent, else 0.
+- **`supNum(v)`** → `number` — An amount of money as typed or stored (« 4,90 € » too): a positive number under 10 000, rounded to the cent, else 0.
   - `v` `*` — what was typed or stored
 - **`supLink(l)`** → `string` — A web address kept as typed when it starts with http or https, else "" (nothing else is ever opened).
   - `l` `*` — what was typed
-- **`supRec(rec)`** → `{pr: number, ln: string}` — A price and a link as a record, both checked.
-  - `rec` `*` — [price, link] as stored, or anything
-- **`supQuote(m, sid)`** → `{pr: number, ln: string, own: boolean}` — What a marker costs at a supplier: its own price and link (S.k.f), else the one of its set (S.k.h).
+- **`supRec(rec)`** → `{pr: number, ln: string, no?: boolean}` — A price and a link as a record, both checked.
+  - `rec` `*` — [price, link] as stored, or [0, "", 1] for a marker the supplier does not sell, or anything
+- **`supQuote(m, sid)`** → `{pr: number, ln: string, own: boolean, no: boolean}` — What a marker costs at a supplier: its own price and link (S.k.f), else the one of its set (S.k.h); nothing when the person said that this supplier does not sell it (the price of the set does not count then).
   - `m` `Marker` — the marker
   - `sid` `string` — supplier id
-- **`supQuotes(m)`** → `Array<{id: string, n: string, w: string, pr: number, ln: string, own: boolean, best: boolean}>` — The quotes of a marker at every supplier, with the cheapest marked.
+- **`supQuotes(m)`** → `Array<{id: string, n: string, w: string, pr: number, ln: string, own: boolean, no: boolean, best: boolean}>` — The quotes of a marker at every supplier, with the cheapest marked.
   - `m` `Marker` — the marker
 - **`supCount(sid)`** → `number` — How many markers have a price of their own at a supplier, plus how many sets have a default price.
   - `sid` `string` — supplier id
-- **`supLegacy()`** → `?Patch` — The patch that gives a supplier the price and the link of the prices kept in the shopping list per set (S.k.g), once: the supplier « Ma boutique » (the id « shop », which stays even when deleted).
-
-### `filter.js`
-
-filtered(): the markers of a set that match a filter, a search text, a colour family and a sort order.
-
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)

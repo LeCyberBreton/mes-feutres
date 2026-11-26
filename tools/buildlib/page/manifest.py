@@ -6,16 +6,17 @@ import struct
 
 from .. import config
 
-SHOTS = [('home', 'Accueil : stock, courses, recherche · Home'), ('set', 'Un coffret : pastilles numérotées · A set of numbered dots'),
-         ('marker', 'Un feutre : réserve, note, favori · One marker: stock, note, favorite'), ('find', 'Trouver par couleur · Find by color'),
-         ('project', 'Photo d’un coloriage : feutres proposés · Photo of a coloring page: suggested markers'), ('cart', 'Liste de courses · Shopping list')]
+SHOTS = [('home', 'Accueil : stock, à racheter, recherche · Home: stock, shopping list, search'), ('set', 'Un coffret : pastilles numérotées · A set of numbered dots'),
+         ('marker', 'Un feutre : réserve, prix par fournisseur · One marker: stock, price per supplier'), ('find', 'Trouver par couleur · Find by color'),
+         ('project', 'Un projet : gammes et tailles · A project: ranges and sizes'), ('cart', 'Liste à racheter par fournisseur · Shopping list by supplier'),
+         ('a4', 'Page A4 à colorier, par taille · A4 coloring page, by size')]
 
 
 def base():
     """The manifest without screenshots."""
     return {
         "id": "./", "name": "Mes feutres", "short_name": "Mes feutres",
-        "description": "Carnet gratuit de feutres de coloriage : réserve, épuisés, courses, photo d’un coloriage · Free coloring-marker notebook",
+        "description": "Carnet gratuit de feutres de coloriage : réserve, épuisés, à racheter, photo d’un coloriage · Free coloring-marker notebook",
         "lang": "fr", "dir": "ltr", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait",
         "background_color": "#000000", "theme_color": "#000000", "categories": ["lifestyle", "productivity"],
         "icons": [
@@ -23,7 +24,7 @@ def base():
             {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
             {"src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
         "shortcuts": [
-            {"name": "À racheter · To buy", "short_name": "À racheter", "url": "./?go=cart"},
+            {"name": "À racheter · Shopping list", "short_name": "À racheter", "url": "./?go=cart"},
             {"name": "Épuisés · Out of stock", "short_name": "Épuisés", "url": "./?go=out"},
             {"name": "Trouver par couleur · Find by color", "short_name": "Couleur", "url": "./?go=find"},
             {"name": "Rechercher · Search", "short_name": "Chercher", "url": "./?go=search"}]}

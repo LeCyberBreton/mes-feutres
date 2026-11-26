@@ -44,7 +44,7 @@ Handlers for navigation: open a sheet, close, tiles, language.
 
 Handler of the main menu (⋯).
 
-- **`ACT.hmenu()`** — Opens the main menu (⋯ on the home screen).
+- **`ACT.hmenu()`** — Opens the main menu (⋯ on the home screen), in groups: find, the collection, buying, the data, settings and help.
 
 ### `find.js`
 

@@ -53,3 +53,14 @@ class EnglishFile(helpers.AppCase):
         self.assertIn('connexion', page.inner_text('#toast'))
         self.assertEqual(page.evaluate("document.documentElement.lang"), 'fr')
         self.errors.clear()                                  # the refused request is the point of the test
+
+    def test_an_english_reader_keeps_english_without_a_connection(self):
+        """The page asks the service worker to keep en.js; offline, with no browser cache, the app still opens in English."""
+        page = self.open_page(locale='en-US')
+        page.wait_for_function("caches.keys().then(ks => Promise.all(ks.map(k => caches.open(k).then(c => c.keys())))).then(a => a.flat().some(r => /en\\.js/.test(r.url)))", polling=200)
+        cdp = page.context.new_cdp_session(page)
+        cdp.send('Network.clearBrowserCache')
+        page.context.set_offline(True)
+        page.reload()
+        page.wait_for_selector('.bbar')
+        self.assertNotIn('Scanner', page.inner_text('.bbar'))

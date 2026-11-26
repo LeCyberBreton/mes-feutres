@@ -2,6 +2,65 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.23 — 2026-11-26
+
+### New
+- **« Sold here » on a marker’s card.** Each supplier has a switch: off, that supplier does not sell this marker. The price of the set no longer counts there for this marker, and the list sends it elsewhere (or sets it apart with « One supplier only »). On again, the price of the set is back. « Undo » works as everywhere.
+
+### Fixed
+- **« 4 numbers · 5 markers » in English.** The header of the shopping list (and of the list of spares) said « numbers » for distinct markers; it now says « 4 items · 5 markers ». French does not change.
+
+### Changed
+- **Clearer names for reading the shopping list**, with a sentence below that says what the choice does:
+  - *Set prices* (was « By set »): each set keeps the price and link you gave it; the suppliers are not used.
+  - *Cheapest* (was « By suppliers »): the markers are shared between your suppliers so you pay as little as possible, shipping included. « The cheapest for each marker », without shipping, stays in the comparison with its own sentence.
+  - *One supplier only* (was « One supplier »): the whole list at the chosen supplier; what it does not sell is set apart.
+- The guided tour and the guide follow these names and mention « Sold here ».
+- **Screenshots, manifest and README up to date.** The eight French and six English screenshots are made again in one size (1170 × 2532, before: two sizes) on invented data: the home screen and the « Shopping list » tab, the list and its three modes, the card of a marker with « Sold here », the light theme with more contrast. The install screen of the site shows seven screenshots (the A4 page is added) with today's words; the shortcut is called « Shopping list ». The link-preview image says « À racheter » instead of « Courses ». The README describes the three modes of the list and « Sold here ».
+
+### Under the hood
+- `S.k.f[key][supplier] = [0, "", 1]`: that supplier does not sell this marker; `supRec()` reads it (`no`), and `supQuote()` then leaves the price of the set out. Action `supno`, switch `.sw.s`. The choice of the mode moves to `ui/cart/mode.js` (`cartModeHTML`, `cartModeNote`). Tests: `model-suppliers`, end-to-end `test_ergonomics`.
+- `tools/make_screens.py` (with `tools/artwork/screens*.py`) makes the screenshots again: site built and served locally, Playwright, invented notebooks (`screens_data.py`), the date fixed at November 25. `python3 tools/make_screens.py [fr|en] [screen…]`.
+
+## 2.22 — 2026-11-26
+
+### Fixed
+- **Search finds « GuangNa 612 »**, the way the app names markers everywhere (list, copied texts): a text that starts with a brand or a product looks for the rest in that product.
+- **A link can be typed without https://.** The site of a supplier and the links of a marker accept « shop.example/x », like the link of a set, and add https:// by themselves.
+- An end-to-end test read the size of an image before it was decoded and failed one time in two; it now waits for the image.
+
+### Changed
+- **By suppliers opens on the best total, shipping included.** « The cheapest for each marker », which ignores shipping, stays in the comparison.
+- **Every line of the list by supplier can be acted on**: the × takes a marker off the list, and a marker without a price has « Add a price » (which opens its card), its quantities and « Bought ». By set, a sentence says that the list then uses the prices of the sets, not those of the suppliers.
+- **One name for the list.** The bottom tab, the home counter and the list itself have the same name (« Shopping list » in English, « À racheter » in French); « Put … on the shopping list » replaces « Add … to Shopping ».
+- **« Remove this number from the set »** is no longer squeezed between Previous and Next: it is a button of its own at the bottom of the card.
+- **The menu is in groups**: Find, My collection, My data, Settings and help, with a title. The Theme line says which one is on (light, neon or automatic).
+- The counters of Collection and Projects no longer look like the badge of the shopping list; a screen reader says « Collection, 5 products ».
+- « Find by color » no longer shows the same instruction twice. A set without numbers no longer shows filters or a search field. The prices of a marker always have two decimals (« 1.00 »).
+- The guided tour points at the Projects tab at the step « A photo, a page to color ».
+
+### Accessibility and readability
+- **The light theme reaches the WCAG AA contrast (4.5:1).** The main buttons (Bought, Next…), the tags, the grey texts and the reserve badges are darker; before, white text on salmon had only 2.8:1.
+- The home search has a name for screen readers and an example text that fits in the field (« Number, color, note… »).
+- The leafy backdrop no longer runs behind the palette button.
+
+### Under the hood
+- `searchRest()` (`model/filter.js`), `cartQtyHTML()` and `cartUnpricedHTML()` (`ui/cart/html.js`), `themeLabel()`, menu headings `{ h }` (`.mgh`), a choice field with its own handler (`f.in`). Light theme tokens: `--mute`, `--accent`, `--accent-d`, `--reserve`, `--out`. Tests: `model-search`, `ui-home-tabs`, `ui-bottombar`, end-to-end `test_ergonomics`, `test_cart_suppliers`. The screenshots of `docs/img` still show the old colours.
+
+## 2.21 — 2026-11-26
+
+### Fixed
+- **A price typed with its currency is no longer lost.** On a marker card, « 1.50 € » was silently ignored; a shipping cost « 4.90 € » became 0. Prices, shipping costs and free-shipping amounts now accept the currency and spaces (« 1,234.50 € »); a text that is not a price is reported instead of being erased.
+- **« Same price for the whole set » shows the price already given** at the chosen supplier (it follows the supplier), and emptying it takes that set price away. Before, the form always opened empty and the price could not be removed.
+- **The × of the shopping list really removes the marker.** An out-of-stock marker stayed on the list despite the message « Removed from the list ». It now leaves it (it stays marked out of stock); it comes back if you set it to « Buy later » again, or if it runs out again after you had it.
+- **English stays without a connection.** An app read in English could open in French offline (the first time after installing, or after an update). The English page now asks the service worker to keep the translations, and each new version takes them again; a device in French still never downloads them.
+- **The numbers of a set are read better.** « BG 101, BG 102 » gave three markers (« BG », « 101 », « 102 »); « 1 - 120 » was refused; « BG101-BG120 » gave a single marker. All three now give what you expect.
+
+### Under the hood
+- `parseAmount()` (`model/cart/parse.js`) reads every supplier amount; `supNum` and `supRec` use it. `specTidy()` and `specRange()` in `model/spec.js`.
+- `S.k.x`: the out-of-stock markers taken off the list (`{key: 1}`), forgotten by `stockPart()`; `mInfo()` gives `c` (on the list), used by the list, the counters and « All bought ».
+- Service worker: `KEEP` (files kept on request, taken again when a version installs), message `{ keep }`, cache looked up without the `?…` part of the address; `EN_URL` carries the same fingerprint as the tag of the head. Tests: `model-cart-skip`, `model-spec`, `model-suppliers`, structure `test_lean_page`.
+
 ## 2.20 — 2026-11-26
 
 ### Changed

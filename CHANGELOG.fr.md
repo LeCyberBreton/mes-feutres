@@ -2,6 +2,65 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.23 — 2026-11-26
+
+### Nouveau
+- **« Vendu ici » sur la fiche d’un feutre.** Chaque fournisseur a un interrupteur : décoché, ce fournisseur ne vend pas ce feutre. Le prix du coffret ne compte plus chez lui pour ce feutre, et la liste l’envoie ailleurs (ou le met à part en « Un seul fournisseur »). Recoché, le prix du coffret revient. « Annuler » marche comme partout.
+
+### Corrigé
+- **« 4 numbers · 5 markers » en anglais.** L’en-tête de la liste à racheter (et celui de la liste de réserve) disait « numbers » pour des feutres distincts ; il dit maintenant « 4 items · 5 markers ». Le français ne change pas.
+
+### Modifié
+- **Des noms plus clairs pour lire la liste à racheter**, et une phrase dessous qui dit ce que fait le choix :
+  - *Prix des coffrets* (avant « Par coffret ») : chaque coffret garde le prix et le lien que tu lui as donnés ; les fournisseurs ne servent pas.
+  - *Le moins cher* (avant « Par fournisseurs ») : les feutres sont répartis entre tes fournisseurs pour payer le moins possible, frais de port compris. « Le moins cher de chaque feutre », sans le port, reste dans la comparaison et a sa propre phrase.
+  - *Un seul fournisseur* (avant « Un fournisseur ») : toute la liste chez le fournisseur choisi ; ce qu’il ne vend pas est mis à part.
+- La visite guidée et la notice suivent ces noms et parlent de « Vendu ici ».
+- **Captures d’écran, manifeste et README à jour.** Les huit captures françaises et les six anglaises sont refaites au même format (1170 × 2532, avant : deux tailles) sur des données inventées : l’accueil et l’onglet « À racheter », la liste et ses trois modes, la fiche d’un feutre avec « Vendu ici », le thème clair plus contrasté. L’écran d’installation du site montre sept captures (la page A4 s’ajoute) avec les mots d’aujourd’hui ; le raccourci anglais s’appelle « Shopping list ». L’image de partage dit « À racheter » au lieu de « Courses ». Le README décrit les trois modes de la liste et « Vendu ici ».
+
+### Sous le capot
+- `S.k.f[clé][fournisseur] = [0, "", 1]` : ce fournisseur ne vend pas ce feutre ; `supRec()` le lit (`no`), `supQuote()` ne prend alors pas le prix du coffret. Action `supno`, interrupteur `.sw.s`. Le choix du mode passe dans `ui/cart/mode.js` (`cartModeHTML`, `cartModeNote`). Tests : `model-suppliers`, bout en bout `test_ergonomics`.
+- `tools/make_screens.py` (avec `tools/artwork/screens*.py`) refait les captures : site construit et servi en local, Playwright, carnets inventés (`screens_data.py`), date fixée au 25 novembre. `python3 tools/make_screens.py [fr|en] [écran…]`.
+
+## 2.22 — 2026-11-26
+
+### Corrigé
+- **La recherche trouve « GuangNa 612 »**, comme l’appli nomme les feutres partout (liste, textes copiés) : un texte qui commence par une marque ou un produit cherche la suite dans ce produit.
+- **Un lien se tape sans https://.** Le site d’un fournisseur et les liens d’un feutre acceptent « boutique.fr/x », comme le lien d’un coffret, et ajoutent https:// tout seuls.
+- Un test de bout en bout lisait la taille d’une image avant qu’elle soit décodée et échouait une fois sur deux ; il attend maintenant l’image.
+
+### Modifié
+- **Par fournisseurs s’ouvre sur le meilleur total, port compris.** « Le moins cher de chaque feutre », qui ignore le port, reste dans la comparaison.
+- **Chaque ligne de la liste par fournisseur se manipule** : le × retire un feutre de la liste, et un feutre sans prix a « Ajouter un prix » (qui ouvre sa fiche), ses quantités et « Acheté ». Par coffret, une phrase dit que la liste prend alors le prix des coffrets, pas celui des fournisseurs.
+- **Un seul nom pour la liste : « À racheter ».** L’onglet du bas, la pastille de l’accueil et la liste portent le même nom ; « Mettre … à racheter » remplace « Ajouter … aux Courses ».
+- **« Retirer ce numéro du coffret »** n’est plus coincé entre Précédent et Suivant : c’est un bouton à part, en bas de la fiche.
+- **Le menu est rangé** : Trouver, Ma collection, Mes données, Réglages et aide, avec un titre. La ligne Thème dit lequel est choisi (clair, néon ou automatique).
+- Les compteurs de Collection et Projets ne ressemblent plus au badge de la liste à racheter ; un lecteur d’écran les lit « Collection, 5 produits ».
+- « Trouver par couleur » n’affiche plus deux fois la même consigne. Un coffret sans numéros n’affiche plus de filtres ni de recherche. Les prix d’un feutre ont toujours deux décimales (« 1,00 € »).
+- La visite guidée montre l’onglet Projets à l’étape « Une photo, une page à colorier ».
+
+### Accessibilité et lisibilité
+- **Le thème clair atteint le contraste WCAG AA (4,5:1).** Les boutons principaux (Acheté, Suivant…), les étiquettes, les textes gris et les pastilles de réserve sont plus foncés ; avant, le texte blanc sur saumon n’avait que 2,8:1.
+- La recherche de l’accueil a un nom pour les lecteurs d’écran et un texte d’exemple qui tient dans le champ (« Numéro, couleur, note… »).
+- Le décor de feuillage ne passe plus derrière le bouton palette.
+
+### Sous le capot
+- `searchRest()` (`model/filter.js`), `cartQtyHTML()` et `cartUnpricedHTML()` (`ui/cart/html.js`), `themeLabel()`, rubriques de menu `{ h }` (`.mgh`), champ de choix avec son gestionnaire (`f.in`). Jetons du thème clair : `--mute`, `--accent`, `--accent-d`, `--reserve`, `--out`. Tests : `model-search`, `ui-home-tabs`, `ui-bottombar`, bout en bout `test_ergonomics`, `test_cart_suppliers`. Les captures de `docs/img` montrent encore les anciennes couleurs.
+
+## 2.21 — 2026-11-26
+
+### Corrigé
+- **Un prix tapé avec sa devise n’est plus perdu.** Sur la fiche d’un feutre, « 1,50 € » était ignoré sans rien dire ; les frais de port « 4,90 € » devenaient 0. Les prix, les frais de port et le port offert acceptent maintenant la devise et les espaces (« 1 234,50 € ») ; un texte qui n’est pas un prix est signalé au lieu d’être effacé.
+- **« Même prix pour tout le coffret » montre le prix déjà donné** chez le fournisseur choisi (il change avec le fournisseur), et le vider retire ce prix du coffret. Avant, le formulaire s’ouvrait vide et le prix ne pouvait plus être enlevé.
+- **Le × de la liste de courses retire vraiment le feutre.** Un feutre épuisé restait dans la liste malgré le message « Retiré de la liste ». Il en sort maintenant (il reste noté épuisé) ; il y revient si tu le remets dans « Acheter plus tard » ou s’il est de nouveau épuisé après que tu l’as eu.
+- **L’anglais reste là sans connexion.** Une appli lue en anglais pouvait s’ouvrir en français hors ligne (à la première ouverture après l’installation, ou après une mise à jour). La page en anglais demande maintenant au service worker de garder les traductions, et chaque nouvelle version les reprend ; un appareil en français ne les télécharge toujours pas.
+- **Les numéros d’un coffret sont mieux lus.** « BG 101, BG 102 » donnait trois feutres (« BG », « 101 », « 102 ») ; « 1 - 120 » était refusé ; « BG101-BG120 » donnait un seul feutre. Les trois s’écrivent maintenant comme on s’y attend.
+
+### Sous le capot
+- `parseAmount()` (`model/cart/parse.js`) lit tous les montants des fournisseurs ; `supNum` et `supRec` s’en servent. `specTidy()` et `specRange()` dans `model/spec.js`.
+- `S.k.x` : les feutres épuisés retirés de la liste (`{clé: 1}`), oubliés par `stockPart()` ; `mInfo()` donne `c` (dans la liste), utilisé par la liste, les compteurs et « Tout acheté ».
+- Service worker : `KEEP` (fichiers gardés à la demande, repris à l’installation d’une version), message `{ keep }`, cache consulté sans la partie `?…` de l’adresse ; `EN_URL` porte la même empreinte que la balise de l’en-tête. Tests : `model-cart-skip`, `model-spec`, `model-suppliers`, structure `test_lean_page`.
+
 ## 2.20 — 2026-11-26
 
 ### Modifié

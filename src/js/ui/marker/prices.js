@@ -9,7 +9,7 @@
  * @param {number} pr - the price, 0 for none
  * @returns {string}
  */
-const supPriceText = pr => (pr > 0 ? (pr % 1 ? pr.toFixed(2) : String(pr)).replace('.', LANG === 'en' ? '.' : ',') : '');
+const supPriceText = pr => (pr > 0 ? pr.toFixed(2).replace('.', LANG === 'en' ? '.' : ',') : '');
 
 /**
  * The button that opens the link of a supplier, or the same button off when there is no link.
@@ -26,15 +26,18 @@ const supGoHTML = q => q.ln ? `<a class="go" href="${esc(q.ln)}" target="_blank"
 const supBestHTML = q => q.best ? `<span class="best">${T('Meilleur prix')}</span>` : '';
 
 /**
- * One supplier of the card: its name, the cheapest mark, the price field (with the currency), the link field and the
- * button that opens it. A price that comes from the set, not from the marker, is shown muted.
+ * One supplier of the card: its name, the cheapest mark, the switch « Vendu ici », the price field (with the currency),
+ * the link field and the button that opens it. A price that comes from the set, not from the marker, is shown muted;
+ * a supplier that does not sell the marker has a sentence instead of the fields.
  * @param {Object} q - a quote from supQuotes()
  * @param {string} key - the marker key
  * @returns {string}
  */
 function supRowHTML(q, key) {
-  const inh = q.pr && !q.own ? ' inh' : '';
-  return `<div class="sup" data-sup="${esc(q.id)}"><div class="sup-h"><span class="n">${esc(q.n)}</span>${supBestHTML(q)}</div>
+  const inh = q.pr && !q.own ? ' inh' : '', at = `data-s="${esc(q.id)}" data-k="${esc(key)}"`;
+  const sell = `<span class="sup-sell" aria-hidden="true">${T('Vendu ici')}</span><button class="sw s" role="switch" aria-checked="${!q.no}" aria-label="${esc(T('{0} vend ce feutre', q.n))}" data-act="supno" ${at}></button>`;
+  if (q.no) return `<div class="sup off" data-sup="${esc(q.id)}"><div class="sup-h"><span class="n">${esc(q.n)}</span>${sell}</div><p class="sup-off">${T('Ne vend pas ce feutre : la liste ne le propose jamais chez lui.')}</p></div>`;
+  return `<div class="sup" data-sup="${esc(q.id)}"><div class="sup-h"><span class="n">${esc(q.n)}</span>${supBestHTML(q)}${sell}</div>
     <div class="sup-f"><span class="pw"><input class="pl${inh}" inputmode="decimal" data-in="supprice" data-s="${esc(q.id)}" data-k="${esc(key)}" value="${esc(supPriceText(q.pr))}" placeholder="–" aria-label="${esc(T('Prix chez {0}', q.n))}"><i>${esc(kCur())}</i></span>
     <input class="pl u" data-in="suplink" data-s="${esc(q.id)}" data-k="${esc(key)}" value="${esc(q.ln)}" placeholder="${esc(T('Lien'))}" aria-label="${esc(T('Lien chez {0}', q.n))}">${supGoHTML(q)}</div></div>`;
 }
@@ -53,7 +56,7 @@ function supSectionPatch(L, m) {
     const row = $('[data-sup="' + q.id + '"]', L.sheet); if (!row) continue;
     const b = $('.best', row), h = $('.sup-h', row), go = $('.go', row), pf = $('[data-in="supprice"]', row);
     if (b) b.remove();
-    if (q.best) h.insertAdjacentHTML('beforeend', supBestHTML(q));
+    if (q.best) $('.sup-sell', h).insertAdjacentHTML('beforebegin', supBestHTML(q));
     if (go) go.outerHTML = supGoHTML(q);
     if (pf) pf.classList.toggle('inh', !!(q.pr && !q.own));
     [['supprice', supPriceText(q.pr)], ['suplink', q.ln]].forEach(([k, v]) => {
@@ -78,13 +81,13 @@ function supSectionHTML(m) {
 }
 
 /**
- * Draws the card « Où l'acheter » in the marker sheet: replaced when the marker or the list of suppliers
- * changes, otherwise brought up to date in place (see supSectionPatch).
+ * Draws the card « Où l'acheter » in the marker sheet: replaced when the marker, the list of suppliers or
+ * the suppliers that do not sell it change, otherwise brought up to date in place (see supSectionPatch).
  * @param {Layer} L - the marker sheet
  * @param {Marker} m - the marker
  */
 function supSectionDraw(L, m) {
-  const box = $('[data-r="mko"]', L.sheet), sig = m.key + '|' + supList().map(s => s.id).join(',');
+  const box = $('[data-r="mko"]', L.sheet), sig = m.key + '|' + supQuotes(m).map(q => q.id + (q.no ? '-' : '')).join(',');
   if (box && box.dataset.sig === sig && box.firstChild) { supSectionPatch(L, m); return; }
   setR(L.sheet, 'mko', supSectionHTML(m));
   if (box) box.dataset.sig = sig;

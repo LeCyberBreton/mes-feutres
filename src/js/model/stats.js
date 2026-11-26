@@ -18,7 +18,7 @@ function setStats(set) {
     if (m.o) out++;
     if (m.r > 0) { res++; sum += m.r; }
     if (m.b) buy++;
-    if (m.o || m.b) cart++;
+    if (m.c) cart++;
     if (m.color) known++;
     if (m.fav) fav++;
     if (m.note) note++;

@@ -15,7 +15,7 @@ The set shown in a product sheet and its colour family counts.
 
 The filter chips of a product sheet.
 
-- **`chipsHTML(L, set)`** → `string` — The filter chips of a product sheet (a filter that no longer applies is reset).
+- **`chipsHTML(L, set)`** → `string` — The filter chips of a product sheet (a filter that no longer applies is reset); none for a set without numbers.
   - `L` `Layer` — the sheet (layer) the function works on
   - `set` `?MarkerSet` — the set shown
 

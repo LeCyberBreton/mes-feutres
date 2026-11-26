@@ -14,7 +14,7 @@ function allBrands() { return Array.from(new Set(M.prods.map(p => p.brand).filte
  * The help text under a « numbers » field.
  * @returns {string}
  */
-function numsHint() { return T('Exemples : <b>1-120</b> · <b>600-959</b> · <b>001-010, 013-166</b> · <b>5, 8, 12</b> · <b>BG101, BG102</b>'); }
+function numsHint() { return T('Exemples : <b>1-120</b> · <b>600-959</b> · <b>001-010, 013-166</b> · <b>5, 8, 12</b> · <b>BG101, BG102</b> · <b>BG101-BG120</b>'); }
 
 /**
  * Opens the form that adds a set (and a product when none is given).

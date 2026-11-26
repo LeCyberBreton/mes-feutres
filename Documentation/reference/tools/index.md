@@ -2,12 +2,12 @@
 
 [Reference](../index.md) › [tools](index.md)
 
-Maintenance tools: the build modules, the icon and image generators, the documentation generator, the bench of the photo reader and the translation checks.
+Maintenance tools: the build modules, the icon, image and screenshot generators, the documentation generator, the bench of the photo reader and the translation checks.
 
 ## Sub-folders
 
-- [`buildlib/`](buildlib/index.md) — The build of Mes feutres: reads the sources (src/), assembles the single-file page and writes dist/ (artifact, standalone, public). *(19 files, 37 items)*
-- [`artwork/`](artwork/index.md) — Generators of the artwork: the app icons (SVG, then PNG sizes), the link-preview image (1200x630) and the line-art backdrops. Run them through tools/make_icons.py, tools/make_preview.py and tools/make_backdrop.py (the line-art backdrops of the themes). *(8 files, 28 items)*
+- [`buildlib/`](buildlib/index.md) — The build of Mes feutres: reads the sources (src/), assembles the single-file page and writes dist/ (artifact, standalone, public). *(19 files, 38 items)*
+- [`artwork/`](artwork/index.md) — Generators of the artwork: the app icons (SVG, then PNG sizes), the link-preview image (1200x630), the line-art backdrops and the screenshots of docs/img. Run them through tools/make_icons.py, tools/make_preview.py, tools/make_backdrop.py (the line-art backdrops of the themes) and tools/make_screens.py. *(13 files, 52 items)*
 - [`docgen/`](docgen/index.md) — The documentation generator: reads the sources and writes the reference pages of the Documentation folder. *(12 files, 41 items)*
 - [`bench/`](bench/index.md) — The bench: the photo reader tried on charts photographed in many conditions (simulated), with the right answer known, to measure how well it reads and to catch regressions. *(20 files, 82 items)*
 
@@ -18,6 +18,7 @@ Maintenance tools: the build modules, the icon and image generators, the documen
 - [`prune_en.py`](detail-1.md) — Removes the dictionary entries no code uses any more, after a text was reworded (python3 tools/prune_en.py).
 - `make_icons.py` — Draws the app icons: assets/icon.svg and the PNG sizes (python3 tools/make_icons.py).
 - `make_backdrop.py` — Draws the line-art backdrops of the themes: src/css/theme/backdrop.css (python3 tools/make_backdrop.py).
+- `make_screens.py` — Shoots the screenshots of docs/img with invented data (python3 tools/make_screens.py [fr|en] [home set marker find cart project a4 solution]); needs Playwright, Chromium and Pillow.
 - `make_preview.py` — Draws the link-preview image: assets/preview.png, 1200x630 (python3 tools/make_preview.py).
 - [`make_docs.py`](detail-1.md) — Writes the reference of the Documentation folder from the comments of the sources.
 

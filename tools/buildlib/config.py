@@ -15,7 +15,7 @@ LICENSE_URL = 'https://www.gnu.org/licenses/agpl-3.0.html'
 
 PUB_TITLE = 'Mes feutres — carnet gratuit de feutres de coloriage'
 OG_TITLE = 'Mes feutres — le carnet gratuit de tes feutres de coloriage · Your free coloring-marker notebook'
-DESC = ('Carnet gratuit de feutres de coloriage : réserve, épuisés, courses, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. '
+DESC = ('Carnet gratuit de feutres de coloriage : réserve, épuisés, à racheter, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. '
         '— Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.')
 ALT = 'Mes feutres — My markers : une grille de pastilles de couleur numérotées, néon sur fond noir / a grid of numbered neon color dots on black.'
 KEYWORDS = 'feutres, marqueurs, coloriage, coloriage mystère, coloriage par numéros, stock, liste de courses, nuancier, GuangNa, Flysea, Languo, Chen Rui, markers, coloring, color matching, inventory, shopping list'

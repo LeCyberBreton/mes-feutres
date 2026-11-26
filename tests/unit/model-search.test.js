@@ -79,3 +79,11 @@ test('nearest can skip a marker, ignore out-of-stock ones and cap the distance',
 test('closeWord turns a distance into a word', () => {
   assert.deepEqual([2, 5, 8, 12, 30].map(A.closeWord), ['Quasi identique', 'Très proche', 'Proche', 'À peu près', 'Différent']);
 });
+
+test('a search that starts with a brand or a product looks for the rest in that product', () => {
+  const P = setup().product;
+  assert.equal(A.searchRest(P, 'GuangNa 612'), '612');
+  assert.equal(A.searchRest(P, '  guangna   Marqueurs acryliques  BG 1 '), 'bg 1');
+  assert.equal(A.searchRest(P, 'GuangNa '), null, 'the brand alone is a product search');
+  assert.equal(A.searchRest(P, 'Languo 612'), null);
+});

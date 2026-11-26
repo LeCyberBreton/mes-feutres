@@ -2,8 +2,20 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `mystery-trace.test.js` (continued)
+### `mystery-style.test.js` (continued)
 
+- only functions at top level, all prefixed mys, all documented, names unique
+- index.json lists every file and folder of its directory, and nothing else
+- no network access and no inline styles in the sources
+
+### `mystery-trace.test.js`
+
+Tracing tests: every shared border once, nothing on the frame, pinned ends, Taubin.
+
+- a vertical split gives one open chain from frame to frame
+- a T junction gives three chains that meet at the junction vertex
+- an island gives one closed loop of 12 vertices
+- on random maps every edge is walked exactly once and none lies on the frame
 - Taubin keeps the ends fixed, keeps a loop size, flattens a zig-zag
 
 ### `mystery-warp.test.js`
@@ -82,17 +94,5 @@ Reading modes of a project (automatic, none, white by hand, exact): which colour
 - a project without a mode was read with the automatic white balance; bad values count as automatic
 - each mode keeps its own colour: corrected, as photographed, white by hand, exact
 - the picture can be read again only while it is in memory and belongs to the project
-- the first reading of a screenshot is exact, of a photograph is not, of a blank page finds nothing
-- reading again keeps the places and changes the colours with the mode; hand-picked markers keep their key
-- without the picture, reading again returns the colours as they are
-- the paper is told from a colour: by the corrected white in a photo, by the page colour on a screenshot
-
-### `projects-page.test.js`
-
-A project made from a « Page A4 à colorier »: its numbered palette, its « Lecture des couleurs » card, and how files reach a phone.
-
-- the colours of a page keep their number, also with the "#rrggbb" written by version 2.14 and earlier
-- a removed colour does not renumber the others
-- the « Lecture des couleurs » card of a page shows its numbered palette, never the photo controls
 
 [← detail-6.md](detail-6.md) · [detail-8.md →](detail-8.md)

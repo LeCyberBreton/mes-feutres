@@ -10,8 +10,19 @@ function registerSW() {
   try {
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       listenForUpdate();
-      navigator.serviceWorker.register('sw.js').then(recheckOnReturn).catch(() => { });
+      navigator.serviceWorker.register('sw.js').then(reg => { recheckOnReturn(reg); keepEnglish(); }).catch(() => { });
     }
   } catch (e) { /* ignore */ }
   //#END
+}
+
+/**
+ * Asks the service worker to keep the English translations for offline use, on a device that reads the app in
+ * English (the public site serves them as a file, en.js, that French readers never download).
+ */
+function keepEnglish() {
+  try {
+    if (!EN_URL || LANG !== 'en' || !('serviceWorker' in navigator)) return;
+    navigator.serviceWorker.ready.then(reg => { if (reg.active) reg.active.postMessage({ keep: EN_URL }); }).catch(() => { });
+  } catch (e) { /* ignore */ }
 }

@@ -10,7 +10,6 @@
   "Je l’ai de nouveau": "I have it again",
   "Je ne l’ai plus": "I’ve run out",
   "Précédent": "Previous",
-  "Retirer du coffret": "Remove from set",
   "Suivant": "Next",
   "Épuisé : tes remplaçants": "Out of stock: your replacements",
   "Aucune couleur proche en stock.": "No similar color in stock.",
@@ -18,5 +17,9 @@
   "Ex. : parfait pour les ciels, à racheter chez…": "E.g. perfect for skies, buy again at…",
   "Chercher plus large ›": "Search wider ›",
   "Couleur relevée à l’écran (approx.)": "Color read from the screen (approx.)",
-  "Équivalents par gamme ›": "Equivalents by range ›"
+  "Équivalents par gamme ›": "Equivalents by range ›",
+  "Retirer ce numéro du coffret": "Remove this number from the set",
+  "Vendu ici": "Sold here",
+  "{0} vend ce feutre": "{0} sells this marker",
+  "Ne vend pas ce feutre : la liste ne le propose jamais chez lui.": "Does not sell this marker: the list never sends it there."
 }

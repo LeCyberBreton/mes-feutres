@@ -23,7 +23,7 @@ The version is written once in `src/js/data/config.js` (`APP_VER`) and at the to
 
 1. Work in small commits; each one passes `python3 tests/run.py`.
 2. Raise `APP_VER` and write the entry in both changelogs.
-3. Regenerate what depends on the code: the reference (`python3 tools/make_docs.py`), the icons (`python3 tools/make_icons.py`, `make_preview.py`) and the screenshots of `docs/img/` when a screen changed.
+3. Regenerate what depends on the code: the reference (`python3 tools/make_docs.py`), the icons (`python3 tools/make_icons.py`, `make_preview.py`) and the screenshots of `docs/img/` when a screen changed (`python3 tools/make_screens.py`, about a minute; `fr`, `en` or a screen name such as `cart` limit it).
 4. Run `python3 tests/run.py all`. **Everything must pass before anything is published.**
 5. Build with `python3 build.py`, open `dist/public/index.html` and look at it in both themes and both languages, on a phone-sized window.
 6. Copy the build into the repository root, because GitHub Pages serves the site from the root of the `main` branch: `index.html`, `en.js`, `sw.js`, `manifest.webmanifest`, `icon-*.png`, `preview.png`, `LICENSE`, `.nojekyll`, `docs/img/`. Commit the sources and the site together, with a message that says what changed for the person.
@@ -37,6 +37,8 @@ The files of the site at the root (`index.html`, `en.js`, `sw.js`, `manifest.web
 Next to `seed_stock.json` the build also writes the Claude artifact and the standalone zip (`dist/artifact/`, `dist/standalone/`, `dist/feutres-conjointe.zip`). They hold the sample data: share them only with the person they are made for, and never commit them. The artifact is published from `dist/artifact/index.html`.
 
 ## Icons and images
+
+The screenshots of `docs/img/` are shot by `tools/make_screens.py` (Playwright, Chromium and Pillow, like the end-to-end tests): the public site is built, served on a local port, and each screen is driven at 390 × 844 px (3×, 256 colours) on an **invented** notebook (`tools/artwork/screens_data.py`) with a fixed date; the photo is the guitar of the README. Change what a screen shows there, not in the pictures. The link-preview image needs the Poppins fonts (`palette.FONT_DIR`).
 
 The icons are drawn by code (`tools/artwork/`, run by `make_icons.py`): an SVG, then the PNG sizes 180, 192, 512 and a maskable 512. They use the colours of the interface; `test_icons` checks the sizes, the colours of `base/tokens-neon.css` and that the picture stays inside the safe zone of a maskable icon. Do not draw them by hand: change the generator and run it. The screenshots of `docs/img/` show the app with invented data, never the maintainer's.
 

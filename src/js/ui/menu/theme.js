@@ -35,12 +35,19 @@ function applyTheme() {
  */
 function setTheme(t) { lsSet(THEME_KEY, t); applyTheme(); }
 
+/**
+ * The name of a theme, as the theme menu shows it.
+ * @param {string} t - "neon", "light" or "auto"
+ * @returns {string}
+ */
+const themeLabel = t => (t === 'neon' ? T('Néon : noir et couleurs fluo') : t === 'auto' ? T('Automatique (comme le téléphone)') : T('Clair'));
+
 /** Opens the theme menu. */
 function openThemeMenu() {
   const t = getTheme(), mark = k => (t === k ? 'check' : 'blank');
   openMenu([
-    { t: T('Néon : noir et couleurs fluo'), i: mark('neon'), fn: () => setTheme('neon') },
-    { t: T('Clair'), i: mark('light'), fn: () => setTheme('light') },
-    { t: T('Automatique (comme le téléphone)'), i: mark('auto'), fn: () => setTheme('auto') }
+    { t: themeLabel('neon'), i: mark('neon'), fn: () => setTheme('neon') },
+    { t: themeLabel('light'), i: mark('light'), fn: () => setTheme('light') },
+    { t: themeLabel('auto'), i: mark('auto'), fn: () => setTheme('auto') }
   ], T('Thème'));
 }

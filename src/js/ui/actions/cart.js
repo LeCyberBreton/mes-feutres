@@ -19,11 +19,16 @@ Object.assign(ACT, {
   /** Records every marker of a set as bought (with undo). */
   cboughtall(t) {
     const set = M.smap[t.dataset.set]; if (!set) return;
-    const ms = set.list.map(k => mInfo(set, k)).filter(m => m.o || m.b), n = plural(ms.length, T('feutre'), T('feutres'));
+    const ms = set.list.map(k => mInfo(set, k)).filter(m => m.c), n = plural(ms.length, T('feutre'), T('feutres'));
     if (ms.length) changeU(boughtPatch(ms), T('Achats notés : {0}', n));
   },
-  /** Removes a marker from the shopping list. */
-  cunbuy(t) { const set = M.smap[t.dataset.set]; if (!set) return; const m = mInfo(set, t.dataset.num); setStock(m.key, m.r, m.o, 0, T('Retiré de la liste')); },
+  /** Removes a marker from the shopping list (with undo): « acheter plus tard » is turned off, and an épuisé marker stays épuisé but is no longer to buy. */
+  cunbuy(t) {
+    const set = M.smap[t.dataset.set]; if (!set) return;
+    const m = mInfo(set, t.dataset.num), p = stockPart(m.key, m.r, m.o, 0);
+    if (m.o) applyPatch(p, { k: Object.assign({ x: { [m.key]: 1 } }, S.k && S.k.q && S.k.q[m.key] ? { q: { [m.key]: 0 } } : {}) });
+    changeU(p, T('Retiré de la liste'));
+  },
   /** Opens the price and link form of a set. */
   cprice(t) {
     const set = M.smap[t.dataset.set]; if (!set) return;

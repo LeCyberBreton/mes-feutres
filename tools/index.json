@@ -1,5 +1,5 @@
 {
-  "about": "Maintenance tools: the build modules, the icon and image generators, the documentation generator, the bench of the photo reader and the translation checks.",
+  "about": "Maintenance tools: the build modules, the icon, image and screenshot generators, the documentation generator, the bench of the photo reader and the translation checks.",
   "order": [
     "buildlib/",
     "artwork/",
@@ -9,6 +9,7 @@
     "prune_en.py",
     "make_icons.py",
     "make_backdrop.py",
+    "make_screens.py",
     "make_preview.py",
     "make_docs.py"
   ]

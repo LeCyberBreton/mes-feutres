@@ -2,10 +2,11 @@
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
  * @file Design tokens of the « Clair » theme (the original colours); the glows (--gl-*) are transparent there.
+ * Text and the colours behind white text keep a contrast of at least 4.5:1 (WCAG AA).
  */
 :root[data-theme="light"]{
-  color-scheme:light;--bg:#FBF6F1;--card:#FFFFFF;--ink:#2A2522;--mute:#8A817B;--line:#EADFD6;--soft:#F1E8E0;--dash:#C9BDB3;--accent:#D4857A;
-  --accent-d:#BF695D;--accent-ink:#FFFFFF;--reserve:#5E93A1;--reserve-ink:#fff;--out:#C0574A;--out-ink:#fff;--fav:#E9B949;--fav-d:#C58F0E;
+  color-scheme:light;--bg:#FBF6F1;--card:#FFFFFF;--ink:#2A2522;--mute:#6B625C;--line:#EADFD6;--soft:#F1E8E0;--dash:#C9BDB3;--accent:#AD5A4D;
+  --accent-d:#9A4C40;--accent-ink:#FFFFFF;--reserve:#4A7A87;--reserve-ink:#fff;--out:#B8503F;--out-ink:#fff;--fav:#E9B949;--fav-d:#C58F0E;
   --fav-ink:#fff;--find:#D4857A;--find-ink:#2A1511;--accent-tint:rgba(212,133,122,.18);--res-tint:rgba(94,147,161,.16);--fav-tint:rgba(233,185,73,.2);
   --find-tint:rgba(212,133,122,.16);--hl:rgba(255,213,74,.16);--ring:rgba(0,0,0,.15);--scrim:rgba(24,14,8,.46);--toast-bg:#2f2a27;--toast-ink:#fff;
   --pill-bg:rgba(66,60,56,.88);--gl-accent:transparent;--gl-res:transparent;--gl-out:transparent;--gl-fav:transparent;--gl-find:transparent;

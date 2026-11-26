@@ -12,7 +12,7 @@
 function cartGroups() {
   const gs = [];
   for (const P of M.prods) for (const s of P.sets) {
-    const arr = s.list.map(k => mInfo(s, k)).filter(m => m.o || m.b);
+    const arr = s.list.map(k => mInfo(s, k)).filter(m => m.c);
     if (!arr.length) continue;
     arr.forEach(m => { m.q = kq(m.key); });
     const q = arr.reduce((a, m) => a + m.q, 0), pr = kPrice(s.id);

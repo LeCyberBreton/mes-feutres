@@ -15,15 +15,15 @@ class Boot(helpers.AppCase):
         return [t.strip() for t in page.eval_on_selector_all('.bbar .bb', 'els => els.map(e => e.textContent)')]
 
     def test_french_start_has_the_bottom_bar_and_no_inline_style(self):
-        """Collection, Scanner, Courses, Menu; and not one element carries a style attribute."""
+        """Collection, Scanner, À racheter, Menu; and not one element carries a style attribute."""
         page = self.open_page()
-        self.assertEqual(self.labels(page), ['Collection', 'Scanner', 'Courses', 'Menu'])
+        self.assertEqual(self.labels(page), ['Collection', 'Scanner', 'À racheter', 'Menu'])
         self.assertEqual(page.evaluate("document.querySelectorAll('[style]').length"), 0)
         self.assertTrue(page.title().startswith('Mes feutres'))
 
     def test_an_english_browser_gets_english(self):
         """The language follows the browser."""
-        self.assertEqual(self.labels(self.open_page(locale='en-US')), ['Collection', 'Scan', 'Shopping', 'Menu'])
+        self.assertEqual(self.labels(self.open_page(locale='en-US')), ['Collection', 'Scan', 'Shopping list', 'Menu'])
 
     def test_the_light_theme_is_the_default_when_nothing_was_chosen(self):
         """Since 2.10 a device with no choice starts in the light theme."""

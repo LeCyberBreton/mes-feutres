@@ -19,11 +19,11 @@ function supList() {
 }
 
 /**
- * An amount of money as typed or stored: a positive number under 10 000, rounded to the cent, else 0.
+ * An amount of money as typed or stored (« 4,90 € » too): a positive number under 10 000, rounded to the cent, else 0.
  * @param {*} v - what was typed or stored
  * @returns {number}
  */
-const supNum = v => { const n = +String(v == null ? '' : v).replace(',', '.'); return n > 0 && n < 10000 ? Math.round(n * 100) / 100 : 0; };
+const supNum = v => parseAmount(v, 10000).v;
 
 /**
  * A web address kept as typed when it starts with http or https, else "" (nothing else is ever opened).
@@ -34,30 +34,32 @@ const supLink = l => (typeof l === 'string' && /^https?:\/\/\S+$/i.test(l.trim()
 
 /**
  * A price and a link as a record, both checked.
- * @param {*} rec - [price, link] as stored, or anything
- * @returns {{pr: number, ln: string}} pr 0 when there is no price
+ * @param {*} rec - [price, link] as stored, or [0, "", 1] for a marker the supplier does not sell, or anything
+ * @returns {{pr: number, ln: string, no?: boolean}} pr 0 when there is no price; no: the supplier does not sell it
  */
 function supRec(rec) {
-  const pr = Array.isArray(rec) ? +String(rec[0]).replace(',', '.') : 0;
-  return { pr: pr > 0 && pr < 100000 ? Math.round(pr * 100) / 100 : 0, ln: Array.isArray(rec) ? supLink(rec[1]) : '' };
+  if (Array.isArray(rec) && rec[2]) return { pr: 0, ln: '', no: true };
+  return { pr: Array.isArray(rec) ? parseAmount(rec[0], 100000).v : 0, ln: Array.isArray(rec) ? supLink(rec[1]) : '' };
 }
 
 /**
- * What a marker costs at a supplier: its own price and link (S.k.f), else the one of its set (S.k.h).
+ * What a marker costs at a supplier: its own price and link (S.k.f), else the one of its set (S.k.h); nothing
+ * when the person said that this supplier does not sell it (the price of the set does not count then).
  * @param {Marker} m - the marker
  * @param {string} sid - supplier id
- * @returns {{pr: number, ln: string, own: boolean}} own: the marker has its own entry
+ * @returns {{pr: number, ln: string, own: boolean, no: boolean}} own: the marker has its own entry; no: not sold there
  */
 function supQuote(m, sid) {
   const k = S.k || {}, own = isObj(k.f) && isObj(k.f[m.key]) ? supRec(k.f[m.key][sid]) : { pr: 0, ln: '' };
+  if (own.no) return { pr: 0, ln: '', own: true, no: true };
   const set = isObj(k.h) && isObj(k.h[m.set.id]) ? supRec(k.h[m.set.id][sid]) : { pr: 0, ln: '' };
-  return { pr: own.pr || set.pr, ln: own.ln || set.ln, own: !!(own.pr || own.ln) };
+  return { pr: own.pr || set.pr, ln: own.ln || set.ln, own: !!(own.pr || own.ln), no: false };
 }
 
 /**
  * The quotes of a marker at every supplier, with the cheapest marked.
  * @param {Marker} m - the marker
- * @returns {Array<{id: string, n: string, w: string, pr: number, ln: string, own: boolean, best: boolean}>}
+ * @returns {Array<{id: string, n: string, w: string, pr: number, ln: string, own: boolean, no: boolean, best: boolean}>}
  */
 function supQuotes(m) {
   const rows = supList().map(s => Object.assign(s, supQuote(m, s.id))), priced = rows.filter(r => r.pr > 0);

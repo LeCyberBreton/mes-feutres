@@ -1,20 +1,9 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file The shopping list by supplier: the choice of how to read it, the comparison of the suppliers and the
- * lines of each supplier with its subtotal and its shipping.
+ * @file The shopping list by supplier: the comparison of the suppliers and the lines of each supplier with its
+ * subtotal and its shipping (the choice of how to read the list is in mode.js).
  */
-
-/**
- * The three ways to read the list (the second one covers « Le moins cher » and « Meilleur total »), and a way
- * to add suppliers when there are none.
- * @param {string} mode - the current one: "set", "best", "opt" or "one"
- * @returns {string}
- */
-function cartModeHTML(mode) {
-  if (!supList().length) return `<div class="cardbox"><button class="rowx" data-act="supmanage"><span class="lbl">${T('Comparer des fournisseurs')}<small>${T('Ajoute-les avec leurs prix et leurs frais de port : la liste dit où acheter le moins cher.')}</small></span><span class="chev">${ic('next')}</span></button></div>`;
-  return `<div class="cmode">${pjSeg('cmode', mode === 'opt' ? 'best' : mode, [['set', T('Par coffret')], ['best', T('Par fournisseurs')], ['one', T('Un fournisseur')]])}</div>`;
-}
 
 /**
  * One line of an amount with what it is made of: « 12 feutres · 9,50 € + port 4,90 € ».
@@ -58,7 +47,7 @@ function cartCompareHTML(mode, one, open) {
 }
 
 /**
- * One line of a supplier: dot, name, quantity, price, the buttons that open the link and change the supplier, and « Acheté ».
+ * One line of a supplier: dot, name, quantity, price, the buttons that open the link and change the supplier, the × and « Acheté ».
  * @param {{m: Marker, pr: number, ln: string, sub: number, many: boolean}} l - the line from cartPlan()
  * @param {boolean} move - the supplier of a marker can be changed (list by supplier, not one supplier)
  * @returns {string}
@@ -68,7 +57,7 @@ function cartSupLineHTML(l, move) {
   const go = l.ln ? `<a class="go" href="${esc(l.ln)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(T('Ouvrir le lien'))}">${ic('link')}</a>` : '';
   const mv = move && l.many ? `<button class="go" data-act="cmove" ${at} aria-label="${esc(T('Changer de fournisseur'))}">${ic('swap')}</button>` : '';
   return `<div class="li"><span class="dot${c ? ccs(c) : ' unk'}">${numHTML(m.num)}</span><div class="tx"><b>${esc(m.set.product.brand)} ${esc(m.num)}</b><small>${m.o ? `<span class="tg o">${T('Épuisé')}</span>` : ''}${m.q} × ${fmtMoney(l.pr)} = ${fmtMoney(l.sub)}</small>
-    <span class="qs"><button class="qb" data-act="cqty" ${at} data-d="-1" aria-label="${T('Acheter un de moins')}"${m.q <= 1 ? ' disabled' : ''}>${ic('minus')}</button><i>${m.q}</i><button class="qb" data-act="cqty" ${at} data-d="1" aria-label="${T('Acheter un de plus')}">${ic('plus')}</button>${go}${mv}</span></div>
+    ${cartQtyHTML(m, at, go + mv)}</div>
     <div class="acts"><button class="pillbtn main" data-act="cbought" ${at}>${T('Acheté')}</button></div></div>`;
 }
 
@@ -85,6 +74,6 @@ function cartSupHTML(plan, mode) {
     const acts = `<span class="gbt"><button class="pillbtn" data-act="cgcopy" data-id="${id}">${T('Copier')}</button><button class="pillbtn main" data-act="cgbought" data-id="${id}">${T('Tout acheté')}</button></span>`;
     return `<div class="glabel">${esc(g.s.n)}</div><div class="cmeta">${site}</div>${g.lines.map(l => cartSupLineHTML(l, mode === 'best')).join('')}<div class="gfoot gsup"><span class="gs">${esc(cartSupSum(n, g, g.s.sp > 0))}</span><b>${fmtMoney(g.total)}</b>${acts}</div>`;
   }).join('');
-  const none = plan.unpriced.length ? `<div class="glabel">${T('Sans prix')}</div><p class="hint tight">${T('Aucun fournisseur choisi ne vend ces feutres à un prix connu. Ajoute un prix sur leur fiche.')}</p>` + plan.unpriced.map(m => `<div class="li"><span class="dot${m.color ? ccs(m.color) : ' unk'}">${numHTML(m.num)}</span><div class="tx"><b>${esc(m.set.product.brand)} ${esc(m.num)}</b><small>${m.q} ${T('à acheter')}</small></div></div>`).join('') : '';
+  const none = plan.unpriced.length ? `<div class="glabel">${T('Sans prix')}</div><p class="hint tight">${T('Aucun fournisseur choisi ne vend ces feutres à un prix connu. Ajoute un prix sur leur fiche.')}</p>` + plan.unpriced.map(cartUnpricedHTML).join('') : '';
   return groups + none;
 }

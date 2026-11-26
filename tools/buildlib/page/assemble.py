@@ -1,8 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres
 """Putting the pieces together: the three variants of the page."""
-import hashlib
-
 from . import head
 from .markers import drop_blocks, strip_markers
 from .render import render
@@ -19,13 +17,12 @@ def standalone_js(code, seed):
     return strip_markers(code)
 
 
-def english_loader(dictionary):
-    """The tag that loads en.js, before the page script, for a reader whose language is English (the same choice as
-    detectLang() in i18n/lang.js). The address carries a fingerprint of the dictionary, so a changed one is fetched anew."""
-    key = hashlib.sha1(dictionary.encode('utf-8')).hexdigest()[:8]
+def english_loader(url):
+    """The tag that loads en.js (url: its address, with the fingerprint of the dictionary), before the page script, for a
+    reader whose language is English (the same choice as detectLang() in i18n/lang.js)."""
     return ("<script>(function(){var s='';try{s=localStorage.getItem('feutres-lang')||''}catch(e){}"
             "if(s!=='en'&&s!=='fr'){var n='';try{n=String((navigator.languages&&navigator.languages[0])||navigator.language||'')}catch(e){}"
-            "s=/^fr([-_]|$)/i.test(n)?'fr':'en'}if(s==='en')document.write('<script src=\"en.js?v=%s\"><\\/script>')})()</script>\n" % key)
+            "s=/^fr([-_]|$)/i.test(n)?'fr':'en'}if(s==='en')document.write('<script src=\"%s\"><\\/script>')})()</script>\n" % url)
 
 
 def page(variant, parts, seed='null', lean=False):
@@ -35,7 +32,7 @@ def page(variant, parts, seed='null', lean=False):
     standalone = variant == 'standalone'
     source = parts['js_lean'] if lean else parts['js']
     code = standalone_js(source, seed) if standalone else drop_blocks(source)
-    return render('page.html', notice=head.notice(parts['version']), extra=head.extra() if standalone else '', lang=english_loader(parts['en']) if lean else '',
+    return render('page.html', notice=head.notice(parts['version']), extra=head.extra() if standalone else '', lang=english_loader(parts['en_url']) if lean else '',
                   css=parts['css'], cat=parts['cat'], core=code)
 
 

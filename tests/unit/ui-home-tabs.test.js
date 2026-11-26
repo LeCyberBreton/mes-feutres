@@ -18,8 +18,8 @@ test('the title is the mark, then « Mes » and « feutres » as two words', () 
 
 test('the switch has two buttons, the shown section is pressed, and each shows its count', () => {
   const h = A.segHTML('pro', 5, 3);
-  assert.match(h, /data-act="tab" data-k="col" aria-pressed="false">Collection<span class="seg-n">5<\/span>/);
-  assert.match(h, /data-act="tab" data-k="pro" aria-pressed="true">Projets<span class="seg-n">3<\/span>/);
+  assert.match(h, /data-act="tab" data-k="col" aria-pressed="false" aria-label="Collection, 5 produits">Collection<span class="seg-n" aria-hidden="true">5<\/span>/);
+  assert.match(h, /data-act="tab" data-k="pro" aria-pressed="true" aria-label="Projets, 3 projets">Projets<span class="seg-n" aria-hidden="true">3<\/span>/);
   assert.match(h, /role="group" aria-label="Affichage"/);
 });
 

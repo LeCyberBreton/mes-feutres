@@ -86,7 +86,7 @@ Rule: the page is kept light: lines of code are unindented without touching stri
 
 - Templates (with nested ${ } and templates), strings, regular expressions and block comments keep their lines as they are.
 - The bundle is already compact (compacting it again changes nothing) and node --check accepts it.
-- en.js holds the translations; the page loads it only when the language is English, and does not hold them.
+- en.js holds the translations; the page loads it only when the language is English, and does not hold them; the service
 - The loader in the head and detectLang() read the same key and apply the same rule.
 
 ### `test_images.py`

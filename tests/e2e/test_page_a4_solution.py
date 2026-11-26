@@ -50,7 +50,7 @@ class PageA4Solution(helpers.AppCase):
         self.assertEqual(page.locator('.pa-sol').count(), 0)
         self.answer(page, True)
         page.wait_for_selector('.pa-sol img[src^="blob:"]')
-        self.assertGreater(page.eval_on_selector('.pa-sol img', 'e => e.naturalWidth'), 100)
+        self.assertGreater(page.eval_on_selector('.pa-sol img', 'e => e.decode().then(() => e.naturalWidth)'), 100)
         svg = page.evaluate("fetch(document.querySelector('.pa-sol img').src).then(r => r.text())")
         self.assertIn('<image ', svg)
         self.assertNotIn('<use ', svg)

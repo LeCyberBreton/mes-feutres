@@ -36,6 +36,12 @@ Object.assign(ACT, {
   supadd() { openSupForm(''); },
   /** Opens the form that edits a supplier. */
   supedit(t) { openSupForm(t.dataset.id); },
+  /** The switch « Vendu ici » on the marker card: off, the supplier never gets this marker (its own price and the price of the set no longer count); on again, the price of the set is back. */
+  supno(t) {
+    const key = t.dataset.k, sid = t.dataset.s, m = markerByKey(key); if (!m) return;
+    const no = !supQuote(m, sid).no, name = (supList().find(s => s.id === sid) || {}).n || '';
+    changeU({ k: { f: { [key]: { [sid]: no ? [0, '', 1] : [0, ''] } } } }, no ? T('{0} ne vend pas ce feutre', name) : T('{0} vend ce feutre', name));
+  },
   /** Opens the form that gives the same price to the whole set of the open marker. */
   supset(t, L) { const m = markerOf(L); if (m) openSupSet(m.set); },
   /** Deletes the supplier of the open form (its prices stay and come back with it; « Annuler » puts it back). */
@@ -47,12 +53,24 @@ Object.assign(ACT, {
 });
 
 Object.assign(IN, {
-  /** The price field of a supplier on the marker sheet: saved when the field is left. */
-  supprice(el) { supSave(el.dataset.k, el.dataset.s, { pr: supRec([el.value, '']).pr }); supDone(el); },
-  /** The link field of a supplier on the marker sheet: saved when the field is left, refused unless it starts with http. */
+  /** The price field of a supplier on the marker sheet: saved when the field is left; a text that is not a price is kept, with a message. */
+  supprice(el) {
+    const a = parseAmount(el.value, 100000);
+    if (a.err) { toast(T('Prix non reconnu (ex. {0})', supEg())); return; }
+    supSave(el.dataset.k, el.dataset.s, { pr: a.v }); supDone(el);
+  },
+  /** The supplier chosen in the form « Même prix pour tout le coffret »: the fields show what it already gives the set. */
+  supsetpick(el) {
+    const L = layerOf(el); if (!L) return;
+    const r = supSetRec(L.props.setId, el.value), pf = $('[data-f="sprice"]', L.el), lf = $('[data-f="slink"]', L.el);
+    if (pf) pf.value = supPriceText(r.pr);
+    if (lf) lf.value = r.ln;
+    setR(L.el, 'ferr', '');
+  },
+  /** The link field of a supplier on the marker sheet: saved when the field is left (« boutique.fr/x » gets https://), refused when it is not a web address. */
   suplink(el) {
-    const v = el.value.trim(), ln = supLink(v);
-    if (v && !ln) { toast(T('Le lien doit commencer par http:// ou https://')); return; }
-    supSave(el.dataset.k, el.dataset.s, { ln }); supDone(el);
+    const l = parseLink(el.value);
+    if (l.err) { toast(T('Lien non reconnu : il doit ressembler à https://…')); return; }
+    el.value = l.v; supSave(el.dataset.k, el.dataset.s, { ln: l.v }); supDone(el);
   }
 });

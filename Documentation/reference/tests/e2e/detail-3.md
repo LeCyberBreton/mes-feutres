@@ -4,6 +4,7 @@
 
 ### `test_product_kinds.py` (continued)
 
+- Languo gel pens become acrylic: the product says so, and a project then offers two kinds only.
 - « alcool » in the name selects Alcool; once you pick a kind yourself the name no longer changes it.
 
 ### `test_range.py`
@@ -22,6 +23,26 @@ Rule: the suppliers are a list the person edits, apart from the brands; each mar
 - Prices are saved when the field is left, survive a reload, mark the best price and open links only when they are http.
 - « Même prix pour tout le coffret » fills the other markers of the set; the one with its own price keeps it.
 - Opening the suppliers brings the price and link of a set from the shopping list into « Ma boutique ».
+
+### `test_list_fixes.py`
+
+Rule: a price typed with its currency is kept, a text that is not a price is reported, the price of a whole set can be read and taken away, and the × of the shopping list takes any marker off it, an épuisé one included.
+
+- « 1,50 € » is saved as 1.5; « abc » shows a message and stays in the field so it can be corrected.
+- « 4,90 € » becomes 4.9; « quatre » is refused with a message.
+- The form opens on the supplier that gives the set a price, follows the supplier chosen, and emptied it removes the price.
+- The marker leaves the list and the counter, stays épuisé; « Acheter plus tard » puts it back.
+
+### `test_ergonomics.py`
+
+Rule: a marker is found the way the app names it (« GuangNa 612 »), a link can be typed without https://, the list by supplier opens on the best total and every line of it can be acted on, the menu is in groups, and an empty set shows no filter.
+
+- « GuangNa 612 » finds the 612 of GuangNa only.
+- « marche.example » becomes https://marche.example, on the supplier and on a marker.
+- Each choice says what it does; « Le moins cher » is the best total; a marker without a price has « Ajouter un prix », « Acheté » and the ×.
+- Four headings; the theme line says which one is on.
+- The 120 of GuangNa has no numbers yet: no chips, no search field.
+- « Vendu ici » off: the price of the set no longer counts there and the list sends the marker elsewhere; « Annuler » puts it back.
 
 ### `test_projects.py`
 

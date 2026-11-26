@@ -5,7 +5,8 @@
  */
 
 /**
- * Home search results: matching products, then matching markers by set.
+ * Home search results: matching products, then matching markers by set. A text that starts with a brand or a
+ * product (« GuangNa 612 ») looks for the rest in that product only.
  * @param {string} qn - the search text, folded
  * @returns {string}
  */
@@ -14,7 +15,7 @@ function searchHTML(qn) {
   let h = prods.length ? brandsHTML(prods) : '';
   let found = 0, grp = '';
   for (const P of M.prods) for (const s of P.sets) {
-    const arr = filtered(s, 'all', ui.hq, 'num');
+    const rest = searchRest(P, ui.hq), arr = rest === '' ? [] : filtered(s, 'all', rest === null ? ui.hq : rest, 'num');
     if (!arr.length) continue;
     found += arr.length;
     grp += `<div class="glabel">${esc(P.brand)} <small>${esc(setFull(s))} · ${plural(arr.length, T('résultat'), T('résultats'))}</small></div><div class="grid sm">${arr.slice(0, 20).map(dotHTML).join('')}</div>` +

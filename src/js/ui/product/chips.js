@@ -5,13 +5,14 @@
  */
 
 /**
- * The filter chips of a product sheet (a filter that no longer applies is reset).
+ * The filter chips of a product sheet (a filter that no longer applies is reset); none for a set without numbers.
  * @param {Layer} L - the sheet (layer) the function works on
  * @param {?MarkerSet} set - the set shown
  * @returns {string}
  */
 function chipsHTML(L, set) {
   const t = set ? setStats(set) : { total: 0, out: 0, res: 0, buy: 0, known: 0, fav: 0, note: 0 };
+  if (!t.total) return '';                                 /* an empty set has nothing to filter */
   if (L.props.f === 'buy' && !t.buy) L.props.f = 'all';
   if (L.props.f === 'fav' && !t.fav) L.props.f = 'all';
   if (L.props.f === 'note' && !t.note) L.props.f = 'all';

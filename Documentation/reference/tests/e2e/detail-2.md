@@ -13,7 +13,7 @@
 Rule: counting markers, running out of one and finding it on the shopping list works, and survives a reload.
 
 - + adds a spare in reserve; « Je ne l’ai plus » moves it to épuisé and to the shopping list; a reload keeps it all.
-- Courses and the tile « À racheter » open the same list.
+- The tab and the tile « À racheter » open the same list.
 - Number of sets, épuisés and réserve stay side by side from the narrowest phone to a tablet; the full label comes when there is room.
 - Typing a number in the search box lists the sets that hold it.
 
@@ -41,6 +41,7 @@ Rule: the English translations are a file (en.js) that the public site loads onl
 - en.js is loaded and the page is in English from the first screen.
 - From French: en.js is fetched, then the screens are in English, and a reload keeps English.
 - A failed load shows a message in French and changes nothing.
+- The page asks the service worker to keep en.js; offline, with no browser cache, the app still opens in English.
 
 ### `test_kinds.py`
 
@@ -93,6 +94,5 @@ Rule: the A4 page can combine ranges and choose the markers by size of area (gel
 
 Rule: the kind of a product (acrylic, alcohol, gel) can be changed, and a new product takes it from its name.
 
-- Languo gel pens become acrylic: the product says so, and a project then offers two kinds only.
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)
