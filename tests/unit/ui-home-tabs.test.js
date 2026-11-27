@@ -16,13 +16,17 @@ test('the title is the mark, then « Mes » and « feutres » as two words', () 
   assert.equal((h.match(/<circle class="d\d"/g) || []).length, 6);
 });
 
+test('the app opens on the projects', () => {
+  assert.equal(load().ui.tab, 'pro');
+});
+
 test('the sections have a handler, and a search always shows the collection', () => {
   assert.equal(typeof A.ACT.tab, 'function');
   A.ui.tab = 'pro'; A.ui.hq = '';
   assert.equal(A.homeTab(), 'pro');
   A.ui.hq = ' 61 ';
   assert.equal(A.homeTab(), 'col');
-  A.ui.hq = ''; A.ui.tab = 'col';
+  A.ui.hq = ''; A.ui.tab = 'pro';
 });
 
 test('in English the title speaks English', () => {

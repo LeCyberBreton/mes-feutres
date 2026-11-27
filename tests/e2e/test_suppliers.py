@@ -67,6 +67,7 @@ class Suppliers(helpers.AppCase):
         page.wait_for_timeout(2500)
         page.reload()
         page.wait_for_selector('.bbar')
+        page.click('.bbar [data-k="col"]')
         page.click('.pcard:has-text("360")')
         page.click('.dotb[data-num="600"]')
         self.assertEqual(page.input_value('input[data-in="supprice"][data-s="a"]'), '1,90')

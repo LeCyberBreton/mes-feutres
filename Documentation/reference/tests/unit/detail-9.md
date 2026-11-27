@@ -2,7 +2,9 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `ui-update.test.js` (continued)
+### `ui-update.test.js`
+
+The « new version available » banner: when it is offered, only once, and what its two buttons do.
 
 - the page knows the build it was made with, and says nothing when it has none
 - a service worker of another build makes the banner appear, with its two buttons

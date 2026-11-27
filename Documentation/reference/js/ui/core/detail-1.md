@@ -6,7 +6,7 @@
 
 Screen state: the search text, the open layers and the layer counter.
 
-- **`ui`** — Screen state: ui.hq is the text typed in the home search, ui.tab the home section (« col » or « pro »).
+- **`ui`** — Screen state: ui.hq is the text typed in the home search, ui.tab the home section (« col » or « pro »), « pro » when the app opens.
 - **`layers`** — The open sheets, bottom to top.
 - **`lid`** — Counter that numbers the layers.
 

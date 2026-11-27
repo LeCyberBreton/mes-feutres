@@ -86,13 +86,10 @@ The bottom bar of the home screen: its four buttons and the handlers behind them
 The title of the home screen and the switch between the collection and the projects.
 
 - the title is the mark, then « Mes » and « feutres » as two words
+- the app opens on the projects
 - the sections have a handler, and a search always shows the collection
 - in English the title speaks English
 - the counters keep their three buttons
-
-### `ui-update.test.js`
-
-The « new version available » banner: when it is offered, only once, and what its two buttons do.
 
 
 [← detail-7.md](detail-7.md) · [detail-9.md →](detail-9.md)

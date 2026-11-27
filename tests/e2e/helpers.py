@@ -44,8 +44,9 @@ class AppCase(unittest.TestCase):
             ctx.close()
         self.assertEqual(self.errors, [], 'errors in the console')
 
-    def open_page(self, locale='fr-FR', nb=None, theme=None, size=(390, 844), wait='.bbar'):
-        """Opens the app in a new browser profile holding the notebook `nb` (an empty one by default); returns the page."""
+    def open_page(self, locale='fr-FR', nb=None, theme=None, size=(390, 844), wait='.bbar', section='col'):
+        """Opens the app in a new browser profile holding the notebook `nb` (an empty one by default); returns the page.
+        The app opens on Projets; `section` « col » then shows Collection (where most tests start), None keeps Projets."""
         ctx = self.browser.new_context(viewport={'width': size[0], 'height': size[1]}, locale=locale, accept_downloads=True)
         self.contexts.append(ctx)
         js = "try{ if(!localStorage.getItem('feutres-v1')) localStorage.setItem('feutres-v1', %s); %s }catch(e){}" % (
@@ -56,6 +57,9 @@ class AppCase(unittest.TestCase):
         page.on('console', lambda m: self.errors.append((m.type, m.text)) if m.type in ('error', 'warning') else None)
         page.goto(self.server.url + 'index.html')
         page.wait_for_selector(wait)
+        if section == 'col' and page.locator('.bbar [data-k="col"]').count():
+            page.click('.bbar [data-k="col"]')
+            page.wait_for_selector('body[data-tab="col"]')
         return page
 
     def scan(self, page, path):
