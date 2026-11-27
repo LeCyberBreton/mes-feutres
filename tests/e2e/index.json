@@ -18,6 +18,7 @@
     "test_kinds.py",
     "test_home_nav.py",
     "test_page_a4.py",
+    "test_page_a4_sleep.py",
     "test_page_a4_warp.py",
     "test_page_a4_warp_fit.py",
     "test_page_a4_warp_lock.py",

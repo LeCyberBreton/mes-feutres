@@ -2,6 +2,15 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.28 — 2026-11-27
+
+### Corrigé
+- **« Interrompre le calcul » répond tout de suite.** Le calcul de la page A4 devait tourner à part (Web Worker) ; depuis que le build retire l’indentation, le code envoyé au Worker était coupé au milieu de `mysBuildAsync` et le Worker s’arrêtait sur une erreur de syntaxe. L’appli retombait alors, sans rien dire, sur le fil principal : l’écran était figé pendant chaque étape (plusieurs secondes en Précis et Ultra sur un téléphone) et le bouton ne répondait pas. Le Worker fonctionne de nouveau : l’écran reste fluide et le bouton arrête le calcul aussitôt.
+- **La mise en veille ne bloque plus le calcul.** L’écran reste allumé pendant le calcul (quand le navigateur le permet) ; si le téléphone s’est mis en veille et a arrêté le calcul, celui-ci repart du début au retour sur l’écran, avec un message.
+
+### Sous le capot
+- `paWorkerSource` (`projects/page-a4-worker.js`) coupe à la fin du fichier (`\n}\n\n`) ; `projects/page-a4-awake.js` (`paAwake` : Wake Lock, `paBeat`, `paWake` : relance après 12 s de silence au moins, ou deux fois le plus long silence vu). Tests : le test « Worker » vérifie qu’il donne lui-même la page sans erreur ; `test_page_a4_sleep.py` (relance après la veille, arrêt immédiat).
+
 ## 2.27 — 2026-11-27
 
 ### Nouveau

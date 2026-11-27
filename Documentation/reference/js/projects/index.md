@@ -44,8 +44,9 @@ Projects: a photo of a printed colour chart becomes a list of the closest marker
 - [`page-a4-kind.js`](detail-6.md) — Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered colouring page).
 - [`page-a4-worker.js`](detail-6.md) — « Page A4 à colorier » : the calculation in a Web Worker, built from the module's own source text.
 - [`page-a4-run.js`](detail-6.md) — « Page A4 à colorier » : loading the photo and running the calculation.
-- [`page-a4-cart.js`](detail-6.md) — « Page A4 à colorier » : the épuisé markers of the page and the shopping list.
-- [`page-a4-keep.js`](detail-6.md) — « Page A4 à colorier » : the blank page of a project (SVG and PDF), kept on this device. The notebook (S) stays small and is shared by backups and devices; the page is too large for it, so it lives in IndexedDB, under the id of its project. Everything resolves (never rejects): without IndexedDB the project simply has no page to show.
+- [`page-a4-awake.js`](detail-6.md) — « Page A4 à colorier » : the screen stays on during the calculation, and a calculation that a phone stopped while asleep starts again when the screen comes back.
+- [`page-a4-cart.js`](detail-7.md) — « Page A4 à colorier » : the épuisé markers of the page and the shopping list.
+- [`page-a4-keep.js`](detail-7.md) — « Page A4 à colorier » : the blank page of a project (SVG and PDF), kept on this device. The notebook (S) stays small and is shared by backups and devices; the page is too large for it, so it lives in IndexedDB, under the id of its project. Everything resolves (never rejects): without IndexedDB the project simply has no page to show.
 - [`page-a4-proj.js`](detail-7.md) — « Page A4 à colorier » : the project made from a page (its thumbnail is the blank page, its colours are the numbered palette of the page) and what the project sheet shows of it.
 - [`page-a4-sol.js`](detail-7.md) — « Page A4 à colorier » : the solution (the page as it looks once coloured) and the two playful checks before it is shown: « are you sure? », then a small sum.
 - [`page-a4-sol-kind.js`](detail-7.md) — Layer kind « pasol »: the solution of a page, behind two checks (« sure? », then a sum).

@@ -78,21 +78,18 @@ Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered co
 - **`paRun(L)`** — Runs the calculation: in a Worker when the browser allows it (the screen stays smooth and it can be stopped at once), otherwise on the main thread.
   - `L` `Layer` — the sheet
 
-### `page-a4-cart.js`
+### `page-a4-awake.js`
 
-« Page A4 à colorier » : the épuisé markers of the page and the shopping list.
+« Page A4 à colorier » : the screen stays on during the calculation, and a calculation that a phone stopped while asleep starts again when the screen comes back.
 
-- **`paMissing(p)`** → `Marker[]` — The markers of the page that are épuisé and not yet on the shopping list.
-  - `p` `Object` — the props of the sheet
-- **`paCartHTML(p)`** → `string` — The button that puts the missing markers on the shopping list; nothing when none is missing.
-  - `p` `Object` — the props of the sheet
-- **`paCart(L)`** — Puts the épuisé markers of the page on the shopping list, in one change that can be undone.
+- **`PA_STALL`** — How long (ms, at least) a calculation may stay silent after the screen comes back before it starts again.
+- **`paAwake(L, on)`** — Keeps the screen on while the page is calculated, or lets it sleep again; nothing when the browser cannot.
+  - `L` `Layer` — the sheet
+  - `on` `boolean` — true while the calculation runs
+- **`paBeat(L)`** — Notes that the calculation is alive (a message of the Worker or a stage on the main thread) and the longest silence seen, which sets how long to wait after a sleep.
+  - `L` `Layer` — the sheet
+- **`paWake(L)`** — The screen came back during a calculation: the screen is kept on again, and when the calculation says nothing for a while (the phone stopped it in its sleep), it starts again from the beginning.
   - `L` `Layer` — the sheet
 
-### `page-a4-keep.js`
-
-« Page A4 à colorier » : the blank page of a project (SVG and PDF), kept on this device. The notebook (S) stays small and is shared by backups and devices; the page is too large for it, so it lives in IndexedDB, under the id of its project. Everything resolves (never rejects): without IndexedDB the project simply has no page to show.
-
-- **`PA_KEEP`** — Where the pages are kept.
 
 [← detail-5.md](detail-5.md) · [detail-7.md →](detail-7.md)

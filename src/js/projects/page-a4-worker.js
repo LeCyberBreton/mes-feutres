@@ -29,7 +29,7 @@ const PA_GLUE = `
 function paWorkerSource() {
   for (const s of document.scripts) {
     const t = s.textContent, a = t.indexOf('function mysPresets('), b = t.indexOf('function mysBuildAsync(');
-    const e = b > a ? t.indexOf('\n}\n', b) : -1;
+    const e = b > a ? t.indexOf('\n}\n\n', b) : -1;     /* the end of its file: the build unindents, so an inner « } » also starts a line */
     if (a >= 0 && e > 0) return t.slice(a, e + 3) + PA_GLUE;
   }
   return '';
@@ -40,7 +40,7 @@ function paWorkerSource() {
  * @param {Layer} L - the sheet
  */
 function paStop(L) {
-  L.props.tok++;
+  L.props.tok++; paAwake(L, false);
   if (L.props.worker) { L.props.worker.terminate(); L.props.worker = null; }
 }
 
@@ -60,6 +60,7 @@ function paWorker(L, items, tok) {
     URL.revokeObjectURL(url); p.worker = w;
     w.onmessage = e => {
       if (p.tok !== tok) return;
+      paBeat(L);
       if (!e.data.done) { p.n = e.data.p; p.of = e.data.of; KINDS.pa.update(L); return; }
       if (e.data.re) { paRetuned(L, e.data); return; }
       if (!e.data.keep) { p.worker = null; w.terminate(); }

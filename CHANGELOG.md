@@ -2,6 +2,15 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.28 — 2026-11-27
+
+### Fixed
+- **« Stop » answers at once.** The A4 page calculation was meant to run on its own (Web Worker); since the build unindents the code, the text sent to the Worker was cut in the middle of `mysBuildAsync` and the Worker stopped on a syntax error. The app then fell back, silently, on the main thread: the screen froze during every stage (several seconds in Precise and Ultra on a phone) and the button did not answer. The Worker works again: the screen stays smooth and the button stops the calculation at once.
+- **Sleep no longer blocks the calculation.** The screen stays on during the calculation (when the browser allows it); if the phone went to sleep and stopped the calculation, it starts again from the beginning when the screen comes back, with a message.
+
+### Under the hood
+- `paWorkerSource` (`projects/page-a4-worker.js`) cuts at the end of the file (`\n}\n\n`); `projects/page-a4-awake.js` (`paAwake`: Wake Lock, `paBeat`, `paWake`: restart after at least 12 s of silence, or twice the longest silence seen). Tests: the Worker test checks that it gives the page itself without error; `test_page_a4_sleep.py` (restart after sleep, immediate stop).
+
 ## 2.27 — 2026-11-27
 
 ### New

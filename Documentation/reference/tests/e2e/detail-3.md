@@ -2,8 +2,15 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
-### `test_page_a4_project.py` (continued)
+### `test_page_a4_warp_lock.py` (continued)
 
+- The four corners move together; « Redresser » sets the page in portrait.
+
+### `test_page_a4_project.py`
+
+Rule: a project made from a « Page A4 à colorier » shows the blank page, saves it again and reads its colours from the page legend; a phone downloads the files.
+
+- Where the share sheet cannot save on the device, the PDF and the SVG are downloaded.
 - The project opens on the page (not the photo), with its numbered colours, and saves the PDF and the SVG again.
 
 ### `test_page_a4_solution.py`
@@ -87,12 +94,5 @@ Rule: the thumbnail of a project opens enlarged when it is touched, and one tap 
 
 - While the photo is in memory the photo itself is shown; once saved the thumbnail is about 360 pixels and under 36 000 characters.
 - The enlarged picture fills the sheet; a tap, the cross and Escape all bring the project back.
-- A 150-pixel thumbnail still opens (it is only less sharp).
-
-### `test_tour_themes.py`
-
-Rule: besides the discovery, the guided tour has one tour on each theme (A4 page, ranges of a project, suppliers), chosen from the menu, which never changes the data.
-
-- Four tours are listed, with a line that says what each one is about.
 
 [← detail-2.md](detail-2.md) · [detail-4.md →](detail-4.md)
