@@ -59,11 +59,11 @@ def set_theme(page, theme):
     page.evaluate("t => document.documentElement.setAttribute('data-theme', t)", theme)
 
 
-def save(page, path):
-    """Takes the screenshot, once the message of the last action is gone, and writes it as a PNG of 256 colours (the pictures of docs/img stay light)."""
+def save(page, path, colors=256):
+    """Takes the screenshot, once the message of the last action is gone, and writes it as a PNG of 256 colours, or fewer for a big photo (the pictures of docs/img stay light)."""
     page.wait_for_function("!document.querySelector('#toast.on')", timeout=20000)
     page.wait_for_timeout(500)
     shot = Image.open(io.BytesIO(page.screenshot())).convert('RGB')
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    shot.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(path, optimize=True)
+    shot.quantize(colors=colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(path, optimize=True)
     print('  %s %s, %d kB' % (os.path.relpath(path, config.ROOT), shot.size, os.path.getsize(path) // 1024))

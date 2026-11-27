@@ -77,22 +77,22 @@ Rule: a photo taken at an angle can be straightened before the page is made (fou
 
 ### `test_page_a4_warp_fit.py`
 
-Rule: while a photo is straightened, the photo, its four corners and the buttons all show at once, without scrolling.
+Rule: while a photo is straightened, the photo, its four corners, the choice of the zone and the buttons all show at once, without scrolling or overlapping.
 
 - No scroll, handles and buttons on screen, the box keeps the shape of the photo.
+
+### `test_page_a4_warp_lock.py`
+
+Rule: in « A4 portrait » or « A4 paysage », the zone keeps the proportions of an A4 sheet; the inside moves it, a corner slides on the diagonal.
+
+- A4 portrait, then A4 paysage, then Libre: the zone follows, the hint says what a drag does.
+- The bottom right corner dragged sideways only: the zone grows or shrinks with the same shape.
+- The four corners move together; « Redresser » sets the page in portrait.
 
 ### `test_page_a4_project.py`
 
 Rule: a project made from a « Page A4 à colorier » shows the blank page, saves it again and reads its colours from the page legend; a phone downloads the files.
 
 - Where the share sheet cannot save on the device, the PDF and the SVG are downloaded.
-- The project opens on the page (not the photo), with its numbered colours, and saves the PDF and the SVG again.
-
-### `test_page_a4_solution.py`
-
-Rule: the solution of a page (the picture already coloured) is shown only after « are you sure? » and a right sum, from the page and from its project.
-
-- « Non » closes the gate; a wrong sum asks another one; the right sum shows the coloured page with no numbers.
-- The project of the page opens the same gate and shows the solution.
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)

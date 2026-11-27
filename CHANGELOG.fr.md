@@ -2,6 +2,18 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.25 — 2026-11-27
+
+### Nouveau
+- **Redresser au format A4.** L’étape « Redresser la photo » a trois choix : *Libre* (les 4 coins, comme avant), *A4 portrait* et *A4 paysage*. En A4, la zone garde les proportions d’une feuille A4 : un glissement depuis l’intérieur déplace toute la zone, un glissement depuis un coin le fait suivre la diagonale (le coin opposé ne bouge pas), sans sortir de la photo. « Détecter les bords » et « Photo entière » donnent la plus grande zone A4 qui tient dedans. Après « Redresser », la page prend l’orientation choisie.
+- La photo est assombrie autour de la zone, pour mieux voir ce qui sera gardé.
+
+### Modifié
+- La visite guidée « Page A4 à colorier », le guide et le README parlent des deux modes A4 ; nouvelle capture `warp.png` (le redressement en A4 portrait).
+
+### Sous le capot
+- `projects/page-a4-warp-lock.js` (géométrie : `paRectFit`, `paRectDiag`, `paRectMove`, `paWarpLock`, modes `PA_WMODE`) et `projects/page-a4-warp-wire.js` (glissements) ; action `pawmode`, propriété `wmode` de la feuille. Tests `projects-warp-lock.test.js` et `test_page_a4_warp_lock.py` ; `make_screens.py warp`.
+
 ## 2.24 — 2026-11-26
 
 ### Nouveau

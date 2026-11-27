@@ -18,6 +18,7 @@ Generators of the artwork: the app icons (SVG, then PNG sizes), the link-preview
 - [`screens_page.py`](detail-1.md) — What every screenshot needs: the public site built and served on a local port, a phone-sized page that starts with a given notebook, and the PNG written with 256 colours.
 - [`screens_flows.py`](detail-1.md) — The simple screens of the screenshots (no calculation): what to click, then the picture. Selectors are attributes (data-act, data-r…), never a text, so the same code shoots both languages.
 - [`screens_a4.py`](detail-2.md) — The screens that need the photo reader: a project made from a scanned palette, then the A4 page made from a photo and its solution.
+- [`screens_warp.py`](detail-2.md) — The screen of the straightening in « A4 portrait »: the photo of the README examples, the zone with the proportions of an A4 sheet.
 - [`screens.py`](detail-2.md) — The screenshots of docs/img (README, install screen of the public site): the site is built, served, and every screen is shot in each language with invented data.
 
 [detail-1.md →](detail-1.md)

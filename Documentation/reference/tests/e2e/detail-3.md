@@ -2,8 +2,16 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
-### `test_page_a4_solution.py` (continued)
+### `test_page_a4_project.py` (continued)
 
+- The project opens on the page (not the photo), with its numbered colours, and saves the PDF and the SVG again.
+
+### `test_page_a4_solution.py`
+
+Rule: the solution of a page (the picture already coloured) is shown only after « are you sure? » and a right sum, from the page and from its project.
+
+- « Non » closes the gate; a wrong sum asks another one; the right sum shows the coloured page with no numbers.
+- The project of the page opens the same gate and shows the solution.
 
 ### `test_page_a4_size.py`
 
@@ -86,11 +94,5 @@ Rule: the thumbnail of a project opens enlarged when it is touched, and one tap 
 Rule: besides the discovery, the guided tour has one tour on each theme (A4 page, ranges of a project, suppliers), chosen from the menu, which never changes the data.
 
 - Four tours are listed, with a line that says what each one is about.
-- It opens the sheet, shows the ranges, the choice by size and the threshold, and ends with the solution; nothing is saved.
-- With a project: the card of ranges, the choice by size, and the type of a set.
-- No project: the first step says to scan a palette, the steps whose controls are missing are passed.
-- The card « Où l'acheter », the price for a whole set, the list of suppliers, and the menu.
-- The choice and the first step are translated.
-
 
 [← detail-2.md](detail-2.md) · [detail-4.md →](detail-4.md)

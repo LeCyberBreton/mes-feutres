@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres
-"""Shoots the screenshots of docs/img with invented data (python3 tools/make_screens.py [fr|en] [home set marker find cart project a4 solution]); needs Playwright, Chromium and Pillow."""
+"""Shoots the screenshots of docs/img with invented data (python3 tools/make_screens.py [fr|en] [home set marker find cart project a4 warp solution]); needs Playwright, Chromium and Pillow."""
 import os
 import sys
 

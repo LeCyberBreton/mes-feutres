@@ -17,9 +17,11 @@ Object.assign(ACT, {
   /** Opens the straightening of the photo (four corners to drag). */
   pawarp(t, L) { L.props.step = 'warp'; KINDS.pa.update(L); },
   /** Proposes the corners of the picture found on its background. */
-  pawauto(t, L) { L.props.quad = paAutoQuad(paSmall(L.props.orig, 600)); KINDS.pa.update(L); },
-  /** Takes the whole photo (corners at the corners). */
-  pawfull(t, L) { L.props.quad = [0, 0, 1, 0, 1, 1, 0, 1]; KINDS.pa.update(L); },
+  pawauto(t, L) { L.props.quad = paAutoQuad(paSmall(L.props.orig, 600)); paWarpLock(L.props); KINDS.pa.update(L); },
+  /** Takes the whole photo (corners at the corners; in an A4 mode, the largest zone of the photo). */
+  pawfull(t, L) { L.props.quad = [0, 0, 1, 0, 1, 1, 0, 1]; paWarpLock(L.props); KINDS.pa.update(L); },
+  /** Chooses the zone of the straightening: free corners, A4 portrait or A4 landscape (proportions locked). */
+  pawmode(t, L) { L.props.wmode = t.dataset.v; paWarpLock(L.props); KINDS.pa.update(L); },
   /** Straightens the photo with the chosen corners. */
   pawok(t, L) { paWarpApply(L); KINDS.pa.update(L); toast(T('Photo redressée')); },
   /** Back to the settings without straightening. */

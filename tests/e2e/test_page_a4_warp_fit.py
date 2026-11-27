@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres
-"""Rule: while a photo is straightened, the photo, its four corners and the buttons all show at once, without scrolling."""
+"""Rule: while a photo is straightened, the photo, its four corners, the choice of the zone and the buttons all show at once, without scrolling or overlapping."""
 import shutil
 import tempfile
 
@@ -9,10 +9,11 @@ from PIL import Image
 import helpers
 
 MEASURE = """(() => { const r = s => document.querySelector(s).getBoundingClientRect(), s = document.querySelector('.sh-scroll');
-  const all = [...document.querySelectorAll('.pa-wacts button, .pa-h')].map(e => e.getBoundingClientRect());
+  const all = [...document.querySelectorAll('.pa-wacts button, .pa-h, .pa-wmode button')].map(e => e.getBoundingClientRect());
   const b = r('.pa-wbox'), top = s.getBoundingClientRect().top;
   const hint = r('.pa-warp .hint2'), first = r('.pa-wacts button');
-  const clear = first.top >= hint.bottom - 1 || first.left >= hint.right || first.right <= hint.left;
+  const apart = (u, v) => v.top >= u.bottom - 1 || v.left >= u.right || v.right <= u.left;
+  const mode = r('.pa-wmode .seg'), clear = apart(hint, first) && apart(hint, mode) && apart(mode, first) && apart(mode, b);
   return { clear, scroll: s.scrollHeight - s.clientHeight, ratio: b.width / b.height, height: b.height,
     inside: all.every(a => a.left >= 0 && a.right <= innerWidth && a.top >= top && a.bottom <= innerHeight) }; })()"""
 

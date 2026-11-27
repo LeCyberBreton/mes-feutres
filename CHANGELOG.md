@@ -2,6 +2,18 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.25 — 2026-11-27
+
+### New
+- **Straighten to A4.** The step « Straighten the photo » has three choices: *Free* (the 4 corners, as before), *A4 portrait* and *A4 landscape*. In A4, the zone keeps the proportions of an A4 sheet: a drag from inside moves the whole zone, a drag from a corner makes it follow the diagonal (the opposite corner stays put), without leaving the photo. « Find the edges » and « Whole photo » give the largest A4 zone that fits. After « Straighten », the page takes the orientation chosen.
+- The photo is darkened around the zone, to see better what will be kept.
+
+### Changed
+- The guided tour « A4 coloring page », the guide and the README talk about the two A4 modes; a new screenshot `warp.png` (straightening in A4 portrait).
+
+### Under the hood
+- `projects/page-a4-warp-lock.js` (geometry: `paRectFit`, `paRectDiag`, `paRectMove`, `paWarpLock`, modes `PA_WMODE`) and `projects/page-a4-warp-wire.js` (drags); action `pawmode`, property `wmode` of the sheet. Tests `projects-warp-lock.test.js` and `test_page_a4_warp_lock.py`; `make_screens.py warp`.
+
 ## 2.24 — 2026-11-26
 
 ### New

@@ -7,7 +7,7 @@ import shutil
 from playwright.sync_api import sync_playwright
 
 from buildlib import config
-from . import screens_a4, screens_data, screens_flows, screens_page
+from . import screens_a4, screens_data, screens_flows, screens_page, screens_warp
 
 OUT = config.ROOT + 'docs/img/'
 
@@ -23,6 +23,10 @@ def shoot_language(browser, url, lang, only):
     if want('project'):
         page = screens_page.open_page(browser, url, lang, screens_data.collection(), 'neon')
         screens_a4.project(page, '%s%s/project.png' % (OUT, lang))
+        page.context.close()
+    if want('warp'):
+        page = screens_page.open_page(browser, url, lang, screens_data.collection(), 'light')
+        screens_warp.warp(page, '%s%s/warp.png' % (OUT, lang))
         page.context.close()
     if want('a4') or want('solution'):
         page = screens_page.open_page(browser, url, lang, screens_data.collection(), 'light')

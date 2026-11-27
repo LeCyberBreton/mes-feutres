@@ -16,6 +16,7 @@ function paLoad(file, L) {
     cv.width = w; cv.height = h; cv.getContext('2d').drawImage(img, 0, 0);
     const small = paSmall(img, PA_WARP.view);
     Object.assign(L.props, { img, orig: img, thumb: pjThumb(cv), step: 'set', straight: false, view: small.toDataURL('image/jpeg', 0.85), quad: paAutoQuad(small) });
+    paWarpLock(L.props);
     if (Math.min(w, h) < PA_MIN_SIDE) toast(T('Photo petite : la page sera moins nette'));
     KINDS.pa.update(L);
   }).catch(() => toast(T('Photo illisible : essaie une autre image')));

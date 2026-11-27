@@ -88,7 +88,7 @@ What every screenshot needs: the public site built and served on a local port, a
 - **`serve(folder)`** — Serves a folder on a free local port, in a thread; returns (the address, the server).
 - **`open_page(browser, url, lang, notebook, theme, go)`** — A new page in its own profile: the notebook, the theme (neon or light) and the language are in place before the app starts.
 - **`set_theme(page, theme)`** — Switches the theme of the open page (neon or light) without reloading it.
-- **`save(page, path)`** — Takes the screenshot, once the message of the last action is gone, and writes it as a PNG of 256 colours (the pictures of docs/img stay light).
+- **`save(page, path, colors)`** — Takes the screenshot, once the message of the last action is gone, and writes it as a PNG of 256 colours, or fewer for a big photo (the pictures of docs/img stay light).
 
 ### `screens_flows.py`
 
