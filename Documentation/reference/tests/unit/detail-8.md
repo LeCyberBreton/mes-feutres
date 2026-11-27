@@ -56,6 +56,7 @@ The solution of a page: the painted label map, its place on the page, and the sm
 
 - the solution paints each pixel with the colour of its legend row, and paper where a label has no row
 - the picture goes just after the white page and the numbers are taken away
+- the bare solution loses the frame, the outlines, the zone numbers and the legend numbers, and keeps the picture and the names
 - the sum uses two numbers from 2 to 9, and only the right total opens the solution
 
 ### `projects-warp-lock.test.js`
@@ -93,6 +94,5 @@ The title of the home screen and the switch between the collection and the proje
 
 The « new version available » banner: when it is offered, only once, and what its two buttons do.
 
-- the page knows the build it was made with, and says nothing when it has none
 
 [← detail-7.md](detail-7.md) · [detail-9.md →](detail-9.md)

@@ -12,6 +12,8 @@
 function paSolHTML(p) {
   if (p.step === 'show') {
     return `<div class="pa-sol"><button class="pa-pv" data-act="pasolbig" aria-label="${esc(T('Agrandir la solution'))}"><img class="pa-pg" src="${esc(p.url)}" alt="${esc(T('Solution du coloriage'))}">${ic('expand')}</button></div>
+      <div class="cardbox"><div class="rowx"><span class="lbl">${T('Masquer les contours et les numéros')}<small>${T('Seulement le dessin colorié')}</small></span>
+        <button class="sw" role="switch" aria-checked="${p.bare ? 'true' : 'false'}" aria-label="${esc(T('Masquer les contours et les numéros'))}" data-act="pasolbare"></button></div></div>
       <div class="pad"><button class="btn ghost" data-act="pasolsave">${T('Enregistrer la solution (SVG)')}</button></div>
       <div class="pad"><button class="btn ghost" data-act="close">${T('Cacher la solution')}</button></div>`;
   }
@@ -28,7 +30,23 @@ function paSolHTML(p) {
     <div class="pad"><button class="btn ghost" data-act="pasolyes">${T('Oui, je veux voir')}</button></div>`;
 }
 
-/** Layer kind "pasol": the gate, then the solution (props: svg, name, step, q, miss, url). */
+/**
+ * The solution as shown: whole, or bare when the outlines and the numbers are hidden.
+ * @param {Object} p - props: svg, bare
+ * @returns {string} the SVG text
+ */
+const paSolShown = p => (p.bare ? paSolBare(p.svg) : p.svg) || p.svg;
+
+/**
+ * Points the sheet at the solution as shown (a new address, the old one freed).
+ * @param {Object} p - props: svg, bare, url
+ */
+function paSolUrl(p) {
+  if (p.url) URL.revokeObjectURL(p.url);
+  p.url = URL.createObjectURL(new Blob([paSolShown(p)], { type: 'image/svg+xml' }));
+}
+
+/** Layer kind "pasol": the gate, then the solution (props: svg, name, step, q, miss, url, bare). */
 KINDS.pasol = {
   draw(L) {
     L.sheet.classList.add('mid');
@@ -49,10 +67,12 @@ Object.assign(ACT, {
   pasolok(t, L) {
     const p = L.props, inp = $('[data-in="pasolin"]', L.el);
     if (!paSolRight(p.q, inp && inp.value)) { p.miss++; p.q = paSolQuiz(); KINDS.pasol.update(L); return; }
-    p.url = URL.createObjectURL(new Blob([p.svg], { type: 'image/svg+xml' })); p.step = 'show'; KINDS.pasol.update(L);
+    paSolUrl(p); p.step = 'show'; KINDS.pasol.update(L);
   },
-  /** Saves the solution as an SVG file. */
-  pasolsave(t, L) { if (L.props.svg) deliver(paFileName('svg').replace(/(\.svg)$/, '-solution$1'), 'image/svg+xml', L.props.svg); },
+  /** Hides or shows the outlines and the numbers of the solution. */
+  pasolbare(t, L) { L.props.bare = !L.props.bare; paSolUrl(L.props); KINDS.pasol.update(L); },
+  /** Saves the solution as shown (with or without its outlines and numbers) as an SVG file. */
+  pasolsave(t, L) { if (L.props.svg) deliver(paFileName('svg').replace(/(\.svg)$/, L.props.bare ? '-solution-dessin$1' : '-solution$1'), 'image/svg+xml', paSolShown(L.props)); },
   /** Opens the solution as large as the screen allows. */
   pasolbig(t, L) { openLayer('pasolbig', { url: L.props.url, name: L.props.name }); }
 });

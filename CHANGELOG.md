@@ -2,6 +2,14 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.26 — 2026-11-27
+
+### New
+- **See the solution without the outlines.** In the solution of an A4 page, the switch « Hide the outlines and the numbers » keeps only the colored picture: the frame, the outlines of the zones and the numbers of the legend go; the swatches and the marker names stay. « Save the solution (SVG) » saves what is shown (`…-solution-dessin.svg` without the outlines).
+
+### Under the hood
+- `paSolBare` (`projects/page-a4-sol.js`), action `pasolbare`, property `bare` of the sheet `pasol`. Tests `projects-solution.test.js` and `test_page_a4_solution.py`.
+
 ## 2.25 — 2026-11-27
 
 ### New

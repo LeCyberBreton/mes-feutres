@@ -36,7 +36,7 @@ class PageA4Solution(helpers.AppCase):
         page.click('[data-act="pasolok"]')
 
     def test_the_solution_needs_both_checks(self):
-        """« Non » closes the gate; a wrong sum asks another one; the right sum shows the coloured page with no numbers."""
+        """« Non » closes the gate; a wrong sum asks another one; the right sum shows the coloured page with no numbers; the switch hides the outlines and the legend numbers too."""
         page = self.open_page()
         self.make(page)
         page.click('[data-act="pasol"]')
@@ -54,9 +54,21 @@ class PageA4Solution(helpers.AppCase):
         svg = page.evaluate("fetch(document.querySelector('.pa-sol img').src).then(r => r.text())")
         self.assertIn('<image ', svg)
         self.assertNotIn('<use ', svg)
+        self.assertIn('stroke="#000"', svg)
         with page.expect_download() as dl:
             page.click('[data-act="pasolsave"]')
         self.assertTrue(dl.value.suggested_filename.endswith('-solution.svg'))
+        page.click('[data-act="pasolbare"]')
+        page.wait_for_selector('[data-act="pasolbare"][aria-checked="true"]')
+        bare = page.evaluate("fetch(document.querySelector('.pa-sol img').src).then(r => r.text())")
+        self.assertIn('<image ', bare)
+        self.assertNotIn('stroke="#000" stroke-linecap', bare)
+        self.assertNotIn('font-weight="bold"', bare)
+        with page.expect_download() as dl:
+            page.click('[data-act="pasolsave"]')
+        self.assertTrue(dl.value.suggested_filename.endswith('-solution-dessin.svg'))
+        with open(dl.value.path(), encoding='utf-8') as fh:
+            self.assertEqual(fh.read(), bare)
 
     def test_the_project_keeps_the_solution(self):
         """The project of the page opens the same gate and shows the solution."""

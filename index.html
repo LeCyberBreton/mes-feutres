@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Mes feutres 2.25 — carnet de feutres de coloriage · coloring-marker notebook
+  Mes feutres 2.26 — carnet de feutres de coloriage · coloring-marker notebook
   Copyright (C) 2026 LeCyberBreton
   Free software under the GNU Affero General Public License v3 (AGPL-3.0-only), without any warranty.
   Source code and license text: https://github.com/LeCyberBreton/mes-feutres
@@ -34,16 +34,16 @@
 <meta name="twitter:description" content="Carnet gratuit de feutres de coloriage : réserve, épuisés, à racheter, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.">
 <meta name="twitter:image" content="https://lecyberbreton.github.io/mes-feutres/preview.png">
 <meta name="twitter:image:alt" content="Mes feutres — My markers : une grille de pastilles de couleur numérotées, néon sur fond noir / a grid of numbered neon color dots on black.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mes feutres", "alternateName": "My markers", "softwareVersion": "2.25", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser, installable)", "description": "Carnet gratuit de feutres de coloriage : réserve, épuisés, à racheter, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.", "url": "https://lecyberbreton.github.io/mes-feutres/", "image": "https://lecyberbreton.github.io/mes-feutres/preview.png", "inLanguage": ["fr", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/agpl-3.0.html", "sameAs": "https://github.com/LeCyberBreton/mes-feutres", "author": {"@type": "Person", "name": "LeCyberBreton", "url": "https://github.com/LeCyberBreton"}, "featureList": ["Stock, out-of-stock and shopping list per marker", "Photo of a coloring page palette to closest markers (CIEDE2000)", "Find markers by color", "Notes and favorites", "PDF color chart and CSV export", "Backup and merge", "Works offline", "Neon and light themes", "French and English"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mes feutres", "alternateName": "My markers", "softwareVersion": "2.26", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser, installable)", "description": "Carnet gratuit de feutres de coloriage : réserve, épuisés, à racheter, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.", "url": "https://lecyberbreton.github.io/mes-feutres/", "image": "https://lecyberbreton.github.io/mes-feutres/preview.png", "inLanguage": ["fr", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/agpl-3.0.html", "sameAs": "https://github.com/LeCyberBreton/mes-feutres", "author": {"@type": "Person", "name": "LeCyberBreton", "url": "https://github.com/LeCyberBreton"}, "featureList": ["Stock, out-of-stock and shopping list per marker", "Photo of a coloring page palette to closest markers (CIEDE2000)", "Find markers by color", "Notes and favorites", "PDF color chart and CSV export", "Backup and merge", "Works offline", "Neon and light themes", "French and English"]}</script>
 <meta name="theme-color" content="#FBF6F1">
-<meta name="build" content="be6a33c7">
+<meta name="build" content="19681fba">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mes feutres">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<script>(function(){var s='';try{s=localStorage.getItem('feutres-lang')||''}catch(e){}if(s!=='en'&&s!=='fr'){var n='';try{n=String((navigator.languages&&navigator.languages[0])||navigator.language||'')}catch(e){}s=/^fr([-_]|$)/i.test(n)?'fr':'en'}if(s==='en')document.write('<script src="en.js?v=90256689"><\/script>')})()</script>
+<script>(function(){var s='';try{s=localStorage.getItem('feutres-lang')||''}catch(e){}if(s!=='en'&&s!=='fr'){var n='';try{n=String((navigator.languages&&navigator.languages[0])||navigator.language||'')}catch(e){}s=/^fr([-_]|$)/i.test(n)?'fr':'en'}if(s==='en')document.write('<script src="en.js?v=04f78540"><\/script>')})()</script>
 <script>try{var t=localStorage.getItem('feutres-theme'),m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',t==='neon'||(t==='auto'&&m)?'neon':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
 <style>
 :root{
@@ -1052,7 +1052,7 @@ return s;
 }
 LANG = detectLang();
 let EN = (typeof window !== 'undefined' && window.__EN) || {};
-const EN_URL = 'en.js?v=90256689';
+const EN_URL = 'en.js?v=04f78540';
 function loadEnglish(done) {
 const s = document.createElement('script'), fail = () => toast(T('L’anglais demande une connexion la première fois.'));
 s.src = EN_URL;
@@ -1726,7 +1726,7 @@ const LS = 'feutres-v1';
 const DOC = 'inv/state';
 const STANDALONE = /*STANDALONE*/true;
 const SEED = /*SEED*/null;
-const APP_VER = '2.25';
+const APP_VER = '2.26';
 
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } };
@@ -5553,8 +5553,9 @@ const a = [];
 a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
-a.push(['spark', 'Nouveautés de la version 2.25', `
-    <ul><li><b>Redresser au format A4</b> : en redressant la photo, choisis <b>A4 portrait</b> ou <b>A4 paysage</b>. La zone garde alors les proportions d’une feuille A4 : fais-la glisser pour la déplacer, tire un coin pour l’agrandir ou la réduire (il suit la diagonale). La page prend l’orientation choisie.</li>
+a.push(['spark', 'Nouveautés de la version 2.26', `
+    <ul><li><b>Voir la solution sans les contours</b> : dans la solution d’une page A4, l’interrupteur <b>Masquer les contours et les numéros</b> ne garde que le dessin colorié ; « Enregistrer la solution » enregistre ce qui est affiché.</li>
+    <li><b>Redresser au format A4</b> : en redressant la photo, choisis <b>A4 portrait</b> ou <b>A4 paysage</b>. La zone garde alors les proportions d’une feuille A4 : fais-la glisser pour la déplacer, tire un coin pour l’agrandir ou la réduire (il suit la diagonale). La page prend l’orientation choisie.</li>
     <li><b>Une seule barre, en bas</b> : <b>Projets</b>, <b>Collection</b>, <b>À racheter</b> et <b>Menu</b>, avec le nombre de projets, de coffrets et de feutres à racheter. Les onglets du haut et le bouton Scanner disparaissent.</li>
     <li><b>Le bouton image de Projets</b> charge une image ou une photo, puis propose de trouver ses feutres ou d’en faire une page A4.</li>
     <li><b>Redresser une photo verticale</b> sans faire défiler : la photo s’ajuste à l’écran et les boutons restent visibles.</li>
@@ -5565,7 +5566,7 @@ a.push(['spark', 'Nouveautés de la version 2.25', `
     <li><b>Fournisseurs</b> (Menu ⋯ › Fournisseurs) : une liste à toi, distincte des marques ; sur chaque feutre, un prix et un lien par fournisseur, le meilleur prix signalé, et « Même prix pour tout le coffret ».</li>
     <li><b>Visites guidées par thème</b> : Menu ⋯ › Visites guidées, la page A4, les gammes et les tailles, les fournisseurs.</li>
     <li><b>À propos</b> : les notes de version et un lien pour signaler un problème. Rappel : les pages A4 gardées avec un projet ne sont pas dans la sauvegarde.</li>
-    <li><b>Voir la solution</b> d’une page A4 : le dessin déjà colorié, protégé par une question et un petit calcul pour ne pas gâcher la surprise.</li>
+    <li><b>Voir la solution</b> d’une page A4 : le dessin déjà colorié, protégé par une question et un petit calcul pour ne pas gâcher la surprise ; les contours et les numéros peuvent être masqués.</li>
     <li><b>Enregistrer sur le téléphone</b> : le PDF et le SVG de la page A4 sont téléchargés sur le téléphone (sur iPhone, choisis « Enregistrer dans Fichiers »).</li>
     <li><b>Un projet de page A4 s’ouvre sur le coloriage vide</b>, à agrandir ou à enregistrer de nouveau ; <b>Lecture des couleurs</b> montre la palette numérotée de la page.</li>
     <li><b>Précis, plus fidèle</b> : les traits fins et clairs (liseré, frettes) sont gardés comme zones à laisser en blanc, et les angles restent nets. Le calcul est un peu plus long.</li>
@@ -5680,8 +5681,9 @@ const a = [];
 a.push(['book', 'What is this app for?', `
     <p><b>My markers</b> is your notebook for coloring markers: free, no account, no ads. Each set (GuangNa, Flysea, Languo, Chen Rui…) is stored with all its numbers, shown as dots in the marker’s color.</p>
     <p>For each number, you note how many spares you have <b>in stock</b>, whether it is <b>out of stock</b> (you no longer have it) and whether you want to <b>buy it again</b>. A photo of a coloring page tells you which markers in your collection come closest.</p>${local ? '\n    <p>Your data stays <b>on this device</b>: nothing is sent, nothing is tracked.</p>' : ''}${legendHTML()}`, true]);
-a.push(['spark', 'What’s new in version 2.25', `
-    <ul><li><b>Straighten to A4</b>: when you straighten the photo, choose <b>A4 portrait</b> or <b>A4 landscape</b>. The zone then keeps the proportions of an A4 sheet: drag it to move it, pull a corner to make it bigger or smaller (it follows the diagonal). The page takes the orientation chosen.</li>
+a.push(['spark', 'What’s new in version 2.26', `
+    <ul><li><b>See the solution without the outlines</b>: in the solution of an A4 page, the switch <b>Hide the outlines and the numbers</b> keeps only the colored picture; “Save the solution” saves what is shown.</li>
+    <li><b>Straighten to A4</b>: when you straighten the photo, choose <b>A4 portrait</b> or <b>A4 landscape</b>. The zone then keeps the proportions of an A4 sheet: drag it to move it, pull a corner to make it bigger or smaller (it follows the diagonal). The page takes the orientation chosen.</li>
     <li><b>One bar, at the bottom</b>: <b>Projects</b>, <b>Collection</b>, <b>Shopping list</b> and <b>Menu</b>, with the number of projects, sets and markers to buy. The tabs at the top and the Scan button are gone.</li>
     <li><b>The picture button of Projects</b> loads a picture or a photo, then offers to find its markers or to turn it into an A4 page.</li>
     <li><b>Straighten a vertical photo</b> without scrolling: the photo fits the screen and the buttons stay in view.</li>
@@ -5692,7 +5694,7 @@ a.push(['spark', 'What’s new in version 2.25', `
     <li><b>Suppliers</b> (Menu ⋯ › Suppliers): a list of your own, apart from brands; on each marker, a price and a link per supplier, the best price marked, and “Same price for the whole set”.</li>
     <li><b>Guided tours by theme</b>: Menu ⋯ › Guided tours, the A4 page, ranges and sizes, suppliers.</li>
     <li><b>About</b>: the release notes and a link to report a problem. Reminder: the A4 pages kept with a project are not in the backup.</li>
-    <li><b>See the solution</b> of an A4 page: the picture already colored, guarded by a question and a little sum so the surprise is not spoiled.</li>
+    <li><b>See the solution</b> of an A4 page: the picture already colored, guarded by a question and a little sum so the surprise is not spoiled; the outlines and the numbers can be hidden.</li>
     <li><b>Save on your phone</b>: the PDF and the SVG of the A4 page are downloaded to the phone (on an iPhone, choose « Save to Files »).</li>
     <li><b>An A4 page project opens on the blank page</b>, to enlarge or save again; <b>Color reading</b> shows the numbered palette of the page.</li>
     <li><b>A more faithful Precise</b>: thin light lines (a binding, frets) are kept as areas to leave white, and corners stay sharp. It takes a little longer.</li>
@@ -7814,11 +7816,16 @@ if (at < 0) return '';
 const end = at + 'fill="#fff"/>'.length;
 return (svg.slice(0, end) + '\n' + img + svg.slice(end)).replace(/<use [^>]*\/>/g, '');
 }
+function paSolBare(svg) {
+if (!svg) return '';
+return svg.replace(/<g fill="none" stroke="#000"[^>]*>[\s\S]*?<\/g><\/g>/, '')
+.replace(/<text [^>]*font-weight="bold"[^>]*>[^<]*<\/text>/g, '');
+}
 const paSolQuiz = (rnd = Math.random) => ({ a: 2 + Math.floor(rnd() * 8), b: 2 + Math.floor(rnd() * 8) });
 const paSolRight = (q, text) => /^\s*\d+\s*$/.test(String(text || '')) && +text === q.a + q.b;
 function paSolOpen(svg, name) {
 if (!svg) { toast(T('Pas de solution pour cette page')); return; }
-openLayer('pasol', { svg, name, step: 'ask', q: paSolQuiz(), miss: 0, url: '' });
+openLayer('pasol', { svg, name, step: 'ask', q: paSolQuiz(), miss: 0, url: '', bare: false });
 }
 function paSolOf(p) {
 if (!p.solSvg && p.res) p.solSvg = paSolSvg(p.res.svg, p.res.sol);
@@ -7828,6 +7835,8 @@ return p.solSvg || '';
 function paSolHTML(p) {
 if (p.step === 'show') {
 return `<div class="pa-sol"><button class="pa-pv" data-act="pasolbig" aria-label="${esc(T('Agrandir la solution'))}"><img class="pa-pg" src="${esc(p.url)}" alt="${esc(T('Solution du coloriage'))}">${ic('expand')}</button></div>
+      <div class="cardbox"><div class="rowx"><span class="lbl">${T('Masquer les contours et les numéros')}<small>${T('Seulement le dessin colorié')}</small></span>
+        <button class="sw" role="switch" aria-checked="${p.bare ? 'true' : 'false'}" aria-label="${esc(T('Masquer les contours et les numéros'))}" data-act="pasolbare"></button></div></div>
       <div class="pad"><button class="btn ghost" data-act="pasolsave">${T('Enregistrer la solution (SVG)')}</button></div>
       <div class="pad"><button class="btn ghost" data-act="close">${T('Cacher la solution')}</button></div>`;
 }
@@ -7842,6 +7851,11 @@ return `<div class="pa-gate"><p class="pa-emo" aria-hidden="true">🙈</p><h3>${
     <p>${T('Elle montre le dessin déjà colorié. Le plus beau, c’est de le voir apparaître sous tes feutres, zone après zone…')}</p></div>
     <div class="pad"><button class="btn" data-act="close">${T('Non, je garde la surprise')}</button></div>
     <div class="pad"><button class="btn ghost" data-act="pasolyes">${T('Oui, je veux voir')}</button></div>`;
+}
+const paSolShown = p => (p.bare ? paSolBare(p.svg) : p.svg) || p.svg;
+function paSolUrl(p) {
+if (p.url) URL.revokeObjectURL(p.url);
+p.url = URL.createObjectURL(new Blob([paSolShown(p)], { type: 'image/svg+xml' }));
 }
 KINDS.pasol = {
 draw(L) {
@@ -7860,9 +7874,10 @@ pasolyes(t, L) { L.props.step = 'sum'; KINDS.pasol.update(L); },
 pasolok(t, L) {
 const p = L.props, inp = $('[data-in="pasolin"]', L.el);
 if (!paSolRight(p.q, inp && inp.value)) { p.miss++; p.q = paSolQuiz(); KINDS.pasol.update(L); return; }
-p.url = URL.createObjectURL(new Blob([p.svg], { type: 'image/svg+xml' })); p.step = 'show'; KINDS.pasol.update(L);
+paSolUrl(p); p.step = 'show'; KINDS.pasol.update(L);
 },
-pasolsave(t, L) { if (L.props.svg) deliver(paFileName('svg').replace(/(\.svg)$/, '-solution$1'), 'image/svg+xml', L.props.svg); },
+pasolbare(t, L) { L.props.bare = !L.props.bare; paSolUrl(L.props); KINDS.pasol.update(L); },
+pasolsave(t, L) { if (L.props.svg) deliver(paFileName('svg').replace(/(\.svg)$/, L.props.bare ? '-solution-dessin$1' : '-solution$1'), 'image/svg+xml', paSolShown(L.props)); },
 pasolbig(t, L) { openLayer('pasolbig', { url: L.props.url, name: L.props.name }); }
 });
 KINDS.pasolbig = {

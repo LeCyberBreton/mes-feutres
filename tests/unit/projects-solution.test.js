@@ -26,6 +26,18 @@ test('the picture goes just after the white page and the numbers are taken away'
   assert.equal(A.paSolMark('<svg></svg>', '<image/>'), '');
 });
 
+test('the bare solution loses the frame, the outlines, the zone numbers and the legend numbers, and keeps the picture and the names', () => {
+  const svg = '<svg>\n<rect width="210" height="297" fill="#fff"/>\n<image href="x"/>\n' +
+    '<g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">\n<rect x="1" y="1" width="9" height="9"/>\n' +
+    '<path stroke-width="0.25" d="M0 0L5 5"/>\n<g stroke-width="0.22"><use xlink:href="#d1"/></g></g>\n' +
+    '<g font-family="Helvetica"><rect x="1" fill="#123456"/><text x="1" font-size="3.2" font-weight="bold" fill="#000">12</text>' +
+    '<text x="2" font-size="2.1" fill="#000">Rouge 601</text><text x="3" font-size="2.1" font-weight="bold" fill="#000">3 = trait</text></g>\n</svg>';
+  const out = A.paSolBare(svg);
+  assert.ok(out.includes('<image href="x"/>') && out.includes('fill="#123456"') && out.includes('>Rouge 601</text>'));
+  assert.ok(!/<path |<use |stroke="#000"|>12<|3 = trait/.test(out));
+  assert.equal(A.paSolBare(''), '');
+});
+
 test('the sum uses two numbers from 2 to 9, and only the right total opens the solution', () => {
   assert.deepEqual(A.paSolQuiz(() => 0), { a: 2, b: 2 });
   assert.deepEqual(A.paSolQuiz(() => 0.999), { a: 9, b: 9 });

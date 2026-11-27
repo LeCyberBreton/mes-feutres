@@ -37,6 +37,19 @@ function paSolMark(svg, img) {
 }
 
 /**
+ * The solution without what serves the colouring: the frame, the outlines and the zone numbers (the group of
+ * black lines), and the numbers and notes of the legend (its bold texts). The picture, the swatches and the
+ * marker names stay.
+ * @param {string} svg - the solution page (from paSolSvg)
+ * @returns {string} the bare picture, "" when there is no solution
+ */
+function paSolBare(svg) {
+  if (!svg) return '';
+  return svg.replace(/<g fill="none" stroke="#000"[^>]*>[\s\S]*?<\/g><\/g>/, '')
+    .replace(/<text [^>]*font-weight="bold"[^>]*>[^<]*<\/text>/g, '');
+}
+
+/**
  * A new small sum: two numbers from 2 to 9.
  * @param {function(): number} [rnd] - random numbers in [0, 1)
  * @returns {{a: number, b: number}}
@@ -58,7 +71,7 @@ const paSolRight = (q, text) => /^\s*\d+\s*$/.test(String(text || '')) && +text 
  */
 function paSolOpen(svg, name) {
   if (!svg) { toast(T('Pas de solution pour cette page')); return; }
-  openLayer('pasol', { svg, name, step: 'ask', q: paSolQuiz(), miss: 0, url: '' });
+  openLayer('pasol', { svg, name, step: 'ask', q: paSolQuiz(), miss: 0, url: '', bare: false });
 }
 
 /**
