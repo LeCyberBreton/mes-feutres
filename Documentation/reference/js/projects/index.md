@@ -38,16 +38,18 @@ Projects: a photo of a printed colour chart becomes a list of the closest marker
 - [`page-a4-size.js`](detail-5.md) — « Page A4 à colorier » : the mode « Par taille » (one range for the small zones, another for the large ones): its settings, and on the result the picture of the whole drawing with the threshold to try.
 - [`page-a4-size-done.js`](detail-5.md) — « Page A4 à colorier » : the result of the mode « Par taille »: the picture of the whole drawing with the small zones hatched, and the threshold to try without computing the zones again.
 - [`page-a4-html.js`](detail-5.md) — « Page A4 à colorier » : what the sheet shows at each step (settings, calculation, result).
-- [`page-a4-warp.js`](detail-5.md) — « Page A4 à colorier » : straightening a photo taken at an angle (four corners to drag).
-- [`page-a4-kind.js`](detail-5.md) — Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered colouring page).
-- [`page-a4-worker.js`](detail-5.md) — « Page A4 à colorier » : the calculation in a Web Worker, built from the module's own source text.
+- [`page-a4-warp-lock.js`](detail-5.md) — « Page A4 à colorier » : the straightening with the proportions of an A4 sheet (portrait or landscape). The zone is then a rectangle of the photo: a drag inside moves it, a drag on a corner slides that corner along the diagonal, the opposite corner staying in place. Corners in fractions of the photo, as `p.quad`.
+- [`page-a4-warp.js`](detail-6.md) — « Page A4 à colorier » : straightening a photo taken at an angle (four corners to drag, or a zone of A4 proportions: see page-a4-warp-lock.js). The drags are wired in page-a4-warp-wire.js.
+- [`page-a4-warp-wire.js`](detail-6.md) — « Page A4 à colorier » : the drags of the straightening (pointer events, so mouse, finger and pen all work). Free corners move one by one; in an A4 mode a corner slides along the diagonal and the inside moves the zone.
+- [`page-a4-kind.js`](detail-6.md) — Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered colouring page).
+- [`page-a4-worker.js`](detail-6.md) — « Page A4 à colorier » : the calculation in a Web Worker, built from the module's own source text.
 - [`page-a4-run.js`](detail-6.md) — « Page A4 à colorier » : loading the photo and running the calculation.
 - [`page-a4-cart.js`](detail-6.md) — « Page A4 à colorier » : the épuisé markers of the page and the shopping list.
 - [`page-a4-keep.js`](detail-6.md) — « Page A4 à colorier » : the blank page of a project (SVG and PDF), kept on this device. The notebook (S) stays small and is shared by backups and devices; the page is too large for it, so it lives in IndexedDB, under the id of its project. Everything resolves (never rejects): without IndexedDB the project simply has no page to show.
-- [`page-a4-proj.js`](detail-6.md) — « Page A4 à colorier » : the project made from a page (its thumbnail is the blank page, its colours are the numbered palette of the page) and what the project sheet shows of it.
-- [`page-a4-sol.js`](detail-6.md) — « Page A4 à colorier » : the solution (the page as it looks once coloured) and the two playful checks before it is shown: « are you sure? », then a small sum.
+- [`page-a4-proj.js`](detail-7.md) — « Page A4 à colorier » : the project made from a page (its thumbnail is the blank page, its colours are the numbered palette of the page) and what the project sheet shows of it.
+- [`page-a4-sol.js`](detail-7.md) — « Page A4 à colorier » : the solution (the page as it looks once coloured) and the two playful checks before it is shown: « are you sure? », then a small sum.
 - [`page-a4-sol-kind.js`](detail-7.md) — Layer kind « pasol »: the solution of a page, behind two checks (« sure? », then a sum).
 - [`page-a4-actions.js`](detail-7.md) — « Page A4 à colorier » : the handlers of the sheet and of the entry buttons.
-- [`new.js`](detail-7.md) — The button of the Projets page: a picture is chosen first, then what to make of it (find the markers of a printed colour chart, or a numbered A4 page to colour).
+- [`new.js`](detail-8.md) — The button of the Projets page: a picture is chosen first, then what to make of it (find the markers of a printed colour chart, or a numbered A4 page to colour).
 
 [detail-1.md →](detail-1.md)

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Mes feutres 2.24 — carnet de feutres de coloriage · coloring-marker notebook
+  Mes feutres 2.25 — carnet de feutres de coloriage · coloring-marker notebook
   Copyright (C) 2026 LeCyberBreton
   Free software under the GNU Affero General Public License v3 (AGPL-3.0-only), without any warranty.
   Source code and license text: https://github.com/LeCyberBreton/mes-feutres
@@ -34,16 +34,16 @@
 <meta name="twitter:description" content="Carnet gratuit de feutres de coloriage : réserve, épuisés, à racheter, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.">
 <meta name="twitter:image" content="https://lecyberbreton.github.io/mes-feutres/preview.png">
 <meta name="twitter:image:alt" content="Mes feutres — My markers : une grille de pastilles de couleur numérotées, néon sur fond noir / a grid of numbered neon color dots on black.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mes feutres", "alternateName": "My markers", "softwareVersion": "2.24", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser, installable)", "description": "Carnet gratuit de feutres de coloriage : réserve, épuisés, à racheter, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.", "url": "https://lecyberbreton.github.io/mes-feutres/", "image": "https://lecyberbreton.github.io/mes-feutres/preview.png", "inLanguage": ["fr", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/agpl-3.0.html", "sameAs": "https://github.com/LeCyberBreton/mes-feutres", "author": {"@type": "Person", "name": "LeCyberBreton", "url": "https://github.com/LeCyberBreton"}, "featureList": ["Stock, out-of-stock and shopping list per marker", "Photo of a coloring page palette to closest markers (CIEDE2000)", "Find markers by color", "Notes and favorites", "PDF color chart and CSV export", "Backup and merge", "Works offline", "Neon and light themes", "French and English"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mes feutres", "alternateName": "My markers", "softwareVersion": "2.25", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser, installable)", "description": "Carnet gratuit de feutres de coloriage : réserve, épuisés, à racheter, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.", "url": "https://lecyberbreton.github.io/mes-feutres/", "image": "https://lecyberbreton.github.io/mes-feutres/preview.png", "inLanguage": ["fr", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/agpl-3.0.html", "sameAs": "https://github.com/LeCyberBreton/mes-feutres", "author": {"@type": "Person", "name": "LeCyberBreton", "url": "https://github.com/LeCyberBreton"}, "featureList": ["Stock, out-of-stock and shopping list per marker", "Photo of a coloring page palette to closest markers (CIEDE2000)", "Find markers by color", "Notes and favorites", "PDF color chart and CSV export", "Backup and merge", "Works offline", "Neon and light themes", "French and English"]}</script>
 <meta name="theme-color" content="#FBF6F1">
-<meta name="build" content="01203d00">
+<meta name="build" content="be6a33c7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mes feutres">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<script>(function(){var s='';try{s=localStorage.getItem('feutres-lang')||''}catch(e){}if(s!=='en'&&s!=='fr'){var n='';try{n=String((navigator.languages&&navigator.languages[0])||navigator.language||'')}catch(e){}s=/^fr([-_]|$)/i.test(n)?'fr':'en'}if(s==='en')document.write('<script src="en.js?v=fe824172"><\/script>')})()</script>
+<script>(function(){var s='';try{s=localStorage.getItem('feutres-lang')||''}catch(e){}if(s!=='en'&&s!=='fr'){var n='';try{n=String((navigator.languages&&navigator.languages[0])||navigator.language||'')}catch(e){}s=/^fr([-_]|$)/i.test(n)?'fr':'en'}if(s==='en')document.write('<script src="en.js?v=90256689"><\/script>')})()</script>
 <script>try{var t=localStorage.getItem('feutres-theme'),m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',t==='neon'||(t==='auto'&&m)?'neon':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
 <style>
 :root{
@@ -915,20 +915,27 @@ a.chipb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline
 .pa-szc{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
 .pa-warp{display:flex;flex-direction:column;height:100%;padding:0 16px}
 .pa-warp .hint2{flex:none;padding:0;text-align:center}
-.pa-stage{flex:1;min-height:180px;margin:16px 0;container-type:size;display:flex;align-items:center;justify-content:center}
+.pa-wmode{flex:none;display:flex;justify-content:center;margin-top:10px}
+.pa-wmode button{white-space:nowrap}
+.pa-stage{flex:1;min-height:180px;margin:12px 0 16px;container-type:size;display:flex;align-items:center;justify-content:center}
 .pa-wbox{position:relative;flex:none;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
 @supports (width:1cqh){.pa-wbox{width:min(100cqw,100cqh * var(--pa-r,1))}}
 .pa-wbox img{display:block;width:100%;height:auto;border-radius:6px;-webkit-touch-callout:none}
 .pa-wbox svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.pa-wbox polygon{fill:rgba(255,255,255,.12);stroke:var(--find);stroke-width:.6;vector-effect:non-scaling-stroke}
+.pa-wbox .pa-dim{fill:rgba(0,0,0,.5)}
+.pa-wbox polygon{fill:none;stroke:var(--find);stroke-width:.6;vector-effect:non-scaling-stroke}
+.pa-lock polygon{pointer-events:all;cursor:move}
 .pa-h{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid var(--find);background:rgba(255,255,255,.35);box-shadow:0 1px 4px rgba(0,0,0,.4);touch-action:none;cursor:grab}
 .pa-wacts{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:12px}
 .pa-wacts .btn{min-height:44px;padding:8px 10px;font-size:15px;line-height:1.2}
 @media (orientation:landscape) and (max-height:520px){
-  .pa-warp{display:grid;grid-template-columns:minmax(0,1fr) 190px;grid-template-rows:auto minmax(0,1fr);column-gap:24px}
-  .pa-warp .hint2{grid-column:2;grid-row:1}
-  .pa-stage{grid-column:1;grid-row:1 / span 2;margin:15px 0;min-height:0}
-  .pa-wacts{grid-column:2;grid-row:2;grid-template-columns:1fr;align-content:end}
+  .pa-warp{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto auto minmax(0,1fr);column-gap:20px}
+  .pa-warp .hint2{grid-column:2;grid-row:1;font-size:13px}
+  .pa-wmode{grid-column:2;grid-row:2;margin-top:8px}
+  .pa-wmode button{padding-left:8px;padding-right:8px;font-size:13px}
+  .pa-stage{grid-column:1;grid-row:1 / span 3;margin:15px 0;min-height:0}
+  .pa-wacts{grid-column:2;grid-row:3;align-content:end}
+  .pa-wacts .btn{min-height:40px;font-size:14px}
 }
 body{background:transparent}
 :root:not([data-theme="light"]) body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 844' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23B77DFF' stroke-opacity='0.34' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='350' cy='120' r='230'/%3E%3Ccircle cx='350' cy='120' r='197.8'/%3E%3Ccircle cx='350' cy='120' r='142.6'/%3E%3Ccircle cx='350' cy='120' r='96.6'/%3E%3Ccircle cx='350' cy='120' r='50.6'/%3E%3Ccircle cx='350' cy='120' r='20.7'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(0 350 120)' fill='%23FF6B3D' fill-opacity='0.3'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(30 350 120)' fill='%23FF6B3D' fill-opacity='0.3'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(60 350 120)'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(90 350 120)'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(120 350 120)'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(150 350 120)'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(180 350 120)'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(210 350 120)'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(240 350 120)' fill='%23B77DFF' fill-opacity='0.3'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(270 350 120)'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(300 350 120)'/%3E%3Cellipse cx='350' cy='5' rx='25.3' ry='62.1' transform='rotate(330 350 120)' fill='%2319E3FF' fill-opacity='0.3'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(7.5 350 120)' fill='%2319E3FF' fill-opacity='0.3'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(22.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(37.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(52.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(67.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(82.5 350 120)' fill='%23FF6B3D' fill-opacity='0.3'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(97.5 350 120)' fill='%23FF2E93' fill-opacity='0.3'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(112.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(127.5 350 120)' fill='%23FF6B3D' fill-opacity='0.3'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(142.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(157.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(172.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(187.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(202.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(217.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(232.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(247.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(262.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(277.5 350 120)' fill='%2319E3FF' fill-opacity='0.3'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(292.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(307.5 350 120)' fill='%23B77DFF' fill-opacity='0.3'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(322.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(337.5 350 120)'/%3E%3Cpath d='M350 -91.6Q366.1 -68.6 350 -45.6Q333.9 -68.6 350 -91.6Z' transform='rotate(352.5 350 120)'/%3E%3Ccircle cx='350' cy='-93.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='387.1' cy='-90.7' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='423.2' cy='-81' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='456.9' cy='-65.2' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='487.5' cy='-43.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='513.9' cy='-17.5' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='535.2' cy='13' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='551' cy='46.8' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='560.7' cy='82.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='563.9' cy='120' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='560.7' cy='157.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='551' cy='193.2' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='535.2' cy='226.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='513.9' cy='257.5' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='487.5' cy='283.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='456.9' cy='305.2' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='423.2' cy='321' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='387.1' cy='330.7' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='350' cy='333.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='312.9' cy='330.7' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='276.8' cy='321' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='243' cy='305.2' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='212.5' cy='283.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='186.1' cy='257.5' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='164.8' cy='227' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='149' cy='193.2' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='139.3' cy='157.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='136.1' cy='120' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='139.3' cy='82.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='149' cy='46.8' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='164.8' cy='13' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='186.1' cy='-17.5' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='212.5' cy='-43.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='243' cy='-65.2' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='276.8' cy='-81' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='312.9' cy='-90.7' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='10' cy='740' r='170'/%3E%3Ccircle cx='10' cy='740' r='146.2'/%3E%3Ccircle cx='10' cy='740' r='105.4'/%3E%3Ccircle cx='10' cy='740' r='71.4'/%3E%3Ccircle cx='10' cy='740' r='37.4'/%3E%3Ccircle cx='10' cy='740' r='15.3'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(0 10 740)' fill='%23B77DFF' fill-opacity='0.3'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(30 10 740)' fill='%23FF2E93' fill-opacity='0.3'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(60 10 740)' fill='%2319E3FF' fill-opacity='0.3'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(90 10 740)'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(120 10 740)'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(150 10 740)' fill='%23FF2E93' fill-opacity='0.3'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(180 10 740)'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(210 10 740)'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(240 10 740)'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(270 10 740)' fill='%23B77DFF' fill-opacity='0.3'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(300 10 740)' fill='%2319E3FF' fill-opacity='0.3'/%3E%3Cellipse cx='10' cy='655' rx='18.7' ry='45.9' transform='rotate(330 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(7.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(22.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(37.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(52.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(67.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(82.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(97.5 10 740)' fill='%23FF2E93' fill-opacity='0.3'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(112.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(127.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(142.5 10 740)' fill='%23FF2E93' fill-opacity='0.3'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(157.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(172.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(187.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(202.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(217.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(232.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(247.5 10 740)' fill='%23FF2E93' fill-opacity='0.3'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(262.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(277.5 10 740)' fill='%2319E3FF' fill-opacity='0.3'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(292.5 10 740)' fill='%23FF6B3D' fill-opacity='0.3'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(307.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(322.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(337.5 10 740)'/%3E%3Cpath d='M10 583.6Q21.9 600.6 10 617.6Q-1.9 600.6 10 583.6Z' transform='rotate(352.5 10 740)'/%3E%3Ccircle cx='10' cy='581.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='37.5' cy='584.3' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='64.1' cy='591.4' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='89' cy='603.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='111.6' cy='618.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='131.1' cy='638.4' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='146.9' cy='661' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='158.6' cy='685.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='165.7' cy='712.5' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='168.1' cy='740' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='165.7' cy='767.5' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='158.6' cy='794.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='146.9' cy='819' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='131.1' cy='841.6' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='111.6' cy='861.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='89' cy='876.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='64.1' cy='888.6' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='37.5' cy='895.7' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='10' cy='898.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-17.5' cy='895.7' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-44.1' cy='888.6' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-69.1' cy='876.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-91.6' cy='861.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-111.1' cy='841.6' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-126.9' cy='819.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-138.6' cy='794.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-145.7' cy='767.5' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-148.1' cy='740' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-145.7' cy='712.5' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-138.6' cy='685.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-126.9' cy='661' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-111.1' cy='638.4' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-91.6' cy='618.9' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-69.1' cy='603.1' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-44.1' cy='591.4' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3Ccircle cx='-17.5' cy='584.3' r='1.6' fill='%23B77DFF' stroke='none'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat}
@@ -1045,7 +1052,7 @@ return s;
 }
 LANG = detectLang();
 let EN = (typeof window !== 'undefined' && window.__EN) || {};
-const EN_URL = 'en.js?v=fe824172';
+const EN_URL = 'en.js?v=90256689';
 function loadEnglish(done) {
 const s = document.createElement('script'), fail = () => toast(T('L’anglais demande une connexion la première fois.'));
 s.src = EN_URL;
@@ -1719,7 +1726,7 @@ const LS = 'feutres-v1';
 const DOC = 'inv/state';
 const STANDALONE = /*STANDALONE*/true;
 const SEED = /*SEED*/null;
-const APP_VER = '2.24';
+const APP_VER = '2.25';
 
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } };
@@ -5546,8 +5553,9 @@ const a = [];
 a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
-a.push(['spark', 'Nouveautés de la version 2.24', `
-    <ul><li><b>Une seule barre, en bas</b> : <b>Projets</b>, <b>Collection</b>, <b>À racheter</b> et <b>Menu</b>, avec le nombre de projets, de coffrets et de feutres à racheter. Les onglets du haut et le bouton Scanner disparaissent.</li>
+a.push(['spark', 'Nouveautés de la version 2.25', `
+    <ul><li><b>Redresser au format A4</b> : en redressant la photo, choisis <b>A4 portrait</b> ou <b>A4 paysage</b>. La zone garde alors les proportions d’une feuille A4 : fais-la glisser pour la déplacer, tire un coin pour l’agrandir ou la réduire (il suit la diagonale). La page prend l’orientation choisie.</li>
+    <li><b>Une seule barre, en bas</b> : <b>Projets</b>, <b>Collection</b>, <b>À racheter</b> et <b>Menu</b>, avec le nombre de projets, de coffrets et de feutres à racheter. Les onglets du haut et le bouton Scanner disparaissent.</li>
     <li><b>Le bouton image de Projets</b> charge une image ou une photo, puis propose de trouver ses feutres ou d’en faire une page A4.</li>
     <li><b>Redresser une photo verticale</b> sans faire défiler : la photo s’ajuste à l’écran et les boutons restent visibles.</li>
     <li><b>La liste d’achat par fournisseur</b> : en haut de « À racheter », trois choix, et une phrase dessous qui dit ce que fait celui qui est pris. <b>Prix des coffrets</b> prend le prix donné à chaque coffret dans la liste. <b>Le moins cher</b> répartit les feutres entre tes fournisseurs pour payer le moins possible, <b>frais de port</b> compris (huit fournisseurs essayés au plus) ; dans la comparaison, « Le moins cher de chaque feutre » ne compte pas le port. <b>Un seul fournisseur</b> achète tout au même endroit. Le total est toujours affiché en bas, avec le détail par fournisseur ; un bouton d’échange change le fournisseur d’un feutre ; chaque fournisseur a « Copier » et « Tout acheté ». Sur la fiche d’un feutre, décoche <b>Vendu ici</b> chez un fournisseur qui ne le vend pas.</li>
@@ -5564,7 +5572,7 @@ a.push(['spark', 'Nouveautés de la version 2.24', `
     <li><b>De 6 à 99 couleurs</b> pour la page A4 (6, 10, 20, 30, 50, 70 ou 99) : plus fidèle avec une grande gamme, ou plus difficile à colorier. Jusqu’à 30, la légende se place là où elle laisse le plus de place au dessin ; au-delà, elle passe sur une 2ᵉ page du PDF (et dans un second SVG), sauf si la photo en donne moins et laisse de la place.</li>
     <li><b>Page A4 plus fidèle</b> : la finesse <b>Précis</b> fait beaucoup de petites zones, toutes numérotées ; <b>Vitrail</b> transforme les plombs d’un vitrail ou d’un dessin à contours noirs en zones à colorier avec ton feutre le plus foncé.</li>
     <li><b>Coloriage mystère</b> : chaque zone est découpée en cellules de 18, 13, 9, 6, 4 ou 3 mm ; le dessin n’apparaît qu’une fois colorié. Avec les plus petites, les chiffres descendent vers 1,3 mm : colorie avec une loupe et un bon éclairage.</li>
-    <li><b>Redresser la photo</b> : fais glisser les 4 coins sur les bords de l’image, ils sont trouvés tout seuls sur un fond uni.</li>
+    <li><b>Redresser la photo</b> : en mode <b>Libre</b>, fais glisser les 4 coins sur les bords de l’image, ils sont trouvés tout seuls sur un fond uni ; en <b>A4 portrait</b> ou <b>A4 paysage</b>, tu cadres une zone aux proportions d’une feuille A4.</li>
     <li><b>Page A4 à colorier</b> : dans <b>Projets</b>, touche le bouton image puis « Page A4 à colorier » pour transformer une photo en page numérotée prête à imprimer (PDF ou SVG), avec les feutres de ta collection. Le calcul se fait sur ton téléphone, hors connexion.</li>
     <li>Tu peux choisir l’orientation, la finesse, le nombre de couleurs, et ne garder que les feutres que tu as en réserve.</li>
     <li><b>Créer un projet</b> garde la liste des feutres utilisés.</li></ul>`]);
@@ -5672,8 +5680,9 @@ const a = [];
 a.push(['book', 'What is this app for?', `
     <p><b>My markers</b> is your notebook for coloring markers: free, no account, no ads. Each set (GuangNa, Flysea, Languo, Chen Rui…) is stored with all its numbers, shown as dots in the marker’s color.</p>
     <p>For each number, you note how many spares you have <b>in stock</b>, whether it is <b>out of stock</b> (you no longer have it) and whether you want to <b>buy it again</b>. A photo of a coloring page tells you which markers in your collection come closest.</p>${local ? '\n    <p>Your data stays <b>on this device</b>: nothing is sent, nothing is tracked.</p>' : ''}${legendHTML()}`, true]);
-a.push(['spark', 'What’s new in version 2.24', `
-    <ul><li><b>One bar, at the bottom</b>: <b>Projects</b>, <b>Collection</b>, <b>Shopping list</b> and <b>Menu</b>, with the number of projects, sets and markers to buy. The tabs at the top and the Scan button are gone.</li>
+a.push(['spark', 'What’s new in version 2.25', `
+    <ul><li><b>Straighten to A4</b>: when you straighten the photo, choose <b>A4 portrait</b> or <b>A4 landscape</b>. The zone then keeps the proportions of an A4 sheet: drag it to move it, pull a corner to make it bigger or smaller (it follows the diagonal). The page takes the orientation chosen.</li>
+    <li><b>One bar, at the bottom</b>: <b>Projects</b>, <b>Collection</b>, <b>Shopping list</b> and <b>Menu</b>, with the number of projects, sets and markers to buy. The tabs at the top and the Scan button are gone.</li>
     <li><b>The picture button of Projects</b> loads a picture or a photo, then offers to find its markers or to turn it into an A4 page.</li>
     <li><b>Straighten a vertical photo</b> without scrolling: the photo fits the screen and the buttons stay in view.</li>
     <li><b>The shopping list by supplier</b>: at the top of the shopping list, three choices, and a sentence below that says what the chosen one does. <b>Set prices</b> uses the price given to each set in the list. <b>Cheapest</b> shares the markers between your suppliers to pay as little as possible, <b>shipping costs</b> included (eight suppliers tried at most); in the comparison, “The cheapest for each marker” leaves shipping out. <b>One supplier only</b> buys everything in one place. The total is always shown at the bottom, with the detail per supplier; a swap button changes the supplier of a marker; each supplier has “Copy” and “All bought”. On a marker’s card, switch off <b>Sold here</b> for a supplier that does not sell it.</li>
@@ -5690,7 +5699,7 @@ a.push(['spark', 'What’s new in version 2.24', `
     <li><b>6 to 99 colors</b> for the A4 page (6, 10, 20, 30, 50, 70 or 99): closer to the photo with a large range, or harder to color. Up to 30, the legend goes where it leaves the most room for the drawing; above, it moves to a 2nd page of the PDF (and to a second SVG), unless the photo gives fewer and leaves room.</li>
     <li><b>A closer A4 page</b>: the <b>Precise</b> level of detail makes many small areas, all numbered; <b>Stained glass</b> turns the leads of a stained glass or of an outlined drawing into areas to color with your darkest marker.</li>
     <li><b>Mystery coloring</b>: every area is cut into cells of 18, 13, 9, 6, 4 or 3 mm; the picture only shows once colored. With the smallest ones the digits go down to about 1.3 mm: color with a magnifier and good light.</li>
-    <li><b>Straighten the photo</b>: drag the 4 corners onto the edges of the picture; they are found by themselves on a plain background.</li>
+    <li><b>Straighten the photo</b>: in <b>Free</b> mode, drag the 4 corners onto the edges of the picture, they are found by themselves on a plain background; in <b>A4 portrait</b> or <b>A4 landscape</b>, you frame a zone with the proportions of an A4 sheet.</li>
     <li><b>A4 coloring page</b>: in <b>Projects</b>, tap the picture button, then « A4 coloring page », to turn a photo into a numbered page ready to print (PDF or SVG), using the markers of your collection. It is made on your phone, offline.</li>
     <li>Choose the orientation, the level of detail, the number of colors, and keep only the markers you have in stock.</li>
     <li><b>Create a project</b> keeps the list of markers used.</li></ul>`]);
@@ -7473,6 +7482,41 @@ return `<div class="pa-done"><img class="pa-pg" src="${esc(p.url)}" alt="${T('Pa
     <div class="pad"><button class="btn ghost" data-act="paagain">${T('Autres réglages')}</button></div>`;
 }
 
+const PA_WMODE = { free: 0, a4p: 210 / 297, a4l: 297 / 210 };
+const PA_WMIN = 0.08;
+const paWRatio = m => PA_WMODE[m] || 0;
+function paRectQuad(x0, y0, x1, y1, W, H) {
+const a = Math.min(x0, x1) / W, b = Math.min(y0, y1) / H, c = Math.max(x0, x1) / W, d = Math.max(y0, y1) / H;
+return [a, b, c, b, c, d, a, d];
+}
+function paRectFit(q, W, H, r) {
+const xs = [0, 2, 4, 6].map(i => Math.min(1, Math.max(0, q[i])) * W), ys = [1, 3, 5, 7].map(i => Math.min(1, Math.max(0, q[i])) * H);
+const x0 = Math.min(...xs), y0 = Math.min(...ys), bw = Math.max(...xs) - x0, bh = Math.max(...ys) - y0;
+const m = PA_WMIN * Math.min(W, H), h = Math.max(m, Math.min(bh, bw / r, W / r, H)), w = h * r;
+const cx = Math.min(W - w / 2, Math.max(w / 2, x0 + bw / 2)), cy = Math.min(H - h / 2, Math.max(h / 2, y0 + bh / 2));
+return paRectQuad(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, W, H);
+}
+function paRectDiag(q, i, fx, fy, W, H) {
+const j = (i + 2) % 4, ox = q[2 * j] * W, oy = q[2 * j + 1] * H;
+const dx = q[2 * i] * W - ox, dy = q[2 * i + 1] * H - oy, dd = dx * dx + dy * dy;
+if (!dd) return q.slice();
+let t = ((fx * W - ox) * dx + (fy * H - oy) * dy) / dd;
+const tx = dx > 0 ? (W - ox) / dx : ox / -dx, ty = dy > 0 ? (H - oy) / dy : oy / -dy;
+const lo = PA_WMIN * Math.min(W, H) / Math.min(Math.abs(dx), Math.abs(dy));
+t = Math.max(Math.min(lo, tx, ty), Math.min(t, tx, ty));
+return paRectQuad(ox, oy, ox + t * dx, oy + t * dy, W, H);
+}
+function paRectMove(q, dx, dy) {
+const x = Math.min(1 - q[2], Math.max(-q[0], dx)), y = Math.min(1 - q[5], Math.max(-q[1], dy));
+return q.map((v, k) => v + (k % 2 ? y : x));
+}
+function paWarpLock(p) {
+const r = paWRatio(p.wmode);
+if (!r || !p.orig) return;
+const [W, H] = mysSrcSize(p.orig);
+p.quad = paRectFit(p.quad, W, H, r);
+}
+
 const PA_WARP = { read: 2400, out: 2000, view: 900 };
 function paSmall(src, side) {
 const [w, h] = mysSrcSize(src), k = Math.min(1, side / Math.max(w, h)), c = document.createElement('canvas');
@@ -7487,45 +7531,73 @@ return [0.04, 0.04, 0.96, 0.04, 0.96, 0.96, 0.04, 0.96];
 }
 function paWarpHTML(p) {
 const q = p.quad, pts = [0, 1, 2, 3].map(i => `${q[2 * i] * 100},${q[2 * i + 1] * 100}`).join(' ');
-const hs = [0, 1, 2, 3].map(i => `<i class="pa-h" data-h="${i}"></i>`).join('');
-return `<div class="pa-warp"><p class="hint2">${T('Fais glisser les 4 coins sur les bords de l’image.')}</p>
-    <div class="pa-stage"><div class="pa-wbox" data-r="wbox"><img src="${p.view}" alt="" draggable="false">
-    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${pts}"/></svg>${hs}</div></div>
+const hs = [0, 1, 2, 3].map(i => `<i class="pa-h" data-h="${i}"></i>`).join(''), lock = paWRatio(p.wmode) > 0;
+const seg = pjSeg('pawmode', p.wmode || 'free', [['free', T('Libre')], ['a4p', T('A4 portrait')], ['a4l', T('A4 paysage')]]);
+return `<div class="pa-warp"><p class="hint2">${lock ? T('Fais glisser la zone pour la déplacer, ou un coin pour l’agrandir : elle garde les proportions d’une feuille A4.') : T('Fais glisser les 4 coins sur les bords de l’image.')}</p>
+    <div class="pa-wmode">${seg}</div>
+    <div class="pa-stage"><div class="pa-wbox${lock ? ' pa-lock' : ''}" data-r="wbox"><img src="${p.view}" alt="" draggable="false">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="pa-dim" fill-rule="evenodd" d="${paWarpDim(q)}"/><polygon points="${pts}"/></svg>${hs}</div></div>
     <div class="pa-wacts"><button class="btn ghost" data-act="pawauto">${T('Détecter les bords')}</button>
     <button class="btn ghost" data-act="pawfull">${T('Photo entière')}</button>
     <button class="btn ghost" data-act="pawback">${T('Retour')}</button>
     <button class="btn" data-act="pawok">${T('Redresser')}</button></div></div>`;
 }
+const paWarpDim = q => 'M0 0H100V100H0Z M' + [0, 1, 2, 3].map(i => `${q[2 * i] * 100} ${q[2 * i + 1] * 100}`).join(' L') + 'Z';
 const paWarpPlace = (p, i) => dynSet('.pa-h[data-h="' + i + '"]', { left: p.quad[2 * i] * 100 + '%', top: p.quad[2 * i + 1] * 100 + '%' });
-function paWarpWire(L) {
-const box = $('[data-r="wbox"]', L.el);
-if (!box) return;
-const p = L.props, poly = $('polygon', box), [w, h] = mysSrcSize(p.orig);
-dynSet('.pa-wbox', { '--pa-r': String(w / h) });
-box.querySelectorAll('.pa-h').forEach(h => {
-const i = +h.dataset.h;
-paWarpPlace(p, i);
-h.addEventListener('pointerdown', e => { e.preventDefault(); h.setPointerCapture(e.pointerId); });
-h.addEventListener('pointermove', e => {
-if (!h.hasPointerCapture(e.pointerId)) return;
-const r = box.getBoundingClientRect();
-p.quad[2 * i] = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-p.quad[2 * i + 1] = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
-paWarpPlace(p, i);
-poly.setAttribute('points', [0, 1, 2, 3].map(k => `${p.quad[2 * k] * 100},${p.quad[2 * k + 1] * 100}`).join(' '));
-});
-});
-}
 function paWarpApply(L) {
 const p = L.props, [w, h] = mysSrcSize(p.orig), k = Math.min(1, PA_WARP.read / Math.max(w, h));
 const g = mysImageToGrid(p.orig, Math.round(w * k), Math.round(h * k));
-const q = p.quad.map((v, i) => v * (i % 2 ? g.h : g.w)), sz = mysWarpSize(q, PA_WARP.out);
-const r = mysWarp(g, q, sz.w, sz.h), cv = document.createElement('canvas'), d = new ImageData(sz.w, sz.h);
-for (let i = 0, j = 0; i < r.rgb.length; i += 3, j += 4) {
-d.data[j] = r.rgb[i]; d.data[j + 1] = r.rgb[i + 1]; d.data[j + 2] = r.rgb[i + 2]; d.data[j + 3] = 255;
+const q = p.quad.map((v, i) => v * (i % 2 ? g.h : g.w)), sz = mysWarpSize(q, PA_WARP.out), r = paWRatio(p.wmode);
+if (r) { sz.h = Math.max(8, Math.round(sz.w / r)); p.orient = r < 1 ? 'port' : 'land'; }
+const o = mysWarp(g, q, sz.w, sz.h), cv = document.createElement('canvas'), d = new ImageData(sz.w, sz.h);
+for (let i = 0, j = 0; i < o.rgb.length; i += 3, j += 4) {
+d.data[j] = o.rgb[i]; d.data[j + 1] = o.rgb[i + 1]; d.data[j + 2] = o.rgb[i + 2]; d.data[j + 3] = 255;
 }
 cv.width = sz.w; cv.height = sz.h; cv.getContext('2d').putImageData(d, 0, 0);
 Object.assign(p, { img: cv, thumb: pjThumb(cv), straight: true, step: 'set' });
+}
+
+function paWarpAt(box, e) {
+const r = box.getBoundingClientRect();
+return [Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))];
+}
+function paWarpShow(p, box) {
+[0, 1, 2, 3].forEach(k => paWarpPlace(p, k));
+$('.pa-dim', box).setAttribute('d', paWarpDim(p.quad));
+$('polygon', box).setAttribute('points', [0, 1, 2, 3].map(k => `${p.quad[2 * k] * 100},${p.quad[2 * k + 1] * 100}`).join(' '));
+}
+function paWarpWire(L) {
+const box = $('[data-r="wbox"]', L.el);
+if (!box) return;
+const p = L.props, [w, h] = mysSrcSize(p.orig), lock = () => paWRatio(p.wmode) > 0;
+dynSet('.pa-wbox', { '--pa-r': String(w / h) });
+box.querySelectorAll('.pa-h').forEach(el => {
+const i = +el.dataset.h;
+el.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); el.setPointerCapture(e.pointerId); });
+el.addEventListener('pointermove', e => {
+if (!el.hasPointerCapture(e.pointerId)) return;
+const [x, y] = paWarpAt(box, e);
+if (lock()) p.quad = paRectDiag(p.quad, i, x, y, w, h);
+else { p.quad[2 * i] = x; p.quad[2 * i + 1] = y; }
+paWarpShow(p, box);
+});
+});
+let from = null;
+box.addEventListener('pointerdown', e => {
+if (!lock() || e.target.tagName.toLowerCase() !== 'polygon') return;
+e.preventDefault(); box.setPointerCapture(e.pointerId);
+from = { at: paWarpAt(box, e), q: p.quad.slice(), id: e.pointerId };
+});
+box.addEventListener('pointermove', e => {
+if (!from || from.id !== e.pointerId) return;
+const [x, y] = paWarpAt(box, e);
+p.quad = paRectMove(from.q, x - from.at[0], y - from.at[1]);
+paWarpShow(p, box);
+});
+const end = e => { if (from && from.id === e.pointerId) from = null; };
+box.addEventListener('pointerup', end);
+box.addEventListener('pointercancel', end);
+paWarpShow(p, box);
 }
 
 function paFree(L) {
@@ -7603,6 +7675,7 @@ const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, cv
 cv.width = w; cv.height = h; cv.getContext('2d').drawImage(img, 0, 0);
 const small = paSmall(img, PA_WARP.view);
 Object.assign(L.props, { img, orig: img, thumb: pjThumb(cv), step: 'set', straight: false, view: small.toDataURL('image/jpeg', 0.85), quad: paAutoQuad(small) });
+paWarpLock(L.props);
 if (Math.min(w, h) < PA_MIN_SIDE) toast(T('Photo petite : la page sera moins nette'));
 KINDS.pa.update(L);
 }).catch(() => toast(T('Photo illisible : essaie une autre image')));
@@ -7805,8 +7878,9 @@ openLayer('pa', {});
 paori(t, L) { L.props.orient = t.dataset.v; KINDS.pa.update(L); },
 papre(t, L) { L.props.preset = t.dataset.v; KINDS.pa.update(L); },
 pawarp(t, L) { L.props.step = 'warp'; KINDS.pa.update(L); },
-pawauto(t, L) { L.props.quad = paAutoQuad(paSmall(L.props.orig, 600)); KINDS.pa.update(L); },
-pawfull(t, L) { L.props.quad = [0, 0, 1, 0, 1, 1, 0, 1]; KINDS.pa.update(L); },
+pawauto(t, L) { L.props.quad = paAutoQuad(paSmall(L.props.orig, 600)); paWarpLock(L.props); KINDS.pa.update(L); },
+pawfull(t, L) { L.props.quad = [0, 0, 1, 0, 1, 1, 0, 1]; paWarpLock(L.props); KINDS.pa.update(L); },
+pawmode(t, L) { L.props.wmode = t.dataset.v; paWarpLock(L.props); KINDS.pa.update(L); },
 pawok(t, L) { paWarpApply(L); KINDS.pa.update(L); toast(T('Photo redressée')); },
 pawback(t, L) { L.props.step = 'set'; KINDS.pa.update(L); },
 pacol(t, L) { L.props.colors = +t.dataset.v; KINDS.pa.update(L); },
@@ -8095,6 +8169,9 @@ const A = [];
 A.push({ scene: 'projects', el: () => tourQ('.fab-pj'), ok: T('Commencer'),
 title: T('Une photo, une page à colorier'),
 text: T('Touche ce bouton, choisis une photo puis « Page A4 à colorier » : elle devient une page numérotée à imprimer, avec la légende des feutres que tu as. Le calcul se fait sur ton téléphone et la photo ne le quitte pas.') });
+A.push({ scene: 'pa',
+title: T('Redresser et cadrer la photo'),
+text: T('Une fois la photo choisie, « Redresser la photo » corrige une photo prise de biais : en Libre, tu poses les 4 coins sur les bords de l’image. En A4 portrait ou A4 paysage, la zone garde les proportions d’une feuille : glisse-la pour la déplacer, tire un coin pour l’agrandir.') });
 A.push({ scene: 'pa', el: () => tourPaRow('Finesse'),
 title: T('Le niveau de détail'),
 text: T('De Rapide (grandes zones) à Précis (beaucoup de petites zones, traits fins gardés). Vitrail transforme les plombs d’un vitrail en zones à colorier avec ton feutre le plus foncé.') });

@@ -58,6 +58,18 @@ The solution of a page: the painted label map, its place on the page, and the sm
 - the picture goes just after the white page and the numbers are taken away
 - the sum uses two numbers from 2 to 9, and only the right total opens the solution
 
+### `projects-warp-lock.test.js`
+
+Straightening with A4 proportions: the zone fitted, a corner slid along the diagonal, the zone moved.
+
+- the modes give the proportions of an A4 sheet, or nothing for free corners
+- the whole photo gives the largest A4 zone, centred
+- corners at an angle give the zone inside the box around them
+- a corner dragged slides along the diagonal: the opposite corner stays, the proportions are kept
+- a corner cannot take the zone out of the photo, nor make it tiny or turn it over
+- a drag inside moves the whole zone, which stays inside the photo
+- choosing a mode fits the corners of the sheet; free corners are left as they are
+
 ### `ui-bottombar.test.js`
 
 The bottom bar of the home screen: its four buttons and the handlers behind them.
@@ -82,17 +94,5 @@ The title of the home screen and the switch between the collection and the proje
 The « new version available » banner: when it is offered, only once, and what its two buttons do.
 
 - the page knows the build it was made with, and says nothing when it has none
-- a service worker of another build makes the banner appear, with its two buttons
-- the same build, an empty message or a page without a build do not bother anyone
-- the banner is shown once per visit, even if the worker speaks again
-- « Plus tard » takes the banner off, « Recharger » reloads the page
-- the app looks for a new version each time it comes back to the screen, never while hidden
-- a failing update check is ignored
-
-### `util.test.js`
-
-Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, ids, URLs and dates.
-
-- esc escapes the five HTML characters and tolerates null
 
 [← detail-7.md](detail-7.md) · [detail-9.md →](detail-9.md)

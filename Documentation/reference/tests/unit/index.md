@@ -73,9 +73,10 @@ Unit tests (node:test): the application files are loaded in Node and single func
 - [`projects-rows.test.js`](detail-8.md) — The rows of a project: the marker to use for each colour, the one it replaces, and how sure the choice is.
 - [`projects-size.test.js`](detail-8.md) — The mode « Par taille » of a project made from a photo: zone sizes read on a photo of the whole page, the size class of each colour, and the ranges each class proposes.
 - [`projects-solution.test.js`](detail-8.md) — The solution of a page: the painted label map, its place on the page, and the small sum that guards it.
+- [`projects-warp-lock.test.js`](detail-8.md) — Straightening with A4 proportions: the zone fitted, a corner slid along the diagonal, the zone moved.
 - [`ui-bottombar.test.js`](detail-8.md) — The bottom bar of the home screen: its four buttons and the handlers behind them.
 - [`ui-home-tabs.test.js`](detail-8.md) — The title of the home screen and the switch between the collection and the projects.
 - [`ui-update.test.js`](detail-8.md) — The « new version available » banner: when it is offered, only once, and what its two buttons do.
-- [`util.test.js`](detail-8.md) — Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, ids, URLs and dates.
+- [`util.test.js`](detail-9.md) — Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, ids, URLs and dates.
 
 [detail-1.md →](detail-1.md)

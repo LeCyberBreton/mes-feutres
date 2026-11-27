@@ -37,6 +37,9 @@ function tourStepsA4() {
   A.push({ scene: 'projects', el: () => tourQ('.fab-pj'), ok: T('Commencer'),
     title: T('Une photo, une page à colorier'),
     text: T('Touche ce bouton, choisis une photo puis « Page A4 à colorier » : elle devient une page numérotée à imprimer, avec la légende des feutres que tu as. Le calcul se fait sur ton téléphone et la photo ne le quitte pas.') });
+  A.push({ scene: 'pa',
+    title: T('Redresser et cadrer la photo'),
+    text: T('Une fois la photo choisie, « Redresser la photo » corrige une photo prise de biais : en Libre, tu poses les 4 coins sur les bords de l’image. En A4 portrait ou A4 paysage, la zone garde les proportions d’une feuille : glisse-la pour la déplacer, tire un coin pour l’agrandir.') });
   A.push({ scene: 'pa', el: () => tourPaRow('Finesse'),
     title: T('Le niveau de détail'),
     text: T('De Rapide (grandes zones) à Précis (beaucoup de petites zones, traits fins gardés). Vitrail transforme les plombs d’un vitrail en zones à colorier avec ton feutre le plus foncé.') });

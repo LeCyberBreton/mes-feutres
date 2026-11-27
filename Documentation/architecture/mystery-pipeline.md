@@ -8,8 +8,8 @@ driver can pause between them. Lengths are millimetres, `s` is the size of a gri
 ## Ink (optional, `lead` preset)
 
 0. **ink** (`ink/`, `color/vivid.js`): off by default. The `precise` and `lead` presets (smaller
-   numbers, leads as zones, vivid colours) and the straightening are described in
-   `mystery-ink.md`.
+   numbers, leads as zones, vivid colours) are described in `mystery-ink.md`, the
+   straightening in `mystery-warp.md`.
 
 ## Colours
 

@@ -2,8 +2,55 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
-### `page-a4-worker.js` (continued)
+### `page-a4-warp-lock.js` (continued)
 
+
+### `page-a4-warp.js`
+
+« Page A4 à colorier » : straightening a photo taken at an angle (four corners to drag, or a zone of A4 proportions: see page-a4-warp-lock.js). The drags are wired in page-a4-warp-wire.js.
+
+- **`PA_WARP`** — Longest side of the photo read for straightening, and of the straightened picture (pixels).
+- **`paSmall(src, side)`** → `HTMLCanvasElement` — A small copy of a picture: a canvas whose longest side is at most `side` pixels.
+  - `src` `CanvasImageSource` — the picture
+  - `side` `number` — the longest side
+- **`paAutoQuad(cv)`** → `number[]` — The corners proposed for a photo, in fractions of its size: the picture found on a plain background, otherwise the whole photo with a small margin.
+  - `cv` `HTMLCanvasElement` — a small copy of the photo
+- **`paWarpHTML(p)`** → `string` — The straightening step: the photo, the choice of the zone (free corners, A4 portrait, A4 landscape), the four corners to drag and the actions.
+  - `p` `Object` — the props of the sheet
+- **`paWarpDim(q)`** → `string` — The shade outside the zone: the whole photo with the zone cut out (SVG path, in percent).
+  - `q` `number[]` — the corners, in fractions
+- **`paWarpPlace(p, i)`** — Puts handle i at its corner (a run-time rule, as the style rules of the app want).
+  - `p` `Object` — the props of the sheet
+  - `i` `number` — the corner, 0 to 3
+- **`paWarpApply(L)`** — Straightens the photo with the chosen corners; the result replaces the photo of the page.
+  - `L` `Layer` — the sheet
+
+### `page-a4-warp-wire.js`
+
+« Page A4 à colorier » : the drags of the straightening (pointer events, so mouse, finger and pen all work). Free corners move one by one; in an A4 mode a corner slides along the diagonal and the inside moves the zone.
+
+- **`paWarpAt(box, e)`** → `number[]` — Where a pointer is on the photo, in fractions of its size (kept between 0 and 1).
+  - `box` `Element` — the frame of the photo
+  - `e` `PointerEvent` — the event
+- **`paWarpShow(p, box)`** — Shows the corners of the sheet: the four handles, the outline and the shade outside.
+  - `p` `Object` — the props of the sheet
+  - `box` `Element` — the frame of the photo
+- **`paWarpWire(L)`** — Lets the corners (and, in an A4 mode, the whole zone) be dragged.
+  - `L` `Layer` — the sheet
+
+### `page-a4-kind.js`
+
+Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered colouring page).
+
+- **`paFree(L)`** — Frees what a result holds (the address of the page picture).
+  - `L` `Layer` — the sheet
+
+### `page-a4-worker.js`
+
+« Page A4 à colorier » : the calculation in a Web Worker, built from the module's own source text.
+
+- **`PA_GLUE`** — What the Worker runs after the module: every stage, a message before each one, then the result, the PDF and the solution; in size mode it stays open and answers a new threshold without computing the zones again.
+- **`paWorkerSource()`** → `string` — The source text of the module as found in the page script (from its first function to the end of its last one) followed by the Worker code; "" when the page does not hold it in that form.
 - **`paStop(L)`** — Stops the calculation of a sheet: a new token and the Worker, if any, ended at once.
   - `L` `Layer` — the sheet
 - **`paWorker(L, items, tok)`** → `boolean` — Starts the calculation in a Worker.
@@ -47,51 +94,5 @@
 - **`PA_KEEP`** — Where the pages are kept.
 - **`paKeepDb`** — The database once opened (a promise of it, or of null when IndexedDB is not available).
 - **`paKeepOpen()`** → `Promise<?IDBDatabase>` — Opens the database of the pages, once.
-- **`paKeepRun(mode, fn)`** → `Promise<*>` — Runs one request on the store of the pages.
-  - `mode` `string` — "readonly" or "readwrite"
-  - `fn` `function(IDBObjectStore): IDBRequest` — the request
-- **`paKeepPut(id, page)`** → `Promise<boolean>` — Keeps the page of a project.
-  - `id` `string` — project id
-  - `page` `{svg: string, pdf: Uint8Array, sol?: string}` — the blank page and its solution (SVG)
-- **`paKeepGet(id)`** → `Promise<?{svg: string, pdf: Uint8Array, sol: string}>` — The page kept for a project.
-  - `id` `string` — project id
-- **`paKeepPrune()`** → `Promise<void>` — Forgets the pages of projects that are gone (deleted, or never saved), so the device does not fill up.
-
-### `page-a4-proj.js`
-
-« Page A4 à colorier » : the project made from a page (its thumbnail is the blank page, its colours are the numbered palette of the page) and what the project sheet shows of it.
-
-- **`paPageThumb(L)`** → `string` — The thumbnail of the project: the blank page as shown in the sheet, on white; the thumbnail of the photo when the page cannot be drawn on a canvas.
-  - `L` `Layer` — the sheet « pa »
-- **`paProject(L)`** — Creates a project from the page: the markers it uses with their numbers, in the kind of the page; the blank page (SVG and PDF) is kept on this device.
-  - `L` `Layer` — the sheet « pa »
-- **`paProjView(L, p)`** — Shows the blank page of a page project at the top of its sheet; reads it from the device the first time. L.props.pg: undefined (not read yet), 0 (being read), null (not on this device) or the page with its url.
-  - `L` `Layer` — the sheet « proj »
-  - `p` `Object` — the project
-- **`paProjHTML(p, pg)`** → `string` — The markup of the blank page in the project sheet, with the buttons that save it again.
-  - `p` `Object` — the project
-  - `pg` `?(Object|number)` — the page kept on the device (see paProjView)
-- **`paReadHTML(p, L)`** → `string` — The card « Lecture des couleurs » of a page project: the colours are the numbered palette of the page, not a reading of the photo.
-  - `p` `Object` — the project
-  - `L` `Layer` — the sheet « proj » (L.props.rdOpen: the palette is shown)
-- **`ACT.pjpdf(t, L)`** — Saves again the PDF of the page of the open project.
-- **`ACT.pjsvg(t, L)`** — Saves again the SVG of the page of the open project.
-- **`ACT.pjsol(t, L)`** — Opens the solution of the page of the open project, behind its two checks.
-
-### `page-a4-sol.js`
-
-« Page A4 à colorier » : the solution (the page as it looks once coloured) and the two playful checks before it is shown: « are you sure? », then a small sum.
-
-- **`paSolSvg(svg, sol)`** → `string` — The solution page as SVG: the page, the coloured picture under its outlines, and no numbers.
-  - `svg` `string` — the blank page
-  - `sol` `{w: number, h: number, x: number, y: number, mmw: number, mmh: number, rgba: Uint8ClampedArray}` — from mysSolution
-- **`paSolMark(svg, img)`** → `string` — Puts the picture just after the white background of the page and takes the numbers away (they are the only <use> elements of the page).
-  - `svg` `string` — the blank page
-  - `img` `string` — the <image> element
-- **`paSolQuiz(rnd)`** → `{a: number, b: number}` — A new small sum: two numbers from 2 to 9.
-  - `rnd` `function(): number` — random numbers in [0, 1)
-- **`paSolRight(q, text)`** → `boolean` — Whether the answer typed is the sum (spaces allowed).
-  - `q` `{a: number, b: number}` — the sum
-  - `text` `string` — what was typed
 
 [← detail-5.md](detail-5.md) · [detail-7.md →](detail-7.md)

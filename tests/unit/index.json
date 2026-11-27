@@ -64,6 +64,7 @@
     "projects-rows.test.js",
     "projects-size.test.js",
     "projects-solution.test.js",
+    "projects-warp-lock.test.js",
     "ui-bottombar.test.js",
     "ui-home-tabs.test.js",
     "ui-update.test.js",

@@ -11,7 +11,7 @@ import unittest
 
 import helpers
 
-MAX_PAGE_BYTES = 520000          # the whole application is one page: keep it small
+MAX_PAGE_BYTES = 530000          # the whole application is one page: keep it small
 
 
 def content(path):

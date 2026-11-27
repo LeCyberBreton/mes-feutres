@@ -1,4 +1,4 @@
-# Mystery page: precise and stained-glass modes, mystery cut, straightening
+# Mystery page: precise and stained-glass modes, mystery cut
 
 [Documentation](../index.md) › [Architecture](index.md)
 
@@ -80,15 +80,6 @@ instead of the cells merging back. People colouring such pages use a magnifier a
 sheet says so under the settings (`paDigitMm`). On a synthetic photo at 3 mm: about 4,000 cells, all
 numbered, an SVG of about 850 KB.
 
-## Straightening (`warp/`)
+## Straightening
 
-`mysHomog` solves the 8 x 8 system of the homography from the rectangle to four corners (top
-left, top right, bottom right, bottom left); `mysWarpSize` takes the longer of each pair of
-opposite sides; `mysWarp` reads every pixel with bilinear interpolation. `mysAutoQuad` proposes
-the corners of a picture on a plain background: background = the most frequent 16-level colour
-of the outer ring (a median fails when the picture touches two edges), mask of pixels more than
-40 away, closing and opening, largest blob over 20 % of the photo, corners = extremes of x + y
-and x - y. It returns null when nothing stands out. The screen (`projects/page-a4-warp.js`)
-shows the photo with four handles to drag (pointer events), proposes the automatic corners,
-and replaces the photo of the page by the straightened picture (read at 2400 px, written at 2000
-px at most).
+See [mystery-warp.md](mystery-warp.md): the four corners, and the zones with A4 proportions.
