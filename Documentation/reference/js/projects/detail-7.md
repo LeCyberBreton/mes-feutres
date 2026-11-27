@@ -2,6 +2,16 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
+### `page-a4-awake.js` (continued)
+
+- **`paAwake(L, on)`** — Keeps the screen on while the page is calculated, or lets it sleep again; nothing when the browser cannot.
+  - `L` `Layer` — the sheet
+  - `on` `boolean` — true while the calculation runs
+- **`paBeat(L)`** — Notes that the calculation is alive (a message of the Worker or a stage on the main thread) and the longest silence seen, which sets how long to wait after a sleep.
+  - `L` `Layer` — the sheet
+- **`paWake(L)`** — The screen came back during a calculation: the screen is kept on again, and when the calculation says nothing for a while (the phone stopped it in its sleep), it starts again from the beginning.
+  - `L` `Layer` — the sheet
+
 ### `page-a4-cart.js`
 
 « Page A4 à colorier » : the épuisé markers of the page and the shopping list.
@@ -84,15 +94,5 @@ Layer kind « pasol »: the solution of a page, behind two checks (« sure? », 
   - `p` `Object` — props: svg, bare
 - **`paSolUrl(p)`** — Points the sheet at the solution as shown (a new address, the old one freed).
   - `p` `Object` — props: svg, bare, url
-- **`ACT.pasolyes(t, L)`** — First check passed: on to the sum.
-- **`ACT.pasolok(t, L)`** — Second check: the right sum shows the solution, a wrong one asks another sum.
-- **`ACT.pasolbare(t, L)`** — Hides or shows the outlines and the numbers of the solution.
-- **`ACT.pasolsave(t, L)`** — Saves the solution as shown (with or without its outlines and numbers) as an SVG file.
-- **`ACT.pasolbig(t, L)`** — Opens the solution as large as the screen allows.
-
-### `page-a4-actions.js`
-
-« Page A4 à colorier » : the handlers of the sheet and of the entry buttons.
-
 
 [← detail-6.md](detail-6.md) · [detail-8.md →](detail-8.md)

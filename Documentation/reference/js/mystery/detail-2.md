@@ -2,8 +2,26 @@
 
 [Reference](../../index.md) › [js](../index.md) › [mystery](index.md)
 
-### `dom.js` (continued)
+### `reuse.js` (continued)
 
+- **`mysEarlyKey(o, plan, photo)`** → `string` — What the first two stages depend on, as a text: equal texts give the same lines and smoothing.
+  - `o` `Object` — options (mysOptions)
+  - `plan` `{gw: number, gh: number, s: number}` — grid size and millimetres per pixel (mysPlan)
+  - `photo` `string|number` — name of the photo, changed whenever the photo changes
+- **`mysKeepEarly(st, key)`** → `Object` — The results of the first two stages, to keep (not copied: later stages never write in them).
+  - `st` `Object` — state after the smoothing
+  - `key` `string` — mysEarlyKey of the calculation
+- **`mysReuseEarly(st, kept, key)`** → `boolean` — Put kept results back into a new state.
+  - `st` `Object` — state from mysStart
+  - `kept` `Object|null` — from mysKeepEarly
+  - `key` `string` — mysEarlyKey of the new calculation
+
+### `dom.js`
+
+Browser glue: decode a photo, scale it to the working grid, run the pipeline in steps.
+
+- **`mysSrcSize(src)`** → `number[]` — Pixel size of an image source.
+  - `src` `*` — ImageBitmap, HTMLImageElement or canvas
 - **`mysLoadImage(file)`** → `Promise<ImageBitmap|HTMLImageElement>` — Decode a photo file. EXIF orientation is applied by the browser (imageOrientation default).
   - `file` `Blob` — image file
 - **`mysImageToGrid(src, w, h)`** → `{w: number, h: number, rgb: Uint8ClampedArray}` — Scale an image onto a w x h grid (transparent areas become white) and drop the alpha.

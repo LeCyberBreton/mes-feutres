@@ -23,7 +23,7 @@ End-to-end tests: the public site is built, served on a local port and driven in
 - [`test_kinds.py`](detail-2.md) — Rule: a project proposes the ranges (acrylic, alcohol, gel) you tick, one at least, glitter apart; the kind of a product can be changed.
 - [`test_home_nav.py`](detail-2.md) — Rule: the bottom bar is the only navigation (Projets, Collection, À racheter, Menu, with their numbers), and the picture button of Projets loads a picture, then asks what to make of it.
 - [`test_page_a4.py`](detail-2.md) — Rule: « Page A4 à colorier » turns a photo into a numbered page, which can be saved as a PDF or an SVG and kept as a project.
-- [`test_page_a4_sleep.py`](detail-2.md) — Rule: a calculation of « Page A4 à colorier » that the phone stopped in its sleep starts again when the screen comes back.
+- [`test_page_a4_worker.py`](detail-2.md) — Rule: the Worker of « Page A4 à colorier » answers « Interrompre » at once, is kept for the next calculation, and a calculation the phone stopped in its sleep starts again.
 - [`test_page_a4_warp.py`](detail-2.md) — Rule: a photo taken at an angle can be straightened before the page is made (four corners, found by themselves on a plain background).
 - [`test_page_a4_warp_fit.py`](detail-2.md) — Rule: while a photo is straightened, the photo, its four corners, the choice of the zone and the buttons all show at once, without scrolling or overlapping.
 - [`test_page_a4_warp_lock.py`](detail-2.md) — Rule: in « A4 portrait » or « A4 paysage », the zone keeps the proportions of an A4 sheet; the inside moves it, a corner slides on the diagonal.

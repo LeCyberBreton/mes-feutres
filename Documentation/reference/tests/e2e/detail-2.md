@@ -68,12 +68,13 @@ Rule: « Page A4 à colorier » turns a photo into a numbered page, which can be
 - A Worker is started (the module is rebuilt from the page script), runs without error and gives the page itself, not the main thread.
 - With every marker épuisé, one button puts the ones the page uses on the list, then it disappears.
 
-### `test_page_a4_sleep.py`
+### `test_page_a4_worker.py`
 
-Rule: a calculation of « Page A4 à colorier » that the phone stopped in its sleep starts again when the screen comes back.
+Rule: the Worker of « Page A4 à colorier » answers « Interrompre » at once, is kept for the next calculation, and a calculation the phone stopped in its sleep starts again.
 
-- After the screen comes back, a silent calculation is started again in a new Worker and gives the page.
+- The first Worker never answers, as if the phone had stopped it: after the screen comes back, the calculation starts again in a new Worker and gives the page.
 - « Interrompre le calcul » brings the settings back while the Worker computes.
+- A second calculation (another number of colours) reuses the Worker of the first one.
 
 ### `test_page_a4_warp.py`
 
@@ -93,6 +94,5 @@ Rule: while a photo is straightened, the photo, its four corners, the choice of 
 Rule: in « A4 portrait » or « A4 paysage », the zone keeps the proportions of an A4 sheet; the inside moves it, a corner slides on the diagonal.
 
 - A4 portrait, then A4 paysage, then Libre: the zone follows, the hint says what a drag does.
-- The bottom right corner dragged sideways only: the zone grows or shrinks with the same shape.
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)

@@ -43,6 +43,7 @@ Projects: a photo of a printed colour chart becomes a list of the closest marker
 - [`page-a4-warp-wire.js`](detail-6.md) — « Page A4 à colorier » : the drags of the straightening (pointer events, so mouse, finger and pen all work). Free corners move one by one; in an A4 mode a corner slides along the diagonal and the inside moves the zone.
 - [`page-a4-kind.js`](detail-6.md) — Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered colouring page).
 - [`page-a4-worker.js`](detail-6.md) — « Page A4 à colorier » : the calculation in a Web Worker, built from the module's own source text.
+- [`page-a4-spare.js`](detail-6.md) — « Page A4 à colorier » : the Worker kept between two calculations (its code compiled, the lines and the smoothing of the last photo kept), and the names of the photos that say when those still hold.
 - [`page-a4-run.js`](detail-6.md) — « Page A4 à colorier » : loading the photo and running the calculation.
 - [`page-a4-awake.js`](detail-6.md) — « Page A4 à colorier » : the screen stays on during the calculation, and a calculation that a phone stopped while asleep starts again when the screen comes back.
 - [`page-a4-cart.js`](detail-7.md) — « Page A4 à colorier » : the épuisé markers of the page and the shopping list.
@@ -50,7 +51,7 @@ Projects: a photo of a printed colour chart becomes a list of the closest marker
 - [`page-a4-proj.js`](detail-7.md) — « Page A4 à colorier » : the project made from a page (its thumbnail is the blank page, its colours are the numbered palette of the page) and what the project sheet shows of it.
 - [`page-a4-sol.js`](detail-7.md) — « Page A4 à colorier » : the solution (the page as it looks once coloured) and the two playful checks before it is shown: « are you sure? », then a small sum.
 - [`page-a4-sol-kind.js`](detail-7.md) — Layer kind « pasol »: the solution of a page, behind two checks (« sure? », then a sum).
-- [`page-a4-actions.js`](detail-7.md) — « Page A4 à colorier » : the handlers of the sheet and of the entry buttons.
+- [`page-a4-actions.js`](detail-8.md) — « Page A4 à colorier » : the handlers of the sheet and of the entry buttons.
 - [`new.js`](detail-8.md) — The button of the Projets page: a picture is chosen first, then what to make of it (find the markers of a printed colour chart, or a numbered A4 page to colour).
 
 [detail-1.md →](detail-1.md)

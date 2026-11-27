@@ -35,7 +35,7 @@ test('with a mask, the needed pixels are the plain blur and the blocks without a
   const w = 100, h = 90, g = grid(w, h, 5), want = new Float32Array(w * h), r = rng(9);
   for (let i = 0; i < 40; i++) want[Math.floor(r() * w * h)] = r();
   want[0] = 0.5; want[w * h - 1] = 1;
-  const a = plain.plainBlur(g, 4).rgb, b = m.mysBlur(g, 4, want).rgb, B = 32, need = m.mysBlocks(want, w, h, B); // B = MYS_BLOCK
+  const a = plain.plainBlur(g, 4).rgb, b = m.mysBlur(g, 4, want).rgb, B = m.mysBlockSide(), need = m.mysBlocks(want, w, h, B);
   let kept = 0;
   for (let i = 0; i < w * h; i++) {
     const blk = need[Math.floor(i / w / B) * Math.ceil(w / B) + Math.floor((i % w) / B)];

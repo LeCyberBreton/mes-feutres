@@ -32,7 +32,8 @@ function mysHerk(f, g, b, r, cnt) {
  */
 function mysSpread(a, w, h, r, max) {
   if (r <= 2) return mysSpreadNear(a, w, h, r, max);
-  const t = new Float32Array(a.length), o = new Float32Array(a.length), s = max ? 1 : -1, L = 2 * r + 1;
+  const t = new Float32Array(a.length), o = new Float32Array(a.length);
+  const s = max ? 1 : -1, L = 2 * r + 1;
   const len = Math.ceil((Math.max(w, h) + 2 * r) / L) * L;
   const f = new Float64Array(len), g = new Float64Array(len), b = new Float64Array(len);
   for (let y = 0; y < h; y++) {

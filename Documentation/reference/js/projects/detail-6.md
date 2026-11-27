@@ -51,7 +51,7 @@ Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered co
 
 « Page A4 à colorier » : the calculation in a Web Worker, built from the module's own source text.
 
-- **`PA_GLUE`** — What the Worker runs after the module: every stage, a message before each one, then the result, the PDF and the solution; in size mode it stays open and answers a new threshold without computing the zones again.
+- **`PA_GLUE`** — What the Worker runs after the module: every stage, a message before each one, then the result, the PDF and the solution; in size mode it stays open and answers a new threshold without computing the zones again; otherwise it lets the state go and waits for the next calculation. It keeps the lines and the smoothing (mysKeepEarly) for a next calculation with the same key, sent without its grid.
 - **`paWorkerSource()`** → `string` — The source text of the module as found in the page script (from its first function to the end of its last one) followed by the Worker code; "" when the page does not hold it in that form.
 - **`paStop(L)`** — Stops the calculation of a sheet: a new token and the Worker, if any, ended at once.
   - `L` `Layer` — the sheet
@@ -59,6 +59,17 @@ Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered co
   - `L` `Layer` — the sheet
   - `items` `Array` — the markers
   - `tok` `number` — the token of the run
+
+### `page-a4-spare.js`
+
+« Page A4 à colorier » : the Worker kept between two calculations (its code compiled, the lines and the smoothing of the last photo kept), and the names of the photos that say when those still hold.
+
+- **`PA_SPARE`** — A Worker kept after a calculation, its code already compiled, for the next one (null when none).
+- **`paSpare(w)`** — Keeps a Worker that has finished for the next calculation (or ends it when one is already kept).
+  - `w` `Worker` — the Worker
+- **`PA_PHOTOS`** — A name for each photo given to the calculation (a new one whenever the photo or its straightening changes).
+- **`paPhotoId(img)`** → `number` — The name of a photo, for mysEarlyKey.
+  - `img` `Object` — the photo (image or canvas)
 
 ### `page-a4-run.js`
 
@@ -83,13 +94,5 @@ Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered co
 « Page A4 à colorier » : the screen stays on during the calculation, and a calculation that a phone stopped while asleep starts again when the screen comes back.
 
 - **`PA_STALL`** — How long (ms, at least) a calculation may stay silent after the screen comes back before it starts again.
-- **`paAwake(L, on)`** — Keeps the screen on while the page is calculated, or lets it sleep again; nothing when the browser cannot.
-  - `L` `Layer` — the sheet
-  - `on` `boolean` — true while the calculation runs
-- **`paBeat(L)`** — Notes that the calculation is alive (a message of the Worker or a stage on the main thread) and the longest silence seen, which sets how long to wait after a sleep.
-  - `L` `Layer` — the sheet
-- **`paWake(L)`** — The screen came back during a calculation: the screen is kept on again, and when the calculation says nothing for a while (the phone stopped it in its sleep), it starts again from the beginning.
-  - `L` `Layer` — the sheet
-
 
 [← detail-5.md](detail-5.md) · [detail-7.md →](detail-7.md)

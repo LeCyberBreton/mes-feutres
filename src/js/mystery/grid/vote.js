@@ -27,8 +27,11 @@ function mysBox2(a, t, w, h, r) {
         s += a[o + (x + r + 1 < w ? x + r + 1 : w - 1)] - a[o + (x > r ? x - r : 0)];
       }
     }
-    S.fill(0);   /* columns summed row by row: the same sums in the same order, read in memory order */
-    for (let y = -r; y <= r; y++) for (let x = 0, o = Math.min(h - 1, Math.max(0, y)) * w; x < w; x++) S[x] += t[o + x];
+    S.fill(0);   /* columns summed row by row: same sums, same order, read in memory order */
+    for (let y = -r; y <= r; y++) {
+      const o = Math.min(h - 1, Math.max(0, y)) * w;
+      for (let x = 0; x < w; x++) S[x] += t[o + x];
+    }
     for (let y = 0; y < h; y++) {
       const o = y * w, oa = Math.min(h - 1, y + r + 1) * w, ob = Math.max(0, y - r) * w;
       for (let x = 0; x < w; x++) { a[o + x] = S[x] / n; S[x] += t[oa + x] - t[ob + x]; }

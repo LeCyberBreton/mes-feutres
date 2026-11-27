@@ -2,7 +2,17 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
-### `page-a4-actions.js` (continued)
+### `page-a4-sol-kind.js` (continued)
+
+- **`ACT.pasolyes(t, L)`** — First check passed: on to the sum.
+- **`ACT.pasolok(t, L)`** — Second check: the right sum shows the solution, a wrong one asks another sum.
+- **`ACT.pasolbare(t, L)`** — Hides or shows the outlines and the numbers of the solution.
+- **`ACT.pasolsave(t, L)`** — Saves the solution as shown (with or without its outlines and numbers) as an SVG file.
+- **`ACT.pasolbig(t, L)`** — Opens the solution as large as the screen allows.
+
+### `page-a4-actions.js`
+
+« Page A4 à colorier » : the handlers of the sheet and of the entry buttons.
 
 - **`ACT.pa()`** — Opens the sheet « Page A4 à colorier » (needs markers of a known colour).
 - **`ACT.paori(t, L)`** — Chooses the orientation of the page.

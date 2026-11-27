@@ -2,13 +2,35 @@
 
 [Reference](../../../index.md) › [js](../../index.md) › [mystery](../index.md) › [grid](index.md)
 
+### `blocks.js`
+
+Helpers of the blur: the blocks it works on, which of them hold a needed pixel, its kernel.
+
+- **`mysBlocks(want, w, h, B)`** → `Uint8Array` — Blocks of B × B pixels that hold a pixel with want > 0 (all of them without want).
+  - `want` `Float32Array|undefined` — weight per pixel
+  - `w` `number` — width
+  - `h` `number` — height
+  - `B` `number` — block side
+- **`mysBlockSide()`** → `number` — Side of the blocks the blur works on.
+- **`mysKernel(sigma)`** → `Float64Array` — Normalised Gaussian kernel.
+  - `sigma` `number` — standard deviation in pixels
+
 ### `blur.js`
 
-Light Gaussian blur before the edge-preserving filter: a fine texture (a woven grille, a fabric, wood grain) would otherwise be kept as edges and split into blotches.
+Light Gaussian blur before the edge-preserving filter: a fine texture (a woven grille, a fabric, wood grain) would otherwise be kept as edges and split into blotches. Worked by blocks (mysBlockSide) so that only the blocks that need it are blurred; every pixel is summed in the same order as a plain blur, so the values are the same to the last bit.
 
-- **`mysBlur(g, sigma)`** → `{w: number, h: number, rgb: Uint8ClampedArray}` — Separable Gaussian blur of an RGB grid (edges clamped).
+- **`mysBlurRow(src, tmp, q)`** — Horizontal pass for one row of one block column, three channels.
+  - `src` `Uint8ClampedArray` — RGB grid
+  - `tmp` `Float32Array` — output of the pass
+  - `q` `Object` — {w, y, x0, x1, K, pad}
+- **`mysBlurCol(tmp, out, q)`** — Vertical pass for one block.
+  - `tmp` `Float32Array` — horizontal pass
+  - `out` `Uint8ClampedArray` — blurred grid
+  - `q` `Object` — {w, h, x0, x1, y0, y1, K, acc}
+- **`mysBlur(g, sigma, want)`** → `{w: number, h: number, rgb: Uint8ClampedArray}` — Separable Gaussian blur of an RGB grid (edges clamped).
   - `g` `{w: number, h: number, rgb: Uint8ClampedArray}` — grid
   - `sigma` `number` — standard deviation in pixels (0 = no blur)
+  - `want` `Float32Array` — when given, only pixels with want > 0 are needed: the blocks without any are left at 0
 
 ### `texture.js`
 
@@ -17,7 +39,7 @@ Fine textures (a woven grille, a fabric): where they are, and a blur only there,
 - **`mysTexture(g, win)`** → `Float32Array` — How much each pixel lies in a fine texture (a woven grille, a fabric, grain), 0 to 1: more than a fifth to two fifths of the pixels around (window `win`) are on a luminance step, and light and dark share them about evenly (share above the local mean 0.8 to 0.95 balanced). A thin line between plain areas (a fret, a seam) is a minority in a plain neighbourhood: weight 0.
   - `g` `{w: number, h: number, rgb: Uint8ClampedArray}` — grid
   - `win` `number` — half window, in pixels
-- **`mysDetex(g, sigma, win)`** → `{w: number, h: number, rgb: Uint8ClampedArray}` — Blur only where the photo is a fine texture (mysTexture): the blurred and the sharp photo are mixed by that weight, so frets, seams and outlines stay sharp and a weave turns to one tone.
+- **`mysDetex(g, sigma, win)`** → `{w: number, h: number, rgb: Uint8ClampedArray}` — Blur only where the photo is a fine texture (mysTexture): the blurred and the sharp photo are mixed by that weight, so frets, seams and outlines stay sharp and a weave turns to one tone. Only the blocks with some texture are blurred: elsewhere the weight is 0 and the photo is kept.
   - `g` `{w: number, h: number, rgb: Uint8ClampedArray}` — grid
   - `sigma` `number` — blur in pixels where the texture is dense (0 = no change)
   - `win` `number` — half window of the texture test, in pixels
@@ -72,25 +94,5 @@ Connected zones (4-connectivity) of equal labels, by union-find labelling.
   - `lab` `Uint8Array` — label per pixel
   - `w` `number` — width
   - `h` `number` — height
-
-### `edt.js`
-
-Exact Euclidean distance transform (Felzenszwalb-Huttenlocher) and zone border distance.
-
-- **`mysEdt1(f, n, d, v, z)`** — One-dimensional squared distance transform of f[0..n).
-  - `f` `Float64Array` — input costs (0 at seeds, a huge value elsewhere)
-  - `n` `number` — length
-  - `d` `Float64Array` — output squared distances
-  - `v` `Int32Array` — scratch (parabola positions, length n)
-  - `z` `Float64Array` — scratch (parabola boundaries, length n + 1)
-- **`mysEdt2(f, w, h)`** → `Float32Array` — Distance of every pixel to the nearest seed (value 0 in `f`); `f` is used as scratch.
-  - `f` `Float32Array` — 0 at seed pixels, 1e20 elsewhere (modified)
-  - `w` `number` — width
-  - `h` `number` — height
-- **`mysDist(zid, w, h)`** → `Float32Array` — Distance of every pixel to the nearest border pixel (zone change or picture frame). The free radius of a zone is the maximum of this map inside it, plus half a pixel.
-  - `zid` `Int32Array` — zone id per pixel
-  - `w` `number` — width
-  - `h` `number` — height
-
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

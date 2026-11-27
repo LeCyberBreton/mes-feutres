@@ -8,12 +8,6 @@ Small pixel filters of the ink stage: luminance, window min / max, local levels.
 
 - **`mysLuma(g)`** → `Float32Array` — Luminance (0..255) of a grid, softened by a 3 x 3 box against sensor noise.
   - `g` `{w: number, h: number, rgb: Uint8ClampedArray}` — grid
-- **`mysSpread(a, w, h, r, max)`** → `Float32Array` — Minimum or maximum over a (2r + 1) x (2r + 1) window, in two separable passes.
-  - `a` `Float32Array` — values
-  - `w` `number` — width
-  - `h` `number` — height
-  - `r` `number` — radius in pixels
-  - `max` `boolean` — true for the maximum, false for the minimum
 - **`mysLevels(y, w, h, B, rb, max)`** → `Float32Array` — Local black (or white) level: the minimum (maximum) of B x B blocks, spread over rb blocks, then interpolated back to every pixel. Follows uneven light without costing a full-size window.
   - `y` `Float32Array` — luminance
   - `w` `number` — width
@@ -21,6 +15,29 @@ Small pixel filters of the ink stage: luminance, window min / max, local levels.
   - `B` `number` — block size in pixels
   - `rb` `number` — spread radius in blocks
   - `max` `boolean` — true for the white level, false for the black level
+
+### `spread.js`
+
+Minimum and maximum filters. Wide windows use the van Herk / Gil-Werman method (three comparisons per pixel whatever the radius); a maximum does not depend on the order it is taken in, so the values are those of the plain filter.
+
+- **`mysHerk(f, g, b, r, cnt)`** — Running maximum of a line padded with -Infinity: line[i] = max of f[i .. i + 2r] (van Herk).
+  - `f` `Float64Array` — values, with r of -Infinity on each side, length a multiple of 2r + 1
+  - `g` `Float64Array` — prefix maxima (work array, same length)
+  - `b` `Float64Array` — suffix maxima (work array, same length)
+  - `r` `number` — radius
+  - `cnt` `number` — number of outputs; the result is left in g[0 .. cnt - 1]
+- **`mysSpread(a, w, h, r, max)`** → `Float32Array` — Minimum or maximum over a (2r + 1) x (2r + 1) window, in two separable passes.
+  - `a` `Float32Array` — values
+  - `w` `number` — width
+  - `h` `number` — height
+  - `r` `number` — radius in pixels
+  - `max` `boolean` — true for the maximum, false for the minimum
+- **`mysSpreadNear(a, w, h, r, max)`** → `Float32Array` — The plain filter, faster for the narrow windows (r ≤ 2).
+  - `a` `Float32Array` — values
+  - `w` `number` — width
+  - `h` `number` — height
+  - `r` `number` — radius in pixels
+  - `max` `boolean` — true for the maximum, false for the minimum
 
 ### `floor.js`
 
@@ -74,23 +91,5 @@ Centre line of a mask: Zhang-Suen thinning, then removal of staircase corner pix
   - `w` `number` — width
   - `h` `number` — height
   - `k` `number` — 0 or 1, the two sub-iterations
-- **`mysSkelCorners(s, w, h)`** — Remove the corner pixel of every staircase step (a pixel with exactly one horizontal and one vertical neighbour): the two neighbours stay joined diagonally, and the line is 1 pixel wide.
-  - `s` `Uint8Array` — skeleton, modified in place
-  - `w` `number` — width
-  - `h` `number` — height
-- **`mysSkeleton(mask, w, h)`** → `Uint8Array` — Thin a mask to a 1 pixel wide centre line.
-  - `mask` `Uint8Array` — 1 where there is ink
-  - `w` `number` — width
-  - `h` `number` — height
-
-### `walk.js`
-
-Walk a 1 pixel wide skeleton into chains of vertices.
-
-- **`mysSkelNb(s, i, w, h)`** → `number[]` — Set neighbours (8-connected) of a pixel, the 4-connected ones first.
-  - `s` `Uint8Array` — skeleton
-  - `i` `number` — pixel index
-  - `w` `number` — width
-  - `h` `number` — height
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

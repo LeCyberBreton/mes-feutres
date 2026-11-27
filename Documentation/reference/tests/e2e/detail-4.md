@@ -4,6 +4,7 @@
 
 ### `test_thumbnail.py` (continued)
 
+- The enlarged picture fills the sheet; a tap, the cross and Escape all bring the project back.
 - A 150-pixel thumbnail still opens (it is only less sharp).
 
 ### `test_tour_themes.py`

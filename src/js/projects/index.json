@@ -38,6 +38,7 @@
     "page-a4-warp-wire.js",
     "page-a4-kind.js",
     "page-a4-worker.js",
+    "page-a4-spare.js",
     "page-a4-run.js",
     "page-a4-awake.js",
     "page-a4-cart.js",

@@ -2,8 +2,24 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `projects-group.test.js` (continued)
+### `projects-confidence.test.js`
 
+How sure a proposal is: second choice, hesitation between two markers that differ, and the words for the distance.
+
+- the second choice is the next marker you still have; with nothing else the proposal is sure
+- two markers that differ and are nearly as close to the colour are a hesitation
+- a second marker clearly farther away is not a hesitation
+- two markers that nobody tells apart are interchangeable: no need to choose
+- an exact colour is held to a finer scale than a photographed one
+- the same marker is never its own second choice, and a nearer one is not a second choice
+- the words for a distance: generous for a photo, the usual scale for an exact colour
+
+### `projects-group.test.js`
+
+The kind of markers of a project: which one it starts with, and that its proposals never mix two kinds.
+
+- a new project starts with the kind of the latest project, else with the kind of which you have the most
+- a project keeps its kind while you have markers of it; otherwise its first hand pick, then the biggest kind
 - without any marker that has a colour there is no kind, and nothing restricts the proposals
 - the proposals of a project are all of its kind: the colour of an alcohol marker gets an acrylic one in an acrylic project
 - the exact marker of another kind is not proposed, but is when the project is on that kind
@@ -77,22 +93,5 @@ The solution of a page: the painted label map, its place on the page, and the sm
 - the bare solution loses the frame, the outlines, the zone numbers and the legend numbers, and keeps the picture and the names
 - the sum uses two numbers from 2 to 9, and only the right total opens the solution
 
-### `projects-warp-lock.test.js`
-
-Straightening with A4 proportions: the zone fitted, a corner slid along the diagonal, the zone moved.
-
-- the modes give the proportions of an A4 sheet, or nothing for free corners
-- the whole photo gives the largest A4 zone, centred
-- corners at an angle give the zone inside the box around them
-- a corner dragged slides along the diagonal: the opposite corner stays, the proportions are kept
-- a corner cannot take the zone out of the photo, nor make it tiny or turn it over
-- a drag inside moves the whole zone, which stays inside the photo
-- choosing a mode fits the corners of the sheet; free corners are left as they are
-
-### `ui-bottombar.test.js`
-
-The bottom bar of the home screen: its four buttons and the handlers behind them.
-
-- the bar has Projets, Collection, À racheter and Menu, in that order, and no Scanner
 
 [← detail-7.md](detail-7.md) · [detail-9.md →](detail-9.md)
