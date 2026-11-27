@@ -72,3 +72,25 @@ test('the box filter and the minimum and maximum filters give the plain ones, bi
     }
   }
 });
+
+test('the smoothing by bands gives the whole smoothing, and a too narrow overlap does not', () => {
+  const g = grid(90, 160, 8), cut = (o, s, n, halo) => {
+    const out = new Uint8ClampedArray(g.rgb.length);
+    for (const b of m.mysBands(g.h, n, halo)) mysPaste(out, m.mysSmoothGrid(m.mysBandCut(g, b), o, s), b);
+    return out;
+  };
+  const mysPaste = (out, part, b) => m.mysBandPaste(out, part, b, g.w);
+  for (const [preset, s] of [['normal', 0.33], ['precise', 0.125], ['ultra', 0.1], ['lead', 0.2]]) {
+    const o = m.mysOptions({ preset }), whole = m.mysSmoothGrid(g, o, s), reach = m.mysSmoothReach(o, s);
+    for (const n of [2, 3, 5]) assert.deepStrictEqual(Buffer.from(cut(o, s, n, reach)), Buffer.from(whole), preset);
+    if (reach > 4) assert.notDeepStrictEqual(Buffer.from(cut(o, s, 4, 2)), Buffer.from(whole), preset);
+  }
+});
+
+test('helpers only with four processors or more, and bands only for big grids', () => {
+  assert.deepStrictEqual([0, 1, 2, 3, 4, 6, 8, 16].map(m.mysHelpers), [0, 0, 0, 0, 2, 3, 3, 3]);
+  const st = (w, h) => ({ w, h, o: m.mysOptions({ preset: 'precise' }), plan: { s: 0.125 } });
+  assert.strictEqual(m.mysTeamSize(st(1320, 1900), 8), 4);
+  assert.strictEqual(m.mysTeamSize(st(1320, 1900), 2), 1);
+  assert.strictEqual(m.mysTeamSize(st(600, 800), 8), 1);
+});

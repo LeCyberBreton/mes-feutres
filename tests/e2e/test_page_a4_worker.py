@@ -72,3 +72,27 @@ class PageA4Worker(helpers.AppCase):
         page.click('[data-act="pastart"]')
         page.wait_for_selector('.pa-pg', timeout=60000)
         self.assertEqual(page.evaluate('window.__w'), 1)
+
+    def page_svg(self, script):
+        """The SVG of a « Précis » page made after running script in the page, and the Workers started."""
+        page = self.open_page()
+        workers = []
+        page.on('worker', lambda w: workers.append(w))
+        page.evaluate(script)
+        page.click('[data-act="tab"][data-k="pro"]')
+        page.click('.pj-cl[data-act="pa"]')
+        page.click('[data-act="pastock"]')
+        page.click('[data-act="papre"][data-v="precise"]')
+        page.set_input_files('[data-in="pafile"]', self.photo)
+        page.wait_for_selector('[data-act="pastart"]:not([disabled])')
+        page.click('[data-act="pastart"]')
+        page.wait_for_selector('.pa-pg', timeout=120000)
+        return page.evaluate("fetch(document.querySelector('.pa-pg').src).then(r => r.text())"), len(workers)
+
+    def test_the_smoothing_by_bands_gives_the_same_page(self):
+        """With eight processors the smoothing is shared with helper Workers; the page is the one made alone."""
+        alone, one = self.page_svg("const P = Worker.prototype.postMessage; Worker.prototype.postMessage ="
+                                   " function (m, t) { if (m && m.boot != null) return; return P.call(this, m, t); }; 0")
+        shared, many = self.page_svg("Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 8 }); 0")
+        self.assertEqual((one, many), (1, 4))
+        self.assertEqual(shared, alone)

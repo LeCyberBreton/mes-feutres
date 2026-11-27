@@ -9,8 +9,7 @@
  * @param {Object} st state
  */
 function mysStSmooth(st) {
-  const g = mysDetex(st.grid, st.o.blurMm / st.plan.s, 1.5 / st.plan.s);
-  st.rgb = mysSmooth(g, st.o.bilateral, st.o.sigma, st.o.smoothMm / st.plan.s).rgb;
+  st.rgb = mysSmoothGrid(st.grid, st.o, st.plan.s);
 }
 
 /**

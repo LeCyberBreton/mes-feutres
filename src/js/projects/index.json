@@ -37,6 +37,7 @@
     "page-a4-warp.js",
     "page-a4-warp-wire.js",
     "page-a4-kind.js",
+    "page-a4-glue.js",
     "page-a4-worker.js",
     "page-a4-spare.js",
     "page-a4-run.js",
