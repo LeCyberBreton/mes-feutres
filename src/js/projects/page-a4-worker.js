@@ -4,7 +4,7 @@
  * @file « Page A4 à colorier » : the calculation in a Web Worker, built from the module's own source text.
  */
 
-/** What the Worker runs after the module: every stage, a message before each one, then the result, the PDF and the solution; in size mode it stays open and answers a new threshold without computing the zones again. */
+/** What the Worker runs after the module: every stage, a message before each one, then the result, the PDF and the solution; in size mode it stays open and answers a new threshold without computing the zones again; otherwise it lets the state go and waits for the next calculation. */
 const PA_GLUE = `
   let st = null;
   const send = (re) => {
@@ -19,7 +19,11 @@ const PA_GLUE = `
     const names = mysStages();
     names.forEach((n, i) => { postMessage({ p: i + 1, of: names.length }); mysRun(st, n); });
     send(false);
+    if (!st.sz) st = null;
   };`;
+
+/** A Worker kept after a calculation, its code already compiled, for the next one (null when none). */
+const PA_SPARE = { w: null };
 
 /**
  * The source text of the module as found in the page script (from its first function to the end of its
@@ -56,18 +60,29 @@ function paWorker(L, items, tok) {
   if (!src) return false;
   try {
     const over = paOptions(p), size = mysSrcSize(p.img), plan = mysPlan(mysOptions(over), size[0], size[1]);
-    const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' })), w = new Worker(url);
-    URL.revokeObjectURL(url); p.worker = w;
+    let w = PA_SPARE.w;
+    PA_SPARE.w = null;
+    if (!w) { const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' })); w = new Worker(url); URL.revokeObjectURL(url); }
+    p.worker = w;
     w.onmessage = e => {
       if (p.tok !== tok) return;
       paBeat(L);
       if (!e.data.done) { p.n = e.data.p; p.of = e.data.of; KINDS.pa.update(L); return; }
       if (e.data.re) { paRetuned(L, e.data); return; }
-      if (!e.data.keep) { p.worker = null; w.terminate(); }
+      if (!e.data.keep) { p.worker = null; paSpare(w); }
       paDone(L, tok, e.data);
     };
     w.onerror = () => { if (p.tok === tok) { w.terminate(); p.worker = null; paRunMain(L, items, tok); } };
     w.postMessage({ grid: mysImageToGrid(p.img, plan.gw, plan.gh), items, over });
     return true;
   } catch (e) { p.worker = null; return false; }
+}
+
+/**
+ * Keeps a Worker that has finished for the next calculation (or ends it when one is already kept).
+ * @param {Worker} w - the Worker
+ */
+function paSpare(w) {
+  w.onmessage = w.onerror = null;
+  if (PA_SPARE.w) w.terminate(); else PA_SPARE.w = w;
 }

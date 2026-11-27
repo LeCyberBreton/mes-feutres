@@ -51,5 +51,6 @@ function paWake(L) {
 }
 
 document.addEventListener('visibilitychange', () => {
+  if (document.hidden && PA_SPARE.w) { PA_SPARE.w.terminate(); PA_SPARE.w = null; }   /* the phone may end it in its sleep */
   if (!document.hidden) layers.forEach(L => { if (L.kind === 'pa' && L.props.step === 'busy') paWake(L); });
 });

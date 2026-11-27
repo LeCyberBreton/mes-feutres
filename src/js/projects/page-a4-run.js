@@ -12,10 +12,8 @@
 function paLoad(file, L) {
   mysLoadImage(file).then(img => {
     if (!L.el.isConnected) return;
-    const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, cv = document.createElement('canvas');
-    cv.width = w; cv.height = h; cv.getContext('2d').drawImage(img, 0, 0);
-    const small = paSmall(img, PA_WARP.view);
-    Object.assign(L.props, { img, orig: img, thumb: pjThumb(cv), step: 'set', straight: false, view: small.toDataURL('image/jpeg', 0.85), quad: paAutoQuad(small) });
+    const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, small = paSmall(img, PA_WARP.view);
+    Object.assign(L.props, { img, orig: img, thumb: pjThumb(img), step: 'set', straight: false, view: small.toDataURL('image/jpeg', 0.85), quad: paAutoQuad(small) });
     paWarpLock(L.props);
     if (Math.min(w, h) < PA_MIN_SIDE) toast(T('Photo petite : la page sera moins nette'));
     KINDS.pa.update(L);

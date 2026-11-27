@@ -16,13 +16,12 @@ function mysFill(lab, known, w, h) {
   let head = 0, tail = 0;
   for (let i = 0; i < n; i++) if (known[i]) q[tail++] = i;
   while (head < tail) {
-    const i = q[head++], x = i % w;
-    const nb = [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1];
-    nb.push(i >= w ? i - w : -1, i + w < n ? i + w : -1);
-    for (let k = 0; k < 4; k++) {
-      const j = nb[k];
-      if (j >= 0 && !known[j]) { known[j] = 1; lab[j] = lab[i]; q[tail++] = j; }
-    }
+    const i = q[head++], x = i % w, l = lab[i];
+    let j;
+    if (x > 0 && !known[j = i - 1]) { known[j] = 1; lab[j] = l; q[tail++] = j; }
+    if (x < w - 1 && !known[j = i + 1]) { known[j] = 1; lab[j] = l; q[tail++] = j; }
+    if (i >= w && !known[j = i - w]) { known[j] = 1; lab[j] = l; q[tail++] = j; }
+    if (i + w < n && !known[j = i + w]) { known[j] = 1; lab[j] = l; q[tail++] = j; }
   }
 }
 

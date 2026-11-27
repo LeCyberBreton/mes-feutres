@@ -3,6 +3,8 @@
   "order": [
     "load.js",
     "scene.js",
+    "plain.js",
+    "plain-filters.js",
     "de00_ref.json",
     "lab_ref.json"
   ]
