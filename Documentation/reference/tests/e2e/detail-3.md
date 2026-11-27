@@ -4,6 +4,7 @@
 
 ### `test_page_a4_warp_lock.py` (continued)
 
+- A4 portrait, then A4 paysage, then Libre: the zone follows, the hint says what a drag does.
 - The bottom right corner dragged sideways only: the zone grows or shrinks with the same shape.
 - The four corners move together; « Redresser » sets the page in portrait.
 
@@ -93,6 +94,5 @@ Rule: a project made from a photo can choose its markers by size of area, from a
 
 Rule: the thumbnail of a project opens enlarged when it is touched, and one tap brings the project back.
 
-- While the photo is in memory the photo itself is shown; once saved the thumbnail is about 360 pixels and under 36 000 characters.
 
 [← detail-2.md](detail-2.md) · [detail-4.md →](detail-4.md)

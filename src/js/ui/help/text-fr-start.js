@@ -14,8 +14,9 @@ function helpStartFR(local) {
   a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'Nouveautés de la version 2.28', `
-    <ul><li><b>Le calcul de la page A4 ne bloque plus l’écran</b> : il tourne à part, le bouton <b>Interrompre le calcul</b> répond tout de suite, l’écran reste allumé pendant le calcul, et si le téléphone s’est quand même mis en veille, le calcul repart tout seul au retour.</li>
+  a.push(['spark', 'Nouveautés de la version 2.29', `
+    <ul><li><b>La page A4 se calcule plus vite</b>, à l’identique : environ un tiers de temps en moins en Précis et en Ultra, et deux fois moins encore pour un nouveau calcul où seuls le nombre de couleurs ou les feutres changent.</li>
+    <li><b>Le calcul de la page A4 ne bloque plus l’écran</b> : il tourne à part, le bouton <b>Interrompre le calcul</b> répond tout de suite, l’écran reste allumé pendant le calcul, et si le téléphone s’est quand même mis en veille, le calcul repart tout seul au retour.</li>
     <li><b>Finesse Ultra</b> : après <b>Précis</b>, la page A4 la plus détaillée, avec de très petites zones et de très petits chiffres ; colorie-la avec une loupe. La finesse va maintenant de <b>Normal</b> à <b>Ultra</b> (<b>Rapide</b> n’est plus proposé), puis <b>Vitrail</b>.</li>
     <li><b>Précis garde mieux les détails</b> : un manche de guitare ne devient plus une tache blanche, les reflets sont mieux lissés et les couleurs sombres mieux séparées.</li>
     <li><b>Le calcul dit ce qu’il fait</b> : sous « étape 3 sur 10 », le nom de l’étape (choix des feutres, tracé des contours…).</li>

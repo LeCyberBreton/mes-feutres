@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Mes feutres 2.28 — carnet de feutres de coloriage · coloring-marker notebook
+  Mes feutres 2.29 — carnet de feutres de coloriage · coloring-marker notebook
   Copyright (C) 2026 LeCyberBreton
   Free software under the GNU Affero General Public License v3 (AGPL-3.0-only), without any warranty.
   Source code and license text: https://github.com/LeCyberBreton/mes-feutres
@@ -34,9 +34,9 @@
 <meta name="twitter:description" content="Carnet gratuit de feutres de coloriage : réserve, épuisés, à racheter, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.">
 <meta name="twitter:image" content="https://lecyberbreton.github.io/mes-feutres/preview.png">
 <meta name="twitter:image:alt" content="Mes feutres — My markers : une grille de pastilles de couleur numérotées, néon sur fond noir / a grid of numbered neon color dots on black.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mes feutres", "alternateName": "My markers", "softwareVersion": "2.28", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser, installable)", "description": "Carnet gratuit de feutres de coloriage : réserve, épuisés, à racheter, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.", "url": "https://lecyberbreton.github.io/mes-feutres/", "image": "https://lecyberbreton.github.io/mes-feutres/preview.png", "inLanguage": ["fr", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/agpl-3.0.html", "sameAs": "https://github.com/LeCyberBreton/mes-feutres", "author": {"@type": "Person", "name": "LeCyberBreton", "url": "https://github.com/LeCyberBreton"}, "featureList": ["Stock, out-of-stock and shopping list per marker", "Photo of a coloring page palette to closest markers (CIEDE2000)", "Find markers by color", "Notes and favorites", "PDF color chart and CSV export", "Backup and merge", "Works offline", "Neon and light themes", "French and English"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mes feutres", "alternateName": "My markers", "softwareVersion": "2.29", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser, installable)", "description": "Carnet gratuit de feutres de coloriage : réserve, épuisés, à racheter, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.", "url": "https://lecyberbreton.github.io/mes-feutres/", "image": "https://lecyberbreton.github.io/mes-feutres/preview.png", "inLanguage": ["fr", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/agpl-3.0.html", "sameAs": "https://github.com/LeCyberBreton/mes-feutres", "author": {"@type": "Person", "name": "LeCyberBreton", "url": "https://github.com/LeCyberBreton"}, "featureList": ["Stock, out-of-stock and shopping list per marker", "Photo of a coloring page palette to closest markers (CIEDE2000)", "Find markers by color", "Notes and favorites", "PDF color chart and CSV export", "Backup and merge", "Works offline", "Neon and light themes", "French and English"]}</script>
 <meta name="theme-color" content="#FBF6F1">
-<meta name="build" content="a35cb2b8">
+<meta name="build" content="8d0753a7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mes feutres">
@@ -1726,7 +1726,7 @@ const LS = 'feutres-v1';
 const DOC = 'inv/state';
 const STANDALONE = /*STANDALONE*/true;
 const SEED = /*SEED*/null;
-const APP_VER = '2.28';
+const APP_VER = '2.29';
 
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } };
@@ -2847,36 +2847,80 @@ lab[i] = near[h.slot[k]];
 return lab;
 }
 
-function mysBlur(g, sigma) {
-if (!(sigma > 0)) return g;
-const r = Math.ceil(sigma * 2.5), k = new Float32Array(2 * r + 1), w = g.w, h = g.h;
+function mysBlocks(want, w, h, B) {
+const bw = Math.ceil(w / B), bh = Math.ceil(h / B), need = new Uint8Array(bw * bh);
+if (!want) return need.fill(1);
+for (let y = 0; y < h; y++) {
+const o = (y / B | 0) * bw;
+for (let x = 0, i = y * w; x < w; x++, i++) if (want[i] > 0) need[o + (x / B | 0)] = 1;
+}
+return need;
+}
+function mysBlockSide() {
+return 32;
+}
+function mysKernel(sigma) {
+const r = Math.ceil(sigma * 2.5), k = new Float32Array(2 * r + 1);
 let sum = 0;
 for (let i = -r; i <= r; i++) {
 k[i + r] = Math.exp((-i * i) / (2 * sigma * sigma));
 sum += k[i + r];
 }
 for (let i = 0; i < k.length; i++) k[i] /= sum;
-const tmp = new Float32Array(w * h * 3), out = new Uint8ClampedArray(w * h * 3);
-for (let y = 0; y < h; y++) {
-for (let x = 0; x < w; x++) {
-for (let c = 0; c < 3; c++) {
-let a = 0;
-for (let i = -r; i <= r; i++) {
-a += k[i + r] * g.rgb[(y * w + Math.min(w - 1, Math.max(0, x + i))) * 3 + c];
+return Float64Array.from(k);
 }
+
+function mysBlurRow(src, tmp, q) {
+const { w, y, x0, x1, K, pad } = q, r = (K.length - 1) / 2, L = K.length;
+for (let c = 0; c < 3; c++) {
+for (let x = x0 - r; x < x1 + r; x++) {
+pad[x - x0 + r] = src[(y * w + Math.min(w - 1, Math.max(0, x))) * 3 + c];
+}
+for (let x = x0; x < x1; x++) {
+let a = 0;
+for (let t = 0, o = x - x0; t < L; t++) a += K[t] * pad[o + t];
 tmp[(y * w + x) * 3 + c] = a;
 }
 }
 }
+function mysBlurCol(tmp, out, q) {
+const { w, h, x0, x1, y0, y1, K, acc } = q, r = (K.length - 1) / 2, n = 3 * (x1 - x0);
+const a = acc.subarray(0, n);
+for (let y = y0; y < y1; y++) {
+a.fill(0);
+for (let t = 0; t < K.length; t++) {
+const kt = K[t], ro = (Math.min(h - 1, Math.max(0, y + t - r)) * w + x0) * 3;
+for (let j = 0; j < n; j++) a[j] += kt * tmp[ro + j];
+}
+out.set(a, (y * w + x0) * 3);
+}
+}
+function mysBlur(g, sigma, want) {
+if (!(sigma > 0)) return g;
+const K = mysKernel(sigma), r = (K.length - 1) / 2, w = g.w, h = g.h, B = mysBlockSide();
+const bw = Math.ceil(w / B), bh = Math.ceil(h / B), need = mysBlocks(want, w, h, B);
+const rows = new Uint8Array(h * bw), tmp = new Float32Array(w * h * 3);
+const out = new Uint8ClampedArray(w * h * 3);
+for (let by = 0; by < bh; by++) {
+for (let bx = 0; bx < bw; bx++) {
+if (!need[by * bw + bx]) continue;
+const a = Math.max(0, by * B - r), z = Math.min(h, by * B + B + r);
+for (let y = a; y < z; y++) rows[y * bw + bx] = 1;
+}
+}
+const pad = new Float64Array(B + 2 * r), acc = new Float64Array(3 * B);
 for (let y = 0; y < h; y++) {
-for (let x = 0; x < w; x++) {
-for (let c = 0; c < 3; c++) {
-let a = 0;
-for (let i = -r; i <= r; i++) {
-a += k[i + r] * tmp[(Math.min(h - 1, Math.max(0, y + i)) * w + x) * 3 + c];
+for (let bx = 0; bx < bw; bx++) {
+if (!rows[y * bw + bx]) continue;
+mysBlurRow(g.rgb, tmp, { w, y, x0: bx * B, x1: Math.min(w, bx * B + B), K, pad });
 }
-out[(y * w + x) * 3 + c] = a;
 }
+for (let by = 0; by < bh; by++) {
+for (let bx = 0; bx < bw; bx++) {
+if (!need[by * bw + bx]) continue;
+const x0 = bx * B, y0 = by * B;
+const x1 = Math.min(w, x0 + B), y1 = Math.min(h, y0 + B);
+mysBlurCol(tmp, out, { w, h, x0, x1, y0, y1, K, acc });
 }
 }
 return { w, h, rgb: out };
@@ -2910,7 +2954,7 @@ return e;
 }
 function mysDetex(g, sigma, win) {
 if (!(sigma > 0)) return g;
-const k = mysTexture(g, win), b = mysBlur(g, sigma), out = new Uint8ClampedArray(g.rgb.length);
+const k = mysTexture(g, win), b = mysBlur(g, sigma, k), out = new Uint8ClampedArray(g.rgb.length);
 for (let i = 0; i < k.length; i++) {
 for (let c = 0; c < 3; c++) {
 out[3 * i + c] = g.rgb[3 * i + c] + k[i] * (b.rgb[3 * i + c] - g.rgb[3 * i + c]);
@@ -2972,6 +3016,41 @@ dst[p + 2] = sb / sw;
 return { w, h, rgb: dst };
 }
 
+function mysSmoothGrid(grid, o, s) {
+const g = mysDetex(grid, o.blurMm / s, 1.5 / s);
+return mysSmooth(g, o.bilateral, o.sigma, o.smoothMm / s).rgb;
+}
+function mysSmoothReach(o, s) {
+let r = 0;
+if (o.blurMm / s > 0) {
+r = Math.max(4 * Math.max(1, Math.round(1.5 / s)) + 1, Math.ceil((o.blurMm / s) * 2.5));
+}
+const steps = mysSmoothSteps(o.smoothMm / s || 0);
+if (o.bilateral > 0) r += o.bilateral * steps.reduce((a, k) => a + 2 * k, 0);
+return r + 1;
+}
+function mysBands(h, n, halo) {
+const out = [];
+for (let i = 0; i < n; i++) {
+const y0 = Math.round((i * h) / n), y1 = Math.round(((i + 1) * h) / n);
+if (y1 > y0) out.push({ y0, y1, a: Math.max(0, y0 - halo), b: Math.min(h, y1 + halo) });
+}
+return out;
+}
+function mysBandCut(g, band) {
+return { w: g.w, h: band.b - band.a, rgb: g.rgb.slice(band.a * g.w * 3, band.b * g.w * 3) };
+}
+function mysBandPaste(out, part, band, w) {
+out.set(part.subarray((band.y0 - band.a) * w * 3, (band.y1 - band.a) * w * 3), band.y0 * w * 3);
+}
+function mysHelpers(cores) {
+return (cores || 1) >= 4 ? Math.min(3, cores - 2) : 0;
+}
+function mysTeamSize(st, cores) {
+if (st.w * st.h < 1e6 || mysSmoothReach(st.o, st.plan.s) <= 1) return 1;
+return Math.max(1, Math.min(1 + mysHelpers(cores), Math.floor(st.h / 64)));
+}
+
 function mysMode(lab, w, h, passes) {
 let src = lab, dst = new Uint8Array(lab.length);
 const cnt = new Uint8Array(256), nb = new Uint8Array(9);
@@ -3000,7 +3079,7 @@ return src;
 }
 
 function mysBox2(a, t, w, h, r) {
-const n = 2 * r + 1;
+const n = 2 * r + 1, S = new Float64Array(w);
 for (let pass = 0; pass < 2; pass++) {
 for (let y = 0; y < h; y++) {
 let s = 0;
@@ -3008,16 +3087,17 @@ const o = y * w;
 for (let x = -r; x <= r; x++) s += a[o + Math.min(w - 1, Math.max(0, x))];
 for (let x = 0; x < w; x++) {
 t[o + x] = s / n;
-s += a[o + Math.min(w - 1, x + r + 1)] - a[o + Math.max(0, x - r)];
+s += a[o + (x + r + 1 < w ? x + r + 1 : w - 1)] - a[o + (x > r ? x - r : 0)];
 }
 }
-for (let x = 0; x < w; x++) {
-let s = 0;
-for (let y = -r; y <= r; y++) s += t[Math.min(h - 1, Math.max(0, y)) * w + x];
+S.fill(0);   /* columns summed row by row: same sums, same order, read in memory order */
+for (let y = -r; y <= r; y++) {
+const o = Math.min(h - 1, Math.max(0, y)) * w;
+for (let x = 0; x < w; x++) S[x] += t[o + x];
+}
 for (let y = 0; y < h; y++) {
-a[y * w + x] = s / n;
-s += t[Math.min(h - 1, y + r + 1) * w + x] - t[Math.max(0, y - r) * w + x];
-}
+const o = y * w, oa = Math.min(h - 1, y + r + 1) * w, ob = Math.max(0, y - r) * w;
+for (let x = 0; x < w; x++) { a[o + x] = S[x] / n; S[x] += t[oa + x] - t[ob + x]; }
 }
 }
 }
@@ -3257,13 +3337,12 @@ const n = w * h, q = new Int32Array(n);
 let head = 0, tail = 0;
 for (let i = 0; i < n; i++) if (known[i]) q[tail++] = i;
 while (head < tail) {
-const i = q[head++], x = i % w;
-const nb = [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1];
-nb.push(i >= w ? i - w : -1, i + w < n ? i + w : -1);
-for (let k = 0; k < 4; k++) {
-const j = nb[k];
-if (j >= 0 && !known[j]) { known[j] = 1; lab[j] = lab[i]; q[tail++] = j; }
-}
+const i = q[head++], x = i % w, l = lab[i];
+let j;
+if (x > 0 && !known[j = i - 1]) { known[j] = 1; lab[j] = l; q[tail++] = j; }
+if (x < w - 1 && !known[j = i + 1]) { known[j] = 1; lab[j] = l; q[tail++] = j; }
+if (i >= w && !known[j = i - w]) { known[j] = 1; lab[j] = l; q[tail++] = j; }
+if (i + w < n && !known[j = i + w]) { known[j] = 1; lab[j] = l; q[tail++] = j; }
 }
 }
 function mysThin(st) {
@@ -3648,26 +3727,6 @@ y[i] = (t[i - (r > 0 ? w : 0)] + t[i] + t[i + (r < h - 1 ? w : 0)]) / 3;
 }
 return y;
 }
-function mysSpread(a, w, h, r, max) {
-const t = new Float32Array(a.length), o = new Float32Array(a.length), s = max ? 1 : -1;
-for (let y = 0; y < h; y++) {
-for (let x = 0; x < w; x++) {
-let v = -Infinity;
-const k1 = Math.min(w - 1, x + r);
-for (let k = Math.max(0, x - r); k <= k1; k++) v = Math.max(v, s * a[y * w + k]);
-t[y * w + x] = v;
-}
-}
-for (let y = 0; y < h; y++) {
-for (let x = 0; x < w; x++) {
-let v = -Infinity;
-const k1 = Math.min(h - 1, y + r);
-for (let k = Math.max(0, y - r); k <= k1; k++) v = Math.max(v, t[k * w + x]);
-o[y * w + x] = s * v;
-}
-}
-return o;
-}
 function mysLevels(y, w, h, B, rb, max) {
 const bw = Math.ceil(w / B), bh = Math.ceil(h / B);
 const a = new Float32Array(bw * bh).fill(max ? -1 : 1e9);
@@ -3687,6 +3746,53 @@ out[py * w + px] = top * (1 - fy) + bot * fy;
 }
 }
 return out;
+}
+
+function mysHerk(f, g, b, r, cnt) {
+const L = 2 * r + 1, len = f.length;
+for (let i = 0; i < len; i++) g[i] = i % L === 0 ? f[i] : Math.max(g[i - 1], f[i]);
+for (let i = len - 1; i >= 0; i--) b[i] = i % L === L - 1 ? f[i] : Math.max(b[i + 1], f[i]);
+for (let x = 0; x < cnt; x++) g[x] = Math.max(b[x], g[x + 2 * r]);
+}
+function mysSpread(a, w, h, r, max) {
+if (r <= 2) return mysSpreadNear(a, w, h, r, max);
+const t = new Float32Array(a.length), o = new Float32Array(a.length);
+const s = max ? 1 : -1, L = 2 * r + 1;
+const len = Math.ceil((Math.max(w, h) + 2 * r) / L) * L;
+const f = new Float64Array(len), g = new Float64Array(len), b = new Float64Array(len);
+for (let y = 0; y < h; y++) {
+f.fill(-Infinity);
+for (let x = 0; x < w; x++) f[x + r] = s * a[y * w + x];
+mysHerk(f, g, b, r, w);
+for (let x = 0; x < w; x++) t[y * w + x] = g[x];
+}
+for (let x = 0; x < w; x++) {
+f.fill(-Infinity);
+for (let y = 0; y < h; y++) f[y + r] = t[y * w + x];
+mysHerk(f, g, b, r, h);
+for (let y = 0; y < h; y++) o[y * w + x] = s * g[y];
+}
+return o;
+}
+function mysSpreadNear(a, w, h, r, max) {
+const t = new Float32Array(a.length), o = new Float32Array(a.length), s = max ? 1 : -1;
+for (let y = 0; y < h; y++) {
+for (let x = 0; x < w; x++) {
+let v = -Infinity;
+const k1 = Math.min(w - 1, x + r);
+for (let k = Math.max(0, x - r); k <= k1; k++) v = Math.max(v, s * a[y * w + k]);
+t[y * w + x] = v;
+}
+}
+for (let y = 0; y < h; y++) {
+for (let x = 0; x < w; x++) {
+let v = -Infinity;
+const k1 = Math.min(h - 1, y + r);
+for (let k = Math.max(0, y - r); k <= k1; k++) v = Math.max(v, t[k * w + x]);
+o[y * w + x] = s * v;
+}
+}
+return o;
 }
 
 function mysFloor(y) {
@@ -4579,8 +4685,7 @@ return { w: r.w, h: r.h, x: b.x, y: b.y, mmw: r.w * r.k, mmh: r.h * r.k, rgba: o
 }
 
 function mysStSmooth(st) {
-const g = mysDetex(st.grid, st.o.blurMm / st.plan.s, 1.5 / st.plan.s);
-st.rgb = mysSmooth(g, st.o.bilateral, st.o.sigma, st.o.smoothMm / st.plan.s).rgb;
+st.rgb = mysSmoothGrid(st.grid, st.o, st.plan.s);
 }
 function mysStPalette(st) {
 st.hist = mysHist(st.rgb, st.w * st.h, st.o.histBits);
@@ -4671,6 +4776,26 @@ const r = mysBuild(msg.grid, msg.items, msg.over);
 const out = { svg: r.svg, stats: r.stats, palette: r.palette };
 if (msg.pdf) out.pdf = mysPdf(r.draw);
 return out;
+}
+
+function mysLate() {
+return ['colors', 'minColors', 'minSep', 'rare', 'minGain'];
+}
+function mysEarly() {
+return ['ink', 'smooth'];
+}
+function mysEarlyKey(o, plan, photo) {
+const rest = Object.assign({}, o);
+for (const k of mysLate()) delete rest[k];
+return JSON.stringify([photo, plan.gw, plan.gh, plan.s, rest]);
+}
+function mysKeepEarly(st, key) {
+return { key, grid: st.grid, ink: st.ink, light: st.light, rgb: st.rgb };
+}
+function mysReuseEarly(st, kept, key) {
+if (!kept || kept.key !== key) return false;
+Object.assign(st, { grid: kept.grid, ink: kept.ink, light: kept.light, rgb: kept.rgb });
+return true;
 }
 
 function mysSrcSize(src) {
@@ -5584,8 +5709,9 @@ const a = [];
 a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
-a.push(['spark', 'Nouveautés de la version 2.28', `
-    <ul><li><b>Le calcul de la page A4 ne bloque plus l’écran</b> : il tourne à part, le bouton <b>Interrompre le calcul</b> répond tout de suite, l’écran reste allumé pendant le calcul, et si le téléphone s’est quand même mis en veille, le calcul repart tout seul au retour.</li>
+a.push(['spark', 'Nouveautés de la version 2.29', `
+    <ul><li><b>La page A4 se calcule plus vite</b>, à l’identique : environ un tiers de temps en moins en Précis et en Ultra, et deux fois moins encore pour un nouveau calcul où seuls le nombre de couleurs ou les feutres changent.</li>
+    <li><b>Le calcul de la page A4 ne bloque plus l’écran</b> : il tourne à part, le bouton <b>Interrompre le calcul</b> répond tout de suite, l’écran reste allumé pendant le calcul, et si le téléphone s’est quand même mis en veille, le calcul repart tout seul au retour.</li>
     <li><b>Finesse Ultra</b> : après <b>Précis</b>, la page A4 la plus détaillée, avec de très petites zones et de très petits chiffres ; colorie-la avec une loupe. La finesse va maintenant de <b>Normal</b> à <b>Ultra</b> (<b>Rapide</b> n’est plus proposé), puis <b>Vitrail</b>.</li>
     <li><b>Précis garde mieux les détails</b> : un manche de guitare ne devient plus une tache blanche, les reflets sont mieux lissés et les couleurs sombres mieux séparées.</li>
     <li><b>Le calcul dit ce qu’il fait</b> : sous « étape 3 sur 10 », le nom de l’étape (choix des feutres, tracé des contours…).</li>
@@ -5716,8 +5842,9 @@ const a = [];
 a.push(['book', 'What is this app for?', `
     <p><b>My markers</b> is your notebook for coloring markers: free, no account, no ads. Each set (GuangNa, Flysea, Languo, Chen Rui…) is stored with all its numbers, shown as dots in the marker’s color.</p>
     <p>For each number, you note how many spares you have <b>in stock</b>, whether it is <b>out of stock</b> (you no longer have it) and whether you want to <b>buy it again</b>. A photo of a coloring page tells you which markers in your collection come closest.</p>${local ? '\n    <p>Your data stays <b>on this device</b>: nothing is sent, nothing is tracked.</p>' : ''}${legendHTML()}`, true]);
-a.push(['spark', 'What’s new in version 2.28', `
-    <ul><li><b>The A4 page calculation no longer freezes the screen</b>: it runs on its own, the <b>Stop</b> button answers at once, the screen stays on during the calculation, and if the phone went to sleep anyway, the calculation starts again when you come back.</li>
+a.push(['spark', 'What’s new in version 2.29', `
+    <ul><li><b>The A4 page is calculated faster</b>, exactly the same: about a third less time in Precise and Ultra, and half again for a new calculation where only the number of colours or the markers change.</li>
+    <li><b>The A4 page calculation no longer freezes the screen</b>: it runs on its own, the <b>Stop</b> button answers at once, the screen stays on during the calculation, and if the phone went to sleep anyway, the calculation starts again when you come back.</li>
     <li><b>Ultra level of detail</b>: after <b>Precise</b>, the most detailed A4 page, with very small areas and very small digits; color it with a magnifier. The level of detail now goes from <b>Normal</b> to <b>Ultra</b> (<b>Fast</b> is no longer offered), then <b>Stained glass</b>.</li>
     <li><b>Precise keeps details better</b>: a guitar neck no longer turns into a white patch, reflections are smoothed better and dark colours told apart better.</li>
     <li><b>The calculation says what it is doing</b>: under « step 3 of 10 », the name of the step (choosing the markers, tracing the outlines…).</li>
@@ -7668,27 +7795,74 @@ close(L) { paStop(L); paFree(L); }
 };
 
 const PA_GLUE = `
-  let st = null;
+  let st = null, kept = null, mod = '', cores = 1, helpers = [];
+  const HELP = ';onmessage = e => { const q = e.data, r = mysSmoothGrid(q.g, q.o, q.s); postMessage({ id: q.id, r }, [r.buffer]); };';
+  let jobs = 0;
   const send = (re) => {
     const r = mysResult(st), pdf = mysPdf(r.draw), sol = mysSolution(r), sz = r.sz, tr = [pdf.buffer, sol.rgba.buffer];
     if (sz) tr.push(sz.rgba.buffer, sz.mm2.buffer, sz.zones.buffer);
     postMessage({ done: true, re, keep: !!st.sz, svg: r.svg, leg: mysSvgLeg(r.draw), stats: r.stats, palette: r.palette, pdf, sol, sz }, tr);
   };
-  onmessage = e => {
+  const team = (n) => {
+    while (helpers.length < n) {
+      const u = URL.createObjectURL(new Blob([mod + HELP], { type: 'text/javascript' }));
+      helpers.push(new Worker(u)); URL.revokeObjectURL(u);
+    }
+    return helpers;
+  };
+  const warm = () => {     /* started and compiled while the lines are found: ready for the smoothing */
+    try {
+      const n = mysHelpers(cores), g = { w: 64, h: 64, rgb: new Uint8ClampedArray(64 * 64 * 3) };
+      if (n > 0 && typeof Worker === 'function') team(n).forEach(h => h.postMessage({ id: 0, g, o: mysOptions({ preset: 'precise' }), s: 0.125 }));
+    } catch (e) { helpers = []; mod = ''; }
+  };
+  const smooth = async () => {
+    const n = mod && typeof Worker === 'function' ? mysTeamSize(st, cores) : 1;
+    if (n < 2) { mysRun(st, 'smooth'); return; }
+    try {
+      const t0 = mysNow(), bands = mysBands(st.h, n, mysSmoothReach(st.o, st.plan.s)), hs = team(bands.length - 1);
+      const out = new Uint8ClampedArray(st.grid.rgb.length), job = (b, h) => new Promise((ok, ko) => {
+        const id = ++jobs;
+        h.onmessage = e => { if (e.data.id === id) ok(e.data.r); }; h.onerror = ko;
+        h.postMessage({ id, g: mysBandCut(st.grid, b), o: st.o, s: st.plan.s });
+      });
+      const parts = bands.slice(1).map((b, i) => job(b, hs[i]));
+      mysBandPaste(out, mysSmoothGrid(mysBandCut(st.grid, bands[0]), st.o, st.plan.s), bands[0], st.w);
+      (await Promise.all(parts)).forEach((p, i) => mysBandPaste(out, p, bands[i + 1], st.w));
+      st.rgb = out; st.t.smooth = Math.round((mysNow() - t0) * 10) / 10; st.bands = bands.length;
+    } catch (e) {
+      helpers.forEach(h => h.terminate()); helpers = []; mod = ''; mysRun(st, 'smooth');
+    }
+  };
+  onmessage = async e => {
     const m = e.data;
+    if (m.boot != null) { mod = m.boot; cores = m.cores || 1; warm(); return; }
     if (m.th != null && st && st.sz) { mysSizeApply(st, m.th); mysRun(st, 'draw'); mysRun(st, 'svg'); send(true); return; }
-    st = mysStart(m.grid, m.items, m.over);
-    const names = mysStages();
-    names.forEach((n, i) => { postMessage({ p: i + 1, of: names.length }); mysRun(st, n); });
+    if (!m.grid && !(kept && kept.key === m.key)) { postMessage({ miss: true }); return; }
+    const grid = m.grid || kept.src, names = mysStages();
+    st = mysStart(grid, m.items, m.over);
+    const reuse = mysReuseEarly(st, kept, m.key);
+    for (let i = 0; i < names.length; i++) {
+      postMessage({ p: i + 1, of: names.length });
+      if (reuse && mysEarly().includes(names[i])) continue;
+      if (names[i] === 'smooth') await smooth(); else mysRun(st, names[i]);
+    }
+    if (!reuse) kept = m.key ? Object.assign(mysKeepEarly(st, m.key), { src: grid }) : null;
     send(false);
+    if (!st.sz) st = null;
   };`;
-function paWorkerSource() {
+
+function paModuleSource() {
 for (const s of document.scripts) {
 const t = s.textContent, a = t.indexOf('function mysPresets('), b = t.indexOf('function mysBuildAsync(');
 const e = b > a ? t.indexOf('\n}\n\n', b) : -1;     /* the end of its file: the build unindents, so an inner « } » also starts a line */
-if (a >= 0 && e > 0) return t.slice(a, e + 3) + PA_GLUE;
+if (a >= 0 && e > 0) return t.slice(a, e + 3);
 }
 return '';
+}
+function paWorkerSource() {
+const mod = paModuleSource();
+return mod && mod + PA_GLUE;
 }
 function paStop(L) {
 L.props.tok++; paAwake(L, false);
@@ -7698,30 +7872,47 @@ function paWorker(L, items, tok) {
 const p = L.props, src = typeof Worker === 'function' && typeof URL.createObjectURL === 'function' ? paWorkerSource() : '';
 if (!src) return false;
 try {
-const over = paOptions(p), size = mysSrcSize(p.img), plan = mysPlan(mysOptions(over), size[0], size[1]);
-const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' })), w = new Worker(url);
-URL.revokeObjectURL(url); p.worker = w;
+const over = paOptions(p), size = mysSrcSize(p.img), o = mysOptions(over), plan = mysPlan(o, size[0], size[1]);
+const key = mysEarlyKey(o, plan, paPhotoId(p.img)), grid = () => mysImageToGrid(p.img, plan.gw, plan.gh);
+let w = PA_SPARE.w;
+PA_SPARE.w = null;
+if (!w) {
+const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+w = new Worker(url); URL.revokeObjectURL(url); w.postMessage({ boot: paModuleSource(), cores: navigator.hardwareConcurrency || 1 });
+}
+p.worker = w;
 w.onmessage = e => {
 if (p.tok !== tok) return;
 paBeat(L);
+if (e.data.miss) { w.postMessage({ grid: grid(), items, over, key }); return; }
 if (!e.data.done) { p.n = e.data.p; p.of = e.data.of; KINDS.pa.update(L); return; }
 if (e.data.re) { paRetuned(L, e.data); return; }
-if (!e.data.keep) { p.worker = null; w.terminate(); }
+w.key = key;
+if (!e.data.keep) { p.worker = null; paSpare(w); }
 paDone(L, tok, e.data);
 };
 w.onerror = () => { if (p.tok === tok) { w.terminate(); p.worker = null; paRunMain(L, items, tok); } };
-w.postMessage({ grid: mysImageToGrid(p.img, plan.gw, plan.gh), items, over });
+w.postMessage({ grid: w.key === key ? null : grid(), items, over, key });
 return true;
 } catch (e) { p.worker = null; return false; }
+}
+
+const PA_SPARE = { w: null };
+function paSpare(w) {
+w.onmessage = w.onerror = null;
+if (PA_SPARE.w) w.terminate(); else PA_SPARE.w = w;
+}
+const PA_PHOTOS = { ids: new WeakMap(), n: 0 };
+function paPhotoId(img) {
+if (!PA_PHOTOS.ids.has(img)) PA_PHOTOS.ids.set(img, ++PA_PHOTOS.n);
+return PA_PHOTOS.ids.get(img);
 }
 
 function paLoad(file, L) {
 mysLoadImage(file).then(img => {
 if (!L.el.isConnected) return;
-const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, cv = document.createElement('canvas');
-cv.width = w; cv.height = h; cv.getContext('2d').drawImage(img, 0, 0);
-const small = paSmall(img, PA_WARP.view);
-Object.assign(L.props, { img, orig: img, thumb: pjThumb(cv), step: 'set', straight: false, view: small.toDataURL('image/jpeg', 0.85), quad: paAutoQuad(small) });
+const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, small = paSmall(img, PA_WARP.view);
+Object.assign(L.props, { img, orig: img, thumb: pjThumb(img), step: 'set', straight: false, view: small.toDataURL('image/jpeg', 0.85), quad: paAutoQuad(small) });
 paWarpLock(L.props);
 if (Math.min(w, h) < PA_MIN_SIDE) toast(T('Photo petite : la page sera moins nette'));
 KINDS.pa.update(L);
@@ -7782,6 +7973,7 @@ toast(T('Calcul relancé après la mise en veille')); paRun(L);
 }, Math.max(PA_STALL, 2 * (p.gap || 0)));
 }
 document.addEventListener('visibilitychange', () => {
+if (document.hidden && PA_SPARE.w) { PA_SPARE.w.terminate(); PA_SPARE.w = null; }   /* the phone may end it in its sleep */
 if (!document.hidden) layers.forEach(L => { if (L.kind === 'pa' && L.props.step === 'busy') paWake(L); });
 });
 

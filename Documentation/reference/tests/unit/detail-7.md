@@ -23,6 +23,8 @@ The faster grid filters give exactly the values of their plain versions (tests/u
 - the photo without texture is kept as it is by mysDetex
 - the fill from the nearest known pixel gives the plain one
 - the box filter and the minimum and maximum filters give the plain ones, bit for bit
+- the smoothing by bands gives the whole smoothing, and a too narrow overlap does not
+- helpers only with four processors or more, and bands only for big grids
 
 ### `mystery-size.test.js`
 
@@ -92,6 +94,5 @@ Zone clean-up tests: merging, number spots, thin parts, palette compaction.
 - only the sets of the kind of the project are proposed: nothing to buy when the project is on another kind
 - a colour that no set of the catalogue is close to is left without an answer
 - with several sets to choose from, the ones that cover the most open colours come first, each colour once
-
 
 [← detail-6.md](detail-6.md) · [detail-8.md →](detail-8.md)

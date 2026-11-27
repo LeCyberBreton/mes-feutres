@@ -4,6 +4,12 @@
 
 ### `page-a4-sol-kind.js` (continued)
 
+- **`paSolHTML(p)`** → `string` — What the sheet shows at each step: ask, sum, show.
+  - `p` `Object` — props: step, q (the sum), miss (wrong answers), url (the solution, once shown)
+- **`paSolShown(p)`** → `string` — The solution as shown: whole, or bare when the outlines and the numbers are hidden.
+  - `p` `Object` — props: svg, bare
+- **`paSolUrl(p)`** — Points the sheet at the solution as shown (a new address, the old one freed).
+  - `p` `Object` — props: svg, bare, url
 - **`ACT.pasolyes(t, L)`** — First check passed: on to the sum.
 - **`ACT.pasolok(t, L)`** — Second check: the right sum shows the solution, a wrong one asks another sum.
 - **`ACT.pasolbare(t, L)`** — Hides or shows the outlines and the numbers of the solution.

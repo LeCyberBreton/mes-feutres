@@ -2,6 +2,22 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.29 — 2026-11-27
+
+### Amélioré
+- **Page A4 plus rapide, page identique à l’octet près.** Sur 6 photos × 6 finesses (42 pages comparées, SVG, PDF et planche réponse) : environ −30 % au total, −32 % en Précis, −35 % en Ultra (mesuré sur un serveur à 2 cœurs, à ±10 %).
+  - Le flou anti-grain ne travaille plus que sur les blocs de 32 pixels qui ont du grain, et chaque pixel est calculé deux fois plus vite.
+  - Remplissage des traits, filtres de moyenne, de minimum et de maximum réécrits (3 fois, 1,7 fois et jusqu’à 2 fois plus rapides).
+  - **Nouveau calcul après « Autres réglages »** : quand seuls le nombre de couleurs, les feutres ou le stock changent, les traits et le lissage sont gardés (deux fois moins de temps environ en Précis et Ultra).
+  - Le Worker est gardé entre deux calculs (code déjà compilé). Il est arrêté quand l’écran s’éteint.
+  - Avec 4 processeurs ou plus, le lissage des grandes photos est partagé en bandes entre plusieurs Workers. Avec 2 processeurs, essayé et plus lent : il reste sur un seul.
+  - Plus de copie de la photo en pleine taille (jusqu’à 48 Mo) pour faire la miniature.
+
+### Sous le capot
+- `grid/blur.js`, `grid/blocks.js`, `grid/bands.js`, `ink/spread.js` (van Herk / Gil-Werman), `mystery/reuse.js`, `projects/page-a4-glue.js`, `projects/page-a4-spare.js`.
+- Tests : `mystery-same.test.js` compare chaque filtre rapide à sa version d’avant (`tests/unit/mystery/plain*.js`) bit à bit, et le lissage en bandes au lissage entier ; `mystery-reuse.test.js` ; `test_page_a4_worker.py` (Worker gardé, bandes : même page). Plafond de la page porté à 540 000 octets.
+- Écarté : réécrire le lissage bilatéral (plus lent) et recalculer la carte des distances seulement autour des fusions (égalité non démontrée, gain d’environ 8 %).
+
 ## 2.28 — 2026-11-27
 
 ### Corrigé

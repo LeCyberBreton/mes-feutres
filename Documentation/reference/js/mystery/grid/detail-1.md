@@ -60,39 +60,38 @@ Edge-preserving smoothing (small bilateral filter) of the RGB grid.
   - `sigma` `number` — range sigma in L1 colour units
   - `k` `number` — tap spacing in pixels
 
+### `bands.js`
+
+The smoothing by horizontal bands: each pixel of the smoothing only looks at pixels less than mysSmoothReach away, so a band computed with that many extra rows above and below gives its rows exactly as the whole photo would. The bands can then be smoothed side by side (Workers).
+
+- **`mysSmoothGrid(grid, o, s)`** → `Uint8ClampedArray` — Detail removal then edge-preserving smoothing of a grid (the smoothing stage).
+  - `grid` `{w: number, h: number, rgb: Uint8ClampedArray}` — photo grid (after the lines)
+  - `o` `Object` — options
+  - `s` `number` — millimetres per pixel
+- **`mysSmoothReach(o, s)`** → `number` — How far (pixels) the smoothing stage looks: texture test (four box passes of its window and one pixel of slope), blur, then every bilateral step (two steps of k each side).
+  - `o` `Object` — options
+  - `s` `number` — millimetres per pixel
+- **`mysBands(h, n, halo)`** → `Array<{y0: number, y1: number, a: number, b: number}>` — Cut the rows into n bands.
+  - `h` `number` — grid height
+  - `n` `number` — number of bands
+  - `halo` `number` — extra rows each side
+- **`mysBandCut(g, band)`** → `{w: number, h: number, rgb: Uint8ClampedArray}` — The rows a band reads.
+  - `g` `{w: number, h: number, rgb: Uint8ClampedArray}` — grid
+  - `band` `{a: number, b: number}` — from mysBands
+- **`mysBandPaste(out, part, band, w)`** — Put the kept rows of a smoothed band in place.
+  - `out` `Uint8ClampedArray` — whole smoothed RGB
+  - `part` `Uint8ClampedArray` — smoothed RGB of the band (rows a to b)
+  - `band` `{y0: number, y1: number, a: number}` — from mysBands
+  - `w` `number` — grid width
+- **`mysHelpers(cores)`** → `number` — How many helper Workers to start for the smoothing: with four processors or more, one less than the processors minus one (the Worker of the calculation smooths a band too), at most three. With fewer, none: tried on two processors, the bands came out slower (the browser then lacks a free processor to compile the code and draw the page).
+  - `cores` `number` — navigator.hardwareConcurrency (0 or undefined when unknown)
+- **`mysTeamSize(st, cores)`** → `number` — How many bands to smooth side by side: the helpers and the Worker of the calculation, only for a grid of a million pixels or more whose smoothing does something (else starting costs more).
+  - `st` `Object` — state (w, h, o, plan)
+  - `cores` `number` — navigator.hardwareConcurrency (0 or undefined when unknown)
+
 ### `mode.js`
 
 3 x 3 majority filter on a label map (removes isolated pixels and 1 px lines).
 
-- **`mysMode(lab, w, h, passes)`** → `Uint8Array` — Replace a label by the most frequent one of its 3 x 3 window when that one has 5 votes or more.
-  - `lab` `Uint8Array` — label per pixel (left untouched)
-  - `w` `number` — width
-  - `h` `number` — height
-  - `passes` `number` — number of passes
-
-### `vote.js`
-
-Smooth the colour borders by a vote over a disc about r pixels wide: each colour is blurred as a mask and every pixel takes the colour that covers most of its neighbourhood. The 3 x 3 mode filter only removes single pixels; this removes the 1 mm ripples that photo grain and JPEG blocks leave along a straight edge.
-
-- **`mysBox2(a, t, w, h, r)`** — Box blur (radius r, two passes: close to a Gaussian) of a mask, in place.
-  - `a` `Float32Array` — values, changed
-  - `t` `Float32Array` — scratch of the same size
-  - `w` `number` — width
-  - `h` `number` — height
-  - `r` `number` — radius in pixels
-- **`mysVote(lab, w, h, r)`** → `Uint8Array` — Vote filter on a label grid.
-  - `lab` `Uint8Array` — label per pixel
-  - `w` `number` — width
-  - `h` `number` — height
-  - `r` `number` — radius in pixels (0 = no change)
-
-### `flood.js`
-
-Connected zones (4-connectivity) of equal labels, by union-find labelling.
-
-- **`mysFlood(lab, w, h)`** → `{zid: Int32Array, Z: number, area: Int32Array, lab: Uint8Array}` — Split a label map into connected zones.
-  - `lab` `Uint8Array` — label per pixel
-  - `w` `number` — width
-  - `h` `number` — height
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

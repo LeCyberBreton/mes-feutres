@@ -2,6 +2,10 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
+### `projects-solution.test.js` (continued)
+
+- the sum uses two numbers from 2 to 9, and only the right total opens the solution
+
 ### `projects-warp-lock.test.js`
 
 Straightening with A4 proportions: the zone fitted, a corner slid along the diagonal, the zone moved.

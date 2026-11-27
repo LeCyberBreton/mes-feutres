@@ -2,6 +2,9 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
+### `projects-buy.test.js` (continued)
+
+
 ### `projects-confidence.test.js`
 
 How sure a proposal is: second choice, hesitation between two markers that differ, and the words for the distance.
@@ -91,7 +94,5 @@ The solution of a page: the painted label map, its place on the page, and the sm
 - the solution paints each pixel with the colour of its legend row, and paper where a label has no row
 - the picture goes just after the white page and the numbers are taken away
 - the bare solution loses the frame, the outlines, the zone numbers and the legend numbers, and keeps the picture and the names
-- the sum uses two numbers from 2 to 9, and only the right total opens the solution
-
 
 [← detail-7.md](detail-7.md) · [detail-9.md →](detail-9.md)

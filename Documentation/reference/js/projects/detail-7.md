@@ -2,8 +2,14 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
-### `page-a4-awake.js` (continued)
+### `page-a4-run.js` (continued)
 
+
+### `page-a4-awake.js`
+
+« Page A4 à colorier » : the screen stays on during the calculation, and a calculation that a phone stopped while asleep starts again when the screen comes back.
+
+- **`PA_STALL`** — How long (ms, at least) a calculation may stay silent after the screen comes back before it starts again.
 - **`paAwake(L, on)`** — Keeps the screen on while the page is calculated, or lets it sleep again; nothing when the browser cannot.
   - `L` `Layer` — the sheet
   - `on` `boolean` — true while the calculation runs
@@ -88,11 +94,5 @@
 
 Layer kind « pasol »: the solution of a page, behind two checks (« sure? », then a sum).
 
-- **`paSolHTML(p)`** → `string` — What the sheet shows at each step: ask, sum, show.
-  - `p` `Object` — props: step, q (the sum), miss (wrong answers), url (the solution, once shown)
-- **`paSolShown(p)`** → `string` — The solution as shown: whole, or bare when the outlines and the numbers are hidden.
-  - `p` `Object` — props: svg, bare
-- **`paSolUrl(p)`** — Points the sheet at the solution as shown (a new address, the old one freed).
-  - `p` `Object` — props: svg, bare, url
 
 [← detail-6.md](detail-6.md) · [detail-8.md →](detail-8.md)

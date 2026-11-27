@@ -75,6 +75,7 @@ Rule: the Worker of « Page A4 à colorier » answers « Interrompre » at once,
 - The first Worker never answers, as if the phone had stopped it: after the screen comes back, the calculation starts again in a new Worker and gives the page.
 - « Interrompre le calcul » brings the settings back while the Worker computes.
 - A second calculation (another number of colours) reuses the Worker of the first one.
+- With eight processors the smoothing is shared with helper Workers; the page is the one made alone.
 
 ### `test_page_a4_warp.py`
 
@@ -93,6 +94,5 @@ Rule: while a photo is straightened, the photo, its four corners, the choice of 
 
 Rule: in « A4 portrait » or « A4 paysage », the zone keeps the proportions of an A4 sheet; the inside moves it, a corner slides on the diagonal.
 
-- A4 portrait, then A4 paysage, then Libre: the zone follows, the hint says what a drag does.
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)

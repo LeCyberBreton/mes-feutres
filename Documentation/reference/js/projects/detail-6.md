@@ -47,12 +47,18 @@ Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered co
 - **`paFree(L)`** — Frees what a result holds (the address of the page picture).
   - `L` `Layer` — the sheet
 
+### `page-a4-glue.js`
+
+« Page A4 à colorier » : the code the Worker runs after the module (see page-a4-worker.js).
+
+- **`PA_GLUE`** — What the Worker runs after the module: every stage, a message before each one, then the result, the PDF and the solution; in size mode it stays open and answers a new threshold without computing the zones again; otherwise it lets the state go and waits for the next calculation. It keeps the lines and the smoothing (mysKeepEarly) for a next calculation with the same key, sent without its grid. Given the module text ({boot}), it smooths big photos by bands in helper Workers (HELP); on any trouble it smooths alone.
+
 ### `page-a4-worker.js`
 
 « Page A4 à colorier » : the calculation in a Web Worker, built from the module's own source text.
 
-- **`PA_GLUE`** — What the Worker runs after the module: every stage, a message before each one, then the result, the PDF and the solution; in size mode it stays open and answers a new threshold without computing the zones again; otherwise it lets the state go and waits for the next calculation. It keeps the lines and the smoothing (mysKeepEarly) for a next calculation with the same key, sent without its grid.
-- **`paWorkerSource()`** → `string` — The source text of the module as found in the page script (from its first function to the end of its last one) followed by the Worker code; "" when the page does not hold it in that form.
+- **`paModuleSource()`** → `string` — The source text of the module as found in the page script, from its first function to the end of its last one; "" when the page does not hold it in that form.
+- **`paWorkerSource()`** → `string` — The module followed by the Worker code; "" when the module is not found.
 - **`paStop(L)`** — Stops the calculation of a sheet: a new token and the Worker, if any, ended at once.
   - `L` `Layer` — the sheet
 - **`paWorker(L, items, tok)`** → `boolean` — Starts the calculation in a Worker.
@@ -88,11 +94,5 @@ Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered co
   - `tok` `number` — the token of the run
 - **`paRun(L)`** — Runs the calculation: in a Worker when the browser allows it (the screen stays smooth and it can be stopped at once), otherwise on the main thread.
   - `L` `Layer` — the sheet
-
-### `page-a4-awake.js`
-
-« Page A4 à colorier » : the screen stays on during the calculation, and a calculation that a phone stopped while asleep starts again when the screen comes back.
-
-- **`PA_STALL`** — How long (ms, at least) a calculation may stay silent after the screen comes back before it starts again.
 
 [← detail-5.md](detail-5.md) · [detail-7.md →](detail-7.md)
