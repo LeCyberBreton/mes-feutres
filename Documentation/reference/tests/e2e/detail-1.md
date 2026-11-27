@@ -26,7 +26,7 @@ Shared by the end-to-end tests: a test case that drives the app in Chromium (Pla
 - **`AppCase.tearDownClass()`** — Stops the browser and the server.
 - **`AppCase.setUp()`** — No page open, no error seen.
 - **`AppCase.tearDown()`** — Closes the pages; a test fails when the app wrote an error or a warning in the console.
-- **`AppCase.open_page(locale, nb, theme, size, wait)`** — Opens the app in a new browser profile holding the notebook `nb` (an empty one by default); returns the page.
+- **`AppCase.open_page(locale, nb, theme, size, wait, section)`** — Opens the app in a new browser profile holding the notebook `nb` (an empty one by default); returns the page. The app opens on Projets; `section` « col » then shows Collection (where most tests start), None keeps Projets.
 - **`AppCase.scan(page, path)`** — Opens Projets, taps the picture button, gives the picture, chooses « Trouver les feutres », waits for the colours; returns how they were read (the line of the card « Lecture des couleurs »).
 
 ### `calibrate_case.py`
