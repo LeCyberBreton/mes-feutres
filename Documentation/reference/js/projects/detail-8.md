@@ -4,6 +4,8 @@
 
 ### `page-a4-actions.js` (continued)
 
+- **`ACT.paagain(t, L)`** — Back to the settings, keeping the photo.
+- **`ACT.papdf(t, L)`** — Saves the page as a PDF.
 - **`ACT.pacart(t, L)`** — Puts the markers of the page that are épuisé on the shopping list.
 - **`ACT.pasvg(t, L)`** — Saves the page as an SVG.
 - **`ACT.pasvgleg(t, L)`** — Saves the legend page as an SVG (pages of more than 30 colours).

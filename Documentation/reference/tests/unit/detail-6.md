@@ -2,6 +2,17 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
+### `mystery-detail.test.js`
+
+Detail tests: smoothing reach in millimetres, 6-bit histogram, walled cells opened, the presets from the least to the most detailed.
+
+- smoothing taps double until the reach is covered
+- a wider reach still keeps a sharp edge and copies when there is no pass
+- 6-bit histogram splits close dark colours that 5 bits join, and assignment follows it
+- a cell walled in by light lines is opened towards the cell beyond
+- presets go from the least to the most detailed
+- the ultra preset builds a page where every zone has its number
+
 ### `mystery-grid.test.js`
 
 Grid stage tests: bilateral smoothing, majority filter, zones, distance transform, poles.
@@ -83,16 +94,5 @@ Border noise: the vote filter on labels and the Gaussian smoothing of chains.
 
 - vote: a rippled straight border becomes straight, a large shape stays, r < 1 changes nothing
 - gauss: ends stay, a straight chain stays straight, a noisy one gets calmer
-- gauss: a small loop keeps most of its size (sigma capped at a twelfth of its length)
-- the whole run: shorter borders, every zone numbered, the page still valid
-
-### `mystery-size.test.js`
-
-Size mode of the A4 page: a marker of one group for the small zones, another for the large ones.
-
-- without a threshold nothing changes: no preview and every marker is a free choice
-- size mode gives a preview, keeps every zone numbered and the palette within its limit
-- a very high threshold makes every zone small, a very low one makes every zone large
-- a threshold in the middle uses both groups, and a small zone never carries a large-zone marker
 
 [← detail-5.md](detail-5.md) · [detail-7.md →](detail-7.md)

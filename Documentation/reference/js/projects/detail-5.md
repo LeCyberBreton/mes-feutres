@@ -56,7 +56,9 @@
   - `seg` `string` — the switch (HTML)
 - **`paSetHTML(p)`** → `string` — The settings step: ranges, orientation, fineness, number of colours, stock, photo, start.
   - `p` `Object` — the props of the sheet
-- **`paBusyHTML(p)`** → `string` — The calculation step: a progress bar and a cancel button.
+- **`paStageName(n)`** → `string` — What a stage of the calculation does, in a few words (the stages of mysStages, in order).
+  - `n` `number` — the stage, from 1
+- **`paBusyHTML(p)`** → `string` — The calculation step: the stage and what it does, a progress bar and a cancel button.
   - `p` `Object` — the props of the sheet
 - **`paDoneHTML(p)`** → `string` — The result step: the page, what it contains and the actions.
   - `p` `Object` — the props of the sheet
@@ -92,7 +94,5 @@
   - `q` `number[]` — the zone when the drag started
   - `dx` `number` — the move across
   - `dy` `number` — the move down
-- **`paWarpLock(p)`** — Puts the corners of the sheet in step with its mode: a locked mode turns them into the largest zone that fits them.
-  - `p` `Object` — the props of the sheet (wmode, quad, orig)
 
 [← detail-4.md](detail-4.md) · [detail-6.md →](detail-6.md)

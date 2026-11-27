@@ -14,8 +14,12 @@ driver can pause between them. Lengths are millimetres, `s` is the size of a gri
 ## Colours
 
 1. **smooth** (`grid/smooth.js`): 5 x 5 bilateral filter on the RGB grid (range sigma 30, one
-   pass). It flattens noise and texture, and keeps the edges that make the zones.
-2. **palette** (`color/`): a histogram with 5 bits per channel gives the occupied colour cells
+   pass). It flattens noise and texture, and keeps the edges that make the zones. With `smoothMm`
+   (0.7 mm in `precise`, `ultra` and `lead`) the 5 x 5 taps are spread 1, 2, 4... pixels apart in
+   successive passes until they reach that many millimetres (`mysSmoothSteps`): at 8 px/mm a single
+   5 x 5 pass only covered 0.25 mm, so reflections and grain stayed as specks.
+2. **palette** (`color/`): a histogram with 5 bits per channel (6 with `histBits` in `precise`,
+   `ultra` and `lead`, with `maxBins` 4000) gives the occupied colour cells
    (at most `maxBins`, the most populated first) with their mean Lab value. A real CIEDE2000
    matrix compares every cell with every owned marker. Markers are added one by one (greedy
    facility location): each time the one that lowers the weighted colour error most, where a

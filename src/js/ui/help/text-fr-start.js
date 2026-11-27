@@ -14,8 +14,11 @@ function helpStartFR(local) {
   a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'Nouveautés de la version 2.26', `
-    <ul><li><b>Voir la solution sans les contours</b> : dans la solution d’une page A4, l’interrupteur <b>Masquer les contours et les numéros</b> ne garde que le dessin colorié ; « Enregistrer la solution » enregistre ce qui est affiché.</li>
+  a.push(['spark', 'Nouveautés de la version 2.27', `
+    <ul><li><b>Finesse Ultra</b> : après <b>Précis</b>, la page A4 la plus détaillée, avec de très petites zones et de très petits chiffres ; colorie-la avec une loupe. La finesse va maintenant de <b>Normal</b> à <b>Ultra</b> (<b>Rapide</b> n’est plus proposé), puis <b>Vitrail</b>.</li>
+    <li><b>Précis garde mieux les détails</b> : un manche de guitare ne devient plus une tache blanche, les reflets sont mieux lissés et les couleurs sombres mieux séparées.</li>
+    <li><b>Le calcul dit ce qu’il fait</b> : sous « étape 3 sur 10 », le nom de l’étape (choix des feutres, tracé des contours…).</li>
+    <li><b>Voir la solution sans les contours</b> : dans la solution d’une page A4, l’interrupteur <b>Masquer les contours et les numéros</b> ne garde que le dessin colorié ; « Enregistrer la solution » enregistre ce qui est affiché.</li>
     <li><b>Redresser au format A4</b> : en redressant la photo, choisis <b>A4 portrait</b> ou <b>A4 paysage</b>. La zone garde alors les proportions d’une feuille A4 : fais-la glisser pour la déplacer, tire un coin pour l’agrandir ou la réduire (il suit la diagonale). La page prend l’orientation choisie.</li>
     <li><b>Une seule barre, en bas</b> : <b>Projets</b>, <b>Collection</b>, <b>À racheter</b> et <b>Menu</b>, avec le nombre de projets, de coffrets et de feutres à racheter. Les onglets du haut et le bouton Scanner disparaissent.</li>
     <li><b>Le bouton image de Projets</b> charge une image ou une photo, puis propose de trouver ses feutres ou d’en faire une page A4.</li>

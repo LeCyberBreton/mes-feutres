@@ -2,8 +2,26 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `projects-gammes.test.js` (continued)
+### `projects-group.test.js` (continued)
 
+- without any marker that has a colour there is no kind, and nothing restricts the proposals
+- the proposals of a project are all of its kind: the colour of an alcohol marker gets an acrylic one in an acrylic project
+- the exact marker of another kind is not proposed, but is when the project is on that kind
+- a marker picked by hand in another kind is left out while the project is on a kind, and comes back with it
+- what is épuisé in the kind shows as the missing ideal one, never a marker of another kind
+
+### `projects-gammes.test.js`
+
+The types of set, the ranges a project combines, and the glitter option: glitter is never proposed by itself.
+
+- the glitter set of the catalogue is typed, the others are standard, and the person can change a type
+- the person can add types of their own, which a deleted type no longer offers
+- nearest() can keep or leave out a type, and takes several kinds
+- a project combines the kinds it lists; without a list it keeps its single kind
+- the proposals come from every kind of the project, and never from a glitter set by themselves
+- with the glitter option on, glitter markers are offered to swap in; a swap you chose is kept whatever the ranges
+- a new project starts with the ranges and the glitter option of the latest one
+- the A4 page uses the chosen kinds without the glitter set, and only what you have when asked
 - a backup keeps the types and the suppliers, and the merge counts them
 
 ### `projects-mode.test.js`
@@ -76,20 +94,5 @@ Straightening with A4 proportions: the zone fitted, a corner slid along the diag
 The bottom bar of the home screen: its four buttons and the handlers behind them.
 
 - the bar has Projets, Collection, À racheter and Menu, in that order, and no Scanner
-- each section shows its number: projects, sets, markers to buy
-- every button of the bar has a handler, and the button of Projets too
-- the bar is a labelled navigation
-- in English the bar speaks English
-
-### `ui-home-tabs.test.js`
-
-The title of the home screen and the switch between the collection and the projects.
-
-- the title is the mark, then « Mes » and « feutres » as two words
-- the app opens on the projects
-- the sections have a handler, and a search always shows the collection
-- in English the title speaks English
-- the counters keep their three buttons
-
 
 [← detail-7.md](detail-7.md) · [detail-9.md →](detail-9.md)

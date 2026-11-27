@@ -44,9 +44,9 @@ const PA_MIN_SIDE = 700;
  * @returns {string}
  */
 const paTip = k => ({
-  fast: T('Grandes zones, vite colorié.'),
   fine: T('Plus de zones, pour une photo nette.'),
-  precise: T('Le plus fidèle à la photo : petites zones, traits fins gardés. Calcul plus long.'),
+  precise: T('Fidèle à la photo : petites zones, traits fins gardés. Calcul plus long.'),
+  ultra: T('Le plus détaillé : très petites zones et chiffres, loupe conseillée. Calcul le plus long.'),
   lead: T('Vitraux et dessins à contours noirs : les traits deviennent des zones à colorier en foncé.')
 })[k] || T('Un bon équilibre pour la plupart des photos.');
 

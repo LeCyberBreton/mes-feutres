@@ -26,12 +26,14 @@ the photo, CIEDE2000): 7.5 to 9.7 against 8.5 to 9.9 for `fine`, with two to fou
 (150 to 210). Colour correction and line detection were tried there and left out: they made ordinary
 photos worse (brighter cat, black night sky).
 
+Detail measures, the walled cells and the `ultra` preset: [mystery-detail.md](mystery-detail.md).
+
 Thin light lines (`ink/light.js`, `lineLight`): a white top-hat of the luminance over `lineMm`
 (0.8 mm) above `lineHat` (60), chroma under 70, outside fine textures (`mysTexture`), with an
 extent of at least `lineLenMm` (3 mm), finds a white or silver binding and frets. These pixels go
 through the ink path (protected from the mode filter and the merge, `inkZone`), then become zones
 of the paper (`mysPaper`, white, legend note `paperNote`): too narrow for a number, they are left
-white. Corners (`trace/corner.js`, `cornerMm` 0.8, turns over 60°) cut the chains before smoothing
+white. A zone walled in by light lines with no room for its number is opened (`mysUnwall`). Corners (`trace/corner.js`, `cornerMm` 0.8, turns over 60°) cut the chains before smoothing
 so rectangles keep their corners. On a guitar photo the board, its frets and binding come out as
 in the photo; the colour match stays within 0.2 of the version without them.
 

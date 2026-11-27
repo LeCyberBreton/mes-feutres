@@ -42,7 +42,7 @@ function tourStepsA4() {
     text: T('Une fois la photo choisie, « Redresser la photo » corrige une photo prise de biais : en Libre, tu poses les 4 coins sur les bords de l’image. En A4 portrait ou A4 paysage, la zone garde les proportions d’une feuille : glisse-la pour la déplacer, tire un coin pour l’agrandir.') });
   A.push({ scene: 'pa', el: () => tourPaRow('Finesse'),
     title: T('Le niveau de détail'),
-    text: T('De Rapide (grandes zones) à Précis (beaucoup de petites zones, traits fins gardés). Vitrail transforme les plombs d’un vitrail en zones à colorier avec ton feutre le plus foncé.') });
+    text: T('De Normal (grandes zones) à Ultra (très petites zones, traits fins gardés). Vitrail transforme les plombs d’un vitrail en zones à colorier avec ton feutre le plus foncé.') });
   A.push({ scene: 'pa', el: () => tourPaRow('Nombre de couleurs'),
     title: T('Le nombre de couleurs'),
     text: T('De 6 à 99 numéros sur la page : plus il y en a, plus la page ressemble à la photo, et plus elle est longue à colorier. Au-delà de 30, la légende passe sur une 2ᵉ page.') });

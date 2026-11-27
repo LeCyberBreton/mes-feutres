@@ -4,6 +4,8 @@
 
 ### `page-a4-warp-lock.js` (continued)
 
+- **`paWarpLock(p)`** — Puts the corners of the sheet in step with its mode: a locked mode turns them into the largest zone that fits them.
+  - `p` `Object` — the props of the sheet (wmode, quad, orig)
 
 ### `page-a4-warp.js`
 
@@ -92,7 +94,5 @@ Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered co
 « Page A4 à colorier » : the blank page of a project (SVG and PDF), kept on this device. The notebook (S) stays small and is shared by backups and devices; the page is too large for it, so it lives in IndexedDB, under the id of its project. Everything resolves (never rejects): without IndexedDB the project simply has no page to show.
 
 - **`PA_KEEP`** — Where the pages are kept.
-- **`paKeepDb`** — The database once opened (a promise of it, or of null when IndexedDB is not available).
-- **`paKeepOpen()`** → `Promise<?IDBDatabase>` — Opens the database of the pages, once.
 
 [← detail-5.md](detail-5.md) · [detail-7.md →](detail-7.md)

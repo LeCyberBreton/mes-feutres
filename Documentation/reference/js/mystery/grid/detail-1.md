@@ -26,10 +26,17 @@ Fine textures (a woven grille, a fabric): where they are, and a blur only there,
 
 Edge-preserving smoothing (small bilateral filter) of the RGB grid.
 
-- **`mysSmooth(g, passes, sigma)`** → `{w: number, h: number, rgb: Uint8ClampedArray}` — Smooth the image with a 5 x 5 bilateral filter (range weight on the L1 colour distance).
+- **`mysSmoothSteps(reach)`** → `number[]` — Taps of the filter: 1 (one 5 x 5 pass), or 1, 2, 4... until the 5 x 5 kernels spaced that far apart reach `reach` pixels on each side, so the smoothing covers the same millimetres at every grid resolution ("a trous" passes: the cost grows with the log of the reach).
+  - `reach` `number` — pixels on each side to cover (0 or less: one tap of 1)
+- **`mysSmooth(g, passes, sigma, reach)`** → `{w: number, h: number, rgb: Uint8ClampedArray}` — Smooth the image with a 5 x 5 bilateral filter (range weight on the L1 colour distance).
   - `g` `{w: number, h: number, rgb: Uint8ClampedArray}` — source grid (left untouched)
   - `passes` `number` — number of filter passes (0 copies the input)
   - `sigma` `number` — range sigma in L1 colour units (about 30)
+  - `reach` `number` — pixels on each side to cover with spaced taps (mysSmoothSteps)
+- **`mysSmooth1(g, sigma, k)`** → `{w: number, h: number, rgb: Uint8ClampedArray}` — One bilateral pass with its 5 x 5 taps `k` pixels apart.
+  - `g` `{w: number, h: number, rgb: Uint8ClampedArray}` — source grid (left untouched)
+  - `sigma` `number` — range sigma in L1 colour units
+  - `k` `number` — tap spacing in pixels
 
 ### `mode.js`
 
@@ -84,10 +91,6 @@ Exact Euclidean distance transform (Felzenszwalb-Huttenlocher) and zone border d
   - `zid` `Int32Array` — zone id per pixel
   - `w` `number` — width
   - `h` `number` — height
-
-### `peaks.js`
-
-Free radius and best number position of every zone (pole of inaccessibility).
 
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

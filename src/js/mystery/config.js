@@ -14,12 +14,17 @@ function mysPresets() {
     pxPerMm: 8, taubin: 18, maxBins: 1400, fitTol: 0.45, minAreaMm2: 2, minWidthMm: 0.6,
     modePasses: 1, digitMm: 1.6, digitMinMm: 1.1, clearMm: 0.12, chromaW: 40, blurMm: 0.6,
     minGain: 0, lineLight: 1, inkZone: 1, lineHat: 60, lineLenMm: 3, cornerMm: 0.8,
+    smoothMm: 0.7, histBits: 6, maxBins: 4000,
   };
   return {
     fast: { pxPerMm: 2.2, taubin: 10, maxBins: 700, fitTol: 0.5 },
     normal: { pxPerMm: 3, taubin: 16, maxBins: 1000, fitTol: 0.5 },
     fine: { pxPerMm: 4, taubin: 22, maxBins: 1400, fitTol: 0.45 },
     precise,
+    ultra: Object.assign({}, precise, {
+      pxPerMm: 10, minAreaMm2: 1.2, minWidthMm: 0.45, digitMm: 1.4, digitMinMm: 0.9, clearMm: 0.1,
+      fitTol: 0.4, curveMm: 0.25, lineLenMm: 2.5,
+    }),
     lead: Object.assign({}, precise, { ink: 1, inkZone: 1, vivid: 1.4, chromaW: 20 }),
   };
 }
@@ -35,7 +40,7 @@ function mysOptions(over) {
     orient: 'auto', legOnPage: 30, margin: 5, gap: 3, legW: 30, legH: 5.5, stroke: 0.25,
     digitMm: 2.4, digitMinMm: 0, numStroke: 0.22, clearMm: 0.2, minAreaMm2: 7, slackPx: 1.2,
     blurMm: 0, voteMm: 0, curveMm: 0.3, cornerMm: 0, cornerDeg: 60, cellMm: 0, bilateral: 1,
-    sigma: 30, modePasses: 2, maxMerge: 5, minWidthMm: 1.6,
+    smoothMm: 0, histBits: 5, sigma: 30, modePasses: 2, maxMerge: 5, minWidthMm: 1.6,
     chromaW: 0, vivid: 0, ink: 0, inkZone: 0, penNote: '', lineLight: 0, lineMm: 0.8,
     lineHat: 35, lineLenMm: 1.5, paperName: 'Paper', paperNote: '', inkDotMm2: 0.4, inkLo: 0.7,
     sizeTh: 0, inkHi: 0.83, inkFine: 32, inkMinMm2: 0.25, inkLenMm: 1.2, inkSwallowMm2: 0.5,

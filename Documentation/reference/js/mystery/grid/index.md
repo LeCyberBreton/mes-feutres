@@ -13,6 +13,6 @@ Pixel-grid stages: bilateral smoothing, majority filter, connected zones, distan
 - [`vote.js`](detail-1.md) — Smooth the colour borders by a vote over a disc about r pixels wide: each colour is blurred as a mask and every pixel takes the colour that covers most of its neighbourhood. The 3 x 3 mode filter only removes single pixels; this removes the 1 mm ripples that photo grain and JPEG blocks leave along a straight edge.
 - [`flood.js`](detail-1.md) — Connected zones (4-connectivity) of equal labels, by union-find labelling.
 - [`edt.js`](detail-1.md) — Exact Euclidean distance transform (Felzenszwalb-Huttenlocher) and zone border distance.
-- [`peaks.js`](detail-1.md) — Free radius and best number position of every zone (pole of inaccessibility).
+- [`peaks.js`](detail-2.md) — Free radius and best number position of every zone (pole of inaccessibility).
 
 [detail-1.md →](detail-1.md)

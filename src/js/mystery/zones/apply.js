@@ -7,7 +7,8 @@
 /**
  * Give every listed zone the palette label of the neighbour it resembles most.
  * Cost = colour distance / (0.25 + share of the zone border). A zone that received another
- * zone is locked for this pass; chains of merges settle over the next passes.
+ * zone is locked for this pass; chains of merges settle over the next passes. A zone walled in by
+ * light lines only (no colour neighbour) opens its walls instead (mysUnwall).
  * @param {Object} st state (lab, w, h, pal, pde)
  * @param {Object} z zones from mysFlood
  * @param {number[]} todo zone ids to merge, smallest first
@@ -20,7 +21,7 @@ function mysApplyMerge(st, z, todo) {
     nbr[a].push([b, len]);
     nbr[b].push([a, len]);
   }
-  const zl = Uint8Array.from(z.lab), locked = new Uint8Array(Z);
+  const zl = Uint8Array.from(z.lab), locked = new Uint8Array(Z), open = [];
   let moved = 0;
   for (const a of todo) {
     const list = nbr[a];
@@ -34,6 +35,7 @@ function mysApplyMerge(st, z, todo) {
         if (c < bc) { bc = c; best = b; }
       }
     }
+    if (best < 0 && !st.o.ink && st.light) { open.push(a); continue; }
     if (best < 0) {
       if (st.o.ink || st.o.lineLight || z.area[a] < st.plan.swallow) { zl[a] = mysInk(); moved++; }
       continue;
@@ -43,5 +45,5 @@ function mysApplyMerge(st, z, todo) {
     moved++;
   }
   for (let i = 0; i < st.lab.length; i++) st.lab[i] = zl[z.zid[i]];
-  return moved;
+  return moved + mysUnwall(st, z, open);
 }

@@ -29,7 +29,7 @@ class PageA4Size(helpers.AppCase):
         page.click('[data-act="tab"][data-k="pro"]')
         page.click('.pj-cl[data-act="pa"]')
         page.click('[data-act="pastock"]')
-        page.click('[data-act="papre"][data-v="fast"]')
+        page.click('[data-act="papre"][data-v="normal"]')
         page.click('.pj-gam .sw[data-act="pagam"][data-v="gel"]')
         page.click('[data-act="pamode"][data-v="size"]')
         page.set_input_files('[data-in="pafile"]', self.photo)

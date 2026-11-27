@@ -23,9 +23,9 @@ function mysAssign(h, rgb, n, pal) {
     }
     near[j] = best;
   }
-  const lab = new Uint8Array(n);
+  const lab = new Uint8Array(n), b = h.bits || 5, sh = 8 - b;
   for (let i = 0, p = 0; i < n; i++, p += 3) {
-    const k = ((rgb[p] >> 3) << 10) | ((rgb[p + 1] >> 3) << 5) | (rgb[p + 2] >> 3);
+    const k = ((rgb[p] >> sh) << (2 * b)) | ((rgb[p + 1] >> sh) << b) | (rgb[p + 2] >> sh);
     lab[i] = near[h.slot[k]];
   }
   return lab;
