@@ -4,6 +4,11 @@
 
 ### `cells.js` (continued)
 
+- **`mysCells(w, h, c, seed)`** → `{cell: Int32Array, n: number}` — Voronoi cells of seeds on a jittered square grid (spacing c pixels, fixed pseudo-random seed, so the same photo always gives the same page), measured in a gently waved plane so that the cell borders curve like the colour borders and cannot be told apart from them.
+  - `w` `number` — width
+  - `h` `number` — height
+  - `c` `number` — spacing in pixels
+  - `seed` `number` — another tiling for another seed (0 by default)
 - **`mysSubZones(key, parent, plab, w, h)`** → `Object` — Zones from a key per pixel; each new zone keeps the colour of its parent zone.
   - `key` `Int32Array` — key per pixel (pixels with the same key, touching, form a zone)
   - `parent` `Int32Array` — parent zone per pixel

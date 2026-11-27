@@ -2,6 +2,19 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.27 — 2026-11-27
+
+### Nouveau
+- **Finesse « Ultra ».** Après *Précis*, la page la plus détaillée : zones et chiffres encore plus petits (chiffres de 1,4 mm, jusqu’à 0,9 mm), à colorier avec une loupe. Le calcul est le plus long ; il vaut la peine avec une photo nette et bien cadrée.
+- **Le calcul dit ce qu’il fait.** Sous « étape 3 sur 10 », le nom de l’étape : repérage des traits, lissage de la photo, choix des feutres, coloriage des pixels, nettoyage des taches, regroupement des zones, tracé des contours, lissage des courbes, mise en page, écriture du fichier.
+
+### Modifié
+- **Finesse rangée de la moins à la plus détaillée** : Normal, Fin, Précis, Ultra, puis Vitrail. *Rapide* n’est plus proposé (*Normal* le remplace).
+- **Précis garde mieux les détails.** Un manche de guitare ne se transforme plus en grande tache blanche : les petites cases entre cordes et frettes, trop petites pour un numéro, rejoignent leurs voisines au lieu de devenir du papier. Les reflets et le grain sont mieux lissés, et les couleurs sombres ou proches mieux séparées. Sur cinq photos de test, la page ressemble un peu plus à la photo, surtout le long des contours.
+
+### Sous le capot
+- `smoothMm` (`grid/smooth.js`, `mysSmoothSteps` : passes à trous), `histBits` (`color/hist.js`, `color/assign.js`), `maxBins` 4000, `mysUnwall` (`zones/unwall.js`, appelé par `mysApplyMerge`), préréglage `ultra` (`mystery/config.js`), `paStageName` (`projects/page-a4-html.js`). Mesures dans `Documentation/architecture/mystery-ink.md`. Tests `mystery-detail.test.js`, `projects-a4-busy.test.js`.
+
 ## 2.26 — 2026-11-27
 
 ### Nouveau

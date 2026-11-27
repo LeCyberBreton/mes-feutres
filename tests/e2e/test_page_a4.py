@@ -31,7 +31,7 @@ class PageA4(helpers.AppCase):
         page.click('[data-act="tab"][data-k="pro"]')
         page.click('.pj-cl[data-act="pa"]')
         page.click('[data-act="pastock"]')
-        page.click('[data-act="papre"][data-v="fast"]')
+        page.click('[data-act="papre"][data-v="normal"]')
         page.set_input_files('[data-in="pafile"]', self.photo)
         page.wait_for_selector('[data-act="pastart"]:not([disabled])')
         page.click('[data-act="pastart"]')

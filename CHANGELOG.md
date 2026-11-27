@@ -2,6 +2,19 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.27 — 2026-11-27
+
+### New
+- **« Ultra » level of detail.** After *Precise*, the most detailed page: even smaller areas and digits (1.4 mm digits, down to 0.9 mm), to color with a magnifier. It takes the longest; it pays off with a sharp, well-framed photo.
+- **The calculation says what it is doing.** Under « step 3 of 10 », the name of the step: finding the lines, smoothing the photo, choosing the markers, coloring the pixels, cleaning the specks, grouping the areas, tracing the outlines, smoothing the curves, laying out the page, writing the file.
+
+### Changed
+- **Levels of detail from the least to the most detailed**: Normal, Fine, Precise, Ultra, then Stained glass. *Fast* is no longer offered (*Normal* replaces it).
+- **Precise keeps details better.** A guitar neck no longer turns into a large white patch: the small cells between strings and frets, too small for a number, join their neighbours instead of becoming paper. Reflections and grain are smoothed better, and dark or close colours are told apart better. On five test photos the page is a little closer to the photo, above all along the outlines.
+
+### Under the hood
+- `smoothMm` (`grid/smooth.js`, `mysSmoothSteps`: "à trous" passes), `histBits` (`color/hist.js`, `color/assign.js`), `maxBins` 4000, `mysUnwall` (`zones/unwall.js`, called by `mysApplyMerge`), preset `ultra` (`mystery/config.js`), `paStageName` (`projects/page-a4-html.js`). Measures in `Documentation/architecture/mystery-ink.md`. Tests `mystery-detail.test.js`, `projects-a4-busy.test.js`.
+
 ## 2.26 — 2026-11-27
 
 ### New

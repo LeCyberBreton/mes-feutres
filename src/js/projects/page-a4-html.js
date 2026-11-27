@@ -22,7 +22,7 @@ function paSetHTML(p) {
   return '<div class="pa-set">' +
     paGammesHTML(p) +
     paRow(T('Orientation'), pjSeg('paori', p.orient, [['auto', T('Auto')], ['port', T('Portrait')], ['land', T('Paysage')]])) +
-    paRow(T('Finesse'), pjSeg('papre', p.preset, [['fast', T('Rapide')], ['normal', T('Normal')], ['fine', T('Fin')], ['precise', T('Précis')], ['lead', T('Vitrail')]])) +
+    paRow(T('Finesse'), pjSeg('papre', p.preset, [['normal', T('Normal')], ['fine', T('Fin')], ['precise', T('Précis')], ['ultra', T('Ultra')], ['lead', T('Vitrail')]])) +
     paRow('', `<small class="pa-tip">${paTip(p.preset)}</small>`) +
     paRow(T('Nombre de couleurs'), pjSeg('pacol', String(p.colors), PA_COLORS.map(n => [String(n), String(n)]))) +
     (p.colors > 30 ? paRow('', `<small class="pa-tip">${T('Au-delà de 30 couleurs, la légende passe sur une 2ᵉ page. Seules les couleurs utiles sont gardées : souvent moins que demandé.')}</small>`) : '') +
@@ -38,11 +38,22 @@ function paSetHTML(p) {
 }
 
 /**
- * The calculation step: a progress bar and a cancel button.
+ * What a stage of the calculation does, in a few words (the stages of mysStages, in order).
+ * @param {number} n - the stage, from 1
+ * @returns {string}
+ */
+const paStageName = n => ({
+  ink: T('Repérage des traits'), smooth: T('Lissage de la photo'), palette: T('Choix des feutres'),
+  assign: T('Coloriage des pixels'), mode: T('Nettoyage des taches'), merge: T('Regroupement des zones'),
+  trace: T('Tracé des contours'), fit: T('Lissage des courbes'), draw: T('Mise en page'), svg: T('Écriture du fichier')
+})[mysStages()[n - 1]] || '';
+
+/**
+ * The calculation step: the stage and what it does, a progress bar and a cancel button.
  * @param {Object} p - the props of the sheet
  * @returns {string}
  */
-const paBusyHTML = p => `<div class="pa-busy"><p>${T('Calcul en cours · étape {0} sur {1}', p.n || 1, p.of || 9)}</p><progress max="${p.of || 9}" value="${p.n || 1}"></progress></div><div class="pad"><button class="btn ghost" data-act="pacancel">${T('Interrompre le calcul')}</button></div>`;
+const paBusyHTML = p => `<div class="pa-busy"><p>${T('Calcul en cours · étape {0} sur {1}', p.n || 1, p.of || 9)}<br><small>${paStageName(p.n || 1)}</small></p><progress max="${p.of || 9}" value="${p.n || 1}"></progress></div><div class="pad"><button class="btn ghost" data-act="pacancel">${T('Interrompre le calcul')}</button></div>`;
 
 /**
  * The result step: the page, what it contains and the actions.

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Mes feutres 2.26 — carnet de feutres de coloriage · coloring-marker notebook
+  Mes feutres 2.27 — carnet de feutres de coloriage · coloring-marker notebook
   Copyright (C) 2026 LeCyberBreton
   Free software under the GNU Affero General Public License v3 (AGPL-3.0-only), without any warranty.
   Source code and license text: https://github.com/LeCyberBreton/mes-feutres
@@ -34,16 +34,16 @@
 <meta name="twitter:description" content="Carnet gratuit de feutres de coloriage : réserve, épuisés, à racheter, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.">
 <meta name="twitter:image" content="https://lecyberbreton.github.io/mes-feutres/preview.png">
 <meta name="twitter:image:alt" content="Mes feutres — My markers : une grille de pastilles de couleur numérotées, néon sur fond noir / a grid of numbered neon color dots on black.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mes feutres", "alternateName": "My markers", "softwareVersion": "2.26", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser, installable)", "description": "Carnet gratuit de feutres de coloriage : réserve, épuisés, à racheter, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.", "url": "https://lecyberbreton.github.io/mes-feutres/", "image": "https://lecyberbreton.github.io/mes-feutres/preview.png", "inLanguage": ["fr", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/agpl-3.0.html", "sameAs": "https://github.com/LeCyberBreton/mes-feutres", "author": {"@type": "Person", "name": "LeCyberBreton", "url": "https://github.com/LeCyberBreton"}, "featureList": ["Stock, out-of-stock and shopping list per marker", "Photo of a coloring page palette to closest markers (CIEDE2000)", "Find markers by color", "Notes and favorites", "PDF color chart and CSV export", "Backup and merge", "Works offline", "Neon and light themes", "French and English"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mes feutres", "alternateName": "My markers", "softwareVersion": "2.27", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser, installable)", "description": "Carnet gratuit de feutres de coloriage : réserve, épuisés, à racheter, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.", "url": "https://lecyberbreton.github.io/mes-feutres/", "image": "https://lecyberbreton.github.io/mes-feutres/preview.png", "inLanguage": ["fr", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/agpl-3.0.html", "sameAs": "https://github.com/LeCyberBreton/mes-feutres", "author": {"@type": "Person", "name": "LeCyberBreton", "url": "https://github.com/LeCyberBreton"}, "featureList": ["Stock, out-of-stock and shopping list per marker", "Photo of a coloring page palette to closest markers (CIEDE2000)", "Find markers by color", "Notes and favorites", "PDF color chart and CSV export", "Backup and merge", "Works offline", "Neon and light themes", "French and English"]}</script>
 <meta name="theme-color" content="#FBF6F1">
-<meta name="build" content="00e39782">
+<meta name="build" content="9b5f645c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mes feutres">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<script>(function(){var s='';try{s=localStorage.getItem('feutres-lang')||''}catch(e){}if(s!=='en'&&s!=='fr'){var n='';try{n=String((navigator.languages&&navigator.languages[0])||navigator.language||'')}catch(e){}s=/^fr([-_]|$)/i.test(n)?'fr':'en'}if(s==='en')document.write('<script src="en.js?v=04f78540"><\/script>')})()</script>
+<script>(function(){var s='';try{s=localStorage.getItem('feutres-lang')||''}catch(e){}if(s!=='en'&&s!=='fr'){var n='';try{n=String((navigator.languages&&navigator.languages[0])||navigator.language||'')}catch(e){}s=/^fr([-_]|$)/i.test(n)?'fr':'en'}if(s==='en')document.write('<script src="en.js?v=ef980ba9"><\/script>')})()</script>
 <script>try{var t=localStorage.getItem('feutres-theme'),m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',t==='neon'||(t==='auto'&&m)?'neon':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
 <style>
 :root{
@@ -1052,7 +1052,7 @@ return s;
 }
 LANG = detectLang();
 let EN = (typeof window !== 'undefined' && window.__EN) || {};
-const EN_URL = 'en.js?v=04f78540';
+const EN_URL = 'en.js?v=ef980ba9';
 function loadEnglish(done) {
 const s = document.createElement('script'), fail = () => toast(T('L’anglais demande une connexion la première fois.'));
 s.src = EN_URL;
@@ -1726,7 +1726,7 @@ const LS = 'feutres-v1';
 const DOC = 'inv/state';
 const STANDALONE = /*STANDALONE*/true;
 const SEED = /*SEED*/null;
-const APP_VER = '2.26';
+const APP_VER = '2.27';
 
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } };
@@ -2528,12 +2528,17 @@ const precise = {
 pxPerMm: 8, taubin: 18, maxBins: 1400, fitTol: 0.45, minAreaMm2: 2, minWidthMm: 0.6,
 modePasses: 1, digitMm: 1.6, digitMinMm: 1.1, clearMm: 0.12, chromaW: 40, blurMm: 0.6,
 minGain: 0, lineLight: 1, inkZone: 1, lineHat: 60, lineLenMm: 3, cornerMm: 0.8,
+smoothMm: 0.7, histBits: 6, maxBins: 4000,
 };
 return {
 fast: { pxPerMm: 2.2, taubin: 10, maxBins: 700, fitTol: 0.5 },
 normal: { pxPerMm: 3, taubin: 16, maxBins: 1000, fitTol: 0.5 },
 fine: { pxPerMm: 4, taubin: 22, maxBins: 1400, fitTol: 0.45 },
 precise,
+ultra: Object.assign({}, precise, {
+pxPerMm: 10, minAreaMm2: 1.2, minWidthMm: 0.45, digitMm: 1.4, digitMinMm: 0.9, clearMm: 0.1,
+fitTol: 0.4, curveMm: 0.25, lineLenMm: 2.5,
+}),
 lead: Object.assign({}, precise, { ink: 1, inkZone: 1, vivid: 1.4, chromaW: 20 }),
 };
 }
@@ -2543,7 +2548,7 @@ preset: 'normal', colors: 14, minColors: 10, minSep: 6, rare: 0.75, minGain: 0.0
 orient: 'auto', legOnPage: 30, margin: 5, gap: 3, legW: 30, legH: 5.5, stroke: 0.25,
 digitMm: 2.4, digitMinMm: 0, numStroke: 0.22, clearMm: 0.2, minAreaMm2: 7, slackPx: 1.2,
 blurMm: 0, voteMm: 0, curveMm: 0.3, cornerMm: 0, cornerDeg: 60, cellMm: 0, bilateral: 1,
-sigma: 30, modePasses: 2, maxMerge: 5, minWidthMm: 1.6,
+smoothMm: 0, histBits: 5, sigma: 30, modePasses: 2, maxMerge: 5, minWidthMm: 1.6,
 chromaW: 0, vivid: 0, ink: 0, inkZone: 0, penNote: '', lineLight: 0, lineMm: 0.8,
 lineHat: 35, lineLenMm: 1.5, paperName: 'Paper', paperNote: '', inkDotMm2: 0.4, inkLo: 0.7,
 sizeTh: 0, inkHi: 0.83, inkFine: 32, inkMinMm2: 0.25, inkLenMm: 1.2, inkSwallowMm2: 0.5,
@@ -2719,21 +2724,21 @@ grp: it.grp === 's' || it.grp === 'b' ? it.grp : '',
 return out;
 }
 
-function mysHist(rgb, n) {
-const cnt = new Uint32Array(32768), sr = new Uint32Array(32768);
-const sg = new Uint32Array(32768), sb = new Uint32Array(32768);
+function mysHist(rgb, n, bits) {
+const b = bits || 5, sh = 8 - b, N = 1 << (3 * b), cnt = new Uint32Array(N);
+const sr = new Uint32Array(N), sg = new Uint32Array(N), sb = new Uint32Array(N);
 for (let i = 0, p = 0; i < n; i++, p += 3) {
-const k = ((rgb[p] >> 3) << 10) | ((rgb[p + 1] >> 3) << 5) | (rgb[p + 2] >> 3);
+const k = ((rgb[p] >> sh) << (2 * b)) | ((rgb[p + 1] >> sh) << b) | (rgb[p + 2] >> sh);
 cnt[k]++;
 sr[k] += rgb[p];
 sg[k] += rgb[p + 1];
 sb[k] += rgb[p + 2];
 }
-const slot = new Int32Array(32768).fill(-1);
+const slot = new Int32Array(N).fill(-1);
 let m = 0;
-for (let k = 0; k < 32768; k++) if (cnt[k]) slot[k] = m++;
+for (let k = 0; k < N; k++) if (cnt[k]) slot[k] = m++;
 const c = new Float64Array(m), lab = new Float32Array(3 * m);
-for (let k = 0; k < 32768; k++) {
+for (let k = 0; k < N; k++) {
 const j = slot[k];
 if (j < 0) continue;
 const q = cnt[k], t = mysLab(sr[k] / q, sg[k] / q, sb[k] / q);
@@ -2742,7 +2747,7 @@ lab[3 * j] = t[0];
 lab[3 * j + 1] = t[1];
 lab[3 * j + 2] = t[2];
 }
-return { m, cnt: c, lab, slot };
+return { m, cnt: c, lab, slot, bits: b };
 }
 
 function mysPick(h, cat, o) {
@@ -2834,9 +2839,9 @@ if (d < bd) { bd = d; best = c; }
 }
 near[j] = best;
 }
-const lab = new Uint8Array(n);
+const lab = new Uint8Array(n), b = h.bits || 5, sh = 8 - b;
 for (let i = 0, p = 0; i < n; i++, p += 3) {
-const k = ((rgb[p] >> 3) << 10) | ((rgb[p + 1] >> 3) << 5) | (rgb[p + 2] >> 3);
+const k = ((rgb[p] >> sh) << (2 * b)) | ((rgb[p + 1] >> sh) << b) | (rgb[p + 2] >> sh);
 lab[i] = near[h.slot[k]];
 }
 return lab;
@@ -2914,7 +2919,24 @@ out[3 * i + c] = g.rgb[3 * i + c] + k[i] * (b.rgb[3 * i + c] - g.rgb[3 * i + c])
 return { w: g.w, h: g.h, rgb: out };
 }
 
-function mysSmooth(g, passes, sigma) {
+function mysSmoothSteps(reach) {
+const out = [1];
+let span = 2;
+while (span < reach) {
+const k = out[out.length - 1] * 2;
+out.push(k);
+span += 2 * k;
+}
+return out;
+}
+function mysSmooth(g, passes, sigma, reach) {
+let src = g;
+for (let pass = 0; pass < passes; pass++) {
+for (const k of mysSmoothSteps(reach || 0)) src = mysSmooth1(src, sigma, k);
+}
+return passes > 0 ? src : { w: g.w, h: g.h, rgb: Uint8ClampedArray.from(g.rgb) };
+}
+function mysSmooth1(g, sigma, k) {
 const w = g.w, h = g.h, rw = new Float32Array(766), sp = new Float32Array(25);
 for (let d = 0; d < 766; d++) rw[d] = Math.exp(-(d * d) / (2 * sigma * sigma));
 for (let j = 0; j < 25; j++) {
@@ -2923,17 +2945,15 @@ sp[j] = Math.exp(-(dx * dx + dy * dy) / 3.4);
 }
 const xs = new Int32Array(w * 5);
 for (let x = 0; x < w; x++) {
-for (let t = 0; t < 5; t++) xs[x * 5 + t] = Math.min(w - 1, Math.max(0, x + t - 2));
+for (let t = 0; t < 5; t++) xs[x * 5 + t] = Math.min(w - 1, Math.max(0, x + (t - 2) * k));
 }
-let src = Uint8ClampedArray.from(g.rgb);
-for (let pass = 0; pass < passes; pass++) {
-const dst = new Uint8ClampedArray(src.length);
+const src = g.rgb, dst = new Uint8ClampedArray(src.length);
 for (let y = 0; y < h; y++) {
 for (let x = 0; x < w; x++) {
 const p = (y * w + x) * 3, r0 = src[p], g0 = src[p + 1], b0 = src[p + 2];
 let sr = 0, sg = 0, sb = 0, sw = 0;
 for (let dy = 0; dy < 5; dy++) {
-const row = Math.min(h - 1, Math.max(0, y + dy - 2)) * w;
+const row = Math.min(h - 1, Math.max(0, y + (dy - 2) * k)) * w;
 for (let dx = 0; dx < 5; dx++) {
 const q = (row + xs[x * 5 + dx]) * 3, r = src[q], gg = src[q + 1], b = src[q + 2];
 const d = Math.abs(r - r0) + Math.abs(gg - g0) + Math.abs(b - b0);
@@ -2949,9 +2969,7 @@ dst[p + 1] = sg / sw;
 dst[p + 2] = sb / sw;
 }
 }
-src = dst;
-}
-return { w, h, rgb: src };
+return { w, h, rgb: dst };
 }
 
 function mysMode(lab, w, h, passes) {
@@ -3151,7 +3169,7 @@ const a = Math.floor(key / Z), b = key % Z;
 nbr[a].push([b, len]);
 nbr[b].push([a, len]);
 }
-const zl = Uint8Array.from(z.lab), locked = new Uint8Array(Z);
+const zl = Uint8Array.from(z.lab), locked = new Uint8Array(Z), open = [];
 let moved = 0;
 for (const a of todo) {
 const list = nbr[a];
@@ -3165,6 +3183,7 @@ const c = st.pde[zl[a] * k + zl[b]] / (0.25 + len / tot);
 if (c < bc) { bc = c; best = b; }
 }
 }
+if (best < 0 && !st.o.ink && st.light) { open.push(a); continue; }
 if (best < 0) {
 if (st.o.ink || st.o.lineLight || z.area[a] < st.plan.swallow) { zl[a] = mysInk(); moved++; }
 continue;
@@ -3174,7 +3193,19 @@ locked[best] = 1;
 moved++;
 }
 for (let i = 0; i < st.lab.length; i++) st.lab[i] = zl[z.zid[i]];
-return moved;
+return moved + mysUnwall(st, z, open);
+}
+
+function mysUnwall(st, z, open) {
+if (!open.length) return 0;
+const n = st.w * st.h, ink = mysInk(), mark = new Uint8Array(z.Z), cell = new Float32Array(n);
+for (const a of open) mark[a] = 1;
+for (let i = 0; i < n; i++) if (mark[z.zid[i]]) cell[i] = 1;
+const pad = Math.max(1, Math.round(st.o.lineMm / st.plan.s)) + 1;
+const near = mysSpread(cell, st.w, st.h, pad, true), known = new Uint8Array(n);
+for (let i = 0; i < n; i++) known[i] = st.lab[i] === ink && near[i] ? 0 : 1;
+mysFill(st.lab, known, st.w, st.h);
+return open.length;
 }
 
 function mysBoxOk(st, z, i, q) {
@@ -4549,10 +4580,10 @@ return { w: r.w, h: r.h, x: b.x, y: b.y, mmw: r.w * r.k, mmh: r.h * r.k, rgba: o
 
 function mysStSmooth(st) {
 const g = mysDetex(st.grid, st.o.blurMm / st.plan.s, 1.5 / st.plan.s);
-st.rgb = mysSmooth(g, st.o.bilateral, st.o.sigma).rgb;
+st.rgb = mysSmooth(g, st.o.bilateral, st.o.sigma, st.o.smoothMm / st.plan.s).rgb;
 }
 function mysStPalette(st) {
-st.hist = mysHist(st.rgb, st.w * st.h);
+st.hist = mysHist(st.rgb, st.w * st.h, st.o.histBits);
 st.pal = mysPick(st.hist, st.cat, st.o)
 .map((j) => st.cat[j])
 .sort((a, b) => b.lab[0] - a.lab[0]);
@@ -5553,8 +5584,11 @@ const a = [];
 a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
-a.push(['spark', 'Nouveautés de la version 2.26', `
-    <ul><li><b>Voir la solution sans les contours</b> : dans la solution d’une page A4, l’interrupteur <b>Masquer les contours et les numéros</b> ne garde que le dessin colorié ; « Enregistrer la solution » enregistre ce qui est affiché.</li>
+a.push(['spark', 'Nouveautés de la version 2.27', `
+    <ul><li><b>Finesse Ultra</b> : après <b>Précis</b>, la page A4 la plus détaillée, avec de très petites zones et de très petits chiffres ; colorie-la avec une loupe. La finesse va maintenant de <b>Normal</b> à <b>Ultra</b> (<b>Rapide</b> n’est plus proposé), puis <b>Vitrail</b>.</li>
+    <li><b>Précis garde mieux les détails</b> : un manche de guitare ne devient plus une tache blanche, les reflets sont mieux lissés et les couleurs sombres mieux séparées.</li>
+    <li><b>Le calcul dit ce qu’il fait</b> : sous « étape 3 sur 10 », le nom de l’étape (choix des feutres, tracé des contours…).</li>
+    <li><b>Voir la solution sans les contours</b> : dans la solution d’une page A4, l’interrupteur <b>Masquer les contours et les numéros</b> ne garde que le dessin colorié ; « Enregistrer la solution » enregistre ce qui est affiché.</li>
     <li><b>Redresser au format A4</b> : en redressant la photo, choisis <b>A4 portrait</b> ou <b>A4 paysage</b>. La zone garde alors les proportions d’une feuille A4 : fais-la glisser pour la déplacer, tire un coin pour l’agrandir ou la réduire (il suit la diagonale). La page prend l’orientation choisie.</li>
     <li><b>Une seule barre, en bas</b> : <b>Projets</b>, <b>Collection</b>, <b>À racheter</b> et <b>Menu</b>, avec le nombre de projets, de coffrets et de feutres à racheter. Les onglets du haut et le bouton Scanner disparaissent.</li>
     <li><b>Le bouton image de Projets</b> charge une image ou une photo, puis propose de trouver ses feutres ou d’en faire une page A4.</li>
@@ -5681,8 +5715,11 @@ const a = [];
 a.push(['book', 'What is this app for?', `
     <p><b>My markers</b> is your notebook for coloring markers: free, no account, no ads. Each set (GuangNa, Flysea, Languo, Chen Rui…) is stored with all its numbers, shown as dots in the marker’s color.</p>
     <p>For each number, you note how many spares you have <b>in stock</b>, whether it is <b>out of stock</b> (you no longer have it) and whether you want to <b>buy it again</b>. A photo of a coloring page tells you which markers in your collection come closest.</p>${local ? '\n    <p>Your data stays <b>on this device</b>: nothing is sent, nothing is tracked.</p>' : ''}${legendHTML()}`, true]);
-a.push(['spark', 'What’s new in version 2.26', `
-    <ul><li><b>See the solution without the outlines</b>: in the solution of an A4 page, the switch <b>Hide the outlines and the numbers</b> keeps only the colored picture; “Save the solution” saves what is shown.</li>
+a.push(['spark', 'What’s new in version 2.27', `
+    <ul><li><b>Ultra level of detail</b>: after <b>Precise</b>, the most detailed A4 page, with very small areas and very small digits; color it with a magnifier. The level of detail now goes from <b>Normal</b> to <b>Ultra</b> (<b>Fast</b> is no longer offered), then <b>Stained glass</b>.</li>
+    <li><b>Precise keeps details better</b>: a guitar neck no longer turns into a white patch, reflections are smoothed better and dark colours told apart better.</li>
+    <li><b>The calculation says what it is doing</b>: under « step 3 of 10 », the name of the step (choosing the markers, tracing the outlines…).</li>
+    <li><b>See the solution without the outlines</b>: in the solution of an A4 page, the switch <b>Hide the outlines and the numbers</b> keeps only the colored picture; “Save the solution” saves what is shown.</li>
     <li><b>Straighten to A4</b>: when you straighten the photo, choose <b>A4 portrait</b> or <b>A4 landscape</b>. The zone then keeps the proportions of an A4 sheet: drag it to move it, pull a corner to make it bigger or smaller (it follows the diagonal). The page takes the orientation chosen.</li>
     <li><b>One bar, at the bottom</b>: <b>Projects</b>, <b>Collection</b>, <b>Shopping list</b> and <b>Menu</b>, with the number of projects, sets and markers to buy. The tabs at the top and the Scan button are gone.</li>
     <li><b>The picture button of Projects</b> loads a picture or a photo, then offers to find its markers or to turn it into an A4 page.</li>
@@ -7345,9 +7382,9 @@ return Object.assign({}, s, { digitMm: Math.min(o.digitMm, s.digitMm || o.digitM
 const paDigitMm = p => Math.round(10 * (paDigits(p.cell, p.preset).digitMm || mysOptions({ preset: p.preset }).digitMm)) / 10;
 const PA_MIN_SIDE = 700;
 const paTip = k => ({
-fast: T('Grandes zones, vite colorié.'),
 fine: T('Plus de zones, pour une photo nette.'),
-precise: T('Le plus fidèle à la photo : petites zones, traits fins gardés. Calcul plus long.'),
+precise: T('Fidèle à la photo : petites zones, traits fins gardés. Calcul plus long.'),
+ultra: T('Le plus détaillé : très petites zones et chiffres, loupe conseillée. Calcul le plus long.'),
 lead: T('Vitraux et dessins à contours noirs : les traits deviennent des zones à colorier en foncé.')
 })[k] || T('Un bon équilibre pour la plupart des photos.');
 const PA_MIN_ITEMS = 3;
@@ -7455,7 +7492,7 @@ const on = p.stock ? 'true' : 'false', ready = !!p.img;
 return '<div class="pa-set">' +
 paGammesHTML(p) +
 paRow(T('Orientation'), pjSeg('paori', p.orient, [['auto', T('Auto')], ['port', T('Portrait')], ['land', T('Paysage')]])) +
-paRow(T('Finesse'), pjSeg('papre', p.preset, [['fast', T('Rapide')], ['normal', T('Normal')], ['fine', T('Fin')], ['precise', T('Précis')], ['lead', T('Vitrail')]])) +
+paRow(T('Finesse'), pjSeg('papre', p.preset, [['normal', T('Normal')], ['fine', T('Fin')], ['precise', T('Précis')], ['ultra', T('Ultra')], ['lead', T('Vitrail')]])) +
 paRow('', `<small class="pa-tip">${paTip(p.preset)}</small>`) +
 paRow(T('Nombre de couleurs'), pjSeg('pacol', String(p.colors), PA_COLORS.map(n => [String(n), String(n)]))) +
 (p.colors > 30 ? paRow('', `<small class="pa-tip">${T('Au-delà de 30 couleurs, la légende passe sur une 2ᵉ page. Seules les couleurs utiles sont gardées : souvent moins que demandé.')}</small>`) : '') +
@@ -7469,7 +7506,12 @@ paRow(T('Coloriage mystère (cellules en mm)'), pjSeg('pacell', String(p.cell ||
 `<div class="pad"><button class="btn" data-act="pastart"${ready ? '' : ' disabled'}>${T('Calculer la page')}</button></div>` +
 `<p class="hint2">${T('Le calcul se fait sur ton téléphone : la photo ne quitte pas l’appareil.')}</p></div>`;
 }
-const paBusyHTML = p => `<div class="pa-busy"><p>${T('Calcul en cours · étape {0} sur {1}', p.n || 1, p.of || 9)}</p><progress max="${p.of || 9}" value="${p.n || 1}"></progress></div><div class="pad"><button class="btn ghost" data-act="pacancel">${T('Interrompre le calcul')}</button></div>`;
+const paStageName = n => ({
+ink: T('Repérage des traits'), smooth: T('Lissage de la photo'), palette: T('Choix des feutres'),
+assign: T('Coloriage des pixels'), mode: T('Nettoyage des taches'), merge: T('Regroupement des zones'),
+trace: T('Tracé des contours'), fit: T('Lissage des courbes'), draw: T('Mise en page'), svg: T('Écriture du fichier')
+})[mysStages()[n - 1]] || '';
+const paBusyHTML = p => `<div class="pa-busy"><p>${T('Calcul en cours · étape {0} sur {1}', p.n || 1, p.of || 9)}<br><small>${paStageName(p.n || 1)}</small></p><progress max="${p.of || 9}" value="${p.n || 1}"></progress></div><div class="pad"><button class="btn ghost" data-act="pacancel">${T('Interrompre le calcul')}</button></div>`;
 function paDoneHTML(p) {
 const s = p.res.stats;
 return `<div class="pa-done"><img class="pa-pg" src="${esc(p.url)}" alt="${T('Page A4 à colorier')}">
@@ -8189,7 +8231,7 @@ title: T('Redresser et cadrer la photo'),
 text: T('Une fois la photo choisie, « Redresser la photo » corrige une photo prise de biais : en Libre, tu poses les 4 coins sur les bords de l’image. En A4 portrait ou A4 paysage, la zone garde les proportions d’une feuille : glisse-la pour la déplacer, tire un coin pour l’agrandir.') });
 A.push({ scene: 'pa', el: () => tourPaRow('Finesse'),
 title: T('Le niveau de détail'),
-text: T('De Rapide (grandes zones) à Précis (beaucoup de petites zones, traits fins gardés). Vitrail transforme les plombs d’un vitrail en zones à colorier avec ton feutre le plus foncé.') });
+text: T('De Normal (grandes zones) à Ultra (très petites zones, traits fins gardés). Vitrail transforme les plombs d’un vitrail en zones à colorier avec ton feutre le plus foncé.') });
 A.push({ scene: 'pa', el: () => tourPaRow('Nombre de couleurs'),
 title: T('Le nombre de couleurs'),
 text: T('De 6 à 99 numéros sur la page : plus il y en a, plus la page ressemble à la photo, et plus elle est longue à colorier. Au-delà de 30, la légende passe sur une 2ᵉ page.') });

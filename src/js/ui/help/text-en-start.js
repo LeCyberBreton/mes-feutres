@@ -14,8 +14,11 @@ function helpStartEN(local) {
   a.push(['book', 'What is this app for?', `
     <p><b>My markers</b> is your notebook for coloring markers: free, no account, no ads. Each set (GuangNa, Flysea, Languo, Chen Rui…) is stored with all its numbers, shown as dots in the marker’s color.</p>
     <p>For each number, you note how many spares you have <b>in stock</b>, whether it is <b>out of stock</b> (you no longer have it) and whether you want to <b>buy it again</b>. A photo of a coloring page tells you which markers in your collection come closest.</p>${local ? '\n    <p>Your data stays <b>on this device</b>: nothing is sent, nothing is tracked.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'What’s new in version 2.26', `
-    <ul><li><b>See the solution without the outlines</b>: in the solution of an A4 page, the switch <b>Hide the outlines and the numbers</b> keeps only the colored picture; “Save the solution” saves what is shown.</li>
+  a.push(['spark', 'What’s new in version 2.27', `
+    <ul><li><b>Ultra level of detail</b>: after <b>Precise</b>, the most detailed A4 page, with very small areas and very small digits; color it with a magnifier. The level of detail now goes from <b>Normal</b> to <b>Ultra</b> (<b>Fast</b> is no longer offered), then <b>Stained glass</b>.</li>
+    <li><b>Precise keeps details better</b>: a guitar neck no longer turns into a white patch, reflections are smoothed better and dark colours told apart better.</li>
+    <li><b>The calculation says what it is doing</b>: under « step 3 of 10 », the name of the step (choosing the markers, tracing the outlines…).</li>
+    <li><b>See the solution without the outlines</b>: in the solution of an A4 page, the switch <b>Hide the outlines and the numbers</b> keeps only the colored picture; “Save the solution” saves what is shown.</li>
     <li><b>Straighten to A4</b>: when you straighten the photo, choose <b>A4 portrait</b> or <b>A4 landscape</b>. The zone then keeps the proportions of an A4 sheet: drag it to move it, pull a corner to make it bigger or smaller (it follows the diagonal). The page takes the orientation chosen.</li>
     <li><b>One bar, at the bottom</b>: <b>Projects</b>, <b>Collection</b>, <b>Shopping list</b> and <b>Menu</b>, with the number of projects, sets and markers to buy. The tabs at the top and the Scan button are gone.</li>
     <li><b>The picture button of Projects</b> loads a picture or a photo, then offers to find its markers or to turn it into an A4 page.</li>

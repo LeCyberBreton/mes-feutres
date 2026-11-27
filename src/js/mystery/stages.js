@@ -10,7 +10,7 @@
  */
 function mysStSmooth(st) {
   const g = mysDetex(st.grid, st.o.blurMm / st.plan.s, 1.5 / st.plan.s);
-  st.rgb = mysSmooth(g, st.o.bilateral, st.o.sigma).rgb;
+  st.rgb = mysSmooth(g, st.o.bilateral, st.o.sigma, st.o.smoothMm / st.plan.s).rgb;
 }
 
 /**
@@ -18,7 +18,7 @@ function mysStSmooth(st) {
  * @param {Object} st state
  */
 function mysStPalette(st) {
-  st.hist = mysHist(st.rgb, st.w * st.h);
+  st.hist = mysHist(st.rgb, st.w * st.h, st.o.histBits);
   st.pal = mysPick(st.hist, st.cat, st.o)
     .map((j) => st.cat[j])
     .sort((a, b) => b.lab[0] - a.lab[0]);

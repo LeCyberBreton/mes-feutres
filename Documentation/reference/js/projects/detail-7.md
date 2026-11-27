@@ -4,6 +4,8 @@
 
 ### `page-a4-keep.js` (continued)
 
+- **`paKeepDb`** — The database once opened (a promise of it, or of null when IndexedDB is not available).
+- **`paKeepOpen()`** → `Promise<?IDBDatabase>` — Opens the database of the pages, once.
 - **`paKeepRun(mode, fn)`** → `Promise<*>` — Runs one request on the store of the pages.
   - `mode` `string` — "readonly" or "readwrite"
   - `fn` `function(IDBObjectStore): IDBRequest` — the request
@@ -92,7 +94,5 @@ Layer kind « pasol »: the solution of a page, behind two checks (« sure? », 
 - **`ACT.pastock(t, L)`** — Switches « only the markers I have in stock ».
 - **`ACT.pastart(t, L)`** — Starts the calculation.
 - **`ACT.pacancel(t, L)`** — Cancels the calculation.
-- **`ACT.paagain(t, L)`** — Back to the settings, keeping the photo.
-- **`ACT.papdf(t, L)`** — Saves the page as a PDF.
 
 [← detail-6.md](detail-6.md) · [detail-8.md →](detail-8.md)

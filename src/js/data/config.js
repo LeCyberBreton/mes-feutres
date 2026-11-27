@@ -17,4 +17,4 @@ const STANDALONE = /*STANDALONE*/false;
 const SEED = /*SEED*/null;
 
 /** Version number shown in the About sheet. */
-const APP_VER = '2.26';
+const APP_VER = '2.27';

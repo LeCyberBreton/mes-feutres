@@ -42,11 +42,14 @@ count, the number of numbered zones, the SVG size and the time of each stage.
 
 ## Options
 
-`over.preset` is `fast`, `normal` (default) or `fine`; other keys override the defaults.
+`over.preset` is `fast` (tests and benches only, not on the screen), `normal` (default), `fine`,
+`precise`, `ultra` or `lead` (see [mystery-ink.md](mystery-ink.md)); other keys override the defaults.
 
 | Key | Default | Meaning |
 |---|---|---|
-| `pxPerMm` | 2.2 / 3 / 4 | Grid pixels per millimetre (fast / normal / fine). |
+| `pxPerMm` | 2.2 / 3 / 4 / 8 / 10 | Grid pixels per millimetre (fast / normal / fine / precise / ultra). |
+| `smoothMm` | 0 (0.7 in precise) | Reach of the bilateral filter in mm on each side; 0 = one 5 x 5 pass. |
+| `histBits`, `maxBins` | 5, 700 to 1400 (6, 4000 in precise) | Bits per channel of the colour histogram, cells kept for the palette. |
 | `colors`, `minColors` | 14, 10 | Upper bound and floor of the palette size. |
 | `minSep` | 6 | Smallest CIEDE2000 distance between two chosen markers. |
 | `minAreaMm2`, `minWidthMm` | 7, 1.6 | Smallest zone, thinnest part kept. |

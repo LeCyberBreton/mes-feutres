@@ -2,8 +2,19 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `mystery-size.test.js` (continued)
+### `mystery-smooth.test.js` (continued)
 
+- gauss: a small loop keeps most of its size (sigma capped at a twelfth of its length)
+- the whole run: shorter borders, every zone numbered, the page still valid
+
+### `mystery-size.test.js`
+
+Size mode of the A4 page: a marker of one group for the small zones, another for the large ones.
+
+- without a threshold nothing changes: no preview and every marker is a free choice
+- size mode gives a preview, keeps every zone numbered and the palette within its limit
+- a very high threshold makes every zone small, a very low one makes every zone large
+- a threshold in the middle uses both groups, and a small zone never carries a large-zone marker
 - the threshold can change without computing the page again
 - with the mystery cut a cell takes the size of its whole shape, not of the cell
 
@@ -47,6 +58,13 @@ Zone clean-up tests: merging, number spots, thin parts, palette compaction.
 - thin tails are cut, wide shapes keep their outline
 - compaction renumbers the labels that are still used
 
+### `projects-a4-busy.test.js`
+
+« Page A4 à colorier »: the calculation step names what each stage does; the levels of detail.
+
+- every stage of the calculation has a short name, shown under « étape n sur 10 »
+- the levels of detail: no more « Rapide », « Ultra » after « Précis », each with its tip
+
 ### `projects-buy.test.js`
 
 « Quoi acheter » : the colours of a project that nothing you own covers, and the sets of the catalogue that would.
@@ -76,23 +94,5 @@ The kind of markers of a project: which one it starts with, and that its proposa
 
 - a new project starts with the kind of the latest project, else with the kind of which you have the most
 - a project keeps its kind while you have markers of it; otherwise its first hand pick, then the biggest kind
-- without any marker that has a colour there is no kind, and nothing restricts the proposals
-- the proposals of a project are all of its kind: the colour of an alcohol marker gets an acrylic one in an acrylic project
-- the exact marker of another kind is not proposed, but is when the project is on that kind
-- a marker picked by hand in another kind is left out while the project is on a kind, and comes back with it
-- what is épuisé in the kind shows as the missing ideal one, never a marker of another kind
-
-### `projects-gammes.test.js`
-
-The types of set, the ranges a project combines, and the glitter option: glitter is never proposed by itself.
-
-- the glitter set of the catalogue is typed, the others are standard, and the person can change a type
-- the person can add types of their own, which a deleted type no longer offers
-- nearest() can keep or leave out a type, and takes several kinds
-- a project combines the kinds it lists; without a list it keeps its single kind
-- the proposals come from every kind of the project, and never from a glitter set by themselves
-- with the glitter option on, glitter markers are offered to swap in; a swap you chose is kept whatever the ranges
-- a new project starts with the ranges and the glitter option of the latest one
-- the A4 page uses the chosen kinds without the glitter set, and only what you have when asked
 
 [← detail-6.md](detail-6.md) · [detail-8.md →](detail-8.md)

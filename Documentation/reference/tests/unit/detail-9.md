@@ -2,6 +2,23 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
+### `ui-bottombar.test.js` (continued)
+
+- each section shows its number: projects, sets, markers to buy
+- every button of the bar has a handler, and the button of Projets too
+- the bar is a labelled navigation
+- in English the bar speaks English
+
+### `ui-home-tabs.test.js`
+
+The title of the home screen and the switch between the collection and the projects.
+
+- the title is the mark, then « Mes » and « feutres » as two words
+- the app opens on the projects
+- the sections have a handler, and a search always shows the collection
+- in English the title speaks English
+- the counters keep their three buttons
+
 ### `ui-update.test.js`
 
 The « new version available » banner: when it is offered, only once, and what its two buttons do.

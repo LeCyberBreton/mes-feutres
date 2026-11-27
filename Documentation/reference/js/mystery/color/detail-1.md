@@ -46,11 +46,12 @@ Normalise the user's marker collection into the form the colour stages need.
 
 ### `hist.js`
 
-5-bit-per-channel colour histogram with the mean Lab value of each occupied bin.
+5- or 6-bit-per-channel colour histogram with the mean Lab value of each occupied bin.
 
-- **`mysHist(rgb, n)`** → `{m: number, cnt: Float64Array, lab: Float32Array, slot: Int32Array}` — Count pixels per 5-bit colour cell and keep only the occupied cells.
+- **`mysHist(rgb, n, bits)`** → `{m: number, cnt: Float64Array, lab: Float32Array, slot: Int32Array, bits: number}` — Count pixels per colour cell (5 or 6 bits per channel) and keep only the occupied cells.
   - `rgb` `Uint8ClampedArray` — interleaved RGB bytes
   - `n` `number` — number of pixels
+  - `bits` `number` — bits per channel (5 by default; 6 splits dark and close colours finer)
 
 ### `pick.js`
 

@@ -8,6 +8,7 @@ Zone clean-up: merge zones too small or too thin for a number, cut thin parts, c
 
 - [`adjacent.js`](detail-1.md) — Zone adjacency: shared border length between every pair of neighbouring zones.
 - [`apply.js`](detail-1.md) — Merge the listed zones into their most similar neighbour and relabel the map.
+- [`unwall.js`](detail-1.md) — Open the light lines around a zone that they wall in on every side when the zone has no room for its number. The strings and frets of a guitar neck make such cells: without this the cell became a line too, then a white patch of paper. Opened, it joins the cells beyond the line.
 - [`spots.js`](detail-1.md) — Where a zone number fits: exact box test on the distance map, with clearance.
 - [`thin.js`](detail-1.md) — Remove the parts of zones that are too thin to colour (morphological opening).
 - [`merge.js`](detail-1.md) — Remove the zones that cannot carry a number: too small or too thin.

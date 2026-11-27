@@ -16,10 +16,19 @@ Zone adjacency: shared border length between every pair of neighbouring zones.
 
 Merge the listed zones into their most similar neighbour and relabel the map.
 
-- **`mysApplyMerge(st, z, todo)`** → `number` — Give every listed zone the palette label of the neighbour it resembles most. Cost = colour distance / (0.25 + share of the zone border). A zone that received another zone is locked for this pass; chains of merges settle over the next passes.
+- **`mysApplyMerge(st, z, todo)`** → `number` — Give every listed zone the palette label of the neighbour it resembles most. Cost = colour distance / (0.25 + share of the zone border). A zone that received another zone is locked for this pass; chains of merges settle over the next passes. A zone walled in by light lines only (no colour neighbour) opens its walls instead (mysUnwall).
   - `st` `Object` — state (lab, w, h, pal, pde)
   - `z` `Object` — zones from mysFlood
   - `todo` `number[]` — zone ids to merge, smallest first
+
+### `unwall.js`
+
+Open the light lines around a zone that they wall in on every side when the zone has no room for its number. The strings and frets of a guitar neck make such cells: without this the cell became a line too, then a white patch of paper. Opened, it joins the cells beyond the line.
+
+- **`mysUnwall(st, z, open)`** → `number` — Give the light-line pixels next to the listed zones the label of the nearest zone pixel, so the next flood joins each listed zone with what lies beyond its walls.
+  - `st` `Object` — state (lab, w, h, o, plan); lab is modified in place
+  - `z` `Object` — zones from mysFlood (zid matching the zones listed)
+  - `open` `number[]` — walled zones without room
 
 ### `spots.js`
 
@@ -84,10 +93,5 @@ Palette bookkeeping around the merge step.
 
 Mystery cut, the cells: a jittered Voronoi tiling and the zones it makes with the colour zones (each cell keeps the colour of the zone it comes from).
 
-- **`mysCells(w, h, c, seed)`** → `{cell: Int32Array, n: number}` — Voronoi cells of seeds on a jittered square grid (spacing c pixels, fixed pseudo-random seed, so the same photo always gives the same page), measured in a gently waved plane so that the cell borders curve like the colour borders and cannot be told apart from them.
-  - `w` `number` — width
-  - `h` `number` — height
-  - `c` `number` — spacing in pixels
-  - `seed` `number` — another tiling for another seed (0 by default)
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)
