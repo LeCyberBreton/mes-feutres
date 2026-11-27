@@ -12,10 +12,8 @@
 function paLoad(file, L) {
   mysLoadImage(file).then(img => {
     if (!L.el.isConnected) return;
-    const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, cv = document.createElement('canvas');
-    cv.width = w; cv.height = h; cv.getContext('2d').drawImage(img, 0, 0);
-    const small = paSmall(img, PA_WARP.view);
-    Object.assign(L.props, { img, orig: img, thumb: pjThumb(cv), step: 'set', straight: false, view: small.toDataURL('image/jpeg', 0.85), quad: paAutoQuad(small) });
+    const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, small = paSmall(img, PA_WARP.view);
+    Object.assign(L.props, { img, orig: img, thumb: pjThumb(img), step: 'set', straight: false, view: small.toDataURL('image/jpeg', 0.85), quad: paAutoQuad(small) });
     paWarpLock(L.props);
     if (Math.min(w, h) < PA_MIN_SIDE) toast(T('Photo petite : la page sera moins nette'));
     KINDS.pa.update(L);
@@ -31,6 +29,7 @@ function paLoad(file, L) {
 function paDone(L, tok, res) {
   const p = L.props;
   if (p.tok !== tok || !L.el.isConnected) return;
+  paAwake(L, false);
   if (!res.sol && res.labels && res.draw) res.sol = mysSolution(res);       /* computed on the main thread */
   if (res.leg == null) res.leg = res.draw ? mysSvgLeg(res.draw) : '';
   Object.assign(p, { res, retune: false, solSvg: '', saved: false, step: 'done', url: URL.createObjectURL(new Blob([res.svg], { type: 'image/svg+xml' })) });
@@ -47,11 +46,11 @@ function paRunMain(L, items, tok) {
   const p = L.props;
   const hook = (stage, i, n) => {
     if (p.tok !== tok) throw new Error('cancel');
-    p.n = i + 1; p.of = n; KINDS.pa.update(L);
+    paBeat(L); p.n = i + 1; p.of = n; KINDS.pa.update(L);
   };
   mysBuildAsync(p.img, items, paOptions(p), hook).then(res => paDone(L, tok, res)).catch(e => {
     if (p.tok !== tok || !L.el.isConnected || (e && e.message === 'cancel')) return;
-    p.step = 'set'; KINDS.pa.update(L); toast(T('Calcul impossible avec cette photo'));
+    paAwake(L, false); p.step = 'set'; KINDS.pa.update(L); toast(T('Calcul impossible avec cette photo'));
   });
 }
 
@@ -64,7 +63,8 @@ function paRun(L) {
   const p = L.props, items = paItems(p.kinds, p.stock, paSizeOn(p) ? paSizeKinds(p) : null);
   if (items.length < PA_MIN_ITEMS) { toast(T('Il faut au moins 3 feutres de ce type avec une couleur connue')); return; }
   paStop(L); const tok = ++p.tok;
-  Object.assign(p, { step: 'busy', n: 1, of: mysStages().length }); paFree(L); KINDS.pa.update(L);
+  Object.assign(p, { step: 'busy', n: 1, of: mysStages().length, beat: Date.now(), gap: 0 }); paFree(L); KINDS.pa.update(L);
+  paAwake(L, true);
   if (!paWorker(L, items, tok)) paRunMain(L, items, tok);
 }
 

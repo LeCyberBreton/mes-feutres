@@ -30,36 +30,6 @@ function mysLuma(g) {
 }
 
 /**
- * Minimum or maximum over a (2r + 1) x (2r + 1) window, in two separable passes.
- * @param {Float32Array} a values
- * @param {number} w width
- * @param {number} h height
- * @param {number} r radius in pixels
- * @param {boolean} max true for the maximum, false for the minimum
- * @returns {Float32Array} filtered values (a new array)
- */
-function mysSpread(a, w, h, r, max) {
-  const t = new Float32Array(a.length), o = new Float32Array(a.length), s = max ? 1 : -1;
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      let v = -Infinity;
-      const k1 = Math.min(w - 1, x + r);
-      for (let k = Math.max(0, x - r); k <= k1; k++) v = Math.max(v, s * a[y * w + k]);
-      t[y * w + x] = v;
-    }
-  }
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      let v = -Infinity;
-      const k1 = Math.min(h - 1, y + r);
-      for (let k = Math.max(0, y - r); k <= k1; k++) v = Math.max(v, t[k * w + x]);
-      o[y * w + x] = s * v;
-    }
-  }
-  return o;
-}
-
-/**
  * Local black (or white) level: the minimum (maximum) of B x B blocks, spread over rb blocks, then
  * interpolated back to every pixel. Follows uneven light without costing a full-size window.
  * @param {Float32Array} y luminance

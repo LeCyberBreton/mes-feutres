@@ -2,8 +2,17 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
-### `test_tour_themes.py` (continued)
+### `test_thumbnail.py` (continued)
 
+- While the photo is in memory the photo itself is shown; once saved the thumbnail is about 360 pixels and under 36 000 characters.
+- The enlarged picture fills the sheet; a tap, the cross and Escape all bring the project back.
+- A 150-pixel thumbnail still opens (it is only less sharp).
+
+### `test_tour_themes.py`
+
+Rule: besides the discovery, the guided tour has one tour on each theme (A4 page, ranges of a project, suppliers), chosen from the menu, which never changes the data.
+
+- Four tours are listed, with a line that says what each one is about.
 - It opens the sheet, shows the ranges, the choice by size and the threshold, and ends with the solution; nothing is saved.
 - With a project: the card of ranges, the choice by size, and the type of a set.
 - No project: the first step says to scan a palette, the steps whose controls are missing are passed.

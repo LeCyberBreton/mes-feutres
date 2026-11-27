@@ -6,7 +6,7 @@ Unit tests (node:test): the application files are loaded in Node and single func
 
 ## Sub-folders
 
-- [`mystery/`](mystery/index.md) — Helpers of the mystery page tests: the module loader, a synthetic scene and reference tables for the colour maths. *(4 files, 9 items)*
+- [`mystery/`](mystery/index.md) — Helpers of the mystery page tests: the module loader, a synthetic scene and reference tables for the colour maths. *(6 files, 13 items)*
 
 ## Files
 
@@ -58,8 +58,10 @@ Unit tests (node:test): the application files are loaded in Node and single func
 - [`mystery-legpage.test.js`](detail-6.md) — Many colours: above 30 the legend has its own page (PDF page 2, separate SVG).
 - [`mystery-lines.test.js`](detail-6.md) — Light lines kept as white zones, texture left alone, corners kept sharp.
 - [`mystery-out.test.js`](detail-6.md) — Output tests: number formatting, relative path data, digit font, XML escaping.
+- [`mystery-reuse.test.js`](detail-6.md) — Keeping the lines and the smoothing for the next calculation gives the same page as computing them again, and the key changes with everything they depend on.
 - [`mystery-run.test.js`](detail-6.md) — End-to-end tests: size, exact frame, digit clearance, SVG/PDF validity, async path.
-- [`mystery-smooth.test.js`](detail-6.md) — Border noise: the vote filter on labels and the Gaussian smoothing of chains.
+- [`mystery-smooth.test.js`](detail-7.md) — Border noise: the vote filter on labels and the Gaussian smoothing of chains.
+- [`mystery-same.test.js`](detail-7.md) — The faster grid filters give exactly the values of their plain versions (tests/unit/mystery/plain*.js).
 - [`mystery-size.test.js`](detail-7.md) — Size mode of the A4 page: a marker of one group for the small zones, another for the large ones.
 - [`mystery-style.test.js`](detail-7.md) — Repository rules for src/js/mystery: size, header, JSDoc, naming, index.json, offline.
 - [`mystery-trace.test.js`](detail-7.md) — Tracing tests: every shared border once, nothing on the frame, pinned ends, Taubin.
@@ -67,16 +69,16 @@ Unit tests (node:test): the application files are loaded in Node and single func
 - [`mystery-zones.test.js`](detail-7.md) — Zone clean-up tests: merging, number spots, thin parts, palette compaction.
 - [`projects-a4-busy.test.js`](detail-7.md) — « Page A4 à colorier »: the calculation step names what each stage does; the levels of detail.
 - [`projects-buy.test.js`](detail-7.md) — « Quoi acheter » : the colours of a project that nothing you own covers, and the sets of the catalogue that would.
-- [`projects-confidence.test.js`](detail-7.md) — How sure a proposal is: second choice, hesitation between two markers that differ, and the words for the distance.
-- [`projects-group.test.js`](detail-7.md) — The kind of markers of a project: which one it starts with, and that its proposals never mix two kinds.
+- [`projects-confidence.test.js`](detail-8.md) — How sure a proposal is: second choice, hesitation between two markers that differ, and the words for the distance.
+- [`projects-group.test.js`](detail-8.md) — The kind of markers of a project: which one it starts with, and that its proposals never mix two kinds.
 - [`projects-gammes.test.js`](detail-8.md) — The types of set, the ranges a project combines, and the glitter option: glitter is never proposed by itself.
 - [`projects-mode.test.js`](detail-8.md) — Reading modes of a project (automatic, none, white by hand, exact): which colour each one keeps, and reading again.
 - [`projects-page.test.js`](detail-8.md) — A project made from a « Page A4 à colorier »: its numbered palette, its « Lecture des couleurs » card, and how files reach a phone.
 - [`projects-rows.test.js`](detail-8.md) — The rows of a project: the marker to use for each colour, the one it replaces, and how sure the choice is.
 - [`projects-size.test.js`](detail-8.md) — The mode « Par taille » of a project made from a photo: zone sizes read on a photo of the whole page, the size class of each colour, and the ranges each class proposes.
 - [`projects-solution.test.js`](detail-8.md) — The solution of a page: the painted label map, its place on the page, and the small sum that guards it.
-- [`projects-warp-lock.test.js`](detail-8.md) — Straightening with A4 proportions: the zone fitted, a corner slid along the diagonal, the zone moved.
-- [`ui-bottombar.test.js`](detail-8.md) — The bottom bar of the home screen: its four buttons and the handlers behind them.
+- [`projects-warp-lock.test.js`](detail-9.md) — Straightening with A4 proportions: the zone fitted, a corner slid along the diagonal, the zone moved.
+- [`ui-bottombar.test.js`](detail-9.md) — The bottom bar of the home screen: its four buttons and the handlers behind them.
 - [`ui-home-tabs.test.js`](detail-9.md) — The title of the home screen and the switch between the collection and the projects.
 - [`ui-update.test.js`](detail-9.md) — The « new version available » banner: when it is offered, only once, and what its two buttons do.
 - [`util.test.js`](detail-9.md) — Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, ids, URLs and dates.

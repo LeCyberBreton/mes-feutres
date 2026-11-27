@@ -2,8 +2,26 @@
 
 [Reference](../../../index.md) › [js](../../index.md) › [mystery](../index.md) › [ink](index.md)
 
-### `walk.js` (continued)
+### `skel.js` (continued)
 
+- **`mysSkelCorners(s, w, h)`** — Remove the corner pixel of every staircase step (a pixel with exactly one horizontal and one vertical neighbour): the two neighbours stay joined diagonally, and the line is 1 pixel wide.
+  - `s` `Uint8Array` — skeleton, modified in place
+  - `w` `number` — width
+  - `h` `number` — height
+- **`mysSkeleton(mask, w, h)`** → `Uint8Array` — Thin a mask to a 1 pixel wide centre line.
+  - `mask` `Uint8Array` — 1 where there is ink
+  - `w` `number` — width
+  - `h` `number` — height
+
+### `walk.js`
+
+Walk a 1 pixel wide skeleton into chains of vertices.
+
+- **`mysSkelNb(s, i, w, h)`** → `number[]` — Set neighbours (8-connected) of a pixel, the 4-connected ones first.
+  - `s` `Uint8Array` — skeleton
+  - `i` `number` — pixel index
+  - `w` `number` — width
+  - `h` `number` — height
 - **`mysSkelFollow(s, seen, a, w, h)`** → `number[]` — Follow the line from pixel `a`, marking what it passes. At a fork it takes the first free neighbour; the other branches are walked later from their own end. When the line stops next to an already walked pixel, that pixel is added so that branches stay joined.
   - `s` `Uint8Array` — skeleton
   - `seen` `Uint8Array` — visited flags, updated

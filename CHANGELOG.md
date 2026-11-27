@@ -2,6 +2,31 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.29 — 2026-11-27
+
+### Improved
+- **A4 page faster, the same page to the byte.** On 6 photos × 6 finenesses (42 pages compared: SVG, PDF and answer sheet): about −30 % overall, −32 % in Precise, −35 % in Ultra (measured on a 2-core server, ±10 %).
+  - The anti-grain blur only works on the 32-pixel blocks that have grain, and each pixel is computed twice as fast.
+  - Line fill, mean, minimum and maximum filters rewritten (3×, 1.7× and up to 2× faster).
+  - **New calculation after « Other settings »**: when only the number of colors, the markers or the stock change, the lines and the smoothing are kept (about half the time in Precise and Ultra).
+  - The Worker is kept between two calculations (code already compiled). It is stopped when the screen goes off.
+  - With 4 processors or more, the smoothing of big photos is shared in bands between several Workers. With 2 processors, tried and slower: it stays on one.
+  - No more full-size copy of the photo (up to 48 MB) to make the thumbnail.
+
+### Under the hood
+- `grid/blur.js`, `grid/blocks.js`, `grid/bands.js`, `ink/spread.js` (van Herk / Gil-Werman), `mystery/reuse.js`, `projects/page-a4-glue.js`, `projects/page-a4-spare.js`.
+- Tests: `mystery-same.test.js` compares every fast filter with its former version (`tests/unit/mystery/plain*.js`) bit for bit, and the smoothing by bands with the whole smoothing; `mystery-reuse.test.js`; `test_page_a4_worker.py` (Worker kept, bands: same page). Page cap raised to 540,000 bytes.
+- Set aside: rewriting the bilateral smoothing (slower) and computing the distance map again only around the merges (equality not proven, about 8 % gain).
+
+## 2.28 — 2026-11-27
+
+### Fixed
+- **« Stop » answers at once.** The A4 page calculation was meant to run on its own (Web Worker); since the build unindents the code, the text sent to the Worker was cut in the middle of `mysBuildAsync` and the Worker stopped on a syntax error. The app then fell back, silently, on the main thread: the screen froze during every stage (several seconds in Precise and Ultra on a phone) and the button did not answer. The Worker works again: the screen stays smooth and the button stops the calculation at once.
+- **Sleep no longer blocks the calculation.** The screen stays on during the calculation (when the browser allows it); if the phone went to sleep and stopped the calculation, it starts again from the beginning when the screen comes back, with a message.
+
+### Under the hood
+- `paWorkerSource` (`projects/page-a4-worker.js`) cuts at the end of the file (`\n}\n\n`); `projects/page-a4-awake.js` (`paAwake`: Wake Lock, `paBeat`, `paWake`: restart after at least 12 s of silence, or twice the longest silence seen). Tests: the Worker test checks that it gives the page itself without error; `test_page_a4_sleep.py` (restart after sleep, immediate stop).
+
 ## 2.27 — 2026-11-27
 
 ### New

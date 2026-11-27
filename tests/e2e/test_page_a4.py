@@ -70,11 +70,11 @@ class PageA4(helpers.AppCase):
         self.assertEqual(page.inner_text('[data-act="pastart"]'), 'Create the page')
 
     def test_the_calculation_runs_in_a_worker(self):
-        """A Worker is started (the module is rebuilt from the page script) and still gives the page and a PDF."""
+        """A Worker is started (the module is rebuilt from the page script), runs without error and gives the page itself, not the main thread."""
         page = self.open_page()
-        page.evaluate("window.__w = 0; const W = window.Worker; window.Worker = function (u) { window.__w++; return new W(u); }; 0")
+        page.evaluate("window.__w = [0, 0, 0]; const W = window.Worker; window.Worker = function (u) { const w = new W(u); window.__w[0]++; w.addEventListener('error', () => window.__w[1]++); w.addEventListener('message', e => { if (e.data.done) window.__w[2]++; }); return w; }; 0")
         self.make(page)
-        self.assertEqual(page.evaluate('window.__w'), 1)
+        self.assertEqual(page.evaluate('window.__w'), [1, 0, 1])
         with page.expect_download() as pdf:
             page.click('[data-act="papdf"]')
         with open(pdf.value.path(), 'rb') as fh:

@@ -87,11 +87,11 @@ Pipeline driver: stage list, state, timing and result. Pure, no DOM, worker frie
 - **`mysWorkerReply(msg)`** → `{svg: string, stats: Object, palette: Array, pdf: (Uint8Array|undefined)}` — Worker entry: message {grid, items, over, pdf} in, light result out (no label map). Wire it in the worker bundle with: onmessage = (e) => postMessage(mysWorkerReply(e.data)). With `pdf: true` the reply also holds the PDF bytes; post them with [reply.pdf.buffer].
   - `msg` `{grid: Object, items: Array, over: Object, pdf: boolean}` — request
 
-### `dom.js`
+### `reuse.js`
 
-Browser glue: decode a photo, scale it to the working grid, run the pipeline in steps.
+Keep the first two stages (lines and smoothing) of a calculation for the next one: they depend only on the photo, its grid and the options below, not on the markers nor on the number of colours.
 
-- **`mysSrcSize(src)`** → `number[]` — Pixel size of an image source.
-  - `src` `*` — ImageBitmap, HTMLImageElement or canvas
+- **`mysLate()`** → `string[]` — Options read only from the palette stage on: changing them keeps the lines and the smoothing.
+- **`mysEarly()`** → `string[]` — The stages that can be kept, in order.
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

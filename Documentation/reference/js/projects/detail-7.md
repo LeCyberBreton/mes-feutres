@@ -2,8 +2,38 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
-### `page-a4-keep.js` (continued)
+### `page-a4-run.js` (continued)
 
+
+### `page-a4-awake.js`
+
+« Page A4 à colorier » : the screen stays on during the calculation, and a calculation that a phone stopped while asleep starts again when the screen comes back.
+
+- **`PA_STALL`** — How long (ms, at least) a calculation may stay silent after the screen comes back before it starts again.
+- **`paAwake(L, on)`** — Keeps the screen on while the page is calculated, or lets it sleep again; nothing when the browser cannot.
+  - `L` `Layer` — the sheet
+  - `on` `boolean` — true while the calculation runs
+- **`paBeat(L)`** — Notes that the calculation is alive (a message of the Worker or a stage on the main thread) and the longest silence seen, which sets how long to wait after a sleep.
+  - `L` `Layer` — the sheet
+- **`paWake(L)`** — The screen came back during a calculation: the screen is kept on again, and when the calculation says nothing for a while (the phone stopped it in its sleep), it starts again from the beginning.
+  - `L` `Layer` — the sheet
+
+### `page-a4-cart.js`
+
+« Page A4 à colorier » : the épuisé markers of the page and the shopping list.
+
+- **`paMissing(p)`** → `Marker[]` — The markers of the page that are épuisé and not yet on the shopping list.
+  - `p` `Object` — the props of the sheet
+- **`paCartHTML(p)`** → `string` — The button that puts the missing markers on the shopping list; nothing when none is missing.
+  - `p` `Object` — the props of the sheet
+- **`paCart(L)`** — Puts the épuisé markers of the page on the shopping list, in one change that can be undone.
+  - `L` `Layer` — the sheet
+
+### `page-a4-keep.js`
+
+« Page A4 à colorier » : the blank page of a project (SVG and PDF), kept on this device. The notebook (S) stays small and is shared by backups and devices; the page is too large for it, so it lives in IndexedDB, under the id of its project. Everything resolves (never rejects): without IndexedDB the project simply has no page to show.
+
+- **`PA_KEEP`** — Where the pages are kept.
 - **`paKeepDb`** — The database once opened (a promise of it, or of null when IndexedDB is not available).
 - **`paKeepOpen()`** → `Promise<?IDBDatabase>` — Opens the database of the pages, once.
 - **`paKeepRun(mode, fn)`** → `Promise<*>` — Runs one request on the store of the pages.
@@ -64,35 +94,5 @@
 
 Layer kind « pasol »: the solution of a page, behind two checks (« sure? », then a sum).
 
-- **`paSolHTML(p)`** → `string` — What the sheet shows at each step: ask, sum, show.
-  - `p` `Object` — props: step, q (the sum), miss (wrong answers), url (the solution, once shown)
-- **`paSolShown(p)`** → `string` — The solution as shown: whole, or bare when the outlines and the numbers are hidden.
-  - `p` `Object` — props: svg, bare
-- **`paSolUrl(p)`** — Points the sheet at the solution as shown (a new address, the old one freed).
-  - `p` `Object` — props: svg, bare, url
-- **`ACT.pasolyes(t, L)`** — First check passed: on to the sum.
-- **`ACT.pasolok(t, L)`** — Second check: the right sum shows the solution, a wrong one asks another sum.
-- **`ACT.pasolbare(t, L)`** — Hides or shows the outlines and the numbers of the solution.
-- **`ACT.pasolsave(t, L)`** — Saves the solution as shown (with or without its outlines and numbers) as an SVG file.
-- **`ACT.pasolbig(t, L)`** — Opens the solution as large as the screen allows.
-
-### `page-a4-actions.js`
-
-« Page A4 à colorier » : the handlers of the sheet and of the entry buttons.
-
-- **`ACT.pa()`** — Opens the sheet « Page A4 à colorier » (needs markers of a known colour).
-- **`ACT.paori(t, L)`** — Chooses the orientation of the page.
-- **`ACT.papre(t, L)`** — Chooses the fineness of the drawing.
-- **`ACT.pawarp(t, L)`** — Opens the straightening of the photo (four corners to drag).
-- **`ACT.pawauto(t, L)`** — Proposes the corners of the picture found on its background.
-- **`ACT.pawfull(t, L)`** — Takes the whole photo (corners at the corners; in an A4 mode, the largest zone of the photo).
-- **`ACT.pawmode(t, L)`** — Chooses the zone of the straightening: free corners, A4 portrait or A4 landscape (proportions locked).
-- **`ACT.pawok(t, L)`** — Straightens the photo with the chosen corners.
-- **`ACT.pawback(t, L)`** — Back to the settings without straightening.
-- **`ACT.pacol(t, L)`** — Chooses the number of colours.
-- **`ACT.pacell(t, L)`** — Chooses the cell size of the mystery cut (0 = no cut).
-- **`ACT.pastock(t, L)`** — Switches « only the markers I have in stock ».
-- **`ACT.pastart(t, L)`** — Starts the calculation.
-- **`ACT.pacancel(t, L)`** — Cancels the calculation.
 
 [← detail-6.md](detail-6.md) · [detail-8.md →](detail-8.md)

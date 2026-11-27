@@ -2,10 +2,29 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `mystery-smooth.test.js` (continued)
+### `mystery-run.test.js` (continued)
 
+
+### `mystery-smooth.test.js`
+
+Border noise: the vote filter on labels and the Gaussian smoothing of chains.
+
+- vote: a rippled straight border becomes straight, a large shape stays, r < 1 changes nothing
+- gauss: ends stay, a straight chain stays straight, a noisy one gets calmer
 - gauss: a small loop keeps most of its size (sigma capped at a twelfth of its length)
 - the whole run: shorter borders, every zone numbered, the page still valid
+
+### `mystery-same.test.js`
+
+The faster grid filters give exactly the values of their plain versions (tests/unit/mystery/plain*.js).
+
+- the blur by blocks gives the plain blur, bit for bit, at any size
+- with a mask, the needed pixels are the plain blur and the blocks without any are skipped
+- the photo without texture is kept as it is by mysDetex
+- the fill from the nearest known pixel gives the plain one
+- the box filter and the minimum and maximum filters give the plain ones, bit for bit
+- the smoothing by bands gives the whole smoothing, and a too narrow overlap does not
+- helpers only with four processors or more, and bands only for big grids
 
 ### `mystery-size.test.js`
 
@@ -75,24 +94,5 @@ Zone clean-up tests: merging, number spots, thin parts, palette compaction.
 - only the sets of the kind of the project are proposed: nothing to buy when the project is on another kind
 - a colour that no set of the catalogue is close to is left without an answer
 - with several sets to choose from, the ones that cover the most open colours come first, each colour once
-
-### `projects-confidence.test.js`
-
-How sure a proposal is: second choice, hesitation between two markers that differ, and the words for the distance.
-
-- the second choice is the next marker you still have; with nothing else the proposal is sure
-- two markers that differ and are nearly as close to the colour are a hesitation
-- a second marker clearly farther away is not a hesitation
-- two markers that nobody tells apart are interchangeable: no need to choose
-- an exact colour is held to a finer scale than a photographed one
-- the same marker is never its own second choice, and a nearer one is not a second choice
-- the words for a distance: generous for a photo, the usual scale for an exact colour
-
-### `projects-group.test.js`
-
-The kind of markers of a project: which one it starts with, and that its proposals never mix two kinds.
-
-- a new project starts with the kind of the latest project, else with the kind of which you have the most
-- a project keeps its kind while you have markers of it; otherwise its first hand pick, then the biggest kind
 
 [← detail-6.md](detail-6.md) · [detail-8.md →](detail-8.md)

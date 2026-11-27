@@ -47,18 +47,35 @@ Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered co
 - **`paFree(L)`** — Frees what a result holds (the address of the page picture).
   - `L` `Layer` — the sheet
 
+### `page-a4-glue.js`
+
+« Page A4 à colorier » : the code the Worker runs after the module (see page-a4-worker.js).
+
+- **`PA_GLUE`** — What the Worker runs after the module: every stage, a message before each one, then the result, the PDF and the solution; in size mode it stays open and answers a new threshold without computing the zones again; otherwise it lets the state go and waits for the next calculation. It keeps the lines and the smoothing (mysKeepEarly) for a next calculation with the same key, sent without its grid. Given the module text ({boot}), it smooths big photos by bands in helper Workers (HELP); on any trouble it smooths alone.
+
 ### `page-a4-worker.js`
 
 « Page A4 à colorier » : the calculation in a Web Worker, built from the module's own source text.
 
-- **`PA_GLUE`** — What the Worker runs after the module: every stage, a message before each one, then the result, the PDF and the solution; in size mode it stays open and answers a new threshold without computing the zones again.
-- **`paWorkerSource()`** → `string` — The source text of the module as found in the page script (from its first function to the end of its last one) followed by the Worker code; "" when the page does not hold it in that form.
+- **`paModuleSource()`** → `string` — The source text of the module as found in the page script, from its first function to the end of its last one; "" when the page does not hold it in that form.
+- **`paWorkerSource()`** → `string` — The module followed by the Worker code; "" when the module is not found.
 - **`paStop(L)`** — Stops the calculation of a sheet: a new token and the Worker, if any, ended at once.
   - `L` `Layer` — the sheet
 - **`paWorker(L, items, tok)`** → `boolean` — Starts the calculation in a Worker.
   - `L` `Layer` — the sheet
   - `items` `Array` — the markers
   - `tok` `number` — the token of the run
+
+### `page-a4-spare.js`
+
+« Page A4 à colorier » : the Worker kept between two calculations (its code compiled, the lines and the smoothing of the last photo kept), and the names of the photos that say when those still hold.
+
+- **`PA_SPARE`** — A Worker kept after a calculation, its code already compiled, for the next one (null when none).
+- **`paSpare(w)`** — Keeps a Worker that has finished for the next calculation (or ends it when one is already kept).
+  - `w` `Worker` — the Worker
+- **`PA_PHOTOS`** — A name for each photo given to the calculation (a new one whenever the photo or its straightening changes).
+- **`paPhotoId(img)`** → `number` — The name of a photo, for mysEarlyKey.
+  - `img` `Object` — the photo (image or canvas)
 
 ### `page-a4-run.js`
 
@@ -77,22 +94,5 @@ Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered co
   - `tok` `number` — the token of the run
 - **`paRun(L)`** — Runs the calculation: in a Worker when the browser allows it (the screen stays smooth and it can be stopped at once), otherwise on the main thread.
   - `L` `Layer` — the sheet
-
-### `page-a4-cart.js`
-
-« Page A4 à colorier » : the épuisé markers of the page and the shopping list.
-
-- **`paMissing(p)`** → `Marker[]` — The markers of the page that are épuisé and not yet on the shopping list.
-  - `p` `Object` — the props of the sheet
-- **`paCartHTML(p)`** → `string` — The button that puts the missing markers on the shopping list; nothing when none is missing.
-  - `p` `Object` — the props of the sheet
-- **`paCart(L)`** — Puts the épuisé markers of the page on the shopping list, in one change that can be undone.
-  - `L` `Layer` — the sheet
-
-### `page-a4-keep.js`
-
-« Page A4 à colorier » : the blank page of a project (SVG and PDF), kept on this device. The notebook (S) stays small and is shared by backups and devices; the page is too large for it, so it lives in IndexedDB, under the id of its project. Everything resolves (never rejects): without IndexedDB the project simply has no page to show.
-
-- **`PA_KEEP`** — Where the pages are kept.
 
 [← detail-5.md](detail-5.md) · [detail-7.md →](detail-7.md)

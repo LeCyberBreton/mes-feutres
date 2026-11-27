@@ -77,6 +77,13 @@ Output tests: number formatting, relative path data, digit font, XML escaping.
 - XML escaping and PDF text escaping
 - layout: the legend goes where it leaves the largest picture, never over it
 
+### `mystery-reuse.test.js`
+
+Keeping the lines and the smoothing for the next calculation gives the same page as computing them again, and the key changes with everything they depend on.
+
+- another number of colours or fewer markers: same page with the kept lines and smoothing
+- the key changes with the photo, the finesse, the orientation and the smoothing options
+
 ### `mystery-run.test.js`
 
 End-to-end tests: size, exact frame, digit clearance, SVG/PDF validity, async path.
@@ -87,12 +94,5 @@ End-to-end tests: size, exact frame, digit clearance, SVG/PDF validity, async pa
 - SVG is well formed and contains one <use> per digit
 - PDF: header, objects at their xref offsets, stream length, trailer
 - same input, same output; empty collection is refused
-
-### `mystery-smooth.test.js`
-
-Border noise: the vote filter on labels and the Gaussian smoothing of chains.
-
-- vote: a rippled straight border becomes straight, a large shape stays, r < 1 changes nothing
-- gauss: ends stay, a straight chain stays straight, a noisy one gets calmer
 
 [← detail-5.md](detail-5.md) · [detail-7.md →](detail-7.md)

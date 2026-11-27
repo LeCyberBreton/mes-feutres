@@ -44,6 +44,7 @@ function mysTexture(g, win) {
 /**
  * Blur only where the photo is a fine texture (mysTexture): the blurred and the sharp photo are
  * mixed by that weight, so frets, seams and outlines stay sharp and a weave turns to one tone.
+ * Only the blocks with some texture are blurred: elsewhere the weight is 0 and the photo is kept.
  * @param {{w: number, h: number, rgb: Uint8ClampedArray}} g grid
  * @param {number} sigma blur in pixels where the texture is dense (0 = no change)
  * @param {number} win half window of the texture test, in pixels
@@ -51,7 +52,7 @@ function mysTexture(g, win) {
  */
 function mysDetex(g, sigma, win) {
   if (!(sigma > 0)) return g;
-  const k = mysTexture(g, win), b = mysBlur(g, sigma), out = new Uint8ClampedArray(g.rgb.length);
+  const k = mysTexture(g, win), b = mysBlur(g, sigma, k), out = new Uint8ClampedArray(g.rgb.length);
   for (let i = 0; i < k.length; i++) {
     for (let c = 0; c < 3; c++) {
       out[3 * i + c] = g.rgb[3 * i + c] + k[i] * (b.rgb[3 * i + c] - g.rgb[3 * i + c]);

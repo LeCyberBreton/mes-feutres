@@ -28,5 +28,35 @@ Deterministic synthetic pictures and a synthetic marker collection for the tests
   - `seed` `number` — noise seed
 - **`collection()`** → `Array<{id: number, name: string, hex: string}>` — Synthetic collection: 12 hues x 6 lightness steps + 8 greys + 4 skin tones, with codes T01...
 
+### `plain.js`
+
+The plain versions of the grid filters, as they were before they were made faster: the tests require the fast ones to give the same values, to the last bit.
+
+- **`plainBlur(g, sigma)`** → `{w: number, h: number, rgb: Uint8ClampedArray}` — Plain separable Gaussian blur (edges clamped), one pixel at a time.
+  - `g` `{w: number, h: number, rgb: Uint8ClampedArray}` — grid
+  - `sigma` `number` — standard deviation in pixels
+- **`plainFill(lab, known, w, h)`** — Plain fill of the unknown pixels from the nearest known one (breadth first, 4 neighbours).
+  - `lab` `Uint8Array|Int32Array` — labels, filled in place
+  - `known` `Uint8Array` — 1 where the label is known (updated)
+  - `w` `number` — width
+  - `h` `number` — height
+
+### `plain-filters.js`
+
+The plain box, minimum and maximum filters, as they were before they were made faster (see plain.js).
+
+- **`plainBox2(a, t, w, h, r)`** — Plain box filter, two passes, edges clamped (in place in a, t is work space).
+  - `a` `Float32Array` — values
+  - `t` `Float32Array` — work array
+  - `w` `number` — width
+  - `h` `number` — height
+  - `r` `number` — radius
+- **`plainSpread(a, w, h, r, max)`** → `Float32Array` — Plain minimum or maximum over a (2r + 1) square window.
+  - `a` `Float32Array` — values
+  - `w` `number` — width
+  - `h` `number` — height
+  - `r` `number` — radius
+  - `max` `boolean` — true for the maximum
+
 
 [← index.md](index.md)

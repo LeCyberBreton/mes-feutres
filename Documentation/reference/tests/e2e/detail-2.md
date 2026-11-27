@@ -65,8 +65,17 @@ Rule: « Page A4 à colorier » turns a photo into a numbered page, which can be
 - The page shows, then the PDF and the SVG download as real files.
 - « Créer un projet » adds a project to the strip; Échap closes the sheet.
 - The title and the start button are translated.
-- A Worker is started (the module is rebuilt from the page script) and still gives the page and a PDF.
+- A Worker is started (the module is rebuilt from the page script), runs without error and gives the page itself, not the main thread.
 - With every marker épuisé, one button puts the ones the page uses on the list, then it disappears.
+
+### `test_page_a4_worker.py`
+
+Rule: the Worker of « Page A4 à colorier » answers « Interrompre » at once, is kept for the next calculation, and a calculation the phone stopped in its sleep starts again.
+
+- The first Worker never answers, as if the phone had stopped it: after the screen comes back, the calculation starts again in a new Worker and gives the page.
+- « Interrompre le calcul » brings the settings back while the Worker computes.
+- A second calculation (another number of colours) reuses the Worker of the first one.
+- With eight processors the smoothing is shared with helper Workers; the page is the one made alone.
 
 ### `test_page_a4_warp.py`
 
@@ -85,14 +94,5 @@ Rule: while a photo is straightened, the photo, its four corners, the choice of 
 
 Rule: in « A4 portrait » or « A4 paysage », the zone keeps the proportions of an A4 sheet; the inside moves it, a corner slides on the diagonal.
 
-- A4 portrait, then A4 paysage, then Libre: the zone follows, the hint says what a drag does.
-- The bottom right corner dragged sideways only: the zone grows or shrinks with the same shape.
-- The four corners move together; « Redresser » sets the page in portrait.
-
-### `test_page_a4_project.py`
-
-Rule: a project made from a « Page A4 à colorier » shows the blank page, saves it again and reads its colours from the page legend; a phone downloads the files.
-
-- Where the share sheet cannot save on the device, the PDF and the SVG are downloaded.
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)

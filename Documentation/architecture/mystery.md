@@ -19,7 +19,7 @@ Folders of the module: `color` (Lab, CIEDE2000, palette choice), `grid` (smoothi
 filter, zones, distance map), `zones` (merging, number spots, thin parts), `trace` (edge graph,
 Taubin smoothing, Bézier fit), `out` (numbers, legend, SVG, PDF). Top level files: `config.js`
 (options), `layout.js` (page and grid size), `stages.js` and `run.js` (driver), `dom.js` (browser).
-Details of each stage: `mystery-pipeline.md`; precise and stained-glass modes: `mystery-ink.md`; straightening: `mystery-warp.md`. Tests and measures: `mystery-bench.md`.
+Details of each stage: `mystery-pipeline.md`; precise and stained-glass modes: `mystery-ink.md`; straightening: `mystery-warp.md`. Tests and measures: `mystery-bench.md`; speed (Worker, kept stages, bands): `mystery-speed.md`.
 
 ## Public functions
 
