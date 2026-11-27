@@ -14,8 +14,9 @@ function helpStartFR(local) {
   a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'Nouveautés de la version 2.25', `
-    <ul><li><b>Redresser au format A4</b> : en redressant la photo, choisis <b>A4 portrait</b> ou <b>A4 paysage</b>. La zone garde alors les proportions d’une feuille A4 : fais-la glisser pour la déplacer, tire un coin pour l’agrandir ou la réduire (il suit la diagonale). La page prend l’orientation choisie.</li>
+  a.push(['spark', 'Nouveautés de la version 2.26', `
+    <ul><li><b>Voir la solution sans les contours</b> : dans la solution d’une page A4, l’interrupteur <b>Masquer les contours et les numéros</b> ne garde que le dessin colorié ; « Enregistrer la solution » enregistre ce qui est affiché.</li>
+    <li><b>Redresser au format A4</b> : en redressant la photo, choisis <b>A4 portrait</b> ou <b>A4 paysage</b>. La zone garde alors les proportions d’une feuille A4 : fais-la glisser pour la déplacer, tire un coin pour l’agrandir ou la réduire (il suit la diagonale). La page prend l’orientation choisie.</li>
     <li><b>Une seule barre, en bas</b> : <b>Projets</b>, <b>Collection</b>, <b>À racheter</b> et <b>Menu</b>, avec le nombre de projets, de coffrets et de feutres à racheter. Les onglets du haut et le bouton Scanner disparaissent.</li>
     <li><b>Le bouton image de Projets</b> charge une image ou une photo, puis propose de trouver ses feutres ou d’en faire une page A4.</li>
     <li><b>Redresser une photo verticale</b> sans faire défiler : la photo s’ajuste à l’écran et les boutons restent visibles.</li>
@@ -26,7 +27,7 @@ function helpStartFR(local) {
     <li><b>Fournisseurs</b> (Menu ⋯ › Fournisseurs) : une liste à toi, distincte des marques ; sur chaque feutre, un prix et un lien par fournisseur, le meilleur prix signalé, et « Même prix pour tout le coffret ».</li>
     <li><b>Visites guidées par thème</b> : Menu ⋯ › Visites guidées, la page A4, les gammes et les tailles, les fournisseurs.</li>
     <li><b>À propos</b> : les notes de version et un lien pour signaler un problème. Rappel : les pages A4 gardées avec un projet ne sont pas dans la sauvegarde.</li>
-    <li><b>Voir la solution</b> d’une page A4 : le dessin déjà colorié, protégé par une question et un petit calcul pour ne pas gâcher la surprise.</li>
+    <li><b>Voir la solution</b> d’une page A4 : le dessin déjà colorié, protégé par une question et un petit calcul pour ne pas gâcher la surprise ; les contours et les numéros peuvent être masqués.</li>
     <li><b>Enregistrer sur le téléphone</b> : le PDF et le SVG de la page A4 sont téléchargés sur le téléphone (sur iPhone, choisis « Enregistrer dans Fichiers »).</li>
     <li><b>Un projet de page A4 s’ouvre sur le coloriage vide</b>, à agrandir ou à enregistrer de nouveau ; <b>Lecture des couleurs</b> montre la palette numérotée de la page.</li>
     <li><b>Précis, plus fidèle</b> : les traits fins et clairs (liseré, frettes) sont gardés comme zones à laisser en blanc, et les angles restent nets. Le calcul est un peu plus long.</li>

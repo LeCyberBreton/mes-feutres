@@ -2,6 +2,14 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.26 — 2026-11-27
+
+### Nouveau
+- **Voir la solution sans les contours.** Dans la solution d’une page A4, l’interrupteur « Masquer les contours et les numéros » ne garde que le dessin colorié : le cadre, les contours des zones et les numéros de la légende disparaissent ; les pastilles et les noms des feutres restent. « Enregistrer la solution (SVG) » enregistre ce qui est affiché (`…-solution-dessin.svg` sans les contours).
+
+### Sous le capot
+- `paSolBare` (`projects/page-a4-sol.js`), action `pasolbare`, propriété `bare` de la feuille `pasol`. Tests `projects-solution.test.js` et `test_page_a4_solution.py`.
+
 ## 2.25 — 2026-11-27
 
 ### Nouveau

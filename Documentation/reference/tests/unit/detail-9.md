@@ -4,6 +4,7 @@
 
 ### `ui-update.test.js` (continued)
 
+- the page knows the build it was made with, and says nothing when it has none
 - a service worker of another build makes the banner appear, with its two buttons
 - the same build, an empty message or a page without a build do not bother anyone
 - the banner is shown once per visit, even if the worker speaks again

@@ -14,8 +14,9 @@ function helpStartEN(local) {
   a.push(['book', 'What is this app for?', `
     <p><b>My markers</b> is your notebook for coloring markers: free, no account, no ads. Each set (GuangNa, Flysea, Languo, Chen Rui…) is stored with all its numbers, shown as dots in the marker’s color.</p>
     <p>For each number, you note how many spares you have <b>in stock</b>, whether it is <b>out of stock</b> (you no longer have it) and whether you want to <b>buy it again</b>. A photo of a coloring page tells you which markers in your collection come closest.</p>${local ? '\n    <p>Your data stays <b>on this device</b>: nothing is sent, nothing is tracked.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'What’s new in version 2.25', `
-    <ul><li><b>Straighten to A4</b>: when you straighten the photo, choose <b>A4 portrait</b> or <b>A4 landscape</b>. The zone then keeps the proportions of an A4 sheet: drag it to move it, pull a corner to make it bigger or smaller (it follows the diagonal). The page takes the orientation chosen.</li>
+  a.push(['spark', 'What’s new in version 2.26', `
+    <ul><li><b>See the solution without the outlines</b>: in the solution of an A4 page, the switch <b>Hide the outlines and the numbers</b> keeps only the colored picture; “Save the solution” saves what is shown.</li>
+    <li><b>Straighten to A4</b>: when you straighten the photo, choose <b>A4 portrait</b> or <b>A4 landscape</b>. The zone then keeps the proportions of an A4 sheet: drag it to move it, pull a corner to make it bigger or smaller (it follows the diagonal). The page takes the orientation chosen.</li>
     <li><b>One bar, at the bottom</b>: <b>Projects</b>, <b>Collection</b>, <b>Shopping list</b> and <b>Menu</b>, with the number of projects, sets and markers to buy. The tabs at the top and the Scan button are gone.</li>
     <li><b>The picture button of Projects</b> loads a picture or a photo, then offers to find its markers or to turn it into an A4 page.</li>
     <li><b>Straighten a vertical photo</b> without scrolling: the photo fits the screen and the buttons stay in view.</li>
@@ -26,7 +27,7 @@ function helpStartEN(local) {
     <li><b>Suppliers</b> (Menu ⋯ › Suppliers): a list of your own, apart from brands; on each marker, a price and a link per supplier, the best price marked, and “Same price for the whole set”.</li>
     <li><b>Guided tours by theme</b>: Menu ⋯ › Guided tours, the A4 page, ranges and sizes, suppliers.</li>
     <li><b>About</b>: the release notes and a link to report a problem. Reminder: the A4 pages kept with a project are not in the backup.</li>
-    <li><b>See the solution</b> of an A4 page: the picture already colored, guarded by a question and a little sum so the surprise is not spoiled.</li>
+    <li><b>See the solution</b> of an A4 page: the picture already colored, guarded by a question and a little sum so the surprise is not spoiled; the outlines and the numbers can be hidden.</li>
     <li><b>Save on your phone</b>: the PDF and the SVG of the A4 page are downloaded to the phone (on an iPhone, choose « Save to Files »).</li>
     <li><b>An A4 page project opens on the blank page</b>, to enlarge or save again; <b>Color reading</b> shows the numbered palette of the page.</li>
     <li><b>A more faithful Precise</b>: thin light lines (a binding, frets) are kept as areas to leave white, and corners stay sharp. It takes a little longer.</li>

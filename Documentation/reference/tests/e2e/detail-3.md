@@ -10,7 +10,7 @@
 
 Rule: the solution of a page (the picture already coloured) is shown only after « are you sure? » and a right sum, from the page and from its project.
 
-- « Non » closes the gate; a wrong sum asks another one; the right sum shows the coloured page with no numbers.
+- « Non » closes the gate; a wrong sum asks another one; the right sum shows the coloured page with no numbers; the switch hides the outlines and the legend numbers too.
 - The project of the page opens the same gate and shows the solution.
 
 ### `test_page_a4_size.py`

@@ -45,6 +45,8 @@
 - **`paSolMark(svg, img)`** → `string` — Puts the picture just after the white background of the page and takes the numbers away (they are the only <use> elements of the page).
   - `svg` `string` — the blank page
   - `img` `string` — the <image> element
+- **`paSolBare(svg)`** → `string` — The solution without what serves the colouring: the frame, the outlines and the zone numbers (the group of black lines), and the numbers and notes of the legend (its bold texts). The picture, the swatches and the marker names stay.
+  - `svg` `string` — the solution page (from paSolSvg)
 - **`paSolQuiz(rnd)`** → `{a: number, b: number}` — A new small sum: two numbers from 2 to 9.
   - `rnd` `function(): number` — random numbers in [0, 1)
 - **`paSolRight(q, text)`** → `boolean` — Whether the answer typed is the sum (spaces allowed).
@@ -62,9 +64,14 @@ Layer kind « pasol »: the solution of a page, behind two checks (« sure? », 
 
 - **`paSolHTML(p)`** → `string` — What the sheet shows at each step: ask, sum, show.
   - `p` `Object` — props: step, q (the sum), miss (wrong answers), url (the solution, once shown)
+- **`paSolShown(p)`** → `string` — The solution as shown: whole, or bare when the outlines and the numbers are hidden.
+  - `p` `Object` — props: svg, bare
+- **`paSolUrl(p)`** — Points the sheet at the solution as shown (a new address, the old one freed).
+  - `p` `Object` — props: svg, bare, url
 - **`ACT.pasolyes(t, L)`** — First check passed: on to the sum.
 - **`ACT.pasolok(t, L)`** — Second check: the right sum shows the solution, a wrong one asks another sum.
-- **`ACT.pasolsave(t, L)`** — Saves the solution as an SVG file.
+- **`ACT.pasolbare(t, L)`** — Hides or shows the outlines and the numbers of the solution.
+- **`ACT.pasolsave(t, L)`** — Saves the solution as shown (with or without its outlines and numbers) as an SVG file.
 - **`ACT.pasolbig(t, L)`** — Opens the solution as large as the screen allows.
 
 ### `page-a4-actions.js`
@@ -87,12 +94,5 @@ Layer kind « pasol »: the solution of a page, behind two checks (« sure? », 
 - **`ACT.pacancel(t, L)`** — Cancels the calculation.
 - **`ACT.paagain(t, L)`** — Back to the settings, keeping the photo.
 - **`ACT.papdf(t, L)`** — Saves the page as a PDF.
-- **`ACT.pacart(t, L)`** — Puts the markers of the page that are épuisé on the shopping list.
-- **`ACT.pasvg(t, L)`** — Saves the page as an SVG.
-- **`ACT.pasvgleg(t, L)`** — Saves the legend page as an SVG (pages of more than 30 colours).
-- **`ACT.pasol(t, L)`** — Opens the solution of the page, behind its two checks.
-- **`ACT.paproj(t, L)`** — Creates a project from the page.
-- **`IN.pafile(el)`** — A photo chosen for the page.
-
 
 [← detail-6.md](detail-6.md) · [detail-8.md →](detail-8.md)
