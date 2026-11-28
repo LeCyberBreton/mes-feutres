@@ -27,7 +27,7 @@ def build(out):
 
 
 class Build(unittest.TestCase):
-    """dist/public is what GitHub Pages serves."""
+    """dist/public is what the public host serves."""
 
     @classmethod
     def setUpClass(cls):

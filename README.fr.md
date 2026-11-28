@@ -9,7 +9,7 @@ Sache ce que tu possèdes, ne tombe plus en panne d’un numéro sans le voir ve
 
 Sans compte · Sans publicité · Sans suivi · Fonctionne hors connexion · Français et anglais
 
-**[Ouvrir l’appli](https://lecyberbreton.github.io/mes-feutres/)** · [English](README.md) · [Notes de version](CHANGELOG.fr.md) · [Documentation](Documentation/index.md) · [Licence](LICENSE)
+**[Ouvrir l’appli](https://mes-feutres.lecyberbreton.workers.dev/)** · [English](README.md) · [Notes de version](CHANGELOG.fr.md) · [Documentation](Documentation/index.md) · [Licence](LICENSE)
 
 <br>
 
@@ -62,7 +62,7 @@ Une photo devient une page A4 numérotée (*Précis*, 30 couleurs demandées, 26
 
 ## Pour commencer
 
-1. Ouvre **<https://lecyberbreton.github.io/mes-feutres/>** sur ton téléphone.
+1. Ouvre **<https://mes-feutres.lecyberbreton.workers.dev/>** sur ton téléphone.
 2. Installe-la avant de saisir quoi que ce soit, puis ouvre-la toujours depuis son icône.
    iPhone (Safari) : Partager › *Sur l’écran d’accueil*. Android (Chrome) : ⋮ › *Installer l’application*.
 3. Suis la visite d’une minute, qui se lance toute seule la première fois.
@@ -100,7 +100,7 @@ python3 build.py                         # écrit le site dans dist/public/
 python3 -m http.server -d dist/public    # puis ouvre http://localhost:8000
 ```
 
-`build.py` assemble les petits fichiers de `src/` en un seul `index.html`, avec le service worker, le manifeste et les icônes. Les fichiers à la racine de ce dépôt (`index.html`, `en.js`, `sw.js`, `manifest.webmanifest`, icônes) sont une copie de `dist/public/`, ce que sert GitHub Pages : après une construction, lance `cp -r dist/public/. .`.
+`build.py` assemble les petits fichiers de `src/` en un seul `index.html`, avec le service worker, le manifeste et les icônes. Cloudflare Workers sert `dist/public/`, qu’il construit lui-même depuis la branche `main` (`wrangler.jsonc`). Les fichiers construits à la racine de ce dépôt (`index.html`, `en.js`, `sw.js`, `manifest.webmanifest`, icônes) sont la copie servie à l’ancienne adresse GitHub Pages ; ils disparaîtront quand ce site sera désactivé.
 
 | Chemin | Contenu |
 |---|---|

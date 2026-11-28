@@ -1,0 +1,7 @@
+// Cloudflare Workers, static assets only (no server code): `npx wrangler deploy` builds the public site, then sends it.
+{
+  "name": "mes-feutres",
+  "compatibility_date": "2026-11-28",
+  "build": { "command": "python3 build.py" },
+  "assets": { "directory": "./dist/public" }
+}

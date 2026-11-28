@@ -2,6 +2,18 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.30 — 2026-11-28
+
+### Changed
+- **New address**: https://mes-feutres.lecyberbreton.workers.dev/. The notebook is tied to the address: make a backup at the old one and restore it at the new one. The A4 pages kept with a project are not in the backup.
+
+### Fixed
+- An update no longer erases the offline cache of other applications published at the same address.
+
+### Under the hood
+- `wrangler.jsonc`: the site is published by Cloudflare Workers (static files only).
+- The service worker only deletes the `feutres-…` caches and keeps the page under `./` (Cloudflare redirects `/index.html`). Test: `sw-worker.test.js`.
+
 ## 2.29 — 2026-11-27
 
 ### Improved

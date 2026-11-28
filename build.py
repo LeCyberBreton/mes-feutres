@@ -2,7 +2,7 @@
 # Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres
 """Builds "Mes feutres" from the sources in src/ (the modules of the build are in tools/buildlib/).
 
-    python3 build.py      ->  dist/public/     the site (GitHub Pages): an empty notebook, no personal data
+    python3 build.py      ->  dist/public/     the site (Cloudflare Workers): an empty notebook, no personal data
 
 Next to a private seed_stock.json (never published, listed in .gitignore) it also writes the page for a Claude artifact
 (dist/artifact/index.html) and dist/standalone + a zip for a person who has no account: the maintainer's private extras.

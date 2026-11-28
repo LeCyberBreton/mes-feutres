@@ -2,6 +2,18 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.30 — 2026-11-28
+
+### Modifié
+- **Nouvelle adresse** : https://mes-feutres.lecyberbreton.workers.dev/. Le carnet est lié à l’adresse : fais une sauvegarde à l’ancienne et restaure-la à la nouvelle. Les pages A4 gardées avec un projet ne sont pas dans la sauvegarde.
+
+### Corrigé
+- Une mise à jour n’efface plus le cache hors ligne des autres applis publiées à la même adresse.
+
+### Sous le capot
+- `wrangler.jsonc` : le site est publié par Cloudflare Workers (fichiers statiques seulement).
+- Le service worker ne supprime que les caches `feutres-…` et garde la page sous `./` (Cloudflare redirige `/index.html`). Test : `sw-worker.test.js`.
+
 ## 2.29 — 2026-11-27
 
 ### Amélioré
