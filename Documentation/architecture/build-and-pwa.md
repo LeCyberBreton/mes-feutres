@@ -49,6 +49,8 @@ Code that must exist only in the pages that run by themselves (service worker, b
 
 `page/manifest.py` writes the manifest: name, icons (180, 192, 512 and a maskable 512, drawn by `tools/artwork/`), colours, shortcuts (`?go=` opens a screen, handled by `boot/deeplink.js`) and, for the public site, screenshots from `docs/img/fr/`.
 
+The app itself offers the installation (`js/ui/install/`, public and standalone pages only): on a phone, in the browser, a card on the home screen opens the sheet « install » with the steps of that device. Where the browser sends `beforeinstallprompt`, one button replaces the steps. The card goes away once refused or installed (`localStorage` key `feutres-install`); the menu keeps the sheet while the app is not opened from its icon.
+
 ## Next
 
 [Guidelines](../guidelines/index.md) · [Reference of `tools/`](../reference/tools/index.md)

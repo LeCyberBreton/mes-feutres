@@ -16,7 +16,7 @@ Style sheet of the application, split by theme; the order below is the cascade o
 - [`editor/`](editor/index.md) — The colour editor and the quick colour mode. *(5 files, 0 items)*
 - [`find/`](find/index.md) — Styles of the find-by-colour sheet: the colour picker and the list of closest markers. *(1 files, 0 items)*
 - [`photo/`](photo/index.md) — Reading a colour from a photo. *(1 files, 0 items)*
-- [`help/`](help/index.md) — Notice, tour entrances and about. *(4 files, 0 items)*
+- [`help/`](help/index.md) — Notice, tour entrances and about. *(5 files, 0 items)*
 - [`lists/`](lists/index.md) — Rows of a list. *(2 files, 0 items)*
 - [`cart/`](cart/index.md) — Styles of the shopping list: groups, rows, quantities, prices and totals. *(2 files, 0 items)*
 - [`projects/`](projects/index.md) — Projects built from a photo, and the calibration of your own markers (« Mesurer ma gamme »). *(9 files, 0 items)*

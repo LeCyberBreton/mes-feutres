@@ -80,6 +80,7 @@ Unit tests (node:test): the application files are loaded in Node and single func
 - [`projects-warp-lock.test.js`](detail-9.md) — Straightening with A4 proportions: the zone fitted, a corner slid along the diagonal, the zone moved.
 - [`ui-bottombar.test.js`](detail-9.md) — The bottom bar of the home screen: its four buttons and the handlers behind them.
 - [`ui-home-tabs.test.js`](detail-9.md) — The title of the home screen and the switch between the collection and the projects.
+- [`ui-install.test.js`](detail-9.md) — Installing on a phone: which browser it is, when the invitation shows, and the steps that go with it.
 - [`ui-update.test.js`](detail-9.md) — The « new version available » banner: when it is offered, only once, and what its two buttons do.
 - [`sw-worker.test.js`](detail-9.md) — The service worker template: it removes its own old caches only, and never keeps an address a host may redirect.
 - [`util.test.js`](detail-9.md) — Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, ids, URLs and dates.

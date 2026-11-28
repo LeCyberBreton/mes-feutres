@@ -1,0 +1,10 @@
+{
+  "about": "Installing the app on a phone: device detection, the invitation on the home screen and the sheet of numbered steps.",
+  "order": [
+    "platform.js",
+    "steps.js",
+    "kind.js",
+    "card.js",
+    "watch.js"
+  ]
+}

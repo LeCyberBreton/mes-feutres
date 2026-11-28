@@ -38,6 +38,17 @@ The title of the home screen and the switch between the collection and the proje
 - in English the title speaks English
 - the counters keep their three buttons
 
+### `ui-install.test.js`
+
+Installing on a phone: which browser it is, when the invitation shows, and the steps that go with it.
+
+- the device and its browser are told apart
+- a phone in the browser is invited to install; a computer, the installed app, a file and the artifact are not
+- « Non merci » is remembered on the device
+- without a request from the browser the steps are shown; with one, a single button that is used once
+- an in-app browser is sent to Safari or Chrome, and a computer gets the address and both lists of steps
+- only an iPhone with data already entered is told to back it up first
+
 ### `ui-update.test.js`
 
 The « new version available » banner: when it is offered, only once, and what its two buttons do.

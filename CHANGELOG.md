@@ -2,6 +2,15 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.31 — 2026-11-28
+
+### Added
+- **Install the app on your phone.** Opened in the browser of a phone, the app offers to be installed: **How to do it** shows the numbered steps for the phone and browser in use (iPhone, Chrome, Samsung Internet, Firefox); when Android allows it, a single **Install now** button is enough. From a link opened inside another app (Instagram, Facebook…), it explains how to move to Safari or Chrome. On an iPhone, if some data is already entered, it reminds to back it up first.
+- **No thanks** removes the invitation; the steps stay under ⋯ › **Install the app**, on a computer too (with the address to open on the phone).
+
+### Under the hood
+- New folder `src/js/ui/install/`; the “No thanks” choice is kept on the device (`feutres-install`), outside the data and the backup. Test: `ui-install.test.js`.
+
 ## 2.30 — 2026-11-28
 
 ### Changed

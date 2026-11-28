@@ -27,6 +27,7 @@ Everything drawn on screen: layers (sheets), the home screen, each sheet kind, t
 - [`sets/`](sets/index.md) — Taking a set out of the collection (a sheet that asks twice), bringing it back, and what to do with a set you do not have. *(5 files, 13 items)*
 - [`prices/`](prices/index.md) — The suppliers (shops and sites, not brands): their list and the forms that edit them, and the price and link of each marker at each of them. *(3 files, 17 items)*
 - [`update/`](update/index.md) — The « new version available » banner of the web and installed builds: it watches the service worker and offers a reload. *(3 files, 9 items)*
+- [`install/`](install/index.md) — Installing the app on a phone: device detection, the invitation on the home screen and the sheet of numbered steps. *(5 files, 20 items)*
 - [`events/`](events/index.md) — Global DOM listeners: clicks and inputs, long press, repeat buttons, keyboard. *(4 files, 18 items)*
 
 

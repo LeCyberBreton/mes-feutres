@@ -1,0 +1,20 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file The install sheet: numbered steps, the address to copy and the warning about data already entered.
+ */
+.inst{padding:6px 16px 22px;font-size:15px;line-height:1.5}
+.inst p{margin:12px 0}
+.inst h3{margin:20px 0 0;font-size:16px}
+.inst-steps{margin:12px 0;padding:0;list-style:none;counter-reset:inst}
+.inst-steps li{
+  display:flex;align-items:flex-start;gap:12px;margin:10px 0;padding:13px 14px;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;counter-increment:inst
+}
+.inst-steps li::before{
+  content:counter(inst);flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);
+  color:var(--accent-ink);font-weight:700
+}
+.inst-steps li span{flex:1;min-width:0;padding-top:2px}
+.inst-url{font-weight:650;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.inst-warn{margin:6px 0 14px;padding:2px 14px 14px;background:var(--soft);border:1.5px solid var(--accent);border-radius:16px}

@@ -29,7 +29,7 @@ function helpMoreFR(local) {
     <p>Tu peux aussi exporter une copie : ⋯ › <b>Sauvegarde et restauration</b>.</p>
     <p>Pour <b>réunir</b> la sauvegarde d’une autre personne avec tes données, ouvre-la au même endroit : l’appli propose d’<b>ajouter ce qui manque</b> sans toucher à tes données, ou de laisser la sauvegarde l’emporter.</p>`]);
   if (STANDALONE) a.push(['share', 'Installer comme une appli', `
-    <p>Pour l’avoir sur l’écran d’accueil, comme une vraie appli :</p>
+    <p>Pour l’avoir sur l’écran d’accueil, comme une vraie appli, ouvre ⋯ › <b>Installer l’application</b> : les étapes de ton téléphone s’affichent. En résumé :</p>
     <ul><li><b>iPhone (Safari)</b> : touche le bouton Partager, puis <b>Sur l’écran d’accueil</b>.</li>
     <li><b>Android (Chrome)</b> : touche le menu ⋮, puis <b>Installer l’application</b> (ou <b>Ajouter à l’écran d’accueil</b>).</li></ul>
     <p>Quand une nouvelle version est disponible, un bandeau en haut de l’écran te le dit : un toucher recharge l’appli.</p>

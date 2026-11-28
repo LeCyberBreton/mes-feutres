@@ -2,6 +2,15 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.31 — 2026-11-28
+
+### Ajouté
+- **Installer l’appli sur ton téléphone.** Ouverte dans le navigateur d’un téléphone, l’appli propose de s’installer : **Comment faire** affiche les étapes numérotées du téléphone et du navigateur utilisés (iPhone, Chrome, Samsung Internet, Firefox) ; quand Android le permet, un seul bouton **Installer maintenant** suffit. Depuis un lien ouvert dans une autre application (Instagram, Facebook…), elle explique comment passer dans Safari ou Chrome. Sur iPhone, si des données sont déjà saisies, elle rappelle de les sauvegarder d’abord.
+- **Non merci** fait disparaître l’invitation ; les étapes restent dans ⋯ › **Installer l’application**, aussi sur ordinateur (avec l’adresse à ouvrir sur le téléphone).
+
+### Sous le capot
+- Nouveau dossier `src/js/ui/install/` ; le choix « Non merci » est gardé sur l’appareil (`feutres-install`), hors des données et de la sauvegarde. Test : `ui-install.test.js`.
+
 ## 2.30 — 2026-11-28
 
 ### Modifié

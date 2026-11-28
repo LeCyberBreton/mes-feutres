@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Mes feutres 2.30 — carnet de feutres de coloriage · coloring-marker notebook
+  Mes feutres 2.31 — carnet de feutres de coloriage · coloring-marker notebook
   Copyright (C) 2026 LeCyberBreton
   Free software under the GNU Affero General Public License v3 (AGPL-3.0-only), without any warranty.
   Source code and license text: https://github.com/LeCyberBreton/mes-feutres
@@ -34,16 +34,16 @@
 <meta name="twitter:description" content="Carnet gratuit de feutres de coloriage : réserve, épuisés, à racheter, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.">
 <meta name="twitter:image" content="https://mes-feutres.lecyberbreton.workers.dev/preview.png">
 <meta name="twitter:image:alt" content="Mes feutres — My markers : une grille de pastilles de couleur numérotées, néon sur fond noir / a grid of numbered neon color dots on black.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mes feutres", "alternateName": "My markers", "softwareVersion": "2.30", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser, installable)", "description": "Carnet gratuit de feutres de coloriage : réserve, épuisés, à racheter, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.", "url": "https://mes-feutres.lecyberbreton.workers.dev/", "image": "https://mes-feutres.lecyberbreton.workers.dev/preview.png", "inLanguage": ["fr", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/agpl-3.0.html", "sameAs": "https://github.com/LeCyberBreton/mes-feutres", "author": {"@type": "Person", "name": "LeCyberBreton", "url": "https://github.com/LeCyberBreton"}, "featureList": ["Stock, out-of-stock and shopping list per marker", "Photo of a coloring page palette to closest markers (CIEDE2000)", "Find markers by color", "Notes and favorites", "PDF color chart and CSV export", "Backup and merge", "Works offline", "Neon and light themes", "French and English"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mes feutres", "alternateName": "My markers", "softwareVersion": "2.31", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser, installable)", "description": "Carnet gratuit de feutres de coloriage : réserve, épuisés, à racheter, et la photo d’un coloriage qui retrouve tes feutres. Sans compte, données privées. — Free coloring-marker notebook: stock, shopping list, photo-to-marker matching. No account, private data.", "url": "https://mes-feutres.lecyberbreton.workers.dev/", "image": "https://mes-feutres.lecyberbreton.workers.dev/preview.png", "inLanguage": ["fr", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/agpl-3.0.html", "sameAs": "https://github.com/LeCyberBreton/mes-feutres", "author": {"@type": "Person", "name": "LeCyberBreton", "url": "https://github.com/LeCyberBreton"}, "featureList": ["Stock, out-of-stock and shopping list per marker", "Photo of a coloring page palette to closest markers (CIEDE2000)", "Find markers by color", "Notes and favorites", "PDF color chart and CSV export", "Backup and merge", "Works offline", "Neon and light themes", "French and English"]}</script>
 <meta name="theme-color" content="#FBF6F1">
-<meta name="build" content="53a409f2">
+<meta name="build" content="61d5ecd0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mes feutres">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<script>(function(){var s='';try{s=localStorage.getItem('feutres-lang')||''}catch(e){}if(s!=='en'&&s!=='fr'){var n='';try{n=String((navigator.languages&&navigator.languages[0])||navigator.language||'')}catch(e){}s=/^fr([-_]|$)/i.test(n)?'fr':'en'}if(s==='en')document.write('<script src="en.js?v=cc81d055"><\/script>')})()</script>
+<script>(function(){var s='';try{s=localStorage.getItem('feutres-lang')||''}catch(e){}if(s!=='en'&&s!=='fr'){var n='';try{n=String((navigator.languages&&navigator.languages[0])||navigator.language||'')}catch(e){}s=/^fr([-_]|$)/i.test(n)?'fr':'en'}if(s==='en')document.write('<script src="en.js?v=36ef72a4"><\/script>')})()</script>
 <script>try{var t=localStorage.getItem('feutres-theme'),m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',t==='neon'||(t==='auto'&&m)?'neon':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
 <style>
 :root{
@@ -616,6 +616,21 @@ details.hp[open]>summary::after{transform:rotate(90deg)}
 .upd .pillbtn{flex:none}
 .upd .ibtn.s{width:34px;height:34px;background:rgba(255,255,255,.14);color:inherit}
 .upd .ibtn .ic{width:16px;height:16px}
+.inst{padding:6px 16px 22px;font-size:15px;line-height:1.5}
+.inst p{margin:12px 0}
+.inst h3{margin:20px 0 0;font-size:16px}
+.inst-steps{margin:12px 0;padding:0;list-style:none;counter-reset:inst}
+.inst-steps li{
+  display:flex;align-items:flex-start;gap:12px;margin:10px 0;padding:13px 14px;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;counter-increment:inst
+}
+.inst-steps li::before{
+  content:counter(inst);flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);
+  color:var(--accent-ink);font-weight:700
+}
+.inst-steps li span{flex:1;min-width:0;padding-top:2px}
+.inst-url{font-weight:650;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.inst-warn{margin:6px 0 14px;padding:2px 14px 14px;background:var(--soft);border:1.5px solid var(--accent);border-radius:16px}
 .li{display:flex;align-items:center;gap:12px;padding:10px 16px}
 .li+.li{border-top:1px solid var(--line)}
 .li .dot{width:46px;flex:none;font-size:13px}
@@ -1052,7 +1067,7 @@ return s;
 }
 LANG = detectLang();
 let EN = (typeof window !== 'undefined' && window.__EN) || {};
-const EN_URL = 'en.js?v=cc81d055';
+const EN_URL = 'en.js?v=36ef72a4';
 function loadEnglish(done) {
 const s = document.createElement('script'), fail = () => toast(T('L’anglais demande une connexion la première fois.'));
 s.src = EN_URL;
@@ -1726,7 +1741,7 @@ const LS = 'feutres-v1';
 const DOC = 'inv/state';
 const STANDALONE = /*STANDALONE*/true;
 const SEED = /*SEED*/null;
-const APP_VER = '2.30';
+const APP_VER = '2.31';
 
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } };
@@ -4996,6 +5011,7 @@ const SKELETON = () => `
   <div class="statrow"><div class="stat" data-r="stat"></div>${langBtn()}</div>
 </header>
 <div class="homesearch"><label class="search">${ic('search')}<input type="search" data-in="hq" placeholder="${T('Numéro, couleur, note…')}" aria-label="${T('Rechercher coffrets et feutres')}" autocomplete="off" enterkeyhint="search"></label><button class="ibtn" data-act="find" aria-label="${T('Trouver par couleur')}">${ic('palette')}</button></div>
+<div data-r="inst"></div>
 <div data-r="tour"></div>
 <div class="tiles" data-r="tiles"></div>
 <div data-r="proj"></div>
@@ -5095,6 +5111,7 @@ const t = totals(), pro = homeTab() === 'pro';
 document.body.dataset.tab = pro ? 'pro' : 'col';
 bbarSync(homeTab(), { pro: pjAll().length, sets: M.prods.reduce((n, P) => n + P.sets.length, 0), cart: t.cart });
 setR(document, 'tiles', tilesHTML(t));
+setR(document, 'inst', instCardHTML());
 setR(document, 'tour', pro ? '' : tourInviteHTML());
 setR(document, 'proj', pro ? projHomeHTML() : '');
 setR(document, 'bk', pro ? '' : bkBannerHTML());
@@ -5709,8 +5726,9 @@ const a = [];
 a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
-a.push(['spark', 'Nouveautés de la version 2.30', `
-    <ul><li><b>L’appli change d’adresse</b> : <b>mes-feutres.lecyberbreton.workers.dev</b>. Ton carnet est lié à l’adresse : à l’ancienne, fais une sauvegarde (⋯ › Sauvegarde et restauration), puis restaure-la à la nouvelle. Les pages A4 gardées avec un projet ne sont pas dans la sauvegarde.</li>
+a.push(['spark', 'Nouveautés de la version 2.31', `
+    <ul>${STANDALONE ? '<li><b>Installer l’appli sur ton téléphone</b> : l’écran d’accueil te le propose, avec les étapes de ton téléphone ; elles restent dans ⋯ › Installer l’application.</li>' : ''}
+    <li><b>L’appli change d’adresse</b> : <b>mes-feutres.lecyberbreton.workers.dev</b>. Ton carnet est lié à l’adresse : à l’ancienne, fais une sauvegarde (⋯ › Sauvegarde et restauration), puis restaure-la à la nouvelle. Les pages A4 gardées avec un projet ne sont pas dans la sauvegarde.</li>
     <li><b>La page A4 se calcule plus vite</b>, à l’identique : environ un tiers de temps en moins en Précis et en Ultra, et deux fois moins encore pour un nouveau calcul où seuls le nombre de couleurs ou les feutres changent.</li>
     <li><b>Le calcul de la page A4 ne bloque plus l’écran</b> : il tourne à part, le bouton <b>Interrompre le calcul</b> répond tout de suite, l’écran reste allumé pendant le calcul, et si le téléphone s’est quand même mis en veille, le calcul repart tout seul au retour.</li>
     <li><b>Finesse Ultra</b> : après <b>Précis</b>, la page A4 la plus détaillée, avec de très petites zones et de très petits chiffres ; colorie-la avec une loupe. La finesse va maintenant de <b>Normal</b> à <b>Ultra</b> (<b>Rapide</b> n’est plus proposé), puis <b>Vitrail</b>.</li>
@@ -5828,7 +5846,7 @@ a.push(['save', 'Sauvegarder ses données', local ? `
     <p>Tu peux aussi exporter une copie : ⋯ › <b>Sauvegarde et restauration</b>.</p>
     <p>Pour <b>réunir</b> la sauvegarde d’une autre personne avec tes données, ouvre-la au même endroit : l’appli propose d’<b>ajouter ce qui manque</b> sans toucher à tes données, ou de laisser la sauvegarde l’emporter.</p>`]);
 if (STANDALONE) a.push(['share', 'Installer comme une appli', `
-    <p>Pour l’avoir sur l’écran d’accueil, comme une vraie appli :</p>
+    <p>Pour l’avoir sur l’écran d’accueil, comme une vraie appli, ouvre ⋯ › <b>Installer l’application</b> : les étapes de ton téléphone s’affichent. En résumé :</p>
     <ul><li><b>iPhone (Safari)</b> : touche le bouton Partager, puis <b>Sur l’écran d’accueil</b>.</li>
     <li><b>Android (Chrome)</b> : touche le menu ⋮, puis <b>Installer l’application</b> (ou <b>Ajouter à l’écran d’accueil</b>).</li></ul>
     <p>Quand une nouvelle version est disponible, un bandeau en haut de l’écran te le dit : un toucher recharge l’appli.</p>
@@ -5843,8 +5861,9 @@ const a = [];
 a.push(['book', 'What is this app for?', `
     <p><b>My markers</b> is your notebook for coloring markers: free, no account, no ads. Each set (GuangNa, Flysea, Languo, Chen Rui…) is stored with all its numbers, shown as dots in the marker’s color.</p>
     <p>For each number, you note how many spares you have <b>in stock</b>, whether it is <b>out of stock</b> (you no longer have it) and whether you want to <b>buy it again</b>. A photo of a coloring page tells you which markers in your collection come closest.</p>${local ? '\n    <p>Your data stays <b>on this device</b>: nothing is sent, nothing is tracked.</p>' : ''}${legendHTML()}`, true]);
-a.push(['spark', 'What’s new in version 2.30', `
-    <ul><li><b>The app has a new address</b>: <b>mes-feutres.lecyberbreton.workers.dev</b>. Your notebook is tied to the address: at the old one, make a backup (⋯ › Backup and restore), then restore it at the new one. The A4 pages kept with a project are not in the backup.</li>
+a.push(['spark', 'What’s new in version 2.31', `
+    <ul>${STANDALONE ? '<li><b>Install the app on your phone</b>: the home screen offers it, with the steps for your phone; they stay under ⋯ › Install the app.</li>' : ''}
+    <li><b>The app has a new address</b>: <b>mes-feutres.lecyberbreton.workers.dev</b>. Your notebook is tied to the address: at the old one, make a backup (⋯ › Backup and restore), then restore it at the new one. The A4 pages kept with a project are not in the backup.</li>
     <li><b>The A4 page is calculated faster</b>, exactly the same: about a third less time in Precise and Ultra, and half again for a new calculation where only the number of colors or the markers change.</li>
     <li><b>The A4 page calculation no longer freezes the screen</b>: it runs on its own, the <b>Stop</b> button answers at once, the screen stays on during the calculation, and if the phone went to sleep anyway, the calculation starts again when you come back.</li>
     <li><b>Ultra level of detail</b>: after <b>Precise</b>, the most detailed A4 page, with very small areas and very small digits; color it with a magnifier. The level of detail now goes from <b>Normal</b> to <b>Ultra</b> (<b>Fast</b> is no longer offered), then <b>Stained glass</b>.</li>
@@ -5962,7 +5981,7 @@ a.push(['save', 'Backing up your data', local ? `
     <p>You can also export a copy: ⋯ › <b>Backup and restore</b>.</p>
     <p>To <b>combine</b> another person’s backup with your data, open it in the same place: the app offers to <b>add what is missing</b> without touching your data, or to let the backup win.</p>`]);
 if (STANDALONE) a.push(['share', 'Install it like an app', `
-    <p>To have it on your home screen, like a real app:</p>
+    <p>To have it on your home screen, like a real app, open ⋯ › <b>Install the app</b>: the steps for your phone are shown. In short:</p>
     <ul><li><b>iPhone (Safari)</b>: tap the Share button, then <b>Add to Home Screen</b>.</li>
     <li><b>Android (Chrome)</b>: tap the ⋮ menu, then <b>Install app</b> (or <b>Add to Home screen</b>).</li></ul>
     <p>When a new version is available, a banner at the top of the screen says so: one tap reloads the app.</p>
@@ -6306,6 +6325,7 @@ it.push({ h: T('Mes données') });
 it.push({ t: T('Exporter le nuancier (PDF, CSV)'), i: 'down', fn: () => openLayer('export', {}) });
 it.push({ t: T('Sauvegarde et restauration'), i: 'save', fn: () => openLayer('backup') });
 it.push({ h: T('Réglages et aide') });
+if (instPossible()) it.push({ t: T('Installer l’application'), s: T('Sur l’écran d’accueil de ton téléphone'), i: 'down', fn: () => openLayer('install') });
 it.push({ t: T('Notice d’utilisation'), i: 'book', fn: () => openLayer('help') });
 it.push({ t: T('Visites guidées'), s: T('Découverte et visites par thème'), k: 'buy', i: 'compass', fn: tourChoose });
 it.push({ t: T('Thème'), s: themeLabel(getTheme()), i: 'moon', fn: () => openThemeMenu() });
@@ -6829,6 +6849,91 @@ Object.assign(ACT, {
 updgo() { location.reload(); },
 updno() { hideUpdate(); }
 });
+
+const INST_KEY = 'feutres-install';
+function instPlatform(nav) {
+const ua = String((nav && nav.userAgent) || '');
+const ios = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && (nav.maxTouchPoints | 0) > 1);
+if (!ios && !/Android/.test(ua)) return 'desktop';
+if (/FBAN|FBAV|FB_IAB|Instagram|Snapchat|musical_ly|Line\/|; wv\)/.test(ua)) return 'inapp';
+if (ios) return /CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(ua) ? 'iosother' : 'ios';
+return /SamsungBrowser/.test(ua) ? 'samsung' : /Firefox/.test(ua) ? 'firefox' : 'android';
+}
+function instRunning() {
+try { return navigator.standalone === true || !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches); } catch (e) { return false; }
+}
+const instPossible = () => STANDALONE && /^https?:$/.test(location.protocol || '') && !instRunning();
+
+const instStepsIOS = safari => [
+safari ? T('Touche le bouton <b>Partager</b> (un carré avec une flèche vers le haut). Si tu ne le vois pas, touche d’abord <b>⋯</b>.')
+: T('Touche le bouton <b>Partager</b> (un carré avec une flèche vers le haut), près de l’adresse ou dans le menu du navigateur.'),
+T('Fais défiler la liste et touche <b>Sur l’écran d’accueil</b>.'),
+T('Touche <b>Ajouter</b>, en haut à droite.')
+];
+function instSteps(p) {
+if (p === 'ios' || p === 'iosother') return instStepsIOS(p === 'ios');
+if (p === 'samsung') return [T('Touche le menu <b>☰</b>, en bas de l’écran.'), T('Touche <b>Ajouter la page à</b>, puis <b>Écran d’accueil</b>.'), T('Confirme avec <b>Ajouter</b>.')];
+if (p === 'firefox') return [T('Touche le menu <b>⋮</b>.'), T('Touche <b>Installer</b> ou <b>Ajouter à l’écran d’accueil</b>.'), T('Confirme avec <b>Ajouter</b>.')];
+return [T('Touche le menu <b>⋮</b>, en haut à droite.'), T('Touche <b>Ajouter à l’écran d’accueil</b> ou <b>Installer l’application</b>.'), T('Confirme avec <b>Installer</b>.')];
+}
+const instListHTML = steps => `<ol class="inst-steps">${steps.map(s => `<li><span>${s}</span></li>`).join('')}</ol>`;
+
+let instPrompt = null;
+const instUrl = () => String(location.origin || '') + String(location.pathname || '').replace(/index\.html$/, '');
+const instCopyHTML = () => `<p class="inst-url">${esc(instUrl())}</p><button class="btn ghost" data-act="instcopy">${T('Copier l’adresse')}</button>`;
+function instBodyHTML(p) {
+if (p === 'inapp') return `<p>${T('Cette page est ouverte dans le navigateur d’une autre application, qui ne permet pas l’installation. Copie l’adresse, puis ouvre-la dans <b>Safari</b> (iPhone) ou <b>Chrome</b> (Android).')}</p>` + instCopyHTML();
+if (p === 'desktop') return `<p>${T('Ouvre cette adresse sur ton téléphone, puis suis les étapes.')}</p>` + instCopyHTML() +
+`<h3>iPhone (Safari)</h3>${instListHTML(instSteps('ios'))}<h3>Android (Chrome)</h3>${instListHTML(instSteps('android'))}`;
+if (instPrompt) return `<p>${T('Un seul bouton suffit : confirme ensuite dans la fenêtre qui s’affiche.')}</p><button class="btn" data-act="instgo">${T('Installer maintenant')}</button>`;
+return instListHTML(instSteps(p)) + `<p>${T('L’icône <b>Mes feutres</b> est alors sur ton écran d’accueil : ouvre toujours l’appli depuis cette icône.')}</p>`;
+}
+function instDataHTML(p) {
+if ((p !== 'ios' && p !== 'iosother') || ![S.s, S.c, S.e, S.m].some(o => Object.keys(o).length)) return '';
+return `<div class="inst-warn"><p>${T('<b>Tu as déjà saisi des données ?</b> Sur iPhone, l’appli installée peut démarrer vide. Fais d’abord une sauvegarde, puis restaure-la dans l’appli installée.')}</p><button class="btn ghost" data-act="bkopen">${T('Sauvegarde et restauration')}</button></div>`;
+}
+KINDS.install = {
+draw(L) {
+const p = instPlatform(navigator);
+L.sheet.innerHTML = head(T('Installer l’application'), T('Une icône sur ton écran d’accueil, même sans connexion')) +
+`<div class="sh-scroll"><div class="inst">${instDataHTML(p)}${instBodyHTML(p)}</div></div>`;
+},
+update() { }
+};
+
+function instCardHTML() {
+if (!ready || TOUR.on || ui.hq.trim() || !instPossible() || instPlatform(navigator) === 'desktop' || lsGet(INST_KEY)) return '';
+return `<div class="tinv"><div class="tinv-h"><span class="tinv-i">${ic('down')}</span><span class="tinv-t"><b>${T('Installe l’appli sur ton téléphone')}</b><small>${T('Une icône sur ton écran d’accueil, même sans connexion')}</small></span></div><div class="tinv-b"><button class="btn sm ghost" data-act="instno">${T('Non merci')}</button><button class="btn sm" data-act="inst">${T('Comment faire')}</button></div></div>`;
+}
+Object.assign(ACT, {
+inst() { openLayer('install'); },
+instno() { lsSet(INST_KEY, 'no'); renderHome(); toast(T('Tu retrouves l’installation dans le menu ⋯')); },
+instcopy() { copyText(instUrl(), T('Adresse copiée')).then(ok => { if (!ok) toast(T('Copie impossible — sélectionne le texte')); }); },
+instgo() {
+const e = instPrompt;
+if (!e) return;
+instPrompt = null;
+try { e.prompt(); } catch (err) { /* ignore */ }
+instRedraw();
+}
+});
+
+function instRedraw() { for (const L of layers) if (L.kind === 'install') KINDS.install.draw(L); }
+function instOnPrompt(e) {
+if (instPlatform(navigator) === 'desktop') return;
+e.preventDefault();
+instPrompt = e;
+instRedraw();
+}
+function instOnInstalled() {
+instPrompt = null;
+lsSet(INST_KEY, 'done');
+for (const L of layers.slice()) if (L.kind === 'install') closeLayer(L);
+renderHome();
+toast(T('Application installée : ouvre-la depuis son icône'));
+}
+window.addEventListener('beforeinstallprompt', instOnPrompt);
+window.addEventListener('appinstalled', instOnInstalled);
 
 const LIVE = new Set(['hq', 'pq', 'nums', 'hex', 'sl', 'note', 'kguess', 'pasizeth', 'pjth']);
 function onDocClick(e) {
