@@ -10,7 +10,7 @@ ASSETS = ROOT + 'assets/'                                                       
 SEED = ROOT + 'seed_stock.json'                                                                # private sample data (never published)
 
 REPO_URL = 'https://github.com/LeCyberBreton/mes-feutres'
-PAGES_URL = 'https://lecyberbreton.github.io/mes-feutres/'      # public address (GitHub Pages): used for link previews
+PAGES_URL = 'https://mes-feutres.lecyberbreton.workers.dev/'   # public address (Cloudflare Workers, wrangler.jsonc): used for link previews
 LICENSE_URL = 'https://www.gnu.org/licenses/agpl-3.0.html'
 
 PUB_TITLE = 'Mes feutres — carnet gratuit de feutres de coloriage'

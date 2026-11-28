@@ -72,6 +72,7 @@
     "ui-bottombar.test.js",
     "ui-home-tabs.test.js",
     "ui-update.test.js",
+    "sw-worker.test.js",
     "util.test.js",
     "mystery/"
   ]

@@ -24,7 +24,7 @@ Output 2: the standalone folder (and its zip) for a person without a Claude acco
 
 ### `public.py`
 
-Output 3: the public site (GitHub Pages): an empty notebook, link-preview tags, screenshots; never any personal data.
+Output 3: the public site (Cloudflare Workers): an empty notebook, link-preview tags, screenshots; never any personal data.
 
 - **`build(parts, private_seed)`** — Writes dist/public/. private_seed: the sample data JSON (or None), only used to prove that none of it was published.
 

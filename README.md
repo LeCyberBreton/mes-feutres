@@ -9,7 +9,7 @@ Know what you own, never run out of a number without noticing, find the right ma
 
 No account · No ads · No tracking · Works offline · French and English
 
-**[Open the app](https://lecyberbreton.github.io/mes-feutres/)** · [Français](README.fr.md) · [Changelog](CHANGELOG.md) · [Documentation](Documentation/index.md) · [License](LICENSE)
+**[Open the app](https://mes-feutres.lecyberbreton.workers.dev/)** · [Français](README.fr.md) · [Changelog](CHANGELOG.md) · [Documentation](Documentation/index.md) · [License](LICENSE)
 
 <br>
 
@@ -62,7 +62,7 @@ A photo becomes a numbered A4 page (*Precise*, 30 colors asked, 26 found in this
 
 ## Get started
 
-1. Open **<https://lecyberbreton.github.io/mes-feutres/>** on your phone.
+1. Open **<https://mes-feutres.lecyberbreton.workers.dev/>** on your phone.
 2. Install it before entering anything, then always open it from its icon.
    iPhone (Safari): Share › *Add to Home Screen*. Android (Chrome): ⋮ › *Install app*.
 3. Follow the one-minute tour. It starts on its own the first time.
@@ -100,7 +100,7 @@ python3 build.py                         # writes the site to dist/public/
 python3 -m http.server -d dist/public    # then open http://localhost:8000
 ```
 
-`build.py` bundles the small files of `src/` into one `index.html`, together with the service worker, the manifest and the icons. The files at the root of this repository (`index.html`, `en.js`, `sw.js`, `manifest.webmanifest`, icons) are a copy of `dist/public/`, which is what GitHub Pages serves: after a build, run `cp -r dist/public/. .`.
+`build.py` bundles the small files of `src/` into one `index.html`, together with the service worker, the manifest and the icons. Cloudflare Workers serves `dist/public/`, which it builds itself from the `main` branch (`wrangler.jsonc`). The built files at the root of this repository (`index.html`, `en.js`, `sw.js`, `manifest.webmanifest`, icons) are the copy served at the former GitHub Pages address; they go away when that site is switched off.
 
 | Path | What it holds |
 |---|---|

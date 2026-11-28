@@ -3,3 +3,4 @@ dist/
 seed_stock.json
 __pycache__/
 *.pyc
+.wrangler/

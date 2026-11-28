@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres
-"""Output 3: the public site (GitHub Pages): an empty notebook, link-preview tags, screenshots; never any personal data."""
+"""Output 3: the public site (Cloudflare Workers): an empty notebook, link-preview tags, screenshots; never any personal data."""
 import os
 import shutil
 

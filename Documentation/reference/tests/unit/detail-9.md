@@ -50,6 +50,13 @@ The « new version available » banner: when it is offered, only once, and what 
 - the app looks for a new version each time it comes back to the screen, never while hidden
 - a failing update check is ignored
 
+### `sw-worker.test.js`
+
+The service worker template: it removes its own old caches only, and never keeps an address a host may redirect.
+
+- a new version drops its old caches and leaves those of other applications
+- the page is kept under the folder address, not under index.html
+
 ### `util.test.js`
 
 Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, ids, URLs and dates.
