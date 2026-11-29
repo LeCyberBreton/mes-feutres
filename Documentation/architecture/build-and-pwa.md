@@ -17,8 +17,8 @@ How the small files become one page, the three outputs, the service worker and t
 
 What happens to the sources:
 
-- **JavaScript**: files in `index.json` order; licence lines, JSDoc blocks, whole-line comments and blank lines are removed (`//#…` markers stay), then `compact.py` removes the indentation and trailing spaces of the lines of code (lines are never joined, strings, templates, regular expressions and comments are left alone); the English dictionary replaces `/*EN*/{}/*END*/`; the whole is wrapped in one function (an IIFE).
-- **CSS**: files in `index.json` order, comments removed.
+- **JavaScript**: files in `index.json` order; licence lines, JSDoc blocks, whole-line comments and blank lines are removed (`//#…` markers stay), `trim.py` removes the one-line block comments that follow code (`/*…*/` build markers stay), then `compact.py` removes the indentation and trailing spaces of the lines of code (lines are never joined, strings, templates, regular expressions and comments are left alone); the English dictionary replaces `/*EN*/{}/*END*/`; the whole is wrapped in one function (an IIFE).
+- **CSS**: files in `index.json` order, comments removed, as well as the line ends and indentation after `{`, `}`, `;` and `,`.
 - **Catalogue**: the product folders become one JSON text embedded in the page.
 - **Templates** (`src/html/*.html`, `sw.js`, `lisez-moi.txt`): `{{name}}` placeholders filled by `render()`.
 

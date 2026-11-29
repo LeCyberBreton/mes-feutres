@@ -89,10 +89,10 @@ Rule: the page is kept light: lines of code are unindented without touching stri
 - en.js holds the translations; the page loads it only when the language is English, and does not hold them; the service
 - The loader in the head and detectLang() read the same key and apply the same rule.
 
-### `test_images.py`
+### `test_trim.py`
 
-Rule: the pictures of docs/img weigh on every clone of the repository for good, so only those that are used are kept, and they stay light.
+Rule: the page loses the block comments after code and the needless line ends of the styles, and nothing else.
 
-- A picture that no README and no manifest (the French screenshots) names is deleted: it would only weigh on the repository.
+- Markers, strings, templates, regular expressions and comments that start a line stay.
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

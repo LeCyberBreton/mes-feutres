@@ -2,8 +2,15 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [structure](index.md)
 
-### `test_images.py` (continued)
+### `test_trim.py` (continued)
 
+- A line end that separates two words of a value stays.
+
+### `test_images.py`
+
+Rule: the pictures of docs/img weigh on every clone of the repository for good, so only those that are used are kept, and they stay light.
+
+- A picture that no README and no manifest (the French screenshots) names is deleted: it would only weigh on the repository.
 - No picture over 330 kB, no more than 4.6 MB in all (screenshots are quantized to 256 colours).
 
 ### `test_icons.py`
