@@ -43,7 +43,7 @@ Code that must exist only in the pages that run by themselves (service worker, b
 
 ## Hosting
 
-`wrangler.jsonc` describes a Cloudflare Worker that holds static files only: `npx wrangler deploy` runs `python3 build.py`, then sends `dist/public/`. The repository is linked to the Worker in the Cloudflare dashboard, which deploys each push to `main`. The host redirects `/index.html` to `/`, and a redirected answer cannot serve a navigation: the worker therefore keeps the page under `./` only.
+`wrangler.jsonc` describes a Cloudflare Worker that holds static files only, served at <https://mes-feutres.lecyberbreton.workers.dev/>: `npx wrangler deploy` runs `python3 build.py`, then sends `dist/public/`. The code is pushed to GitHub first, then deployed, by the link between the repository and the Worker or by hand (see [privacy and release](../guidelines/privacy-and-release.md)). The host redirects `/index.html` to `/`, and a redirected answer cannot serve a navigation: the worker therefore keeps the page under `./` only.
 
 ## Installable app
 
