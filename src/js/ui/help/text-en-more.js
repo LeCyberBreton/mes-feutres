@@ -29,7 +29,7 @@ function helpMoreEN(local) {
     <p>You can also export a copy: ⋯ › <b>Backup and restore</b>.</p>
     <p>To <b>combine</b> another person’s backup with your data, open it in the same place: the app offers to <b>add what is missing</b> without touching your data, or to let the backup win.</p>`]);
   if (STANDALONE) a.push(['share', 'Install it like an app', `
-    <p>To have it on your home screen, like a real app:</p>
+    <p>To have it on your home screen, like a real app, open ⋯ › <b>Install the app</b>: the steps for your phone are shown. In short:</p>
     <ul><li><b>iPhone (Safari)</b>: tap the Share button, then <b>Add to Home Screen</b>.</li>
     <li><b>Android (Chrome)</b>: tap the ⋮ menu, then <b>Install app</b> (or <b>Add to Home screen</b>).</li></ul>
     <p>When a new version is available, a banner at the top of the screen says so: one tap reloads the app.</p>

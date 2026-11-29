@@ -13,8 +13,9 @@ def _regex_ok(prev, word):
     return prev == '' or prev in AFTER or word in WORDS
 
 
-def kept_newlines(js):
-    """The positions of the line ends that must stay as they are: inside a template, or inside a block comment."""
+def kept_newlines(js, blocks=None):
+    """The positions of the line ends that must stay as they are: inside a template, or inside a block comment.
+    A list given as `blocks` receives the (start, end) of each block comment of the code."""
     keep, stack, i, n, prev, word = set(), [], 0, len(js), '', ''
     while i < n:
         c = js[i]
@@ -46,6 +47,8 @@ def kept_newlines(js):
             end = js.find('*/', i + 2)
             end = n if end < 0 else end + 2
             keep.update(k for k in range(i, end) if js[k] == '\n')
+            if blocks is not None:
+                blocks.append((i, end))
             i = end
         elif c == '/' and _regex_ok(prev, word):
             i += 1

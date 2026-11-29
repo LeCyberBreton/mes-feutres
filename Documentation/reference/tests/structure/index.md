@@ -17,7 +17,8 @@ Structure tests (Python unittest): they check the rules of the code base, not th
 - [`test_i18n.py`](detail-1.md) — Rule: every French sentence shown by the application has its English text, and nothing is left over.
 - [`test_build.py`](detail-1.md) — Rule: the build is reproducible and its public page is complete, clean and valid.
 - [`test_lean_page.py`](detail-1.md) — Rule: the page is kept light: lines of code are unindented without touching strings, templates, regular expressions or comments, and the public site serves the English dictionary as a file.
-- [`test_images.py`](detail-1.md) — Rule: the pictures of docs/img weigh on every clone of the repository for good, so only those that are used are kept, and they stay light.
+- [`test_trim.py`](detail-1.md) — Rule: the page loses the block comments after code and the needless line ends of the styles, and nothing else.
+- [`test_images.py`](detail-2.md) — Rule: the pictures of docs/img weigh on every clone of the repository for good, so only those that are used are kept, and they stay light.
 - [`test_icons.py`](detail-2.md) — Rule: the icons have the sizes the manifest announces, wear the colours of the interface and, for the maskable one, keep their art in the safe zone.
 - [`test_documentation.py`](detail-2.md) — Rule: the Documentation folder is complete, up to date, short per page and free of broken links.
 

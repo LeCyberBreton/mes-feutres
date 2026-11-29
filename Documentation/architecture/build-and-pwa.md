@@ -17,8 +17,8 @@ How the small files become one page, the three outputs, the service worker and t
 
 What happens to the sources:
 
-- **JavaScript**: files in `index.json` order; licence lines, JSDoc blocks, whole-line comments and blank lines are removed (`//#…` markers stay), then `compact.py` removes the indentation and trailing spaces of the lines of code (lines are never joined, strings, templates, regular expressions and comments are left alone); the English dictionary replaces `/*EN*/{}/*END*/`; the whole is wrapped in one function (an IIFE).
-- **CSS**: files in `index.json` order, comments removed.
+- **JavaScript**: files in `index.json` order; licence lines, JSDoc blocks, whole-line comments and blank lines are removed (`//#…` markers stay), `trim.py` removes the one-line block comments that follow code (`/*…*/` build markers stay), then `compact.py` removes the indentation and trailing spaces of the lines of code (lines are never joined, strings, templates, regular expressions and comments are left alone); the English dictionary replaces `/*EN*/{}/*END*/`; the whole is wrapped in one function (an IIFE).
+- **CSS**: files in `index.json` order, comments removed, as well as the line ends and indentation after `{`, `}`, `;` and `,`.
 - **Catalogue**: the product folders become one JSON text embedded in the page.
 - **Templates** (`src/html/*.html`, `sw.js`, `lisez-moi.txt`): `{{name}}` placeholders filled by `render()`.
 
@@ -48,6 +48,8 @@ Code that must exist only in the pages that run by themselves (service worker, b
 ## Installable app
 
 `page/manifest.py` writes the manifest: name, icons (180, 192, 512 and a maskable 512, drawn by `tools/artwork/`), colours, shortcuts (`?go=` opens a screen, handled by `boot/deeplink.js`) and, for the public site, screenshots from `docs/img/fr/`.
+
+The app itself offers the installation (`js/ui/install/`, public and standalone pages only): on a phone, in the browser, a card on the home screen opens the sheet « install » with the steps of that device. Where the browser sends `beforeinstallprompt`, one button replaces the steps. The card goes away once refused or installed (`localStorage` key `feutres-install`); the menu keeps the sheet while the app is not opened from its icon.
 
 ## Next
 

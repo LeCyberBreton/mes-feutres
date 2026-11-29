@@ -17,6 +17,7 @@ const SKELETON = () => `
   <div class="statrow"><div class="stat" data-r="stat"></div>${langBtn()}</div>
 </header>
 <div class="homesearch"><label class="search">${ic('search')}<input type="search" data-in="hq" placeholder="${T('Numéro, couleur, note…')}" aria-label="${T('Rechercher coffrets et feutres')}" autocomplete="off" enterkeyhint="search"></label><button class="ibtn" data-act="find" aria-label="${T('Trouver par couleur')}">${ic('palette')}</button></div>
+<div data-r="inst"></div>
 <div data-r="tour"></div>
 <div class="tiles" data-r="tiles"></div>
 <div data-r="proj"></div>

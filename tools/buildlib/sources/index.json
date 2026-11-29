@@ -2,6 +2,7 @@
   "about": "Reads the sources of the application: JavaScript, CSS, catalogue and English dictionary.",
   "order": [
     "compact.py",
+    "trim.py",
     "js.py",
     "css.py",
     "data.py",

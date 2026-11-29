@@ -64,6 +64,7 @@ A photo becomes a numbered A4 page (*Precise*, 30 colors asked, 26 found in this
 
 1. Open **<https://mes-feutres.lecyberbreton.workers.dev/>** on your phone.
 2. Install it before entering anything, then always open it from its icon.
+   On a phone, the app offers it and shows the steps (also under ⋯ › *Install the app*).
    iPhone (Safari): Share › *Add to Home Screen*. Android (Chrome): ⋮ › *Install app*.
 3. Follow the one-minute tour. It starts on its own the first time.
 4. Tap a set, tap a dot, and count your markers. Add your own sets with the **+** button.

@@ -10,5 +10,6 @@ Notice, tour entrances and about.
 - `tour-entry.css` — Entrances to the tour: invitation for returning users and the button at the top of the notice.
 - `about.css` — About sheet: licence, links and source code buttons.
 - `update.css` — The « Nouvelle version disponible » banner above the bottom bar.
+- `install.css` — The install sheet: numbered steps, the address to copy and the warning about data already entered.
 
 [detail-1.md →](detail-1.md)

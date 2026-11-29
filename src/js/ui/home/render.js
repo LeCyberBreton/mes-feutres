@@ -16,6 +16,7 @@ function renderHome() {
   document.body.dataset.tab = pro ? 'pro' : 'col';
   bbarSync(homeTab(), { pro: pjAll().length, sets: M.prods.reduce((n, P) => n + P.sets.length, 0), cart: t.cart });
   setR(document, 'tiles', tilesHTML(t));
+  setR(document, 'inst', instCardHTML());
   setR(document, 'tour', pro ? '' : tourInviteHTML());
   setR(document, 'proj', pro ? projHomeHTML() : '');
   setR(document, 'bk', pro ? '' : bkBannerHTML());

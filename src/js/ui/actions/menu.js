@@ -23,6 +23,7 @@ Object.assign(ACT, {
     it.push({ t: T('Exporter le nuancier (PDF, CSV)'), i: 'down', fn: () => openLayer('export', {}) });
     it.push({ t: T('Sauvegarde et restauration'), i: 'save', fn: () => openLayer('backup') });
     it.push({ h: T('Réglages et aide') });
+    if (instPossible()) it.push({ t: T('Installer l’application'), s: T('Sur l’écran d’accueil de ton téléphone'), i: 'down', fn: () => openLayer('install') });
     it.push({ t: T('Notice d’utilisation'), i: 'book', fn: () => openLayer('help') });
     it.push({ t: T('Visites guidées'), s: T('Découverte et visites par thème'), k: 'buy', i: 'compass', fn: tourChoose });
     it.push({ t: T('Thème'), s: themeLabel(getTheme()), i: 'moon', fn: () => openThemeMenu() });

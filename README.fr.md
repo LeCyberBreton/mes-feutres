@@ -64,6 +64,7 @@ Une photo devient une page A4 numérotée (*Précis*, 30 couleurs demandées, 26
 
 1. Ouvre **<https://mes-feutres.lecyberbreton.workers.dev/>** sur ton téléphone.
 2. Installe-la avant de saisir quoi que ce soit, puis ouvre-la toujours depuis son icône.
+   Sur un téléphone, l’appli te le propose et affiche les étapes (aussi dans ⋯ › *Installer l’application*).
    iPhone (Safari) : Partager › *Sur l’écran d’accueil*. Android (Chrome) : ⋮ › *Installer l’application*.
 3. Suis la visite d’une minute, qui se lance toute seule la première fois.
 4. Touche un coffret, touche une pastille et compte tes feutres. Ajoute tes coffrets avec le bouton **+**.
