@@ -2,6 +2,14 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.32 — 2026-11-29
+
+### Ajouté
+- **Couleurs du Languo 238.** Les numéros 1 à 234 ont leur couleur, relevée sur photos d’un nuancier fait main (approximative) : ils entrent dans la recherche par couleur, les projets, la page A4 et « Quoi acheter ? ». Les numéros 235 à 238, absents du nuancier, restent sans couleur. Une couleur que tu as réglée toi-même reste prioritaire.
+
+### Modifié
+- Guide intégré : les nouveautés les plus anciennes sur la page A4 laissent la place.
+
 ## 2.31 — 2026-11-28
 
 ### Ajouté

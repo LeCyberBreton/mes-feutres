@@ -14,8 +14,9 @@ function helpStartFR(local) {
   a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'Nouveautés de la version 2.31', `
+  a.push(['spark', 'Nouveautés de la version 2.32', `
     <ul>${STANDALONE ? '<li><b>Installer l’appli sur ton téléphone</b> : l’écran d’accueil te le propose, avec les étapes de ton téléphone ; elles restent dans ⋯ › Installer l’application.</li>' : ''}
+    <li><b>Languo 238 a ses couleurs</b> : les numéros 1 à 234, relevés sur un nuancier (approximatifs) ; 235 à 238 restent à définir.</li>
     <li><b>L’appli change d’adresse</b> : <b>mes-feutres.lecyberbreton.workers.dev</b>. Ton carnet est lié à l’adresse : à l’ancienne, fais une sauvegarde (⋯ › Sauvegarde et restauration), puis restaure-la à la nouvelle. Les pages A4 gardées avec un projet ne sont pas dans la sauvegarde.</li>
     <li><b>La page A4 se calcule plus vite</b>, à l’identique : environ un tiers de temps en moins en Précis et en Ultra, et deux fois moins encore pour un nouveau calcul où seuls le nombre de couleurs ou les feutres changent.</li>
     <li><b>Le calcul de la page A4 ne bloque plus l’écran</b> : il tourne à part, le bouton <b>Interrompre le calcul</b> répond tout de suite, l’écran reste allumé pendant le calcul, et si le téléphone s’est quand même mis en veille, le calcul repart tout seul au retour.</li>
@@ -37,10 +38,6 @@ function helpStartFR(local) {
     <li><b>Voir la solution</b> d’une page A4 : le dessin déjà colorié, protégé par une question et un petit calcul pour ne pas gâcher la surprise ; les contours et les numéros peuvent être masqués.</li>
     <li><b>Enregistrer sur le téléphone</b> : le PDF et le SVG de la page A4 sont téléchargés sur le téléphone (sur iPhone, choisis « Enregistrer dans Fichiers »).</li>
     <li><b>Un projet de page A4 s’ouvre sur le coloriage vide</b>, à agrandir ou à enregistrer de nouveau ; <b>Lecture des couleurs</b> montre la palette numérotée de la page.</li>
-    <li><b>Précis, plus fidèle</b> : les traits fins et clairs (liseré, frettes) sont gardés comme zones à laisser en blanc, et les angles restent nets. Le calcul est un peu plus long.</li>
-    <li><b>De 6 à 99 couleurs</b> pour la page A4 (6, 10, 20, 30, 50, 70 ou 99) : plus fidèle avec une grande gamme, ou plus difficile à colorier. Jusqu’à 30, la légende se place là où elle laisse le plus de place au dessin ; au-delà, elle passe sur une 2ᵉ page du PDF (et dans un second SVG), sauf si la photo en donne moins et laisse de la place.</li>
-    <li><b>Page A4 plus fidèle</b> : la finesse <b>Précis</b> fait beaucoup de petites zones, toutes numérotées ; <b>Vitrail</b> transforme les plombs d’un vitrail ou d’un dessin à contours noirs en zones à colorier avec ton feutre le plus foncé.</li>
-    <li><b>Coloriage mystère</b> : chaque zone est découpée en cellules de 18, 13, 9, 6, 4 ou 3 mm ; le dessin n’apparaît qu’une fois colorié. Avec les plus petites, les chiffres descendent vers 1,3 mm : colorie avec une loupe et un bon éclairage.</li>
     <li><b>Redresser la photo</b> : en mode <b>Libre</b>, fais glisser les 4 coins sur les bords de l’image, ils sont trouvés tout seuls sur un fond uni ; en <b>A4 portrait</b> ou <b>A4 paysage</b>, tu cadres une zone aux proportions d’une feuille A4.</li>
     <li><b>Page A4 à colorier</b> : dans <b>Projets</b>, touche le bouton image puis « Page A4 à colorier » pour transformer une photo en page numérotée prête à imprimer (PDF ou SVG), avec les feutres de ta collection. Le calcul se fait sur ton téléphone, hors connexion.</li>
     <li>Tu peux choisir l’orientation, la finesse, le nombre de couleurs, et ne garder que les feutres que tu as en réserve.</li>

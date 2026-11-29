@@ -2,6 +2,14 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.32 — 2026-11-29
+
+### Added
+- **Languo 238 colors.** Numbers 1 to 234 have their color, read from photos of a hand-made swatch chart (approximate): they now take part in the color search, projects, the A4 page and “What to buy?”. Numbers 235 to 238, not on the chart, stay without a color. A color you set yourself still wins.
+
+### Changed
+- Built-in guide: the oldest news about the A4 page makes room.
+
 ## 2.31 — 2026-11-28
 
 ### Added

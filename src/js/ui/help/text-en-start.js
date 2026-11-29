@@ -14,8 +14,9 @@ function helpStartEN(local) {
   a.push(['book', 'What is this app for?', `
     <p><b>My markers</b> is your notebook for coloring markers: free, no account, no ads. Each set (GuangNa, Flysea, Languo, Chen Rui…) is stored with all its numbers, shown as dots in the marker’s color.</p>
     <p>For each number, you note how many spares you have <b>in stock</b>, whether it is <b>out of stock</b> (you no longer have it) and whether you want to <b>buy it again</b>. A photo of a coloring page tells you which markers in your collection come closest.</p>${local ? '\n    <p>Your data stays <b>on this device</b>: nothing is sent, nothing is tracked.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'What’s new in version 2.31', `
+  a.push(['spark', 'What’s new in version 2.32', `
     <ul>${STANDALONE ? '<li><b>Install the app on your phone</b>: the home screen offers it, with the steps for your phone; they stay under ⋯ › Install the app.</li>' : ''}
+    <li><b>Languo 238 has its colors</b>: numbers 1 to 234, read from a swatch chart (approximate); 235 to 238 are still to be set.</li>
     <li><b>The app has a new address</b>: <b>mes-feutres.lecyberbreton.workers.dev</b>. Your notebook is tied to the address: at the old one, make a backup (⋯ › Backup and restore), then restore it at the new one. The A4 pages kept with a project are not in the backup.</li>
     <li><b>The A4 page is calculated faster</b>, exactly the same: about a third less time in Precise and Ultra, and half again for a new calculation where only the number of colors or the markers change.</li>
     <li><b>The A4 page calculation no longer freezes the screen</b>: it runs on its own, the <b>Stop</b> button answers at once, the screen stays on during the calculation, and if the phone went to sleep anyway, the calculation starts again when you come back.</li>
@@ -37,10 +38,6 @@ function helpStartEN(local) {
     <li><b>See the solution</b> of an A4 page: the picture already colored, guarded by a question and a little sum so the surprise is not spoiled; the outlines and the numbers can be hidden.</li>
     <li><b>Save on your phone</b>: the PDF and the SVG of the A4 page are downloaded to the phone (on an iPhone, choose « Save to Files »).</li>
     <li><b>An A4 page project opens on the blank page</b>, to enlarge or save again; <b>Color reading</b> shows the numbered palette of the page.</li>
-    <li><b>A more faithful Precise</b>: thin light lines (a binding, frets) are kept as areas to leave white, and corners stay sharp. It takes a little longer.</li>
-    <li><b>6 to 99 colors</b> for the A4 page (6, 10, 20, 30, 50, 70 or 99): closer to the photo with a large range, or harder to color. Up to 30, the legend goes where it leaves the most room for the drawing; above, it moves to a 2nd page of the PDF (and to a second SVG), unless the photo gives fewer and leaves room.</li>
-    <li><b>A closer A4 page</b>: the <b>Precise</b> level of detail makes many small areas, all numbered; <b>Stained glass</b> turns the leads of a stained glass or of an outlined drawing into areas to color with your darkest marker.</li>
-    <li><b>Mystery coloring</b>: every area is cut into cells of 18, 13, 9, 6, 4 or 3 mm; the picture only shows once colored. With the smallest ones the digits go down to about 1.3 mm: color with a magnifier and good light.</li>
     <li><b>Straighten the photo</b>: in <b>Free</b> mode, drag the 4 corners onto the edges of the picture, they are found by themselves on a plain background; in <b>A4 portrait</b> or <b>A4 landscape</b>, you frame a zone with the proportions of an A4 sheet.</li>
     <li><b>A4 coloring page</b>: in <b>Projects</b>, tap the picture button, then « A4 coloring page », to turn a photo into a numbered page ready to print (PDF or SVG), using the markers of your collection. It is made on your phone, offline.</li>
     <li>Choose the orientation, the level of detail, the number of colors, and keep only the markers you have in stock.</li>

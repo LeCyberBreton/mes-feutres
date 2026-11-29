@@ -42,7 +42,7 @@ test('only the kinds that have markers with a colour are counted, with how many 
   const st = A.kindStats();
   assert.deepEqual(Object.keys(st).sort(), ['acrylic', 'alcohol', 'gel']);
   assert.equal(st.alcohol.n - st.alcohol.have, 1);
-  assert.equal(st.acrylic.n, 360 + 164);
+  assert.equal(st.acrylic.n, 360 + 164 + 234);
 });
 
 test('nearest() can be restricted to one kind: the nearest marker of that kind, never a marker of another', () => {

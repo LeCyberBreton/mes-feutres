@@ -31,7 +31,7 @@ test('each filter keeps only the matching markers', () => {
 test('"nocol" lists the markers whose colour is not known yet', () => {
   const set = setup();
   assert.equal(A.filtered(set, 'nocol').every(m => !m.color), true);
-  assert.equal(A.filtered(A.M.smap['lg-238'], 'nocol').length, 238);
+  assert.deepEqual(nums(A.filtered(A.M.smap['lg-238'], 'nocol')), ['235', '236', '237', '238']);
 });
 
 test('a number is found whole or without its leading zeros; text is found without accents or case', () => {

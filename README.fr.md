@@ -78,7 +78,7 @@ Liens pratiques (à ajouter à l’adresse) : `?go=cart` liste de courses · `?g
 |---|---|---|---|
 | GuangNa, marqueurs acryliques | acrylique | 360 (numéros 600–959) et 120 | 360. Pour le 120, tu saisis les numéros de tes capuchons |
 | Flysea, marqueurs fins 0,7–1 mm (ZX-1805) | acrylique | 164 (001–010, 013–166) | 164 |
-| Languo, marqueurs | acrylique | 238 (1–238) | Aucune pour l’instant : définis celles qu’il te faut |
+| Languo, marqueurs | acrylique | 238 (1–238) | 1 à 234 ; définis 235 à 238 si tu les as |
 | Languo, stylos gel 1 mm | gel | Standard BG 144 et Glitter SG 72 | 144 et 72 |
 | Chen Rui, feutres à alcool | alcool | 80 (numéros 1 à 198 et 12 gris CG, GG, BG, WG) | 80 |
 

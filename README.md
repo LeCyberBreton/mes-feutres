@@ -78,7 +78,7 @@ Handy links (add them to the address): `?go=cart` shopping list · `?go=out` out
 |---|---|---|---|
 | GuangNa, acrylic markers | acrylic | 360 (numbers 600–959) and 120 | 360. For the 120, you enter the numbers printed on your caps |
 | Flysea, fine markers 0.7–1 mm (ZX-1805) | acrylic | 164 (001–010, 013–166) | 164 |
-| Languo, markers | acrylic | 238 (1–238) | None yet: set the ones you need |
+| Languo, markers | acrylic | 238 (1–238) | 1 to 234; set 235 to 238 if you have them |
 | Languo, gel pens 1 mm | gel | Standard BG 144 and Glitter SG 72 | 144 and 72 |
 | Chen Rui, alcohol markers | alcohol | 80 (numbers 1–198 and 12 grays CG, GG, BG, WG) | 80 |
 
