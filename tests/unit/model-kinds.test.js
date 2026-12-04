@@ -12,7 +12,7 @@ const build = state => { A.set('S', A.norm(state || {})); A.set('M', A.buildMode
 const kindsOf = M => Object.fromEntries(M.prods.map(p => [p.id, p.kind]));
 
 test('the catalogue says what each product is made of', () => {
-  assert.deepEqual(kindsOf(build()), { 'chenrui-alcool': 'alcohol', 'flysea-zx1805': 'acrylic', 'guangna-acryl': 'acrylic', 'languo-238': 'acrylic', 'languo-gel': 'gel' });
+  assert.deepEqual(kindsOf(build()), { 'chenrui-alcool': 'alcohol', 'flysea-zx1805': 'acrylic', 'guangna-acryl': 'acrylic', 'languo-gel': 'gel', 'languo-gel-06': 'gel' });
 });
 
 test('the person can change the kind of a product; an unknown value and a product without one give « other »', () => {
@@ -28,7 +28,7 @@ test('a product the person added takes its kind from its name until a kind is ch
 test('a name that says « alcool », « acrylique » or « gel » tells the kind; other names tell nothing', () => {
   const g = A.kindGuess;
   assert.deepEqual(['Feutres à alcool', 'Alcohol markers', 'Marqueurs acryliques', 'Stylos gel 1 mm', 'Gel pens'].map(g), ['alcohol', 'alcohol', 'acrylic', 'gel', 'gel']);
-  assert.deepEqual(['', 'Marqueurs 234 couleurs', 'Gélules', 'Angel'].map(g), ['', '', '', '']);
+  assert.deepEqual(['', 'Marqueurs 238 couleurs', 'Gélules', 'Angel'].map(g), ['', '', '', '']);
 });
 
 test('the kinds have names and make the choices of a form', () => {
@@ -42,7 +42,7 @@ test('only the kinds that have markers with a colour are counted, with how many 
   const st = A.kindStats();
   assert.deepEqual(Object.keys(st).sort(), ['acrylic', 'alcohol', 'gel']);
   assert.equal(st.alcohol.n - st.alcohol.have, 1);
-  assert.equal(st.acrylic.n, 360 + 164 + 234);
+  assert.equal(st.acrylic.n, 360 + 164);
 });
 
 test('nearest() can be restricted to one kind: the nearest marker of that kind, never a marker of another', () => {
@@ -58,7 +58,7 @@ test('nearest() can be restricted to one kind: the nearest marker of that kind, 
 });
 
 test('a product that changes kind moves its markers with it', () => {
-  build({ p: { 'languo-gel': { k: 'alcohol' } } });
+  build({ p: { 'languo-gel': { k: 'alcohol' }, 'languo-gel-06': { k: 'alcohol' } } });
   const hits = A.nearest('E8352B', { n: 200, kind: 'alcohol' });
   assert.ok(hits.some(h => h.m.set.product.id === 'languo-gel'));
   assert.equal(A.nearest('E8352B', { n: 5, kind: 'gel' }).length, 0);

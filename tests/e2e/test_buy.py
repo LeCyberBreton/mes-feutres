@@ -3,7 +3,7 @@
 """Rule: « Quoi acheter » proposes only the sets you do not own; a set goes on the shopping list and comes home with « Acheté »."""
 import helpers
 
-FAR = ['EEB2E5', '9D8D9A']          # two colours of the Flysea set, far from every other set of the catalogue
+FAR = ['D071CD', '9D8D9A']          # two colours of the Flysea set, far from every other set of the catalogue
 GONE = {'e': {'fl-164': {'z': 1}}, 'p': {'flysea-zx1805': {'z': 1}}}
 
 

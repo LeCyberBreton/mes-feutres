@@ -8,8 +8,8 @@ The catalogue of known products: one folder per product, one file per set (its n
 
 - [`guangna-acryl/`](guangna-acryl/index.md) — Product GuangNa Marqueurs acryliques: its identity, then its sets. *(3 files, 0 items)*
 - [`flysea-zx1805/`](flysea-zx1805/index.md) — Product Flysea Marqueurs fins 0,7–1 mm (ZX-1805): its identity, then its sets. *(2 files, 0 items)*
-- [`languo-238/`](languo-238/index.md) — Product Languo Marqueurs 234 couleurs: its identity, then its sets. *(2 files, 0 items)*
 - [`languo-gel/`](languo-gel/index.md) — Product Languo Stylos gel 1 mm: its identity, then its sets. *(3 files, 0 items)*
+- [`languo-gel-06/`](languo-gel-06/index.md) — Product Languo Stylo gel 0.6 mm: its identity, then its sets. *(2 files, 0 items)*
 - [`chenrui-alcool/`](chenrui-alcool/index.md) — Product Chen Rui Feutres à alcool: its identity, then its sets. *(2 files, 0 items)*
 
 

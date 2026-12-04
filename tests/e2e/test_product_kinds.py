@@ -11,7 +11,7 @@ class ProductKinds(helpers.AppCase):
 
     def test_the_kind_of_a_product_is_changed_from_its_sheet(self):
         """Languo gel pens become acrylic: the product says so, and a project then offers two kinds only."""
-        page = self.open_page(nb=helpers.notebook(j={'old': PROJECT}))
+        page = self.open_page(nb=helpers.notebook(j={'old': PROJECT}, p={'languo-gel-06': {'z': 1}}))
         page.click('.pcard[data-pid="languo-gel"]')
         self.assertIn('Gel', page.inner_text('[data-r="psub"]'))
         page.click('[data-act="pmenu"]')

@@ -5,10 +5,10 @@ All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.m
 ## 2.34 — 2026-12-04
 
 ### Added
-- **Languo 234 colors.** All 234 numbers have their color, read from photos of a hand-made swatch chart (approximate): they now take part in the color search, projects, the A4 page and “What to buy?”. A color you set yourself still wins.
+- **Colors for the Languo 0.6 mm gel pens (“234 colors” set).** All 234 numbers have their color, read from photos of a hand-made swatch chart (approximate): they now take part in the color search, projects, the A4 page and “What to buy?”. A color you set yourself still wins.
 
 ### Changed
-- **The Languo 238 set becomes “234 colors”** (numbers 1 to 234, “234-color markers”). Your stock, favorites and notes are kept; a color set by hand for a number from 235 to 238 is no longer used.
+- **The “Languo 238” set becomes “234 colors” and the “238-color markers” product becomes “Gel pen 0.6 mm”**: it only has 234 numbers, and they are gel pens, not acrylic markers. Your stock, favorites and notes for the set are kept; a color set by hand for a number from 235 to 238 is no longer used.
 
 ## 2.33 — 2026-12-04
 

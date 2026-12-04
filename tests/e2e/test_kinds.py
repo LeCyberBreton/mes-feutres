@@ -7,7 +7,7 @@ import tempfile
 import fixtures
 import helpers
 
-ACRYLIC = ('GuangNa', 'Flysea', 'Languo')
+ACRYLIC = ('GuangNa', 'Flysea')
 
 
 class Kinds(helpers.AppCase):
