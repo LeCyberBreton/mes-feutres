@@ -10,7 +10,7 @@ The screen machinery: layer stack, history (Android back), regions, toast, sheet
 - [`kinds.js`](detail-1.md) — The registry of layer kinds. Each kind (product, marker, cart…) adds draw / update / close to it.
 - [`history.js`](detail-1.md) — Android / browser « back » closes the top sheet instead of leaving the app (installed and web builds only).
 - [`regions.js`](detail-1.md) — Region rendering: find the layer of an element and rewrite a [data-r] region only when its HTML changed.
-- [`layers.js`](detail-1.md) — openLayer() / closeLayer(): create and remove a sheet.
+- [`layers.js`](detail-1.md) — openLayer() / askClose() / closeLayer(): create and remove a sheet.
 - [`toast.js`](detail-1.md) — The toast message with its optional « Annuler » button.
 - [`status.js`](detail-1.md) — Writes the save status line into every [data-r="stat"] region.
 - [`sheet-head.js`](detail-1.md) — The header shared by the sheets: grab bar, title, subtitle and the close button.

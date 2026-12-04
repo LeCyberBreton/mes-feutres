@@ -14,34 +14,12 @@ function helpStartFR(local) {
   a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'Nouveautés de la version 2.32', `
-    <ul>${STANDALONE ? '<li><b>Installer l’appli sur ton téléphone</b> : l’écran d’accueil te le propose, avec les étapes de ton téléphone ; elles restent dans ⋯ › Installer l’application.</li>' : ''}
-    <li><b>Languo 238 a ses couleurs</b> : les numéros 1 à 234, relevés sur un nuancier (approximatifs) ; 235 à 238 restent à définir.</li>
-    <li><b>L’appli change d’adresse</b> : <b>mes-feutres.lecyberbreton.workers.dev</b>. Ton carnet est lié à l’adresse : à l’ancienne, fais une sauvegarde (⋯ › Sauvegarde et restauration), puis restaure-la à la nouvelle. Les pages A4 gardées avec un projet ne sont pas dans la sauvegarde.</li>
-    <li><b>La page A4 se calcule plus vite</b>, à l’identique : environ un tiers de temps en moins en Précis et en Ultra, et deux fois moins encore pour un nouveau calcul où seuls le nombre de couleurs ou les feutres changent.</li>
-    <li><b>Le calcul de la page A4 ne bloque plus l’écran</b> : il tourne à part, le bouton <b>Interrompre le calcul</b> répond tout de suite, l’écran reste allumé pendant le calcul, et si le téléphone s’est quand même mis en veille, le calcul repart tout seul au retour.</li>
-    <li><b>Finesse Ultra</b> : après <b>Précis</b>, la page A4 la plus détaillée, avec de très petites zones et de très petits chiffres ; colorie-la avec une loupe. La finesse va maintenant de <b>Normal</b> à <b>Ultra</b> (<b>Rapide</b> n’est plus proposé), puis <b>Vitrail</b>.</li>
-    <li><b>Précis garde mieux les détails</b> : un manche de guitare ne devient plus une tache blanche, les reflets sont mieux lissés et les couleurs sombres mieux séparées.</li>
-    <li><b>Le calcul dit ce qu’il fait</b> : sous « étape 3 sur 10 », le nom de l’étape (choix des feutres, tracé des contours…).</li>
-    <li><b>Voir la solution sans les contours</b> : dans la solution d’une page A4, l’interrupteur <b>Masquer les contours et les numéros</b> ne garde que le dessin colorié ; « Enregistrer la solution » enregistre ce qui est affiché.</li>
-    <li><b>Redresser au format A4</b> : en redressant la photo, choisis <b>A4 portrait</b> ou <b>A4 paysage</b>. La zone garde alors les proportions d’une feuille A4 : fais-la glisser pour la déplacer, tire un coin pour l’agrandir ou la réduire (il suit la diagonale). La page prend l’orientation choisie.</li>
-    <li><b>Une seule barre, en bas</b> : <b>Projets</b>, <b>Collection</b>, <b>À racheter</b> et <b>Menu</b>, avec le nombre de projets, de coffrets et de feutres à racheter. Les onglets du haut et le bouton Scanner disparaissent.</li>
-    <li><b>Le bouton image de Projets</b> charge une image ou une photo, puis propose de trouver ses feutres ou d’en faire une page A4.</li>
-    <li><b>Redresser une photo verticale</b> sans faire défiler : la photo s’ajuste à l’écran et les boutons restent visibles.</li>
-    <li><b>La liste d’achat par fournisseur</b> : en haut de « À racheter », trois choix, et une phrase dessous qui dit ce que fait celui qui est pris. <b>Prix des coffrets</b> prend le prix donné à chaque coffret dans la liste. <b>Le moins cher</b> répartit les feutres entre tes fournisseurs pour payer le moins possible, <b>frais de port</b> compris (huit fournisseurs essayés au plus) ; dans la comparaison, « Le moins cher de chaque feutre » ne compte pas le port. <b>Un seul fournisseur</b> achète tout au même endroit. Le total est toujours affiché en bas, avec le détail par fournisseur ; un bouton d’échange change le fournisseur d’un feutre ; chaque fournisseur a « Copier » et « Tout acheté ». Sur la fiche d’un feutre, décoche <b>Vendu ici</b> chez un fournisseur qui ne le vend pas.</li>
-    <li><b>Plusieurs gammes sur un coloriage</b> : coche acryliques, gel pens, alcool… pour les combiner sur une page A4 ou dans un projet. Le <b>pailleté</b> n’est jamais choisi tout seul ; avec <b>Pailleté en touches</b>, tu remplaces toi-même un feutre par un pailleté.</li>
-    <li><b>Par couleur ou par taille</b> : le feutre le plus proche de chaque couleur, ou une gamme pour les petites zones (le gel) et une autre pour les grandes (l’acrylique). Sur une page A4, le dessin entier s’affiche avec les petites zones hachurées et le seuil se règle sans refaire le calcul ; sur un projet, ajoute la photo du coloriage en entier.</li>
-    <li><b>Types de coffret</b> (standard, pailleté, métallisé, fluo, pastel, ou le tien) dans la fiche d’un coffret.</li>
-    <li><b>Fournisseurs</b> (Menu ⋯ › Fournisseurs) : une liste à toi, distincte des marques ; sur chaque feutre, un prix et un lien par fournisseur, le meilleur prix signalé, et « Même prix pour tout le coffret ».</li>
-    <li><b>Visites guidées par thème</b> : Menu ⋯ › Visites guidées, la page A4, les gammes et les tailles, les fournisseurs.</li>
-    <li><b>À propos</b> : les notes de version et un lien pour signaler un problème. Rappel : les pages A4 gardées avec un projet ne sont pas dans la sauvegarde.</li>
-    <li><b>Voir la solution</b> d’une page A4 : le dessin déjà colorié, protégé par une question et un petit calcul pour ne pas gâcher la surprise ; les contours et les numéros peuvent être masqués.</li>
-    <li><b>Enregistrer sur le téléphone</b> : le PDF et le SVG de la page A4 sont téléchargés sur le téléphone (sur iPhone, choisis « Enregistrer dans Fichiers »).</li>
-    <li><b>Un projet de page A4 s’ouvre sur le coloriage vide</b>, à agrandir ou à enregistrer de nouveau ; <b>Lecture des couleurs</b> montre la palette numérotée de la page.</li>
-    <li><b>Redresser la photo</b> : en mode <b>Libre</b>, fais glisser les 4 coins sur les bords de l’image, ils sont trouvés tout seuls sur un fond uni ; en <b>A4 portrait</b> ou <b>A4 paysage</b>, tu cadres une zone aux proportions d’une feuille A4.</li>
-    <li><b>Page A4 à colorier</b> : dans <b>Projets</b>, touche le bouton image puis « Page A4 à colorier » pour transformer une photo en page numérotée prête à imprimer (PDF ou SVG), avec les feutres de ta collection. Le calcul se fait sur ton téléphone, hors connexion.</li>
-    <li>Tu peux choisir l’orientation, la finesse, le nombre de couleurs, et ne garder que les feutres que tu as en réserve.</li>
-    <li><b>Créer un projet</b> garde la liste des feutres utilisés.</li></ul>`]);
+  a.push(['spark', 'Nouveautés de la version 2.34', `
+    <ul>
+    <li><b>Languo 234</b> : le coffret a ses 234 couleurs (approximatives) et s’appelle maintenant « 234 couleurs ».</li>
+    <li><b>Aide</b> : la rubrique <b>Page A4 à colorier</b> rassemble son mode d’emploi.</li>
+    <li><b>Page A4</b> : <b>Créer un projet</b> est en haut du résultat ; fermer sans l’avoir créé demande d’abord s’il faut enregistrer.</li></ul>
+    <p>Versions précédentes : en bas de cette aide, <b>À propos et licence</b> › <b>Notes de version</b>.</p>`]);
   a.push(['search', 'Retrouver un feutre', `
     <p>Sur l’accueil, touche un coffret pour l’ouvrir. Dans la barre de recherche, tape un <b>numéro</b> (ex. 612), une <b>couleur</b> (ex. « bleu ») ou un mot de tes <b>notes</b>.</p>
     <ul><li>Les boutons <b>Tous · Épuisés · En réserve · À acheter</b> (et <b>Favoris</b>, <b>Avec note</b> quand il y en a) filtrent la liste.</li>

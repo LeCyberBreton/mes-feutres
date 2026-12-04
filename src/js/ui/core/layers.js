@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file openLayer() / closeLayer(): create and remove a sheet.
+ * @file openLayer() / askClose() / closeLayer(): create and remove a sheet.
  */
 
 /**
@@ -22,6 +22,17 @@ function openLayer(kind, props) {
   //#END
   KINDS[kind].draw(L);
   return L;
+}
+
+/**
+ * The person asks to close a sheet (cross, dimmed background, Escape, back button): the sheet closes,
+ * unless the ask hook of its kind keeps it open to put a question first.
+ * @param {Layer} L - the sheet (layer) the function works on
+ * @param {boolean} [fromPop] - true when the back button caused it
+ */
+function askClose(L, fromPop) {
+  const k = KINDS[L.kind];
+  if (!(k && k.ask && k.ask(L))) closeLayer(L, fromPop);
 }
 
 /**

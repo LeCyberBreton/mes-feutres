@@ -32,6 +32,16 @@ function helpToolsEN() {
     <li>The project is kept with its name, notes, status (in progress, done) and a thumbnail of the photo: tap it to enlarge. Markers that are out of stock are already on your shopping list.</li></ul>
     <p>On a marker’s card, <b>Similar colors</b> shows its neighbors in all your sets.</p>
     <p class="tip">For a faithful reading: daylight, no flash, page held flat. The photo is analyzed on your phone and is not sent anywhere.</p>`]);
+  a.push(['palette', 'A4 coloring page', `
+    <p>A photo becomes a numbered page to color with your markers, ready to print. In <b>Projects</b>, tap the picture button, choose a photo, then <b>A4 coloring page</b>.</p>
+    <ul><li><b>Straighten the photo</b>: in <b>Free</b>, drag the 4 corners onto the edges of the picture; in <b>A4 portrait</b> or <b>A4 landscape</b>, frame a zone with the proportions of a sheet.</li>
+    <li><b>Detail</b>: from <b>Normal</b> to <b>Ultra</b>, more and more detail and smaller digits (have a magnifier at hand). <b>Stained glass</b> suits drawings with black outlines.</li>
+    <li><b>6 to 99 colors</b>; above 30, the legend goes to a 2nd page. You can keep only the markers you have in stock.</li>
+    <li><b>Mystery coloring</b>: areas are cut into cells from 18 to 3 mm; the picture only shows once colored.</li>
+    <li>The page is made on your phone, even without a connection.</li>
+    <li>On the result: <b>Create a project</b> keeps the markers and the blank page; save the <b>PDF</b> or the <b>SVG</b> (on an iPhone, “Save to Files”).</li>
+    <li><b>See the solution</b> shows the colored picture, after a question and a little sum; the outlines and the numbers can be hidden.</li></ul>
+    <p class="tip">The full coloring page of a project stays on this device: it is not in the backup.</p>`]);
   a.push(['bag', 'Ranges, sizes and suppliers', `
     <p>A coloring can combine <b>several ranges</b> (acrylic, gel pens, alcohol…): tick them on the « Ranges to combine » card of a project or an A4 page. <b>Glitter</b> is never chosen by itself; with « Glitter as accents », the ⇄ button of a row also offers close glitter markers.</p>
     <ul><li><b>By color</b> takes the closest marker; <b>By size</b> puts one range on the small areas (gel) and another on the large ones. For a project, add the photo of the whole coloring: the size of the areas is <b>estimated</b> and can be corrected row by row. On an A4 page the sizes are exact and the threshold moves without computing the page again.</li>

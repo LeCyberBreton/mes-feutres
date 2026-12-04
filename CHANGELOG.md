@@ -2,13 +2,35 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
-## 2.32 — 2026-11-29
+## 2.34 — 2026-12-04
 
 ### Added
-- **Languo 238 colors.** Numbers 1 to 234 have their color, read from photos of a hand-made swatch chart (approximate): they now take part in the color search, projects, the A4 page and “What to buy?”. Numbers 235 to 238, not on the chart, stay without a color. A color you set yourself still wins.
+- **Languo 234 colors.** All 234 numbers have their color, read from photos of a hand-made swatch chart (approximate): they now take part in the color search, projects, the A4 page and “What to buy?”. A color you set yourself still wins.
 
 ### Changed
-- Built-in guide: the oldest news about the A4 page makes room.
+- **The Languo 238 set becomes “234 colors”** (numbers 1 to 234, “234-color markers”). Your stock, favorites and notes are kept; a color set by hand for a number from 235 to 238 is no longer used.
+
+## 2.33 — 2026-12-04
+
+### Added
+- **Help: an “A4 coloring page” section**, which gathers how it works.
+
+### Changed
+- **Help: “What’s new” only keeps the latest version.** Earlier ones are in About › Release notes.
+
+### Under the hood
+- Lighter public page: the English guide comes with `en.js` (`window.__HELP_EN`), no longer in the page; the artifact and the zip keep it in the page.
+
+## 2.32 — 2026-12-04
+
+### Changed
+- **A4 page: « Create a project » is at the top of the result**, in the action color; « Save the PDF » takes the quiet style.
+
+### Added
+- **No more page lost on closing.** Until the project is created, the cross (like a tap beside the sheet, Escape or the back button) asks: **Save the project and close**, **Close without saving** or **Back to the page**.
+
+### Under the hood
+- `askClose` (`ui/core/layers.js`) and the optional `KINDS.x.ask` hook; `projects/page-a4-leave.js`. Test: `test_page_a4_leave.py`.
 
 ## 2.31 — 2026-11-28
 

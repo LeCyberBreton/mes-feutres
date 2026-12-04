@@ -2,13 +2,35 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
-## 2.32 — 2026-11-29
+## 2.34 — 2026-12-04
 
 ### Ajouté
-- **Couleurs du Languo 238.** Les numéros 1 à 234 ont leur couleur, relevée sur photos d’un nuancier fait main (approximative) : ils entrent dans la recherche par couleur, les projets, la page A4 et « Quoi acheter ? ». Les numéros 235 à 238, absents du nuancier, restent sans couleur. Une couleur que tu as réglée toi-même reste prioritaire.
+- **Couleurs du Languo 234.** Les 234 numéros ont leur couleur, relevée sur photos d’un nuancier fait main (approximative) : ils entrent dans la recherche par couleur, les projets, la page A4 et « Quoi acheter ? ». Une couleur que tu as réglée toi-même reste prioritaire.
 
 ### Modifié
-- Guide intégré : les nouveautés les plus anciennes sur la page A4 laissent la place.
+- **Le coffret Languo 238 devient « 234 couleurs »** (numéros 1 à 234, « Marqueurs 234 couleurs »). Tes réserves, favoris et notes sont conservés ; une couleur réglée à la main pour un numéro 235 à 238 n’est plus utilisée.
+
+## 2.33 — 2026-12-04
+
+### Ajouté
+- **Aide : rubrique « Page A4 à colorier »**, qui rassemble son mode d’emploi.
+
+### Modifié
+- **Aide : « Nouveautés » ne garde que la dernière version.** Les précédentes sont dans À propos › Notes de version.
+
+### Sous le capot
+- Page publique allégée : le guide en anglais est servi avec `en.js` (`window.__HELP_EN`), plus dans la page ; l’artefact et le zip le gardent dans la page.
+
+## 2.32 — 2026-12-04
+
+### Modifié
+- **Page A4 : « Créer un projet » est en haut du résultat**, dans la couleur d’action ; « Enregistrer le PDF » passe en style discret.
+
+### Ajouté
+- **Plus de coloriage perdu en fermant.** Tant que le projet n’est pas créé, la croix (comme un toucher à côté, Échap ou le bouton retour) demande : **Enregistrer le projet et fermer**, **Fermer sans enregistrer** ou **Revenir au coloriage**.
+
+### Sous le capot
+- `askClose` (`ui/core/layers.js`) et le crochet facultatif `KINDS.x.ask` ; `projects/page-a4-leave.js`. Test : `test_page_a4_leave.py`.
 
 ## 2.31 — 2026-11-28
 

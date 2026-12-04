@@ -21,7 +21,8 @@ Lighter JavaScript: the block comments written after code on a line are removed 
 The JavaScript sources: one text, comments removed (whole lines, and the block comments after code) and lines unindented, in the order of src/js/index.json.
 
 - **`strip_comments(text)`** — Removes licence lines, JSDoc blocks, whole-line comments and blank lines (build markers //#... stay).
-- **`bundle()`** — All the JavaScript of the application as one text.
+- **`bundle(keep)`** — The JavaScript of the application as one text (keep: which files, by their path below src/js/; all of them by default).
+- **`english_help(path)`** — Whether a file of src/js/ belongs to the English guide.
 - **`version(js)`** — The version number written in the code (APP_VER).
 
 ### `css.py`
@@ -40,10 +41,11 @@ The data sources: the product catalogue (one folder per product) and the English
 
 ### `parts.py`
 
-All the sources of one build, loaded once: version, style sheet, catalogue and JavaScript (with the English dictionary, or without it for the public site, which serves it as a file: js_lean and en).
+All the sources of one build, loaded once: version, style sheet, catalogue and JavaScript (with the English dictionary, or without it and the English guide for the public site, which serves both as a file: js_lean and en_file).
 
-- **`load()`** — The parts of the page: {'version', 'css', 'cat' (JSON text), 'js', 'js_lean', 'en' (the dictionary), 'en_url'}.
-- **`english_url(dictionary)`** — The address of en.js, with a fingerprint of the dictionary: a changed one is fetched anew, and the page loads the same address at start-up and when the person switches to English.
+- **`load()`** — The parts of the page: {'version', 'css', 'cat' (JSON text), 'js', 'js_lean', 'en_file' (the text of en.js), 'en_url'}.
+- **`english_file(dictionary)`** — The text of en.js: the dictionary (window.__EN) and the English guide (window.__HELP_EN), which is code of the page: the page hands it the two names of its own that the guide uses.
+- **`english_url(text)`** — The address of en.js, with a fingerprint of its text: a changed one is fetched anew, and the page loads the same address at start-up and when the person switches to English.
 - **`seed()`** — The private sample data as JSON text, or None when the file is absent (public checkouts never have it).
 
 

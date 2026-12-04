@@ -28,7 +28,7 @@ test('a product the person added takes its kind from its name until a kind is ch
 test('a name that says « alcool », « acrylique » or « gel » tells the kind; other names tell nothing', () => {
   const g = A.kindGuess;
   assert.deepEqual(['Feutres à alcool', 'Alcohol markers', 'Marqueurs acryliques', 'Stylos gel 1 mm', 'Gel pens'].map(g), ['alcohol', 'alcohol', 'acrylic', 'gel', 'gel']);
-  assert.deepEqual(['', 'Marqueurs 238 couleurs', 'Gélules', 'Angel'].map(g), ['', '', '', '']);
+  assert.deepEqual(['', 'Marqueurs 234 couleurs', 'Gélules', 'Angel'].map(g), ['', '', '', '']);
 });
 
 test('the kinds have names and make the choices of a form', () => {

@@ -2,7 +2,7 @@
 
 [Reference](../../../index.md) › [data](../../index.md) › [catalog](../index.md) › [languo-238](index.md)
 
-Product Languo Marqueurs 238 couleurs: its identity, then its sets.
+Product Languo Marqueurs 234 couleurs: its identity, then its sets.
 
 
 Data files: `product.json`, `lg-238.json`

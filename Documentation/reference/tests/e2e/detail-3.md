@@ -2,7 +2,9 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
-### `test_page_a4_warp_lock.py` (continued)
+### `test_page_a4_warp_lock.py`
+
+Rule: in « A4 portrait » or « A4 paysage », the zone keeps the proportions of an A4 sheet; the inside moves it, a corner slides on the diagonal.
 
 - A4 portrait, then A4 paysage, then Libre: the zone follows, the hint says what a drag does.
 - The bottom right corner dragged sideways only: the zone grows or shrinks with the same shape.
@@ -14,6 +16,15 @@ Rule: a project made from a « Page A4 à colorier » shows the blank page, save
 
 - Where the share sheet cannot save on the device, the PDF and the SVG are downloaded.
 - The project opens on the page (not the photo), with its numbered colours, and saves the PDF and the SVG again.
+
+### `test_page_a4_leave.py`
+
+Rule: a « Page A4 à colorier » that is not yet a project is never closed without asking.
+
+- Cross, Escape, dimmed background and back button put the question; « Revenir » keeps the page.
+- « Enregistrer le projet et fermer » closes both sheets and adds the project.
+- « Fermer sans enregistrer » closes both sheets and adds no project.
+- « Créer un projet » comes before the picture; once used, the cross closes without a question.
 
 ### `test_page_a4_solution.py`
 
@@ -82,17 +93,6 @@ Rule: a page scanned from the bottom bar is read the right way (exact for a scre
 - Photo, then Capture d’écran: the line changes; « Annuler » brings the first reading back.
 - « Aucune » reads the colours as photographed; « Manuelle » waits for a tap on something white.
 - The row says the second marker is almost as close; « Comparer » shows both; choosing one keeps it.
-
-### `test_project_size.py`
-
-Rule: a project made from a photo can choose its markers by size of area, from a photo of the whole coloring, with a threshold and a size you can correct.
-
-- Without a photo of the whole coloring no row has a size; the card says what to add.
-- The big circles are large areas; a threshold above their size makes them small; a tap on a size changes one row.
-
-### `test_thumbnail.py`
-
-Rule: the thumbnail of a project opens enlarged when it is touched, and one tap brings the project back.
 
 
 [← detail-2.md](detail-2.md) · [detail-4.md →](detail-4.md)
