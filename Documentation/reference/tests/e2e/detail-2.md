@@ -39,6 +39,8 @@ Rule: the English translations are a file (en.js) that the public site loads onl
 
 - No request for en.js, and the page is in French.
 - en.js is loaded and the page is in English from the first screen.
+- The page of the public site does not hold it; an English reader reads it all the same.
+- From French: the guide follows the language once en.js is there.
 - From French: en.js is fetched, then the screens are in English, and a reload keeps English.
 - A failed load shows a message in French and changes nothing.
 - The page asks the service worker to keep en.js; offline, with no browser cache, the app still opens in English.
@@ -89,10 +91,6 @@ Rule: a photo taken at an angle can be straightened before the page is made (fou
 Rule: while a photo is straightened, the photo, its four corners, the choice of the zone and the buttons all show at once, without scrolling or overlapping.
 
 - No scroll, handles and buttons on screen, the box keeps the shape of the photo.
-
-### `test_page_a4_warp_lock.py`
-
-Rule: in « A4 portrait » or « A4 paysage », the zone keeps the proportions of an A4 sheet; the inside moves it, a corner slides on the diagonal.
 
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)

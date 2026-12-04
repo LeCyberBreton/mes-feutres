@@ -25,6 +25,26 @@ class EnglishFile(helpers.AppCase):
         self.assertIn('Shopping list', page.inner_text('.bbar'))
         self.assertNotIn('À racheter', page.inner_text('.bbar'))
 
+    def guide(self, page):
+        """The titles and the text of the guide."""
+        page.click('[data-act="help"]')
+        return page.eval_on_selector_all('.sheet details.hp', 'l => l.map(d => d.textContent).join(" | ")')
+
+    def test_the_english_guide_comes_with_the_file(self):
+        """The page of the public site does not hold it; an English reader reads it all the same."""
+        page = self.open_page(locale='en-US')
+        self.assertNotIn('What is this app for?', page.content())
+        text = self.guide(page)
+        self.assertIn('What is this app for?', text)
+        self.assertIn('A4 coloring page', text)
+
+    def test_the_guide_is_in_english_after_switching(self):
+        """From French: the guide follows the language once en.js is there."""
+        page = self.open_page(locale='fr-FR')
+        self.switch(page)
+        page.wait_for_function("document.documentElement.lang === 'en'")
+        self.assertIn('What is this app for?', self.guide(page))
+
     def switch(self, page):
         """Menu, then English."""
         page.click('.bbar [data-act="hmenu"]')

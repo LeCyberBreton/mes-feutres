@@ -18,7 +18,7 @@ def standalone_js(code, seed):
 
 
 def english_loader(url):
-    """The tag that loads en.js (url: its address, with the fingerprint of the dictionary), before the page script, for a
+    """The tag that loads en.js (url: its address, with the fingerprint of that file), before the page script, for a
     reader whose language is English (the same choice as detectLang() in i18n/lang.js)."""
     return ("<script>(function(){var s='';try{s=localStorage.getItem('feutres-lang')||''}catch(e){}"
             "if(s!=='en'&&s!=='fr'){var n='';try{n=String((navigator.languages&&navigator.languages[0])||navigator.language||'')}catch(e){}"
@@ -28,7 +28,7 @@ def english_loader(url):
 def page(variant, parts, seed='null', lean=False):
     """One page. variant: 'artifact' (Claude artifact: no standalone code) or 'standalone' (with install tags).
     parts: what sources.parts.load() returns. seed: JSON text of the sample data ('null' = an empty notebook).
-    lean: the English dictionary is not in the page: it is a file (en.js) loaded for English readers (public site)."""
+    lean: the English dictionary and guide are not in the page: they are a file (en.js) loaded for English readers (public site)."""
     standalone = variant == 'standalone'
     source = parts['js_lean'] if lean else parts['js']
     code = standalone_js(source, seed) if standalone else drop_blocks(source)

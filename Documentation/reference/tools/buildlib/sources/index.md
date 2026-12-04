@@ -11,6 +11,6 @@ Reads the sources of the application: JavaScript, CSS, catalogue and English dic
 - [`js.py`](detail-1.md) — The JavaScript sources: one text, comments removed (whole lines, and the block comments after code) and lines unindented, in the order of src/js/index.json.
 - [`css.py`](detail-1.md) — The style sheet: all the CSS files in the order of src/css/index.json, comments and needless line ends removed.
 - [`data.py`](detail-1.md) — The data sources: the product catalogue (one folder per product) and the English dictionary (themed files).
-- [`parts.py`](detail-1.md) — All the sources of one build, loaded once: version, style sheet, catalogue and JavaScript (with the English dictionary, or without it for the public site, which serves it as a file: js_lean and en).
+- [`parts.py`](detail-1.md) — All the sources of one build, loaded once: version, style sheet, catalogue and JavaScript (with the English dictionary, or without it and the English guide for the public site, which serves both as a file: js_lean and en_file).
 
 [detail-1.md →](detail-1.md)

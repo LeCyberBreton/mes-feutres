@@ -32,6 +32,16 @@ function helpToolsFR() {
     <li>Le projet est gardé avec son nom, ses notes, son état (en cours, terminé) et une miniature de la photo : touche-la pour l’agrandir. Les feutres épuisés sont déjà dans ta liste de courses.</li></ul>
     <p>Sur la fiche d’un feutre, <b>Couleurs proches</b> montre les voisins de sa couleur dans tous tes coffrets.</p>
     <p class="tip">Pour une lecture fidèle : lumière du jour, sans flash, page à plat. La photo est analysée sur ton téléphone, elle n’est envoyée nulle part.</p>`]);
+  a.push(['palette', 'Page A4 à colorier', `
+    <p>Une photo devient une page numérotée à colorier avec tes feutres, prête à imprimer. Dans <b>Projets</b>, touche le bouton image, choisis une photo, puis <b>Page A4 à colorier</b>.</p>
+    <ul><li><b>Redresser la photo</b> : en <b>Libre</b>, fais glisser les 4 coins sur les bords de l’image ; en <b>A4 portrait</b> ou <b>A4 paysage</b>, cadre une zone aux proportions d’une feuille.</li>
+    <li><b>Finesse</b> : de <b>Normal</b> à <b>Ultra</b>, de plus en plus de détails et des chiffres plus petits (prévois une loupe). <b>Vitrail</b> convient aux dessins à contours noirs.</li>
+    <li><b>De 6 à 99 couleurs</b> ; au-delà de 30, la légende passe sur une 2ᵉ page. Tu peux ne garder que les feutres que tu as en réserve.</li>
+    <li><b>Coloriage mystère</b> : les zones sont découpées en cellules de 18 à 3 mm ; le dessin ne se devine qu’une fois colorié.</li>
+    <li>Le calcul se fait sur ton téléphone, même sans connexion.</li>
+    <li>Sur le résultat : <b>Créer un projet</b> garde les feutres et le coloriage vide ; enregistre le <b>PDF</b> ou le <b>SVG</b> (sur iPhone, « Enregistrer dans Fichiers »).</li>
+    <li><b>Voir la solution</b> montre le dessin colorié, après une question et un petit calcul ; les contours et les numéros peuvent être masqués.</li></ul>
+    <p class="tip">Le coloriage complet d’un projet reste sur cet appareil : il n’est pas dans la sauvegarde.</p>`]);
   a.push(['bag', 'Gammes, tailles et fournisseurs', `
     <p>Un coloriage peut combiner <b>plusieurs gammes</b> (acryliques, gel pens, alcool…) : coche-les sur la carte « Gammes à combiner » d’un projet ou d’une page A4. Le <b>pailleté</b> n’est jamais choisi tout seul ; avec « Pailleté en touches », le bouton ⇄ d’une ligne propose aussi des pailletés proches.</p>
     <ul><li><b>Par couleur</b> prend le feutre le plus proche ; <b>Par taille</b> met une gamme sur les petites zones (le gel) et une autre sur les grandes. Pour un projet, ajoute la photo du coloriage en entier : la taille des zones est <b>estimée</b> et se corrige ligne par ligne. Sur une page A4, les tailles sont exactes et le seuil se déplace sans refaire le calcul.</li>

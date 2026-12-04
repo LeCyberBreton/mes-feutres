@@ -76,7 +76,7 @@ class EnglishFile(unittest.TestCase):
         with open(self.pub + 'index.html', encoding='utf-8') as f:
             html = f.read()
         self.assertTrue(en.startswith('window.__EN={'))
-        self.assertEqual(json.loads(en[len('window.__EN='):].rstrip(';\n'))['Mes feutres'], 'My markers')
+        self.assertEqual(json.loads(en.split('\n')[0][len('window.__EN='):].rstrip(';'))['Mes feutres'], 'My markers')
         self.assertNotIn('"Mes feutres": "My markers"', html)
         url = re.search(r"if\(s==='en'\)document\.write\('<script src=\"(en\.js\?v=[0-9a-f]{8})\"><\\/script>'\)", html).group(1)
         self.assertIn("const EN_URL = '%s'" % url, html, 'switching to English loads the same address as the start-up')

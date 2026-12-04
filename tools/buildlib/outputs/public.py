@@ -16,9 +16,8 @@ def build(parts, private_seed):
     html = assemble.public(assemble.page('standalone', parts, 'null', lean=True), parts['version'])
     assert '/*SEED*/null' in html and not (private_seed and private_seed in html), 'sample data found in the public page'
     check_neutral('public', html)
-    english = 'window.__EN=' + parts['en'] + ';\n'
-    check_neutral('public en.js', english)
-    tree.write(folder + 'en.js', english)
+    check_neutral('public en.js', parts['en_file'])
+    tree.write(folder + 'en.js', parts['en_file'])
     write_install_files(folder, html, manifest.with_screenshots(), keep=['en.js'])
     if os.path.isdir(config.ROOT + 'docs/img'):
         shutil.copytree(config.ROOT + 'docs/img', folder + 'docs/img')

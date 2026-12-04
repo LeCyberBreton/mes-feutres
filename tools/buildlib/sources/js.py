@@ -30,10 +30,16 @@ def strip_comments(text):
     return '\n'.join(out) + '\n'
 
 
-def bundle():
-    """All the JavaScript of the application as one text."""
-    code = '\n'.join(strip_comments(tree.read(f)) for f in tree.ordered(config.SRC + 'js/', ext='.js'))
+def bundle(keep=lambda path: True):
+    """The JavaScript of the application as one text (keep: which files, by their path below src/js/; all of them by default)."""
+    root = config.SRC + 'js/'
+    code = '\n'.join(strip_comments(tree.read(f)) for f in tree.ordered(root, ext='.js') if keep(f[len(root):]))
     return compact(drop_inline_comments(code))
+
+
+def english_help(path):
+    """Whether a file of src/js/ belongs to the English guide."""
+    return path.startswith(config.EN_HELP)
 
 
 def version(js):
