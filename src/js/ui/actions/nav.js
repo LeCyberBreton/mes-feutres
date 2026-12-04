@@ -8,7 +8,7 @@ Object.assign(ACT, {
   /** Opens the product sheet of a card (data-pid; data-sid; data-q keeps the home search). */
   prod(t) { openProduct(t.dataset.pid, t.dataset.sid, t.dataset.q ? ui.hq.trim() : ''); },
   /** Closes the sheet the button is in. */
-  close(t, L) { if (L) closeLayer(L); },
+  close(t, L) { if (L) askClose(L); },
   /** Opens the marker card of a dot (data-set, data-num). */
   mk(t) { openLayer('marker', { sid: t.dataset.set, num: t.dataset.num }); },
   /** Opens the user guide. */

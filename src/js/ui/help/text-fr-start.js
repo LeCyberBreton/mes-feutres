@@ -14,8 +14,9 @@ function helpStartFR(local) {
   a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'Nouveautés de la version 2.31', `
+  a.push(['spark', 'Nouveautés de la version 2.32', `
     <ul>${STANDALONE ? '<li><b>Installer l’appli sur ton téléphone</b> : l’écran d’accueil te le propose, avec les étapes de ton téléphone ; elles restent dans ⋯ › Installer l’application.</li>' : ''}
+    <li><b>Page A4</b> : <b>Créer un projet</b> est en haut du résultat ; fermer sans l’avoir créé demande d’abord s’il faut enregistrer.</li>
     <li><b>L’appli change d’adresse</b> : <b>mes-feutres.lecyberbreton.workers.dev</b>. Ton carnet est lié à l’adresse : à l’ancienne, fais une sauvegarde (⋯ › Sauvegarde et restauration), puis restaure-la à la nouvelle. Les pages A4 gardées avec un projet ne sont pas dans la sauvegarde.</li>
     <li><b>La page A4 se calcule plus vite</b>, à l’identique : environ un tiers de temps en moins en Précis et en Ultra, et deux fois moins encore pour un nouveau calcul où seuls le nombre de couleurs ou les feutres changent.</li>
     <li><b>Le calcul de la page A4 ne bloque plus l’écran</b> : il tourne à part, le bouton <b>Interrompre le calcul</b> répond tout de suite, l’écran reste allumé pendant le calcul, et si le téléphone s’est quand même mis en veille, le calcul repart tout seul au retour.</li>

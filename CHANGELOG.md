@@ -2,6 +2,17 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.32 — 2026-12-04
+
+### Changed
+- **A4 page: « Create a project » is at the top of the result**, in the action color; « Save the PDF » takes the quiet style.
+
+### Added
+- **No more page lost on closing.** Until the project is created, the cross (like a tap beside the sheet, Escape or the back button) asks: **Save the project and close**, **Close without saving** or **Back to the page**.
+
+### Under the hood
+- `askClose` (`ui/core/layers.js`) and the optional `KINDS.x.ask` hook; `projects/page-a4-leave.js`. Test: `test_page_a4_leave.py`.
+
 ## 2.31 — 2026-11-28
 
 ### Added

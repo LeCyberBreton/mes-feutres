@@ -62,14 +62,14 @@ const paBusyHTML = p => `<div class="pa-busy"><p>${T('Calcul en cours · étape 
  */
 function paDoneHTML(p) {
   const s = p.res.stats;
-  return `<div class="pa-done"><img class="pa-pg" src="${esc(p.url)}" alt="${T('Page A4 à colorier')}">
+  return `<div class="pad"><button class="btn" data-act="paproj"${p.saved ? ' disabled' : ''}>${p.saved ? T('Projet créé') : T('Créer un projet')}</button></div>
+    <div class="pa-done"><img class="pa-pg" src="${esc(p.url)}" alt="${T('Page A4 à colorier')}">
     <p class="hint2">${plural(s.colors, T('couleur'), T('couleurs'))} · ${plural(s.zones, T('zone'), T('zones'))}${p.res.leg ? ' · ' + T('légende en page 2') : ''}</p></div>
-    <div class="pad"><button class="btn" data-act="papdf">${T('Enregistrer le PDF')}</button></div>
+    <div class="pad"><button class="btn ghost" data-act="papdf">${T('Enregistrer le PDF')}</button></div>
     <div class="pad"><button class="btn ghost" data-act="pasvg">${T('Enregistrer le SVG')}</button></div>
     ${p.res.leg ? `<div class="pad"><button class="btn ghost" data-act="pasvgleg">${T('Enregistrer la légende (SVG)')}</button></div>` : ''}
     <div class="pad"><button class="btn ghost" data-act="pasol">${ic('spark')}${T('Voir la solution')}</button></div>
     ${paSizeDoneHTML(p)}
     ${paCartHTML(p)}
-    <div class="pad"><button class="btn ghost" data-act="paproj"${p.saved ? ' disabled' : ''}>${p.saved ? T('Projet créé') : T('Créer un projet')}</button></div>
     <div class="pad"><button class="btn ghost" data-act="paagain">${T('Autres réglages')}</button></div>`;
 }

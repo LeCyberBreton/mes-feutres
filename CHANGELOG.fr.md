@@ -2,6 +2,17 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.32 — 2026-12-04
+
+### Modifié
+- **Page A4 : « Créer un projet » est en haut du résultat**, dans la couleur d’action ; « Enregistrer le PDF » passe en style discret.
+
+### Ajouté
+- **Plus de coloriage perdu en fermant.** Tant que le projet n’est pas créé, la croix (comme un toucher à côté, Échap ou le bouton retour) demande : **Enregistrer le projet et fermer**, **Fermer sans enregistrer** ou **Revenir au coloriage**.
+
+### Sous le capot
+- `askClose` (`ui/core/layers.js`) et le crochet facultatif `KINDS.x.ask` ; `projects/page-a4-leave.js`. Test : `test_page_a4_leave.py`.
+
 ## 2.31 — 2026-11-28
 
 ### Ajouté

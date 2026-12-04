@@ -15,6 +15,15 @@ Rule: a project made from a « Page A4 à colorier » shows the blank page, save
 - Where the share sheet cannot save on the device, the PDF and the SVG are downloaded.
 - The project opens on the page (not the photo), with its numbered colours, and saves the PDF and the SVG again.
 
+### `test_page_a4_leave.py`
+
+Rule: a « Page A4 à colorier » that is not yet a project is never closed without asking.
+
+- Cross, Escape, dimmed background and back button put the question; « Revenir » keeps the page.
+- « Enregistrer le projet et fermer » closes both sheets and adds the project.
+- « Fermer sans enregistrer » closes both sheets and adds no project.
+- « Créer un projet » comes before the picture; once used, the cross closes without a question.
+
 ### `test_page_a4_solution.py`
 
 Rule: the solution of a page (the picture already coloured) is shown only after « are you sure? » and a right sum, from the page and from its project.
@@ -82,17 +91,6 @@ Rule: a page scanned from the bottom bar is read the right way (exact for a scre
 - Photo, then Capture d’écran: the line changes; « Annuler » brings the first reading back.
 - « Aucune » reads the colours as photographed; « Manuelle » waits for a tap on something white.
 - The row says the second marker is almost as close; « Comparer » shows both; choosing one keeps it.
-
-### `test_project_size.py`
-
-Rule: a project made from a photo can choose its markers by size of area, from a photo of the whole coloring, with a threshold and a size you can correct.
-
-- Without a photo of the whole coloring no row has a size; the card says what to add.
-- The big circles are large areas; a threshold above their size makes them small; a tap on a size changes one row.
-
-### `test_thumbnail.py`
-
-Rule: the thumbnail of a project opens enlarged when it is touched, and one tap brings the project back.
 
 
 [← detail-2.md](detail-2.md) · [detail-4.md →](detail-4.md)

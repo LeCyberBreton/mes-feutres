@@ -26,7 +26,7 @@ function onPopState() {
   if (skipPop > 0) { skipPop--; return; }
   hist = 0;
   if (TOUR.on) { tourStop(true); histSync(true); return; }          /* "back" ends the guided tour */
-  if (layers.length) closeLayer(layers[layers.length - 1], true);
+  if (layers.length) askClose(layers[layers.length - 1], true);
   histSync(true);
 }
 window.addEventListener('popstate', onPopState);

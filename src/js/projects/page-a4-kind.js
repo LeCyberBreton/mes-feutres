@@ -28,5 +28,6 @@ KINDS.pa = {
     if (p.step === 'warp') paWarpWire(L);
     if (p.step === 'done') paSizeDraw(L);
   },
+  ask(L) { return paAskLeave(L); },
   close(L) { paStop(L); paFree(L); }
 };
