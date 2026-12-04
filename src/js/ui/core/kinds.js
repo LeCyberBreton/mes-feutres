@@ -6,6 +6,6 @@
 
 /**
  * Registry of layer kinds: KINDS[kind].draw(L) builds a sheet, .update(L) refreshes it, .close(L)
- * (optional) cleans up.
+ * (optional) cleans up, .ask(L) (optional) returns true to hold a close asked by the person.
  */
 const KINDS = {};

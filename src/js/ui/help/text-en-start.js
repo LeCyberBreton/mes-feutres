@@ -14,8 +14,9 @@ function helpStartEN(local) {
   a.push(['book', 'What is this app for?', `
     <p><b>My markers</b> is your notebook for coloring markers: free, no account, no ads. Each set (GuangNa, Flysea, Languo, Chen Rui…) is stored with all its numbers, shown as dots in the marker’s color.</p>
     <p>For each number, you note how many spares you have <b>in stock</b>, whether it is <b>out of stock</b> (you no longer have it) and whether you want to <b>buy it again</b>. A photo of a coloring page tells you which markers in your collection come closest.</p>${local ? '\n    <p>Your data stays <b>on this device</b>: nothing is sent, nothing is tracked.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'What’s new in version 2.31', `
+  a.push(['spark', 'What’s new in version 2.32', `
     <ul>${STANDALONE ? '<li><b>Install the app on your phone</b>: the home screen offers it, with the steps for your phone; they stay under ⋯ › Install the app.</li>' : ''}
+    <li><b>A4 page</b>: <b>Create a project</b> is at the top of the result; closing without it asks first whether to save.</li>
     <li><b>The app has a new address</b>: <b>mes-feutres.lecyberbreton.workers.dev</b>. Your notebook is tied to the address: at the old one, make a backup (⋯ › Backup and restore), then restore it at the new one. The A4 pages kept with a project are not in the backup.</li>
     <li><b>The A4 page is calculated faster</b>, exactly the same: about a third less time in Precise and Ultra, and half again for a new calculation where only the number of colors or the markers change.</li>
     <li><b>The A4 page calculation no longer freezes the screen</b>: it runs on its own, the <b>Stop</b> button answers at once, the screen stays on during the calculation, and if the phone went to sleep anyway, the calculation starts again when you come back.</li>

@@ -7,7 +7,7 @@ Everything drawn on screen: layers (sheets), the home screen, each sheet kind, t
 ## Sub-folders
 
 - [`css/`](css/index.md) — Styling decided at run time (colours of markers, percentages, stacking). The code never writes a style attribute: it asks this folder for a class or a live rule in one dedicated stylesheet. *(4 files, 11 items)*
-- [`core/`](core/index.md) — The screen machinery: layer stack, history (Android back), regions, toast, sheet head and the render loop. *(9 files, 18 items)*
+- [`core/`](core/index.md) — The screen machinery: layer stack, history (Android back), regions, toast, sheet head and the render loop. *(9 files, 19 items)*
 - [`shared/`](shared/index.md) — Pieces of markup used by several screens: dots, number labels. *(1 files, 2 items)*
 - [`home/`](home/index.md) — The home screen: header and title, section switch, search, counters, product cards, backup reminder. *(9 files, 17 items)*
 - [`product/`](product/index.md) — The product sheet: its sets, filter chips and the grid of dots. *(4 files, 5 items)*

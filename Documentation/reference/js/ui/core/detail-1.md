@@ -14,7 +14,7 @@ Screen state: the search text, the open layers and the layer counter.
 
 The registry of layer kinds. Each kind (product, marker, cart…) adds draw / update / close to it.
 
-- **`KINDS`** — Registry of layer kinds: KINDS[kind].draw(L) builds a sheet, .update(L) refreshes it, .close(L) (optional) cleans up.
+- **`KINDS`** — Registry of layer kinds: KINDS[kind].draw(L) builds a sheet, .update(L) refreshes it, .close(L) (optional) cleans up, .ask(L) (optional) returns true to hold a close asked by the person.
 
 ### `history.js`
 
@@ -41,11 +41,14 @@ Region rendering: find the layer of an element and rewrite a [data-r] region onl
 
 ### `layers.js`
 
-openLayer() / closeLayer(): create and remove a sheet.
+openLayer() / askClose() / closeLayer(): create and remove a sheet.
 
 - **`openLayer(kind, props)`** → `Layer` — Opens a sheet of a given kind on top of the others and draws it.
   - `kind` `string` — a key of KINDS
   - `props` `Object` — properties of that kind
+- **`askClose(L, fromPop)`** — The person asks to close a sheet (cross, dimmed background, Escape, back button): the sheet closes, unless the ask hook of its kind keeps it open to put a question first.
+  - `L` `Layer` — the sheet (layer) the function works on
+  - `fromPop` `boolean` — true when the back button caused it
 - **`closeLayer(L, fromPop)`** — Closes a sheet and calls the close hook of its kind.
   - `L` `Layer` — the sheet (layer) the function works on
   - `fromPop` `boolean` — true when the back button caused it

@@ -15,7 +15,7 @@ function onDocClick(e) {
   const t = e.target.closest('[data-act]');
   if (!t) return;
   const a = t.dataset.act;
-  if (a === 'scrim') { if (e.target === t) { const L = layerOf(t); if (L) closeLayer(L); } return; }
+  if (a === 'scrim') { if (e.target === t) { const L = layerOf(t); if (L) askClose(L); } return; }
   if (ACT[a]) ACT[a](t, layerOf(t), e);
 }
 document.addEventListener('click', onDocClick);

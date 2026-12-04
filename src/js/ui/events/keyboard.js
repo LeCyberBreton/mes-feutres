@@ -10,7 +10,7 @@
  * @param {Event} e - the DOM event
  */
 function onKeyDown(e) {
-  if (e.key === 'Escape' && layers.length) closeLayer(layers[layers.length - 1]);
+  if (e.key === 'Escape' && layers.length) askClose(layers[layers.length - 1]);
   if (!e.ctrlKey && !e.metaKey && !e.altKey && !(e.target && e.target.matches && e.target.matches('input, textarea, select, [contenteditable]'))) {      /* keys for a computer keyboard */
     const top = layers[layers.length - 1];
     if (e.key === '/' && (!top || top.kind === 'product')) { const q = top ? $('[data-in="pq"]', top.el) : $('[data-in="hq"]'); if (q) { e.preventDefault(); q.focus(); } }
