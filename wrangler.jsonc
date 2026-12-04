@@ -3,5 +3,7 @@
   "name": "mes-feutres",
   "compatibility_date": "2026-11-28",
   "build": { "command": "python3 build.py" },
-  "assets": { "directory": "./dist/public" }
+  "assets": { "directory": "./dist/public" },
+  // Required by `npx wrangler preview`, which builds the other branches; empty: nothing differs from production.
+  "previews": {}
 }
