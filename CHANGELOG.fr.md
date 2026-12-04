@@ -2,6 +2,17 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.33 — 2026-12-04
+
+### Ajouté
+- **Aide : rubrique « Page A4 à colorier »**, qui rassemble son mode d’emploi.
+
+### Modifié
+- **Aide : « Nouveautés » ne garde que la dernière version.** Les précédentes sont dans À propos › Notes de version.
+
+### Sous le capot
+- Page publique allégée : le guide en anglais est servi avec `en.js` (`window.__HELP_EN`), plus dans la page ; l’artefact et le zip le gardent dans la page.
+
 ## 2.32 — 2026-12-04
 
 ### Modifié

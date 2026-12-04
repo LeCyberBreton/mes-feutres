@@ -9,6 +9,8 @@ OUT = os.path.join(ROOT, os.environ.get('OUTDIR', 'dist')) + '/'                
 ASSETS = ROOT + 'assets/'                                                                      # icons and preview image
 SEED = ROOT + 'seed_stock.json'                                                                # private sample data (never published)
 
+EN_HELP = 'ui/help/text-en'       # start of the paths (below src/js/) of the English guide: in en.js on the public site, not in its page
+
 REPO_URL = 'https://github.com/LeCyberBreton/mes-feutres'
 PAGES_URL = 'https://mes-feutres.lecyberbreton.workers.dev/'   # public address (Cloudflare Workers, wrangler.jsonc): used for link previews
 LICENSE_URL = 'https://www.gnu.org/licenses/agpl-3.0.html'

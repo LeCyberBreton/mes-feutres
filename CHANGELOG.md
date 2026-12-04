@@ -2,6 +2,17 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.33 — 2026-12-04
+
+### Added
+- **Help: an “A4 coloring page” section**, which gathers how it works.
+
+### Changed
+- **Help: “What’s new” only keeps the latest version.** Earlier ones are in About › Release notes.
+
+### Under the hood
+- Lighter public page: the English guide comes with `en.js` (`window.__HELP_EN`), no longer in the page; the artifact and the zip keep it in the page.
+
 ## 2.32 — 2026-12-04
 
 ### Changed

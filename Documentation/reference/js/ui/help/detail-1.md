@@ -17,7 +17,7 @@ The legend of the dots shown in the guide.
 
 ### `sections.js`
 
-Chooses the guide text for the current language.
+Chooses the guide text for the current language. The public site does not hold the English guide: it comes with en.js.
 
 - **`helpSections()`** → `Array<Array>` — The sections of the guide in the current language.
 

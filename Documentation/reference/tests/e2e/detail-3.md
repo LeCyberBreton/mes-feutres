@@ -2,7 +2,9 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
-### `test_page_a4_warp_lock.py` (continued)
+### `test_page_a4_warp_lock.py`
+
+Rule: in « A4 portrait » or « A4 paysage », the zone keeps the proportions of an A4 sheet; the inside moves it, a corner slides on the diagonal.
 
 - A4 portrait, then A4 paysage, then Libre: the zone follows, the hint says what a drag does.
 - The bottom right corner dragged sideways only: the zone grows or shrinks with the same shape.

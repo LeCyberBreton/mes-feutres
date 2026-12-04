@@ -26,7 +26,7 @@ End-to-end tests: the public site is built, served on a local port and driven in
 - [`test_page_a4_worker.py`](detail-2.md) — Rule: the Worker of « Page A4 à colorier » answers « Interrompre » at once, is kept for the next calculation, and a calculation the phone stopped in its sleep starts again.
 - [`test_page_a4_warp.py`](detail-2.md) — Rule: a photo taken at an angle can be straightened before the page is made (four corners, found by themselves on a plain background).
 - [`test_page_a4_warp_fit.py`](detail-2.md) — Rule: while a photo is straightened, the photo, its four corners, the choice of the zone and the buttons all show at once, without scrolling or overlapping.
-- [`test_page_a4_warp_lock.py`](detail-2.md) — Rule: in « A4 portrait » or « A4 paysage », the zone keeps the proportions of an A4 sheet; the inside moves it, a corner slides on the diagonal.
+- [`test_page_a4_warp_lock.py`](detail-3.md) — Rule: in « A4 portrait » or « A4 paysage », the zone keeps the proportions of an A4 sheet; the inside moves it, a corner slides on the diagonal.
 - [`test_page_a4_project.py`](detail-3.md) — Rule: a project made from a « Page A4 à colorier » shows the blank page, saves it again and reads its colours from the page legend; a phone downloads the files.
 - [`test_page_a4_leave.py`](detail-3.md) — Rule: a « Page A4 à colorier » that is not yet a project is never closed without asking.
 - [`test_page_a4_solution.py`](detail-3.md) — Rule: the solution of a page (the picture already coloured) is shown only after « are you sure? » and a right sum, from the page and from its project.
