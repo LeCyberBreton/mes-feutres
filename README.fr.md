@@ -32,7 +32,7 @@ Sans compte · Sans publicité · Sans suivi · Fonctionne hors connexion · Fra
 
 ## Pourquoi
 
-Des coffrets de 120, 238 ou 360 feutres numérotés, c’est facile à acheter et difficile à suivre. Quels numéros sont à sec ? Quel feutre est le plus proche du bleu de ce coloriage ? Vaut-il la peine d’en racheter un deuxième ?
+Des coffrets de 120, 234 ou 360 feutres numérotés, c’est facile à acheter et difficile à suivre. Quels numéros sont à sec ? Quel feutre est le plus proche du bleu de ce coloriage ? Vaut-il la peine d’en racheter un deuxième ?
 
 **Mes feutres** garde tout cela dans ta poche : tes coffrets en grilles de pastilles colorées, ton stock, ta liste de courses, et un moteur de correspondance des couleurs qui lit la palette imprimée sur un coloriage et te dit quels feutres, parmi *les tiens*, utiliser.
 
@@ -78,8 +78,8 @@ Liens pratiques (à ajouter à l’adresse) : `?go=cart` liste de courses · `?g
 |---|---|---|---|
 | GuangNa, marqueurs acryliques | acrylique | 360 (numéros 600–959) et 120 | 360. Pour le 120, tu saisis les numéros de tes capuchons |
 | Flysea, marqueurs fins 0,7–1 mm (ZX-1805) | acrylique | 164 (001–010, 013–166) | 164 |
-| Languo, marqueurs | acrylique | 238 (1–238) | Aucune pour l’instant : définis celles qu’il te faut |
 | Languo, stylos gel 1 mm | gel | Standard BG 144 et Glitter SG 72 | 144 et 72 |
+| Languo, stylo gel 0.6 mm | gel | 234 (1–234) | 234 |
 | Chen Rui, feutres à alcool | alcool | 80 (numéros 1 à 198 et 12 gris CG, GG, BG, WG) | 80 |
 
 Le **type** (acrylique, alcool, gel, autre) est ma meilleure lecture de chaque produit : tu peux le changer dans la fiche du produit (⋯ › Modifier le produit). Un produit que tu ajoutes le prend dans son nom quand il dit « alcool », « acrylique » ou « gel », jusqu’à ce que tu en choisisses un.

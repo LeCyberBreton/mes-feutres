@@ -36,11 +36,11 @@ test('markerByKey finds a marker, and refuses unknown keys', () => {
 
 test('a custom product and set are added; a deleted one (z) disappears; excluded numbers are hidden', () => {
   const M = build({
-    p: { pc: { b: 'Ma marque', n: 'Mon produit' }, 'languo-238': { z: 1 } },
+    p: { pc: { b: 'Ma marque', n: 'Mon produit' }, 'languo-gel': { z: 1 } },
     e: { uc: { p: 'pc', n: 'Mon coffret', u: '1-5' }, 'gn-360': { x: ['600', '601'] }, 'fl-164': { z: 1 } }
   });
   assert.ok(M.pmap.pc && M.pmap.pc.custom && M.pmap.pc.brand === 'Ma marque');
-  assert.equal(M.pmap['languo-238'], undefined);
+  assert.equal(M.pmap['languo-gel'], undefined);
   assert.deepEqual(M.smap.uc.list, ['1', '2', '3', '4', '5']);
   assert.equal(M.smap['fl-164'], undefined);
   assert.equal(M.smap['gn-360'].list.length, 358);

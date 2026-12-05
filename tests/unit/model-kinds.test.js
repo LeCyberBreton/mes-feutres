@@ -12,7 +12,7 @@ const build = state => { A.set('S', A.norm(state || {})); A.set('M', A.buildMode
 const kindsOf = M => Object.fromEntries(M.prods.map(p => [p.id, p.kind]));
 
 test('the catalogue says what each product is made of', () => {
-  assert.deepEqual(kindsOf(build()), { 'chenrui-alcool': 'alcohol', 'flysea-zx1805': 'acrylic', 'guangna-acryl': 'acrylic', 'languo-238': 'acrylic', 'languo-gel': 'gel' });
+  assert.deepEqual(kindsOf(build()), { 'chenrui-alcool': 'alcohol', 'flysea-zx1805': 'acrylic', 'guangna-acryl': 'acrylic', 'languo-gel': 'gel', 'languo-gel-06': 'gel' });
 });
 
 test('the person can change the kind of a product; an unknown value and a product without one give « other »', () => {
@@ -58,7 +58,7 @@ test('nearest() can be restricted to one kind: the nearest marker of that kind, 
 });
 
 test('a product that changes kind moves its markers with it', () => {
-  build({ p: { 'languo-gel': { k: 'alcohol' } } });
+  build({ p: { 'languo-gel': { k: 'alcohol' }, 'languo-gel-06': { k: 'alcohol' } } });
   const hits = A.nearest('E8352B', { n: 200, kind: 'alcohol' });
   assert.ok(hits.some(h => h.m.set.product.id === 'languo-gel'));
   assert.equal(A.nearest('E8352B', { n: 5, kind: 'gel' }).length, 0);

@@ -35,7 +35,7 @@ test('a project keeps its kind while you have markers of it; otherwise its first
 });
 
 test('without any marker that has a colour there is no kind, and nothing restricts the proposals', () => {
-  build({ p: { 'guangna-acryl': { z: 1 }, 'flysea-zx1805': { z: 1 }, 'chenrui-alcool': { z: 1 }, 'languo-gel': { z: 1 } } });
+  build({ p: { 'guangna-acryl': { z: 1 }, 'flysea-zx1805': { z: 1 }, 'chenrui-alcool': { z: 1 }, 'languo-gel': { z: 1 }, 'languo-gel-06': { z: 1 } } });
   assert.deepEqual([A.pjKinds(), A.pjGroup(project([])), A.pjStartGroup()], [[], '', '']);
 });
 

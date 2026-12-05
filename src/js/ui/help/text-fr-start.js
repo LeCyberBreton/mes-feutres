@@ -14,8 +14,9 @@ function helpStartFR(local) {
   a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'Nouveautés de la version 2.33', `
+  a.push(['spark', 'Nouveautés de la version 2.34', `
     <ul>
+    <li><b>Languo, stylo gel 0.6 mm</b> : le coffret « 234 couleurs » (ex-238) a ses 234 couleurs (approximatives) ; ce sont des stylos gel, plus des marqueurs acryliques.</li>
     <li><b>Aide</b> : la rubrique <b>Page A4 à colorier</b> rassemble son mode d’emploi.</li>
     <li><b>Page A4</b> : <b>Créer un projet</b> est en haut du résultat ; fermer sans l’avoir créé demande d’abord s’il faut enregistrer.</li></ul>
     <p>Versions précédentes : en bas de cette aide, <b>À propos et licence</b> › <b>Notes de version</b>.</p>`]);

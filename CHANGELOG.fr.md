@@ -2,6 +2,14 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.34 — 2026-12-04
+
+### Ajouté
+- **Couleurs des stylos gel Languo 0,6 mm (coffret « 234 couleurs »).** Les 234 numéros ont leur couleur, relevée sur photos d’un nuancier fait main (approximative) : ils entrent dans la recherche par couleur, les projets, la page A4 et « Quoi acheter ? ». Une couleur que tu as réglée toi-même reste prioritaire.
+
+### Modifié
+- **Le coffret « Languo 238 » devient « 234 couleurs » et le produit « Marqueurs 238 couleurs » devient « Stylo gel 0.6 mm »** : il n’a que 234 numéros, et ce sont des stylos gel, pas des marqueurs acryliques. Tes réserves, favoris et notes du coffret sont conservés ; une couleur réglée à la main pour un numéro 235 à 238 n’est plus utilisée.
+
 ## 2.33 — 2026-12-04
 
 ### Ajouté

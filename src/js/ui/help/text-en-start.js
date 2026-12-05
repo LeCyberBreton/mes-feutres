@@ -14,8 +14,9 @@ function helpStartEN(local) {
   a.push(['book', 'What is this app for?', `
     <p><b>My markers</b> is your notebook for coloring markers: free, no account, no ads. Each set (GuangNa, Flysea, Languo, Chen Rui…) is stored with all its numbers, shown as dots in the marker’s color.</p>
     <p>For each number, you note how many spares you have <b>in stock</b>, whether it is <b>out of stock</b> (you no longer have it) and whether you want to <b>buy it again</b>. A photo of a coloring page tells you which markers in your collection come closest.</p>${local ? '\n    <p>Your data stays <b>on this device</b>: nothing is sent, nothing is tracked.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'What’s new in version 2.33', `
+  a.push(['spark', 'What’s new in version 2.34', `
     <ul>
+    <li><b>Languo, gel pens 0.6 mm</b>: the “234 colors” set (was 238) has its 234 colors (approximate); they are gel pens, not acrylic markers.</li>
     <li><b>Help</b>: the <b>A4 coloring page</b> section gathers how it works.</li>
     <li><b>A4 page</b>: <b>Create a project</b> is at the top of the result; closing without it asks first whether to save.</li></ul>
     <p>Earlier versions: at the bottom of this guide, <b>About and license</b> › <b>Release notes</b>.</p>`]);

@@ -32,7 +32,7 @@ No account · No ads · No tracking · Works offline · French and English
 
 ## Why
 
-Sets of 120, 238 or 360 numbered markers are easy to buy and hard to keep track of. Which numbers have run dry? Which marker is the closest to the blue on that coloring page? Is it worth buying a second one?
+Sets of 120, 234 or 360 numbered markers are easy to buy and hard to keep track of. Which numbers have run dry? Which marker is the closest to the blue on that coloring page? Is it worth buying a second one?
 
 **Mes feutres** keeps all of that in your pocket: your sets as grids of colored dots, your stock, your shopping list, and a color-matching engine that reads the palette printed on a coloring page and tells you which of *your* markers to use.
 
@@ -78,8 +78,8 @@ Handy links (add them to the address): `?go=cart` shopping list · `?go=out` out
 |---|---|---|---|
 | GuangNa, acrylic markers | acrylic | 360 (numbers 600–959) and 120 | 360. For the 120, you enter the numbers printed on your caps |
 | Flysea, fine markers 0.7–1 mm (ZX-1805) | acrylic | 164 (001–010, 013–166) | 164 |
-| Languo, markers | acrylic | 238 (1–238) | None yet: set the ones you need |
 | Languo, gel pens 1 mm | gel | Standard BG 144 and Glitter SG 72 | 144 and 72 |
+| Languo, gel pens 0.6 mm | gel | 234 (1–234) | 234 |
 | Chen Rui, alcohol markers | alcohol | 80 (numbers 1–198 and 12 grays CG, GG, BG, WG) | 80 |
 
 The **type** (acrylic, alcohol, gel, other) is my best reading of each product and you can change it from the product sheet (⋯ › Edit the product). A product you add takes it from its name when it says “alcohol”, “acrylic” or “gel”, until you choose one.
