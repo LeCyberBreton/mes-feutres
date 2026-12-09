@@ -28,6 +28,7 @@ class PageA4(helpers.AppCase):
         """Opens the sheet from the Projets tab, gives the photo and waits for the page (stock switch off: the empty notebook owns nothing)."""
         page.click('[data-act="tab"][data-k="pro"]')
         page.click('.pj-cl[data-act="pa"]')
+        page.click('[data-act="pamore"]')
         page.click('[data-act="pastock"]')
         page.click('[data-act="papre"][data-v="normal"]')
         page.set_input_files('[data-in="pafile"]', self.photo)
@@ -71,12 +72,12 @@ class PageA4(helpers.AppCase):
         self.assertIn('Page A4', page.inner_text('.pj-card b'))
 
     def test_the_english_page_speaks_english(self):
-        """The title and the start button are translated."""
+        """The title and the floating button are translated."""
         page = self.open_page(locale='en-US')
         page.click('[data-act="tab"][data-k="pro"]')
         page.click('.pj-cl[data-act="pa"]')
         self.assertIn('A4 coloring page', page.inner_text('.sh-title h2'))
-        self.assertEqual(page.inner_text('[data-act="pastart"]'), 'Create the page')
+        self.assertEqual(page.inner_text('.pa-fab').strip(), 'Choose a photo')
 
     def test_the_calculation_runs_in_a_worker(self):
         """A Worker is started (the module is rebuilt from the page script), runs without error and gives the page itself, not the main thread."""

@@ -2,6 +2,50 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
+### `page-a4-prefs.js` (continued)
+
+- **`paPrefGet(raw)`** → `Object` — The settings kept, checked one by one (only the valid ones come back).
+  - `raw` `Object` — settings to check (default: the ones kept on this device)
+- **`paPrefPut(p)`** — Keeps the settings of the sheet on this device.
+  - `p` `Object` — the props of the sheet « pa »
+- **`paPrefClear()`** — Forgets the settings kept on this device.
+
+### `page-a4-prev.js`
+
+The previous result of the A4 page, kept in memory while the sheet is open (never saved, the photo neither): « ← » keeps it, the settings can bring it back, and after a new calculation the two can be compared, each with the settings that made it.
+
+- **`PA_SNAP_KEYS`** — What makes a result: the settings it was computed with, and whether its markers were shared out.
+- **`paSnap(p)`** → `Object` — A result with the settings that made it.
+  - `p` `Object` — the props of the sheet
+- **`paPutSnap(p, s)`** — Shows a result kept aside (in the tone chosen now) and its settings.
+  - `p` `Object` — the props of the sheet
+  - `s` `Object` — a result from paSnap
+- **`paSnapText(s)`** → `string` — « Normal · 20 couleurs · 152 zones »: what a result kept aside is.
+  - `s` `Object` — a result from paSnap
+- **`paPrevHTML(p)`** → `string` — On the result: the way to the other result, when there is one.
+  - `p` `Object` — the props of the sheet
+- **`paPrevBackHTML(p)`** → `string` — In the settings: the way back to the result left with « ← », when there is one.
+  - `p` `Object` — the props of the sheet
+- **`paRestorePrev(L)`** — Puts the result kept aside back on screen (from the settings), with its settings.
+  - `L` `Object` — the layer of the sheet
+- **`ACT.paswap(t, L)`** — Shows the other result: the one on screen is kept aside in its place.
+- **`ACT.paret(t, L)`** — Back from the settings to the result kept aside.
+
+### `page-a4-zoom.js`
+
+The page to colour seen up close: the whole page, twice or four times as large, moved with a finger, to judge the tone of the lines and read the smallest numbers before printing.
+
+- **`PA_ZOOMS`** — Zoom levels offered: 1 = the whole page in the sheet.
+- **`paZoomHTML(p)`** → `string` — Markup of the zoom sheet.
+  - `p` `Object` — props: src (picture), name, z (zoom level)
+- **`paZoomTo(L, z, fx, fy)`** — Changes the zoom level and keeps the same point of the page in the middle of the box.
+  - `L` `Object` — the zoom layer
+  - `z` `number` — new level
+  - `fx` `number` — point to keep, as a fraction of the width (default: the middle of the view)
+  - `fy` `number` — same, of the height
+- **`ACT.pazoom(t, L)`** — Opens the page just computed, enlarged.
+- **`ACT.pazoomz(t, L)`** — Chooses the zoom level.
+
 ### `page-a4-sol-kind.js`
 
 Layer kind « pasol »: the solution of a page, behind two checks (« sure? », then a sum).
@@ -36,7 +80,7 @@ Layer kind « pasol »: the solution of a page, behind two checks (« sure? », 
 - **`ACT.pastock(t, L)`** — Switches « only the markers I have in stock ».
 - **`ACT.pastart(t, L)`** — Starts the calculation.
 - **`ACT.pacancel(t, L)`** — Cancels the calculation.
-- **`ACT.paagain(t, L)`** — Back to the settings, keeping the photo.
+- **`ACT.paagain(t, L)`** — Back to the settings, keeping the photo, and the result aside (see page-a4-prev.js).
 - **`ACT.pasol(t, L)`** — Opens the solution of the page, behind its two checks.
 - **`IN.pafile(el)`** — A photo chosen for the page.
 
@@ -44,22 +88,10 @@ Layer kind « pasol »: the solution of a page, behind two checks (« sure? », 
 
 « Page A4 à colorier » : the question put before a page that is not yet a project is closed.
 
-- **`paAskLeave(L)`** → `boolean` — Asks what to do when the sheet is closed on a page that is not yet a project.
+- **`paAskLeave(L)`** → `boolean` — Asks what to do when the sheet is closed on a page that is not yet a project (shown, or kept aside while the settings are changed: « Enregistrer » then saves that one).
   - `L` `Layer` — the sheet « pa »
 - **`ACT.pakeep(t, L)`** — Creates the project, then closes the question and the page.
 - **`ACT.padrop(t, L)`** — Closes the question and the page, which is lost.
 
-### `new.js`
 
-The button of the Projets page: a picture is chosen first, then what to make of it (find the markers of a printed colour chart, or a numbered A4 page to colour).
-
-- **`pjnChoice(act, icon, title, text)`** → `string` — One choice of the sheet: icon, title, what it does.
-  - `act` `string` — the action
-  - `icon` `string` — name of the icon
-  - `title` `string` — the choice
-  - `text` `string` — what it does
-- **`ACT.pjnfind(t, L)`** — The picture is a printed colour chart: its markers are looked for (a new project).
-- **`ACT.pjnpa(t, L)`** — The picture becomes an A4 page to colour: the sheet opens with the picture already given.
-
-
-[← detail-8.md](detail-8.md)
+[← detail-8.md](detail-8.md) · [detail-10.md →](detail-10.md)

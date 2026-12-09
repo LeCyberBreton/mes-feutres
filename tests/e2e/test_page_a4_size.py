@@ -31,6 +31,7 @@ class PageA4Size(helpers.AppCase):
         """Opens the sheet, ticks the gel range next to acrylic, chooses « Par taille » and gives the photo."""
         page.click('[data-act="tab"][data-k="pro"]')
         page.click('.pj-cl[data-act="pa"]')
+        page.click('[data-act="pamore"]')
         page.click('[data-act="pastock"]')
         page.click('[data-act="papre"][data-v="normal"]')
         page.click('.pj-gam .sw[data-act="pagam"][data-v="gel"]')

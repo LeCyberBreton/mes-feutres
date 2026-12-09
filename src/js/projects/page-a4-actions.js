@@ -36,8 +36,8 @@ Object.assign(ACT, {
   pastart(t, L) { if (L.props.img) paRun(L); },
   /** Cancels the calculation. */
   pacancel(t, L) { paStop(L); L.props.step = 'set'; KINDS.pa.update(L); },
-  /** Back to the settings, keeping the photo. */
-  paagain(t, L) { paStop(L); L.props.step = 'set'; paFree(L); KINDS.pa.update(L); },
+  /** Back to the settings, keeping the photo, and the result aside (see page-a4-prev.js). */
+  paagain(t, L) { const p = L.props; if (p.step === 'done' && p.res) p.prev = paSnap(p); paStop(L); p.step = 'set'; paFree(L); KINDS.pa.update(L); },
   /** Opens the solution of the page, behind its two checks. */
   pasol(t, L) { paSolOpen(paSolOf(L.props), T('Page A4 à colorier')); }
 });

@@ -5,6 +5,15 @@
 ### `projects-a4-busy.test.js` (continued)
 
 
+### `projects-a4-prefs.test.js`
+
+The A4 page on this device: its last settings come back checked one by one, its tone too, and the previous result is described in a few words.
+
+- valid settings come back as they were, unknown or out-of-range ones are left out
+- ranges come back only when this collection has them
+- an unknown tone falls back to medium beige; a colour of the tones gives its key back
+- a result kept aside is told by its fineness, colours and zones
+
 ### `projects-buy.test.js`
 
 « Quoi acheter » : the colours of a project that nothing you own covers, and the sets of the catalogue that would.
@@ -85,14 +94,5 @@ The rows of a project: the marker to use for each colour, the one it replaces, a
 - a marker chosen by hand is kept and never questioned
 - two colours of the page do not claim the same marker when a close one is free
 - nothing in stock gives a row without a marker; a bad colour is skipped
-
-### `projects-size.test.js`
-
-The mode « Par taille » of a project made from a photo: zone sizes read on a photo of the whole page, the size class of each colour, and the ranges each class proposes.
-
-- the size of the areas of each colour is read on a photo of the whole page, in mm² of an A4 page
-- the typical size follows the area that holds the middle of the surface, not the dust
-- the size class of a colour: the person\'s choice first, then the measured area at the threshold
-- the ranges of the small and large areas: the choice when valid, else gel for the small ones
 
 [← detail-7.md](detail-7.md) · [detail-9.md →](detail-9.md)

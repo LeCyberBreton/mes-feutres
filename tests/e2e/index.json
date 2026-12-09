@@ -27,6 +27,7 @@
     "test_page_a4_leave.py",
     "test_page_a4_solution.py",
     "test_page_a4_tone.py",
+    "test_page_a4_settings.py",
     "test_page_a4_size.py",
     "test_product_kinds.py",
     "test_range.py",

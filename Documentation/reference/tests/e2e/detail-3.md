@@ -47,6 +47,14 @@ Rule: the lines and numbers of an A4 page take a beige or grey tone, chosen abov
 - In the project the swatches rewrite the page, its files and its thumbnail; « Annuler » goes back; after a reload the page keeps its tone.
 - Touching the page opens it whole, then twice and four times as large.
 
+### `test_page_a4_settings.py`
+
+Rule: the settings of the A4 page put the photo first and fold the rarer options; the floating button chooses the photo then computes; the last settings come back; the previous result can be brought back and compared.
+
+- The floating button chooses the photo, then computes; fineness and colours are in view; the other options are folded with a summary.
+- A page made in « Fin », 20 colours, cells of 9 mm: the next sheet opens on them; « Réglages par défaut » goes back to Normal and 10.
+- « ← » keeps the result: the settings offer to come back to it; after a new page « Autre résultat » goes from one to the other with its settings; the one shown is saved.
+
 ### `test_page_a4_size.py`
 
 Rule: the A4 page can combine ranges and choose the markers by size of area (gel for the small areas, acrylic for the large ones), with a threshold that can change.
@@ -86,13 +94,5 @@ Rule: a price typed with its currency is kept, a text that is not a price is rep
 - « 1,50 € » is saved as 1.5; « abc » shows a message and stays in the field so it can be corrected.
 - « 4,90 € » becomes 4.9; « quatre » is refused with a message.
 - The form opens on the supplier that gives the set a price, follows the supplier chosen, and emptied it removes the price.
-- The marker leaves the list and the counter, stays épuisé; « Acheter plus tard » puts it back.
-
-### `test_ergonomics.py`
-
-Rule: a marker is found the way the app names it (« GuangNa 612 »), a link can be typed without https://, the list by supplier opens on the best total and every line of it can be acted on, the menu is in groups, and an empty set shows no filter.
-
-- « GuangNa 612 » finds the 612 of GuangNa only.
-- « marche.example » becomes https://marche.example, on the supplier and on a marker.
 
 [← detail-2.md](detail-2.md) · [detail-4.md →](detail-4.md)

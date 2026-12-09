@@ -14,12 +14,11 @@ function helpStartEN(local) {
   a.push(['book', 'What is this app for?', `
     <p><b>My markers</b> is your notebook for coloring markers: free, no account, no ads. Each set (GuangNa, Flysea, Languo, Chen Rui…) is stored with all its numbers, shown as dots in the marker’s color.</p>
     <p>For each number, you note how many spares you have <b>in stock</b>, whether it is <b>out of stock</b> (you no longer have it) and whether you want to <b>buy it again</b>. A photo of a coloring page tells you which markers in your collection come closest.</p>${local ? '\n    <p>Your data stays <b>on this device</b>: nothing is sent, nothing is tracked.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'What’s new in version 2.35', `
+  a.push(['spark', 'What’s new in version 2.36', `
     <ul>
-    <li><b>A4 page: beige or gray lines</b> (medium beige at first) so outlines and numbers show less through the coloring; the color can be changed in the project too, PDF and SVG included.</li>
-    <li><b>Save</b>: a round button (floppy disk) at the bottom right saves the project and opens it; PDF, SVG, Legend and Solution are short buttons in the project, the markers to buy again at the top.</li>
-    <li><b>By size</b>: the threshold is set after the calculation, the small areas hatched on the page itself (the surprise stays whole), then <b>✓</b> to confirm.</li>
-    <li>Tap the page to see it larger, ×2 or ×4.</li></ul>
+    <li><b>A4 page: shorter settings</b>. The photo first, then detail and number of colors; the rest folds under <b>More options</b>, summed up in one line. The round button chooses the photo, then creates the page.</li>
+    <li><b>Your last settings come back</b> for the next page; <b>Default settings</b> clears them.</li>
+    <li><b>Previous result</b>: the ← arrow no longer loses the page; <b>Back to the result</b> finds it again, <b>Other result</b> compares the last two calculations.</li></ul>
     <p>Earlier versions: at the bottom of this guide, <b>About and license</b> › <b>Release notes</b>.</p>`]);
   a.push(['search', 'Finding a marker', `
     <p>On the home screen, tap a set to open it. In the search bar, type a <b>number</b> (e.g. 612), a <b>color</b> (e.g. “blue”) or a word from your <b>notes</b>.</p>

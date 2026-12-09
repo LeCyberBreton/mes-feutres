@@ -2,8 +2,16 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
-### `test_ergonomics.py` (continued)
+### `test_list_fixes.py` (continued)
 
+- The marker leaves the list and the counter, stays épuisé; « Acheter plus tard » puts it back.
+
+### `test_ergonomics.py`
+
+Rule: a marker is found the way the app names it (« GuangNa 612 »), a link can be typed without https://, the list by supplier opens on the best total and every line of it can be acted on, the menu is in groups, and an empty set shows no filter.
+
+- « GuangNa 612 » finds the 612 of GuangNa only.
+- « marche.example » becomes https://marche.example, on the supplier and on a marker.
 - Each choice says what it does; « Le moins cher » is the best total; a marker without a price has « Ajouter un prix », « Acheté » and the ×.
 - Four headings; the theme line says which one is on.
 - The 120 of GuangNa has no numbers yet: no chips, no search field.

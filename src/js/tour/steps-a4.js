@@ -17,6 +17,7 @@ function tourScenePa(size) {
   if (!P || P.kind !== 'pa') return true;
   if (size && P.props.kinds.length < 2 && pjKinds().length >= 2) P.props.kinds = pjKinds().slice(0, 2);
   if (size) P.props.mode = 'size';
+  P.props.more = true;                                   /* every setting shown */
   KINDS.pa.update(P);
   return !had;
 }
@@ -39,7 +40,7 @@ function tourStepsA4() {
     text: T('Touche ce bouton, choisis une photo puis « Page A4 à colorier » : elle devient une page numérotée à imprimer, avec la légende des feutres que tu as. Le calcul se fait sur ton téléphone et la photo ne le quitte pas.') });
   A.push({ scene: 'pa',
     title: T('Redresser et cadrer la photo'),
-    text: T('Une fois la photo choisie, « Redresser la photo » corrige une photo prise de biais : en Libre, tu poses les 4 coins sur les bords de l’image. En A4 portrait ou A4 paysage, la zone garde les proportions d’une feuille : glisse-la pour la déplacer, tire un coin pour l’agrandir.') });
+    text: T('Une fois la photo choisie, « Redresser » corrige une photo prise de biais : en Libre, tu poses les 4 coins sur les bords de l’image. En A4 portrait ou A4 paysage, la zone garde les proportions d’une feuille : glisse-la pour la déplacer, tire un coin pour l’agrandir.') });
   A.push({ scene: 'pa', el: () => tourPaRow('Finesse'),
     title: T('Le niveau de détail'),
     text: T('De Normal (grandes zones) à Ultra (très petites zones, traits fins gardés). Vitrail transforme les plombs d’un vitrail en zones à colorier avec ton feutre le plus foncé.') });

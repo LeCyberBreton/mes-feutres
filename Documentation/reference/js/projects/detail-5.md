@@ -75,7 +75,7 @@ The small zones hatched right on the page to colour (mode « Par taille »), on 
 - **`paRow(label, seg)`** → `string` — One line of settings: a label and a switch between choices.
   - `label` `string` — the setting
   - `seg` `string` — the switch (HTML)
-- **`paSetHTML(p)`** → `string` — The settings step: ranges, orientation, fineness, number of colours, stock, photo, start.
+- **`paSetHTML(p)`** → `string` — The settings step: the photo first, then the two settings that matter most (fineness and number of colours), the others folded under « Plus d'options » with a one-line summary; the floating button chooses the photo, then computes the page.
   - `p` `Object` — the props of the sheet
 - **`paStageName(n)`** → `string` — What a stage of the calculation does, in a few words (the stages of mysStages, in order).
   - `n` `number` — the stage, from 1

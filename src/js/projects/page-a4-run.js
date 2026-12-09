@@ -20,6 +20,9 @@ function paLoad(file, L) {
   }).catch(() => toast(T('Photo illisible : essaie une autre image')));
 }
 
+/** Counter of the results computed (see paDone). */
+let paResN = 0;
+
 /**
  * Shows the result of a calculation (from the Worker or from the main thread), unless it was cancelled.
  * @param {Layer} L - the sheet
@@ -32,7 +35,8 @@ function paDone(L, tok, res) {
   paAwake(L, false);
   if (!res.sol && res.labels && res.draw) res.sol = mysSolution(res);       /* computed on the main thread */
   if (res.leg == null) res.leg = res.draw ? mysSvgLeg(res.draw) : '';
-  Object.assign(p, { res, retune: false, solSvg: '', saved: false, split: false, step: 'done' });
+  res.n = ++paResN;                                   /* which result the Worker keeps (size mode) */
+  Object.assign(p, { res, retune: false, solSvg: '', saved: false, split: false, step: 'done', wres: res.n });
   paToneApply(p, paToneGet());
   KINDS.pa.update(L);
 }
@@ -63,7 +67,7 @@ function paRunMain(L, items, tok) {
 function paRun(L) {
   const p = L.props, items = paItems(p.kinds, p.stock, paSizeOn(p) ? paSizeKinds(p) : null);
   if (items.length < PA_MIN_ITEMS) { toast(T('Il faut au moins 3 feutres de ce type avec une couleur connue')); return; }
-  paStop(L); const tok = ++p.tok;
+  paStop(L); paPrefPut(p); const tok = ++p.tok;
   Object.assign(p, { step: 'busy', n: 1, of: mysStages().length, beat: Date.now(), gap: 0 }); paFree(L); KINDS.pa.update(L);
   paAwake(L, true);
   if (!paWorker(L, items, tok)) paRunMain(L, items, tok);

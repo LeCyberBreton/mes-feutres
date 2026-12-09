@@ -59,6 +59,7 @@ class PageA4Warp(helpers.AppCase):
         """Opens the sheet, gives the photo and opens the straightening."""
         page.click('[data-act="tab"][data-k="pro"]')
         page.click('.pj-cl[data-act="pa"]')
+        page.click('[data-act="pamore"]')
         page.click('[data-act="pastock"]')
         page.set_input_files('[data-in="pafile"]', self.photo)
         page.wait_for_selector('[data-act="pawarp"]')
@@ -86,7 +87,7 @@ class PageA4Warp(helpers.AppCase):
         self.assertGreater(left, 100 * CORNERS[0][0] / 800 + 0.5)
         page.click('[data-act="pawok"]')
         page.wait_for_selector('[data-act="pastart"]:not([disabled])')
-        self.assertIn('redressée', page.inner_text('[data-act="pawarp"]'))
+        self.assertIn('redressée', page.inner_text('[data-act="pawarp"]').lower())
         page.click('[data-act="papre"][data-v="normal"]'); page.click('[data-act="pacell"][data-v="9"]')
         self.assertIn('cellules', page.inner_text('.pa-set')); page.click('[data-act="pastart"]')
         page.wait_for_selector('.pa-pg', timeout=90000)

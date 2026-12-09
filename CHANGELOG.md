@@ -2,6 +2,19 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.36 — 2026-12-09
+
+### Changed
+- **A4 page: shorter settings.** The photo comes first (thumbnail, “Change photo”, “Straighten”), then detail and number of colors; ranges, “By size”, orientation, mystery coloring and “Only my markers in stock” fold under **More options**, summed up in one line. A round button at the bottom right chooses the photo, then **creates the page**.
+
+### Added
+- **The last settings of the A4 page come back** for the next page (kept on the device, outside the backup); **Default settings** clears them.
+- **Previous result.** The ← arrow keeps the page in memory: **Back to the result** finds it again from the settings; after a new calculation, **Other result** switches between the two, each with its settings. Closing asks whether to save, even from the settings. Nothing is saved, the photo neither.
+
+### Under the hood
+- `projects/page-a4-more.js`, `page-a4-prefs.js` (key `feutres-a4`), `page-a4-prev.js`; a new threshold on a result the Worker no longer holds computes again.
+- Tests: `projects-a4-prefs.test.js`, `test_page_a4_settings.py`.
+
 ## 2.35 — 2026-12-09
 
 ### Added

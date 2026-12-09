@@ -66,7 +66,7 @@ Rule: « Page A4 à colorier » turns a photo into a numbered page, which can be
 
 - The page shows, then the PDF and the SVG download as real files.
 - The floating button adds a project and opens it; Échap closes it.
-- The title and the start button are translated.
+- The title and the floating button are translated.
 - A Worker is started (the module is rebuilt from the page script), runs without error and gives the page itself, not the main thread.
 
 ### `test_page_a4_buy.py`
