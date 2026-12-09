@@ -2,6 +2,19 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.37 — 2026-12-10
+
+### Ajouté
+- **Cocher les numéros coloriés.** Dans un projet (page A4 ou photo), toucher le numéro d’une ligne (ou son rond) la marque comme coloriée ; un second toucher l’enlève. Les couleurs qui restent passent en tête, une barre montre l’avancement (« Colorié : 7 sur 18 ») et, quand tout est colorié, **Marquer terminé** passe le projet en « Terminé ». Gardé dans le projet (`dn`), donc dans la sauvegarde.
+- **À la table.** Depuis la barre d’avancement : les feutres du projet en gros caractères, dans l’ordre des coffrets (pour les trouver vite dans la boîte), avec le numéro de la page et une case à cocher ; l’écran reste allumé tant que la vue est ouverte.
+
+### Modifié
+- **Page publique allégée** : le guide en français est servi à part (`guide-fr.js`), chargé à la première ouverture de l’aide et gardé par le service worker dès l’installation, donc disponible hors connexion. L’artefact et le zip le gardent dans la page.
+
+### Sous le capot
+- `projects/done.js`, `projects/table.js`, `css/projects/done.css` ; `ui/help/sections.js` (`HELP_FR_URL`, `helpLoadFR`) ; build : `FR_HELP`, `french_file`, fichiers du service worker (`files`).
+- Tests : `projects-done.test.js`, `test_project_done.py`, `test_guide_file.py`.
+
 ## 2.36 — 2026-12-09
 
 ### Modifié

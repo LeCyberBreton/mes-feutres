@@ -2,8 +2,13 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
-### `test_list_fixes.py` (continued)
+### `test_list_fixes.py`
 
+Rule: a price typed with its currency is kept, a text that is not a price is reported, the price of a whole set can be read and taken away, and the × of the shopping list takes any marker off it, an épuisé one included.
+
+- « 1,50 € » is saved as 1.5; « abc » shows a message and stays in the field so it can be corrected.
+- « 4,90 € » becomes 4.9; « quatre » is refused with a message.
+- The form opens on the supplier that gives the set a price, follows the supplier chosen, and emptied it removes the price.
 - The marker leaves the list and the counter, stays épuisé; « Acheter plus tard » puts it back.
 
 ### `test_ergonomics.py`
@@ -25,6 +30,13 @@ Rule: a page scanned from the bottom bar is read the right way (exact for a scre
 - Photo, then Capture d’écran: the line changes; « Annuler » brings the first reading back.
 - « Aucune » reads the colours as photographed; « Manuelle » waits for a tap on something white.
 - The row says the second marker is almost as close; « Comparer » shows both; choosing one keeps it.
+
+### `test_project_done.py`
+
+Rule: in a project, a touch on a number marks it as coloured (kept, undone by a second touch); the rows still to colour come first; « À la table » shows the markers in large print, in the order of the boxes, and ticks them too; once all is coloured the project can be marked as finished.
+
+- The first number ticked goes to the end and counts; a reload keeps it; ticking all offers « Marquer terminé ».
+- « À la table » lists every colour, ticks one, and the project shows it ticked.
 
 ### `test_project_size.py`
 

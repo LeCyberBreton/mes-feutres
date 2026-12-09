@@ -17,13 +17,14 @@ def check_neutral(name, text):
     assert THIRD_PARTY not in text, name + ': third-party name found'
 
 
-def write_install_files(folder, html, manifest, keep=()):
+def write_install_files(folder, html, manifest, keep=(), files=()):
     """index.html (stamped with its build number), manifest, service worker, icons and licence of an installable page.
-    keep: files of the folder the service worker keeps for offline use on the devices that ask for them."""
+    keep: files of the folder the service worker keeps for offline use on the devices that ask for them; files: more
+    files it keeps on every device from the start (the public site: guide-fr.js)."""
     html, build = stamp(html)
     tree.write(folder + 'index.html', html)
     tree.write(folder + 'manifest.webmanifest', json.dumps(manifest, ensure_ascii=False, indent=1))
-    tree.write(folder + 'sw.js', sw_js(build, keep))
+    tree.write(folder + 'sw.js', sw_js(build, keep, files))
     for name in config.ICONS:
         shutil.copy(config.ASSETS + name, folder + name)
     shutil.copy(config.ROOT + 'LICENSE', folder + 'LICENSE')

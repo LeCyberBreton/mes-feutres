@@ -37,6 +37,15 @@ How sure a proposal is: second choice, hesitation between two markers that diffe
 - the same marker is never its own second choice, and a nearer one is not a second choice
 - the words for a distance: generous for a photo, the usual scale for an exact colour
 
+### `projects-done.test.js`
+
+Numbers already coloured: a key that survives removed and re-read colours, the order of the rows, the progress bar, and « À la table » in the order of the boxes.
+
+- a colour is known by its number on a page, else by its place on the photo
+- the colours still to colour come first, in their order, then the ones done
+- the progress counts the colours done and offers to finish only when all are done
+- « À la table » lists the markers in the order of the boxes
+
 ### `projects-group.test.js`
 
 The kind of markers of a project: which one it starts with, and that its proposals never mix two kinds.
@@ -84,15 +93,5 @@ A project made from a « Page A4 à colorier »: its numbered palette, its « Le
 - the « Lecture des couleurs » card of a page shows its numbered palette, never the photo controls
 - only an iPhone or an iPad puts the share sheet before the download
 
-### `projects-rows.test.js`
-
-The rows of a project: the marker to use for each colour, the one it replaces, and how sure the choice is.
-
-- each colour gets the nearest marker you still have, with its second choice
-- two markers that differ and are almost as close are a hesitation, except for an exact colour read with a finer scale
-- when the ideal marker is épuisé the next one is used and the ideal one is shown as missing
-- a marker chosen by hand is kept and never questioned
-- two colours of the page do not claim the same marker when a close one is free
-- nothing in stock gives a row without a marker; a bad colour is skipped
 
 [← detail-7.md](detail-7.md) · [detail-9.md →](detail-9.md)

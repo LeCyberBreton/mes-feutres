@@ -17,8 +17,10 @@ def build(parts, private_seed):
     assert '/*SEED*/null' in html and not (private_seed and private_seed in html), 'sample data found in the public page'
     check_neutral('public', html)
     check_neutral('public en.js', parts['en_file'])
+    check_neutral('public guide-fr.js', parts['fr_file'])
     tree.write(folder + 'en.js', parts['en_file'])
-    write_install_files(folder, html, manifest.with_screenshots(), keep=['en.js'])
+    tree.write(folder + 'guide-fr.js', parts['fr_file'])
+    write_install_files(folder, html, manifest.with_screenshots(), keep=['en.js'], files=[parts['fr_url']])
     if os.path.isdir(config.ROOT + 'docs/img'):
         shutil.copytree(config.ROOT + 'docs/img', folder + 'docs/img')
     shutil.copy(config.ASSETS + 'preview.png', folder + 'preview.png')

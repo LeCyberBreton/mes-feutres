@@ -28,6 +28,7 @@ class EnglishFile(helpers.AppCase):
     def guide(self, page):
         """The titles and the text of the guide."""
         page.click('[data-act="help"]')
+        page.wait_for_selector('.sheet details.hp')
         return page.eval_on_selector_all('.sheet details.hp', 'l => l.map(d => d.textContent).join(" | ")')
 
     def test_the_english_guide_comes_with_the_file(self):

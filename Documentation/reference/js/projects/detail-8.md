@@ -2,6 +2,34 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
+### `page-a4-proj.js` (continued)
+
+- **`paProject(L)`** → `string` — Creates a project from the page: the markers it uses with their numbers, in the kind of the page; the blank page (SVG and PDF) is kept on this device.
+  - `L` `Layer` — the sheet « pa » (its props get kept: the promise of the page kept on the device)
+- **`paProjView(L, p)`** — Shows the blank page of a page project at the top of its sheet; reads it from the device the first time. L.props.pg: undefined (not read yet), 0 (being read), null (not on this device) or the page with its url.
+  - `L` `Layer` — the sheet « proj »
+  - `p` `Object` — the project
+- **`paReadHTML(p, L)`** → `string` — The card « Lecture des couleurs » of a page project: the colours are the numbered palette of the page, not a reading of the photo.
+  - `p` `Object` — the project
+  - `L` `Layer` — the sheet « proj » (L.props.rdOpen: the palette is shown)
+
+### `page-a4-proj-html.js`
+
+The page of a page project: the page to colour (touched, it opens up close), in the tone chosen, and one row of short buttons: PDF, SVG, legend (second page) and solution.
+
+- **`paPjBtn(act, icon, label, name)`** → `string` — One short button with its icon; the full name is read aloud.
+  - `act` `string` — action
+  - `icon` `string` — icon name
+  - `label` `string` — text shown
+  - `name` `string` — full name, read aloud
+- **`paProjHTML(p, pg)`** → `string` — The markup of the blank page in the project sheet, with the buttons that save it again.
+  - `p` `Object` — the project
+  - `pg` `?(Object|number)` — the page kept on the device (see paProjView)
+- **`ACT.pjpdf(t, L)`** — Saves again the PDF of the page of the open project.
+- **`ACT.pjsvg(t, L)`** — Saves again the SVG of the page of the open project.
+- **`ACT.pjleg(t, L)`** — Saves the legend page (pages of more than 30 colours) of the open project as an SVG.
+- **`ACT.pjsol(t, L)`** — Opens the solution of the page of the open project, behind its two checks.
+
 ### `page-a4-proj-tone.js`
 
 The tone of the lines of a page project, changed after it was saved: the project keeps the tone (`ik`), and the page kept on the device (SVG, PDF, solution) and the thumbnail follow it, also after « Annuler ». Pages made before 2.35 keep their black lines.
@@ -66,33 +94,5 @@ Tone of the lines of an A4 page (frame, outlines and digits): six beiges and gre
   - `k` `string` — tone key
 - **`ACT.patone(t, L)`** — Chooses the tone of the lines of the page just computed (kept for the next pages).
 
-### `page-a4-fab.js`
-
-The floating button of the A4 page: in the settings, « Choisir une photo » then « Calculer la page »; on the result, ✓ to check the sharing out of the markers, then the floppy disk that saves the project and opens it; and the arrow back to the settings.
-
-- **`paFabHTML(p)`** → `string` — The floating button of the sheet, for its current step ("" when there is none).
-  - `p` `Object` — the props of the sheet
-- **`paBackHTML(p)`** → `string` — The arrow at the top left of the result: back to the settings, the photo kept.
-  - `p` `Object` — the props of the sheet
-- **`paSave(L)`** — Saves the page as a project, then closes the sheet and opens the project (once the page is kept on the device, so the project shows it at once). Refused while the page is made again or while the markers wait to be shared out.
-  - `L` `Object` — the layer of the sheet
-- **`ACT.paproj(t, L)`** — Saves the page as a project and opens it.
-
-### `page-a4-more.js`
-
-« Plus d'options » of the A4 page: ranges and the mode « Par taille », orientation, mystery cut, markers in stock only, and back to the default settings; folded, one line says what they are.
-
-- **`paMoreSum(p)`** → `string` — What the folded options are set to, in a few words.
-  - `p` `Object` — the props of the sheet
-- **`paMoreHTML(p)`** → `string` — The folded options: a button with the summary, and when it is open, every other setting.
-  - `p` `Object` — the props of the sheet (more: open)
-- **`ACT.pamore(t, L)`** — Opens or folds « Plus d'options ».
-- **`ACT.padefault(t, L)`** — Back to the settings of a first page (and forgets the ones kept on this device).
-
-### `page-a4-prefs.js`
-
-The last settings of the A4 page, kept on this device (outside the data and the backup) and given back at the next page; anything unknown or out of range is left out.
-
-- **`PA_PREF_KEY`** — localStorage key of the last settings of the A4 page.
 
 [← detail-7.md](detail-7.md) · [detail-9.md →](detail-9.md)

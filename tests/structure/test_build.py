@@ -75,7 +75,7 @@ class Build(unittest.TestCase):
         manifest = json.loads(content(pub + 'manifest.webmanifest'))
         names = [i['src'] for i in manifest['icons']] + [s['src'] for s in manifest.get('screenshots', [])]
         sw = content(pub + 'sw.js').decode('utf-8')
-        names += [n.lstrip('./') for n in re.findall(r"'(\./[^']*)'", sw.split('const FILES')[1].split(';')[0]) if n != './']
+        names += [n.lstrip('./').split('?')[0] for n in re.findall(r"'(\./[^']*)'", sw.split('const FILES')[1].split(';')[0]) if n != './']
         self.assertEqual([n for n in names if not os.path.exists(pub + n)], [])
         for must in ('LICENSE', '.nojekyll', 'preview.png'):
             self.assertTrue(os.path.exists(pub + must), must)

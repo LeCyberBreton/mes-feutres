@@ -2,7 +2,7 @@
    Réseau d'abord (toujours la dernière version quand on est en ligne), cache en secours.
    SPDX-License-Identifier: AGPL-3.0-only */
 const CACHE = '{{cache}}';
-const FILES = ['./', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
+const FILES = ['./', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'{{files}}];
 /* Fichiers gardés seulement sur un appareil qui s'en sert (en.js : la page en anglais le demande) ; une mise à jour les reprend. */
 const KEEP = [{{keep}}];
 const kept = u => KEEP.some(f => new URL(f, location).pathname === new URL(u, location).pathname);

@@ -2,6 +2,13 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
+### `test_page_a4_warp.py`
+
+Rule: a photo taken at an angle can be straightened before the page is made (four corners, found by themselves on a plain background).
+
+- The four handles land within 3 % of the corners of the picture.
+- A drag moves a handle; « Redresser » keeps the new photo; the page is made from it, cut in mystery cells.
+
 ### `test_page_a4_warp_fit.py`
 
 Rule: while a photo is straightened, the photo, its four corners, the choice of the zone and the buttons all show at once, without scrolling or overlapping.
@@ -87,12 +94,5 @@ Rule: the suppliers are a list the person edits, apart from the brands; each mar
 - « Même prix pour tout le coffret » fills the other markers of the set; the one with its own price keeps it.
 - Opening the suppliers brings the price and link of a set from the shopping list into « Ma boutique ».
 
-### `test_list_fixes.py`
-
-Rule: a price typed with its currency is kept, a text that is not a price is reported, the price of a whole set can be read and taken away, and the × of the shopping list takes any marker off it, an épuisé one included.
-
-- « 1,50 € » is saved as 1.5; « abc » shows a message and stays in the field so it can be corrected.
-- « 4,90 € » becomes 4.9; « quatre » is refused with a message.
-- The form opens on the supplier that gives the set a price, follows the supplier chosen, and emptied it removes the price.
 
 [← detail-2.md](detail-2.md) · [detail-4.md →](detail-4.md)

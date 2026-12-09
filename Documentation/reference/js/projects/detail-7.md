@@ -2,8 +2,37 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
-### `page-a4-spare.js` (continued)
+### `page-a4-kind.js`
 
+Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered colouring page).
+
+- **`paFree(L)`** — Frees what a result holds (the address of the page picture).
+  - `L` `Layer` — the sheet
+
+### `page-a4-glue.js`
+
+« Page A4 à colorier » : the code the Worker runs after the module (see page-a4-worker.js).
+
+- **`PA_GLUE`** — What the Worker runs after the module: every stage, a message before each one, then the result, the PDF and the solution; in size mode it stays open and answers a new threshold without computing the zones again; otherwise it lets the state go and waits for the next calculation. It keeps the lines and the smoothing (mysKeepEarly) for a next calculation with the same key, sent without its grid. Given the module text ({boot}), it smooths big photos by bands in helper Workers (HELP); on any trouble it smooths alone.
+
+### `page-a4-worker.js`
+
+« Page A4 à colorier » : the calculation in a Web Worker, built from the module's own source text.
+
+- **`paModuleSource()`** → `string` — The source text of the module as found in the page script, from its first function to the end of its last one; "" when the page does not hold it in that form.
+- **`paWorkerSource()`** → `string` — The module followed by the Worker code; "" when the module is not found.
+- **`paStop(L)`** — Stops the calculation of a sheet: a new token and the Worker, if any, ended at once.
+  - `L` `Layer` — the sheet
+- **`paWorker(L, items, tok)`** → `boolean` — Starts the calculation in a Worker.
+  - `L` `Layer` — the sheet
+  - `items` `Array` — the markers
+  - `tok` `number` — the token of the run
+
+### `page-a4-spare.js`
+
+« Page A4 à colorier » : the Worker kept between two calculations (its code compiled, the lines and the smoothing of the last photo kept), and the names of the photos that say when those still hold.
+
+- **`PA_SPARE`** — A Worker kept after a calculation, its code already compiled, for the next one (null when none).
 - **`paSpare(w)`** — Keeps a Worker that has finished for the next calculation (or ends it when one is already kept).
   - `w` `Worker` — the Worker
 - **`PA_PHOTOS`** — A name for each photo given to the calculation (a new one whenever the photo or its straightening changes).
@@ -65,31 +94,5 @@
 
 - **`paPageThumb(L)`** → `string` — The thumbnail of the project: the blank page as shown in the sheet, on white; the thumbnail of the photo when the page cannot be drawn on a canvas.
   - `L` `Layer` — the sheet « pa »
-- **`paProject(L)`** → `string` — Creates a project from the page: the markers it uses with their numbers, in the kind of the page; the blank page (SVG and PDF) is kept on this device.
-  - `L` `Layer` — the sheet « pa » (its props get kept: the promise of the page kept on the device)
-- **`paProjView(L, p)`** — Shows the blank page of a page project at the top of its sheet; reads it from the device the first time. L.props.pg: undefined (not read yet), 0 (being read), null (not on this device) or the page with its url.
-  - `L` `Layer` — the sheet « proj »
-  - `p` `Object` — the project
-- **`paReadHTML(p, L)`** → `string` — The card « Lecture des couleurs » of a page project: the colours are the numbered palette of the page, not a reading of the photo.
-  - `p` `Object` — the project
-  - `L` `Layer` — the sheet « proj » (L.props.rdOpen: the palette is shown)
-
-### `page-a4-proj-html.js`
-
-The page of a page project: the page to colour (touched, it opens up close), in the tone chosen, and one row of short buttons: PDF, SVG, legend (second page) and solution.
-
-- **`paPjBtn(act, icon, label, name)`** → `string` — One short button with its icon; the full name is read aloud.
-  - `act` `string` — action
-  - `icon` `string` — icon name
-  - `label` `string` — text shown
-  - `name` `string` — full name, read aloud
-- **`paProjHTML(p, pg)`** → `string` — The markup of the blank page in the project sheet, with the buttons that save it again.
-  - `p` `Object` — the project
-  - `pg` `?(Object|number)` — the page kept on the device (see paProjView)
-- **`ACT.pjpdf(t, L)`** — Saves again the PDF of the page of the open project.
-- **`ACT.pjsvg(t, L)`** — Saves again the SVG of the page of the open project.
-- **`ACT.pjleg(t, L)`** — Saves the legend page (pages of more than 30 colours) of the open project as an SVG.
-- **`ACT.pjsol(t, L)`** — Opens the solution of the page of the open project, behind its two checks.
-
 
 [← detail-6.md](detail-6.md) · [detail-8.md →](detail-8.md)

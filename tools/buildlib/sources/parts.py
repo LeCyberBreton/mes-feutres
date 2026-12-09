@@ -11,20 +11,32 @@ from . import css, data, js
 
 EN_SLOT = '/*EN*/{}/*END*/'      # in i18n/lang.js: replaced by the dictionary
 URL_SLOT = "/*ENURL*/''/*END*/"  # in i18n/lang.js: the address of en.js (public site) or nothing
+FR_SLOT = "/*FRURL*/''/*END*/"   # in ui/help/sections.js: the address of guide-fr.js (public site) or nothing
 
 
 def load():
-    """The parts of the page: {'version', 'css', 'cat' (JSON text), 'js', 'js_lean', 'en_file' (the text of en.js), 'en_url'}."""
+    """The parts of the page: {'version', 'css', 'cat' (JSON text), 'js', 'js_lean', 'en_file' (the text of en.js), 'en_url',
+    'fr_file' (the text of guide-fr.js), 'fr_url'}."""
     code = js.bundle()
     assert EN_SLOT in code, 'the slot of the English dictionary is missing in the JavaScript'
     dictionary = json.dumps(data.english(), ensure_ascii=False).replace('</', '<\\/')     # safe inside a script element
     assert URL_SLOT in code, 'the slot of the English file is missing in the JavaScript'
     en_file = english_file(dictionary)
     en_url = english_url(en_file)
-    lean = js.bundle(lambda path: not js.english_help(path)).replace(EN_SLOT, '{}').replace(URL_SLOT, "'%s'" % en_url)
-    code = code.replace(EN_SLOT, dictionary).replace(URL_SLOT, "''")
+    assert FR_SLOT in code, 'the slot of the French guide file is missing in the JavaScript'
+    fr_file = french_file()
+    fr_url = 'guide-fr.js?v=' + hashlib.sha1(fr_file.encode('utf-8')).hexdigest()[:8]
+    lean = js.bundle(lambda path: not js.english_help(path) and not js.french_help(path))
+    lean = lean.replace(EN_SLOT, '{}').replace(URL_SLOT, "'%s'" % en_url).replace(FR_SLOT, "'%s'" % fr_url)
+    code = code.replace(EN_SLOT, dictionary).replace(URL_SLOT, "''").replace(FR_SLOT, "''")
     return {'version': js.version(code), 'css': css.bundle(), 'cat': data.catalog(), 'js': code, 'js_lean': lean, 'en_file': en_file,
-            'en_url': en_url}
+            'en_url': en_url, 'fr_file': fr_file, 'fr_url': fr_url}
+
+
+def french_file():
+    """The text of guide-fr.js: the French guide (window.__HELP_FR), code of the page that gets the two names of its own
+    that the guide uses; the public page loads it when the guide opens, and its service worker keeps it for offline use."""
+    return ('window.__HELP_FR=function(STANDALONE,legendHTML){\n' + js.bundle(js.french_help) + '\nreturn helpSectionsFR;\n};\n')
 
 
 def english_file(dictionary):

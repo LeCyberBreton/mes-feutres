@@ -4,8 +4,10 @@
 from .render import render
 
 
-def sw_js(build, keep=()):
+def sw_js(build, keep=(), files=()):
     """The worker for a page with a given build number; a new page gets a new cache name, so old copies are dropped,
     and the worker announces its build to the open pages when it takes over. keep: files of the site kept only on a device
-    that asks for them, and carried over to the next version there (the public site: en.js, for English readers)."""
-    return render('sw.js', cache='feutres-' + build, build=build, keep=', '.join("'./%s'" % name for name in keep))
+    that asks for them, and carried over to the next version there (the public site: en.js, for English readers). files: more
+    files cached on every device at install (the public site: guide-fr.js)."""
+    return render('sw.js', cache='feutres-' + build, build=build, keep=', '.join("'./%s'" % name for name in keep),
+                  files=''.join(", './%s'" % name for name in files))

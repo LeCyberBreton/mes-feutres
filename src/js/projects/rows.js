@@ -39,7 +39,7 @@ function pjRows(p) {
     if (use) taken.add(use.m.key);
     const miss = !pick && best && best.m.o && best.d <= 16 && !(use && use.m.key === best.m.key) ? best : null;
     const cf = use && !pick ? pjConfidence(use, ok, exact) : { alt: null, gap: 99, sep: 0, conf: pick ? 'pick' : 'none' };
-    rows.push({ i, n: e[4] | 0, sz: pjSizeOn(p) ? pjSizeClass(p, e) : '', hex, x: e[2], y: e[3], use, best, miss, pick, cands, glits: pjTouches(p) ? nearest(hex, { n: 4, type: TYPE_GLIT }) : [], exact, alt: cf.alt, gap: cf.gap, sep: cf.sep, conf: cf.conf });
+    rows.push({ i, n: e[4] | 0, dn: pjIsDone(p, e), sz: pjSizeOn(p) ? pjSizeClass(p, e) : '', hex, x: e[2], y: e[3], use, best, miss, pick, cands, glits: pjTouches(p) ? nearest(hex, { n: 4, type: TYPE_GLIT }) : [], exact, alt: cf.alt, gap: cf.gap, sep: cf.sep, conf: cf.conf });
   });
   return rows;
 }

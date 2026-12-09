@@ -1,0 +1,38 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file The numbers already coloured in a project (tick, progress bar, finished) and « À la table » in large print.
+ */
+.pj-ck{position:relative;flex:none;min-width:34px;height:34px;padding:0 6px;border-radius:17px;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--ink);background:var(--card)}
+.pj-ck .pj-no{min-width:0;font-size:15px}
+.pj-ck .ic{width:18px;height:18px;display:none}
+.pj-ck:not(:has(.pj-no)) .ic{display:block;opacity:.25}
+.pj-ck.on{background:var(--find);border-color:var(--find);color:var(--find-ink)}
+.pj-ck.on .pj-no{display:none}
+.pj-ck.on .ic{display:block;opacity:1}
+.pjr.dn .pj-tx,.pjr.dn .pj-src,.pjr.dn .pj-dot{opacity:.45}
+.pj-prog{display:flex;align-items:center;gap:10px;padding:10px 16px 6px}
+.pj-pt{flex:1;min-width:0}
+.pj-pt b{display:block;font-size:15px}
+.pj-pt small{color:var(--mute);font-size:12.5px}
+.pj-prog .pillbtn{display:inline-flex;align-items:center;gap:6px;flex:none}
+.pj-prog .pillbtn .ic{width:16px;height:16px}
+.pj-pbar{height:8px;margin:0 16px 8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.pj-pbar i{display:block;height:100%;background:var(--find);border-radius:4px}
+.pj-fin{display:flex;align-items:center;gap:8px;margin:0 16px 10px;padding:10px 12px;border-radius:14px;background:var(--find-tint);font-weight:650}
+.pj-fin>.ic{width:20px;height:20px;color:var(--find);flex:none}
+.pj-fin span{flex:1}
+.tb-p{padding:2px 16px 8px;color:var(--mute);font-size:15px}
+.tb-list{display:grid;gap:8px;padding:0 12px}
+.tb-l{display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);text-align:left}
+.tb-n{min-width:2ch;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+.tb-l .dot{width:52px;height:52px;flex:none;font-size:15px}
+.tb-t{flex:1;min-width:0;display:grid;gap:2px;font-size:20px;line-height:1.2}
+.tb-t b{font-size:24px}
+.tb-t small{color:var(--mute);font-size:14px}
+.tb-c{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}
+.tb-c .ic{width:24px;height:24px;opacity:0}
+.tb-l.on{border-color:var(--find)}
+.tb-l.on .tb-c{background:var(--find);border-color:var(--find);color:var(--find-ink)}
+.tb-l.on .tb-c .ic{opacity:1}
+.tb-l.on .tb-n,.tb-l.on .tb-t,.tb-l.on .dot{opacity:.45}

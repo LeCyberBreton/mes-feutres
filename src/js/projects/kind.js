@@ -18,7 +18,7 @@ KINDS.proj = {
       <div class="pj-fix" data-r="pphoto"></div>
       <div class="sh-scroll"><div data-r="ppage"></div><div class="pj-sp" data-r="pcartup"></div><div class="pj-top"><span class="pj-tn" data-r="pthumb"></span><div class="pj-nm"><input type="text" class="pj-in" data-in="pjname" maxlength="80" autocomplete="off" aria-label="${esc(T('Nom du projet'))}" placeholder="${esc(T('Nom du projet'))}"><div class="seg" data-r="pst"></div></div></div>
         <div class="pj-sp" data-r="pread"></div>
-        <h4 class="sec">${T('Feutres proposés')}</h4><div class="pj-fam" data-r="pfam"></div><p class="hint tight" data-r="phint"></p><div data-r="prows"></div>
+        <h4 class="sec">${T('Feutres proposés')}</h4><div class="pj-fam" data-r="pfam"></div><p class="hint tight" data-r="phint"></p><div data-r="pprog"></div><div data-r="prows"></div>
         <div class="pj-sp" data-r="pcart"></div>
         <label class="field pj-notes"><span>${T('Notes')}</span><textarea data-in="pjnotes" rows="2" maxlength="2000" placeholder="${esc(T('Pour quel dessin, quelle technique…'))}"></textarea></label>
         <div class="pad"><button class="btn danger" data-act="pjdel">${T('Supprimer ce projet')}</button></div><div class="sp26"></div></div>`;
@@ -38,7 +38,8 @@ KINDS.proj = {
     setR(L.el, 'pst', [[0, T('En cours')], [1, T('Terminé')]].map(([v, l]) => `<button class="${(p.st | 0) === v ? 'on' : ''}" data-act="pjst" data-v="${v}">${l}</button>`).join(''));
     setR(L.el, 'pread', pjReadHTML(p, L));
     setR(L.el, 'phint', hasPhoto && !L.props.phHide ? esc(T('Touche la photo pour ajouter une couleur, ✕ pour en retirer.')) : '');
-    setR(L.el, 'prows', rows.length ? rows.map(r => pjRowHTML(r, L.props.hl === r.i)).join('') : `<p class="empty">${hasPhoto ? T('Aucune pastille repérée. Touche la photo, sur une pastille, pour en ajouter.') : T('Aucune couleur dans ce projet.')}</p>`);
+    setR(L.el, 'pprog', pjProgHTML(p, rows));
+    setR(L.el, 'prows', rows.length ? pjDoneOrder(rows).map(r => pjRowHTML(r, L.props.hl === r.i)).join('') : `<p class="empty">${hasPhoto ? T('Aucune pastille repérée. Touche la photo, sur une pastille, pour en ajouter.') : T('Aucune couleur dans ce projet.')}</p>`);
     const up = !!(p.a && needs.length);                   /* a page project: what to buy comes first */
     setR(L.el, up ? 'pcartup' : 'pcart', pjCartHTML(rows)); setR(L.el, up ? 'pcart' : 'pcartup', '');
     if (p.a) paProjView(L, p); else pjPhoto(L, rows);

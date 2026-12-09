@@ -6,7 +6,7 @@ Maintenance tools: the build modules, the icon, image and screenshot generators,
 
 ## Sub-folders
 
-- [`buildlib/`](buildlib/index.md) — The build of Mes feutres: reads the sources (src/), assembles the single-file page and writes dist/ (artifact, standalone, public). *(20 files, 42 items)*
+- [`buildlib/`](buildlib/index.md) — The build of Mes feutres: reads the sources (src/), assembles the single-file page and writes dist/ (artifact, standalone, public). *(20 files, 44 items)*
 - [`artwork/`](artwork/index.md) — Generators of the artwork: the app icons (SVG, then PNG sizes), the link-preview image (1200x630), the line-art backdrops and the screenshots of docs/img. Run them through tools/make_icons.py, tools/make_preview.py, tools/make_backdrop.py (the line-art backdrops of the themes) and tools/make_screens.py. *(14 files, 54 items)*
 - [`docgen/`](docgen/index.md) — The documentation generator: reads the sources and writes the reference pages of the Documentation folder. *(12 files, 41 items)*
 - [`bench/`](bench/index.md) — The bench: the photo reader tried on charts photographed in many conditions (simulated), with the right answer known, to measure how well it reads and to catch regressions. *(20 files, 82 items)*
