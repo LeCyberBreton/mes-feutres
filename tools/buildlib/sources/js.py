@@ -42,6 +42,11 @@ def english_help(path):
     return path.startswith(config.EN_HELP)
 
 
+def french_help(path):
+    """Whether a file of src/js/ belongs to the French guide."""
+    return path.startswith(config.FR_HELP)
+
+
 def version(js):
     """The version number written in the code (APP_VER)."""
     return re.search(r"APP_VER = '([\d.]+)'", js).group(1)

@@ -20,5 +20,7 @@
   "Ce que chaque version a changé": "What each version changed",
   "Signaler un problème": "Report a problem",
   "Une idée, une couleur à corriger, un bug": "An idea, a color to fix, a bug",
-  "Notes de version": "Release notes"
+  "Notes de version": "Release notes",
+  "L’aide demande une connexion la première fois.": "The guide needs a connection the first time.",
+  "Chargement de l’aide…": "Loading the guide…"
 }

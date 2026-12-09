@@ -45,6 +45,13 @@ Rule: the English translations are a file (en.js) that the public site loads onl
 - A failed load shows a message in French and changes nothing.
 - The page asks the service worker to keep en.js; offline, with no browser cache, the app still opens in English.
 
+### `test_guide_file.py`
+
+Rule: the public site serves the French guide as a file (guide-fr.js), fetched the first time the guide opens and kept by the service worker for offline use; the page itself no longer holds it.
+
+- Not in the page, not loaded at start; opening the guide brings it, with its sections, and opening it again needs nothing more.
+- Once the service worker is installed, the guide is in its cache before anyone opened it: the guide works offline.
+
 ### `test_kinds.py`
 
 Rule: a project proposes the ranges (acrylic, alcohol, gel) you tick, one at least, glitter apart; the kind of a product can be changed.
@@ -83,13 +90,6 @@ Rule: the Worker of « Page A4 à colorier » answers « Interrompre » at once,
 - « Interrompre le calcul » brings the settings back while the Worker computes.
 - A second calculation (another number of colours) reuses the Worker of the first one.
 - With eight processors the smoothing is shared with helper Workers; the page is the one made alone.
-
-### `test_page_a4_warp.py`
-
-Rule: a photo taken at an angle can be straightened before the page is made (four corners, found by themselves on a plain background).
-
-- The four handles land within 3 % of the corners of the picture.
-- A drag moves a handle; « Redresser » keeps the new photo; the page is made from it, cut in mystery cells.
 
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)

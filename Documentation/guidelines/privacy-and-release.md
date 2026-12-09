@@ -32,7 +32,7 @@ The version is written once in `src/js/data/config.js` (`APP_VER`) and at the to
 9. **Check the site**: open `sw.js?v=<anything new>` at that address and compare the cache name (`feutres-…`) with the one in `dist/public/sw.js` built from the same commit, then check the version in the About sheet.
 10. Check the update on a phone that already has the app. Opening or reloading it online gives the new version at once (the worker answers network first), so **no banner** shows and the About sheet already reads the new number: that is the normal case. The banner « Nouvelle version disponible » only shows on a page that was **already open on the old version** (an installed app left in the background) when it comes back to the screen; « Recharger » then loads the new version. To see it, keep the old version open while the new one is published.
 
-The files of the site at the root (`index.html`, `en.js`, `sw.js`, `manifest.webmanifest`, the icons) are build output: never edit them by hand.
+The files of the site at the root (`index.html`, `en.js`, `guide-fr.js`, `sw.js`, `manifest.webmanifest`, the icons) are build output: never edit them by hand.
 
 ## Private outputs
 

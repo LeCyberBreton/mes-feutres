@@ -11,7 +11,8 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '../../src/html/sw.js'), 'utf8')
-  .replace('{{cache}}', 'feutres-new').replace('{{build}}', 'new').replace('{{keep}}', "'./en.js'");
+  .replace('{{cache}}', 'feutres-new').replace('{{build}}', 'new').replace('{{keep}}', "'./en.js'")
+  .replace('{{files}}', ", './guide-fr.js?v=1'");
 
 test('a new version drops its old caches and leaves those of other applications', async () => {
   const on = {}, deleted = [];

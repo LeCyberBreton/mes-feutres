@@ -2,8 +2,13 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
-### `test_list_fixes.py` (continued)
+### `test_list_fixes.py`
 
+Rule: a price typed with its currency is kept, a text that is not a price is reported, the price of a whole set can be read and taken away, and the × of the shopping list takes any marker off it, an épuisé one included.
+
+- « 1,50 € » is saved as 1.5; « abc » shows a message and stays in the field so it can be corrected.
+- « 4,90 € » becomes 4.9; « quatre » is refused with a message.
+- The form opens on the supplier that gives the set a price, follows the supplier chosen, and emptied it removes the price.
 - The marker leaves the list and the counter, stays épuisé; « Acheter plus tard » puts it back.
 
 ### `test_ergonomics.py`

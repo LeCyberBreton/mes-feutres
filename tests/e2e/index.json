@@ -15,6 +15,7 @@
     "test_backup.py",
     "test_delete_set.py",
     "test_english_file.py",
+    "test_guide_file.py",
     "test_kinds.py",
     "test_home_nav.py",
     "test_page_a4.py",

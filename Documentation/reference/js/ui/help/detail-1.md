@@ -17,9 +17,12 @@ The legend of the dots shown in the guide.
 
 ### `sections.js`
 
-Chooses the guide text for the current language. The public site does not hold the English guide: it comes with en.js.
+Chooses the guide text for the current language. The public site holds neither guide in its page: the English one comes with en.js, the French one with guide-fr.js, loaded the first time the guide opens (and kept by the service worker for offline use).
 
-- **`helpSections()`** → `Array<Array>` — The sections of the guide in the current language.
+- **`HELP_FR_URL`** — Address of the file of the French guide on the public site; "" when the guide is inside the page.
+- **`helpFrWait`** — The French guide as it is loading (a promise), so that it is asked for once.
+- **`helpSections()`** → `?Array<Array>` — The sections of the guide in the current language, or null while the French guide is not there yet.
+- **`helpLoadFR()`** → `Promise<boolean>` — Loads the French guide on the public site.
 
 ### `text-fr.js`
 

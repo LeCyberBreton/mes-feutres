@@ -10,6 +10,7 @@ ASSETS = ROOT + 'assets/'                                                       
 SEED = ROOT + 'seed_stock.json'                                                                # private sample data (never published)
 
 EN_HELP = 'ui/help/text-en'       # start of the paths (below src/js/) of the English guide: in en.js on the public site, not in its page
+FR_HELP = 'ui/help/text-fr'       # same for the French guide: in guide-fr.js on the public site, loaded when the guide opens
 
 REPO_URL = 'https://github.com/LeCyberBreton/mes-feutres'
 PAGES_URL = 'https://mes-feutres.lecyberbreton.workers.dev/'   # public address (Cloudflare Workers, wrangler.jsonc): used for link previews
