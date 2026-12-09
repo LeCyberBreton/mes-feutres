@@ -42,14 +42,14 @@ function mysPdfContent(d, part) {
     (j ? ' l' : ' m')).join(' ') + ' S').join(' ')
   ).join(' ');
   a.push('q ' + k.toFixed(6) + ' 0 0 -' + k.toFixed(6) + ' 0 ' + (d.page.h * k).toFixed(3) + ' cm');
-  a.push('0 G 0 g 1 J 1 j ' + d.o.stroke + ' w 0 j');
+  a.push(mysToneRG('#000000') + ' 0 g 1 J 1 j ' + d.o.stroke + ' w 0 j');
   if (part !== 'leg') {
     a.push(f(b.x) + ' ' + f(b.y) + ' ' + f(b.w) + ' ' + f(b.h) + ' re S 1 j');
     d.curves.forEach((c) => a.push(mysPdfPath(c.c, c.closed)));
     a.push(d.o.numStroke + ' w');
     d.nums.forEach((n) => a.push(dig(n, d.glyphs.adv)));
   }
-  a.push(d.o.stroke + ' w 1 j');
+  a.push('0 G ' + d.o.stroke + ' w 1 j');
   (part === 'draw' ? [] : d.rows).forEach((r) => {
     const c = r.rgb.map((v) => (v / 255).toFixed(3)).join(' ');
     a.push(c + ' rg ' + f(r.sx) + ' ' + f(r.sy) + ' ' + f(r.sw) + ' ' + f(r.sh) + ' re B 0 g');

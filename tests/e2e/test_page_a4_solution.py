@@ -54,7 +54,7 @@ class PageA4Solution(helpers.AppCase):
         svg = page.evaluate("fetch(document.querySelector('.pa-sol img').src).then(r => r.text())")
         self.assertIn('<image ', svg)
         self.assertNotIn('<use ', svg)
-        self.assertIn('stroke="#000"', svg)
+        self.assertIn('<g class="mys-ink" fill="none" stroke="#b8a07e"', svg)
         with page.expect_download() as dl:
             page.click('[data-act="pasolsave"]')
         self.assertTrue(dl.value.suggested_filename.endswith('-solution.svg'))
@@ -62,7 +62,7 @@ class PageA4Solution(helpers.AppCase):
         page.wait_for_selector('[data-act="pasolbare"][aria-checked="true"]')
         bare = page.evaluate("fetch(document.querySelector('.pa-sol img').src).then(r => r.text())")
         self.assertIn('<image ', bare)
-        self.assertNotIn('stroke="#000" stroke-linecap', bare)
+        self.assertNotIn('mys-ink', bare)
         self.assertNotIn('font-weight="bold"', bare)
         with page.expect_download() as dl:
             page.click('[data-act="pasolsave"]')

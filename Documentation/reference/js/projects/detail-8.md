@@ -2,7 +2,33 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
-### `page-a4-sol-kind.js` (continued)
+### `page-a4-tone.js` (continued)
+
+- **`PA_TONES`** — The tones: [key, colour]; « b2 » (medium beige) is the default.
+- **`PA_TONE_KEY`** — localStorage key of the last tone chosen (a setting of this device, outside the data and the backup).
+- **`PA_TONE_DEF`** — The default tone.
+- **`paToneName(k)`** → `string` — The name of a tone, as read aloud and shown in the guide.
+  - `k` `string` — tone key
+- **`paToneKey(k)`** → `string` — A known tone key, or the default.
+  - `k` `string` — tone key (maybe unknown)
+- **`paToneHex(k)`** → `string` — The colour of a tone.
+  - `k` `string` — tone key
+- **`paToneOfHex(hex)`** → `string` — The tone of a colour, "" when the colour is none of the tones (black pages of before 2.35).
+  - `hex` `string` — "#rrggbb"
+- **`paToneGet()`** → `string` — The tone last chosen on this device.
+- **`paToneSet(k)`** — Keeps the tone chosen on this device.
+  - `k` `string` — tone key
+- **`paToneHTML(cur, act)`** → `string` — The row of tone swatches above a page: beiges, then greys; the chosen one is ringed.
+  - `cur` `string` — tone key shown
+  - `act` `string` — action of a swatch (« patone » before the project, « pjtone » in the project)
+- **`paToneApply(p, k)`** — Puts the result of a calculation in a tone: page SVG, PDF and the solution already made.
+  - `p` `Object` — props of the sheet « pa » (res, url, solSvg)
+  - `k` `string` — tone key
+- **`ACT.patone(t, L)`** — Chooses the tone of the lines of the page just computed (kept for the next pages).
+
+### `page-a4-sol-kind.js`
+
+Layer kind « pasol »: the solution of a page, behind two checks (« sure? », then a sum).
 
 - **`paSolHTML(p)`** → `string` — What the sheet shows at each step: ask, sum, show.
   - `p` `Object` — props: step, q (the sum), miss (wrong answers), url (the solution, once shown)

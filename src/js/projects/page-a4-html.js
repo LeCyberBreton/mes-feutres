@@ -63,7 +63,7 @@ const paBusyHTML = p => `<div class="pa-busy"><p>${T('Calcul en cours · étape 
 function paDoneHTML(p) {
   const s = p.res.stats;
   return `<div class="pad"><button class="btn" data-act="paproj"${p.saved ? ' disabled' : ''}>${p.saved ? T('Projet créé') : T('Créer un projet')}</button></div>
-    <div class="pa-done"><img class="pa-pg" src="${esc(p.url)}" alt="${T('Page A4 à colorier')}">
+    ${paToneHTML(p.tone, 'patone')}<div class="pa-done"><img class="pa-pg" src="${esc(p.url)}" alt="${T('Page A4 à colorier')}">
     <p class="hint2">${plural(s.colors, T('couleur'), T('couleurs'))} · ${plural(s.zones, T('zone'), T('zones'))}${p.res.leg ? ' · ' + T('légende en page 2') : ''}</p></div>
     <div class="pad"><button class="btn ghost" data-act="papdf">${T('Enregistrer le PDF')}</button></div>
     <div class="pad"><button class="btn ghost" data-act="pasvg">${T('Enregistrer le SVG')}</button></div>

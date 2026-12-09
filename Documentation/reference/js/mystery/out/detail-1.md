@@ -14,6 +14,29 @@ Compact number and path formatting (0.01 mm resolution) for the SVG and PDF writ
 - **`mysEsc(s)`** → `string` — Escape text for XML content.
   - `s` `string` — raw text
 
+### `tone.js`
+
+Tone of the lines: the colour of the frame, the outlines and the digits of a page, changed afterwards in its SVG and its PDF without drawing the page again (the legend stays black).
+
+- **`mysToneG()`** → `string` — The start of the outline group of a page SVG: its class, then the stroke colour that changes.
+- **`mysToneHex(hex)`** → `string` — A colour as "#rrggbb" (lower case), or "" when it is not one.
+  - `hex` `string` — colour, with or without "#"
+- **`mysToneRG(hex)`** → `string` — The PDF stroke colour operator of a colour, always 20 bytes ("0.722 0.627 0.494 RG"), so that changing the tone of a PDF never moves a byte (its offsets and lengths stay right).
+  - `hex` `string` — "#rrggbb"
+- **`mysToneSvg(svg, hex)`** → `string` — The SVG of a page with its lines and digits in another colour.
+  - `svg` `string` — page SVG written by mysSvg (or its solution)
+  - `hex` `string` — "#rrggbb"
+- **`mysToneOf(svg)`** → `string` — The colour of the lines of a page SVG.
+  - `svg` `string` — page SVG
+- **`mysToneAt(b, i)`** → `boolean` — True when the PDF bytes at i hold a tone operator ("d.ddd d.ddd d.ddd RG").
+  - `b` `Uint8Array` — PDF bytes
+  - `i` `number` — index of its first byte
+- **`mysTonePdf(pdf, hex)`** → `Uint8Array` — The PDF of a page with its lines and digits in another colour (a copy, same length).
+  - `pdf` `Uint8Array` — PDF written by mysPdf
+  - `hex` `string` — "#rrggbb"
+- **`mysToneCan(pdf)`** → `boolean` — True when the tone of this PDF can be changed (written by 2.35 or later).
+  - `pdf` `Uint8Array` — PDF bytes
+
 ### `font.js`
 
 Single-stroke digit font for the zone numbers (no font file, identical on every printer).
@@ -69,30 +92,6 @@ Page model in millimetres, shared by the SVG and PDF writers.
 ### `svg.js`
 
 SVG writer: A4 page in millimetres, black 0.25 mm lines, <use> digits, side palette.
-
-- **`mysSvgNums(d)`** → `string` — Markup of the zone numbers: one <use> per digit.
-  - `d` `Object` — page model from mysDraw
-- **`mysSvgLegend(d)`** → `string` — Markup of the palette column: swatch, number and marker name per row.
-  - `d` `Object` — page model from mysDraw
-- **`mysSvg(d)`** → `string` — Write the whole page as an SVG document.
-  - `d` `Object` — page model from mysDraw
-- **`mysSvgLegG(d)`** → `string` — The legend group (swatches, numbers, names) of a page model.
-  - `d` `Object` — page model from mysDraw
-- **`mysSvgLeg(d)`** → `string` — The legend page of a page model whose legend has its own page (d.two), as an SVG document.
-  - `d` `Object` — page model from mysDraw
-
-### `pdfdraw.js`
-
-PDF page content stream. Drawing happens in millimetres, y down, through one `cm`.
-
-- **`mysPdfPath(c, closed)`** → `string` — Stroked path of one curve (absolute cubics).
-  - `c` `Float32Array` — curve in mm [x0, y0, (c1x, c1y, c2x, c2y, x, y)...]
-  - `closed` `boolean` — close the sub-path
-- **`mysPdfText(s)`** → `string` — Text as a PDF string literal (WinAnsi: characters above 255 become "?").
-  - `s` `string` — raw text
-- **`mysPdfContent(d, part)`** → `string` — Build the content stream of a page.
-  - `d` `Object` — page model from mysDraw
-  - `part` `string` — "draw" (picture only), "leg" (legend only); both by default
 
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

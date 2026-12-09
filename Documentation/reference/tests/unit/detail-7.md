@@ -47,6 +47,17 @@ Repository rules for src/js/mystery: size, header, JSDoc, naming, index.json, of
 - index.json lists every file and folder of its directory, and nothing else
 - no network access and no inline styles in the sources
 
+### `mystery-tone.test.js`
+
+Tone of the lines: the frame, outlines and digits change colour in the SVG and the PDF of a finished page, without moving a byte of the PDF, and the legend stays black.
+
+- a new page is black, with its outline group marked and a fixed-width colour in the PDF
+- the SVG takes the tone for its lines and digits, the legend stays black, and the tone can change again
+- a colour that is not one leaves the SVG and the PDF as they are
+- the PDF changes tone in a copy of the same length, so its offsets still hold, and back to black
+- a two-page PDF (legend on page 2) changes tone on both pages, the legend still black
+- a PDF from before 2.35 (black written as « 0 G 0 g ») cannot change tone
+
 ### `mystery-trace.test.js`
 
 Tracing tests: every shared border once, nothing on the frame, pinned ends, Taubin.
@@ -83,16 +94,5 @@ Zone clean-up tests: merging, number spots, thin parts, palette compaction.
 
 - every stage of the calculation has a short name, shown under « étape n sur 10 »
 - the levels of detail: no more « Rapide », « Ultra » after « Précis », each with its tip
-
-### `projects-buy.test.js`
-
-« Quoi acheter » : the colours of a project that nothing you own covers, and the sets of the catalogue that would.
-
-- a colour counts as covered when a marker you own is « proche » of it on a photo, « très proche » on an exact colour
-- a marker picked by hand always counts as covering the colour
-- the set to buy is the one of your catalogue that covers the open colours, with the marker for each
-- only the sets of the kind of the project are proposed: nothing to buy when the project is on another kind
-- a colour that no set of the catalogue is close to is left without an answer
-- with several sets to choose from, the ones that cover the most open colours come first, each colour once
 
 [← detail-6.md](detail-6.md) · [detail-8.md →](detail-8.md)

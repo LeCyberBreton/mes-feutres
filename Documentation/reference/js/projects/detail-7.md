@@ -77,7 +77,7 @@
 - **`paSolMark(svg, img)`** → `string` — Puts the picture just after the white background of the page and takes the numbers away (they are the only <use> elements of the page).
   - `svg` `string` — the blank page
   - `img` `string` — the <image> element
-- **`paSolBare(svg)`** → `string` — The solution without what serves the colouring: the frame, the outlines and the zone numbers (the group of black lines), and the numbers and notes of the legend (its bold texts). The picture, the swatches and the marker names stay.
+- **`paSolBare(svg)`** → `string` — The solution without what serves the colouring: the frame, the outlines and the zone numbers (the group of lines, whatever their tone), and the numbers and notes of the legend (its bold texts). The picture, the swatches and the marker names stay.
   - `svg` `string` — the solution page (from paSolSvg)
 - **`paSolQuiz(rnd)`** → `{a: number, b: number}` — A new small sum: two numbers from 2 to 9.
   - `rnd` `function(): number` — random numbers in [0, 1)
@@ -90,9 +90,9 @@
 - **`paSolOf(p)`** → `string` — The solution of the page of the sheet « pa », made the first time it is asked for.
   - `p` `Object` — the props of the sheet (res, solSvg)
 
-### `page-a4-sol-kind.js`
+### `page-a4-tone.js`
 
-Layer kind « pasol »: the solution of a page, behind two checks (« sure? », then a sum).
+Tone of the lines of an A4 page (frame, outlines and digits): six beiges and greys that show less through the colouring than black, the choice of this device, and the row of swatches.
 
 
 [← detail-6.md](detail-6.md) · [detail-8.md →](detail-8.md)

@@ -2,8 +2,19 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `projects-solution.test.js` (continued)
+### `projects-size.test.js` (continued)
 
+- in the mode « Par taille » each colour is proposed a marker of the range of its size only
+- a page made by the app has no size mode: its markers were chosen with its zones
+- measuring a photo writes the area of each colour into the project and clears the size choices
+
+### `projects-solution.test.js`
+
+The solution of a page: the painted label map, its place on the page, and the small sum that guards it.
+
+- the solution paints each pixel with the colour of its legend row, and paper where a label has no row
+- the picture goes just after the white page and the numbers are taken away
+- the bare solution loses the frame, the outlines, the zone numbers and the legend numbers, and keeps the picture and the names
 - the sum uses two numbers from 2 to 9, and only the right total opens the solution
 
 ### `projects-warp-lock.test.js`
