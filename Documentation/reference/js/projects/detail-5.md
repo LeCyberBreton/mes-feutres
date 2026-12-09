@@ -2,6 +2,51 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
+### `share-draw.js` (continued)
+
+- **`pjShareDraw(p, rows, pic, prog)`** → `HTMLCanvasElement` — The picture of a project, on a new canvas.
+  - `p` `Object` — the project
+  - `rows` `Array` — rows from pjRows()
+  - `pic` `?HTMLImageElement` — the thumbnail, already loaded (null: without it)
+  - `prog` `boolean` — with the progress of the colouring
+
+### `share.js`
+
+« Partager en image »: the picture of a project (see share-draw.js) shown first, with or without its thumbnail and its progress, then shared with the apps of the phone, or saved as a PNG file. Made on the device.
+
+- **`pjShareName(p)`** → `string` — The file name of the picture: « mes-feutres-<name of the project>.png », without accents or signs.
+  - `p` `Object` — the project
+- **`pjShareCan()`** → `boolean` — Whether this browser can hand a picture to the apps of the phone.
+- **`pjShareMake(L)`** — Draws the picture again (after a switch), then shows it.
+  - `L` `Object` — the layer « pjshare »
+- **`ACT.pjshare(t, L)`** — Opens « Partager en image » for the open project.
+- **`ACT.pjsharepic(t, L)`** — With or without the thumbnail.
+- **`ACT.pjshareprog(t, L)`** — With or without the progress.
+- **`ACT.pjsharego(t, L)`** — Hands the picture to the apps of the phone (or saves it where they cannot take it).
+- **`ACT.pjsharesave(t, L)`** — Saves the picture as a PNG file.
+
+### `buy-html.js`
+
+Markup of « Quoi acheter » : the card of the project, the sets to buy and the colours nothing covers.
+
+- **`pjGapHTML(rows)`** → `string` — The card of the project sheet that leads to « Quoi acheter » when some colours have no good marker.
+  - `rows` `Array<Object>` — rows from pjRows()
+- **`pjHitHTML(h)`** → `string` — One colour covered by a set to buy: the colour read, then the marker of that set and how close it is.
+  - `h` `{r: Object, m: Marker, d: number}` — a hit of pjBuyPlan()
+- **`pjPickHTML(pk, total)`** → `string` — A set to buy: what it is, how many open colours it covers with which markers, and the buttons (on the list, or already mine).
+  - `pk` `{set: MarkerSet, hits: Array}` — a pick of pjBuyPlan()
+  - `total` `number` — how many colours are open
+- **`pjBuyHTML(plan, kinds)`** → `string` — The whole sheet « Quoi acheter » : the sets to buy, one card each, then the colours that no set of the catalogue covers.
+  - `plan` `Object` — from pjBuyPlan()
+  - `kinds` `string[]` — the kinds of marker of the project
+
+### `buy.js`
+
+Layer kind « pjbuy » : the sets of the catalogue to buy to cover a project.
+
+- **`ACT.pjbuy(t, L)`** — Opens « Quoi acheter » for the open project.
+- **`ACT.bpwish(t)`** — Puts a set to buy on the shopping list, or takes it off (data-set), with undo.
+
 ### `inputs.js`
 
 Input handlers of the project sheet.
@@ -46,53 +91,5 @@ Input handlers of the project sheet.
 - **`ACT.pagam(t, L)`** — Adds a range to the page, or takes it out (one at least stays).
 - **`ACT.patouch(t, L)`** — Switches the option « Pailleté en touches » of the page.
 
-### `page-a4-size.js`
-
-« Page A4 à colorier » : the mode « Par taille » (one range for the small zones, another for the large ones): its settings; the threshold is tried on the result, the small zones hatched on the page.
-
-- **`paSizeOn(p)`** → `boolean` — Whether the page is made by size: that mode is chosen and two ranges are ticked.
-  - `p` `Object` — the props of the sheet (mode, kinds)
-- **`paSizeKinds(p)`** → `{sm: string, bg: string}` — The range of the small zones and the one of the large ones: the person's choice when it is valid, else gel for the small ones and the first other range for the large ones.
-  - `p` `Object` — the props of the sheet (kinds, sm, bg)
-- **`paSizeSetHTML(p)`** → `string` — The settings of the mode « Par taille »: the choice between « Par couleur » and « Par taille », and for the second one the two ranges (the threshold comes after the calculation); nothing with a single range.
-  - `p` `Object` — the props of the sheet
-- **`ACT.pamode(t, L)`** — Chooses how the markers are chosen: « Par couleur » or « Par taille ».
-- **`ACT.pasm(t, L)`** — Chooses the range of the small zones.
-- **`ACT.pabg(t, L)`** — Chooses the range of the large zones.
-
-### `page-a4-size-done.js`
-
-« Page A4 à colorier » : the step « Répartir les feutres » of the mode « Par taille »: the small zones hatched on the page itself, the threshold to try without computing the zones again, and the check that must be given before the page can be saved.
-
-- **`paSizeCount(sz, th)`** → `{small: number, big: number}` — How many zones of the preview are small at a threshold.
-  - `sz` `{zones: Float32Array}` — the preview of the result
-  - `th` `number` — the threshold in mm²
-- **`paNeedSplit(p)`** → `boolean` — True when the page waits for its markers to be shared out (mode « Par taille », not checked yet).
-  - `p` `Object` — the props of the sheet
-- **`paSizeDoneHTML(p)`** → `string` — The card under the page in the mode « Par taille »: while sharing out, the count and the threshold; once checked, one line with the count and the way back.
-  - `p` `Object` — the props of the sheet (res, th, split)
-- **`paSizeText(c, k)`** → `string` — « 12 petites zones · Gel — 40 grandes zones · Acryliques ».
-  - `c` `{small: number, big: number}` — the count
-  - `k` `{sm: string, bg: string}` — the ranges of the small and of the large zones
-- **`paSizeLive(L, th)`** — While the slider moves: the number shown, the count and the hatching follow at once.
-  - `L` `Object` — the layer of the sheet
-  - `th` `number` — the threshold in mm²
-- **`paSizeSettle(L)`** — When the slider is let go: the page is made again with this threshold (by the Worker kept open, or by a new calculation).
-  - `L` `Object` — the layer of the sheet
-- **`paRetuned(L, d)`** — The page made again with a new threshold comes back: it replaces the one shown, in the same tone.
-  - `L` `Object` — the layer of the sheet
-  - `d` `Object` — what the Worker sent (svg, leg, pdf, stats, palette, sol, sz)
-- **`IN.pasizeth(el, e)`** — The threshold slider: live while it moves, applied when it is released.
-- **`ACT.pasplit(t, L)`** — Checks the sharing out of the markers: the page can now be saved.
-- **`ACT.paunsplit(t, L)`** — Back to the sharing out of the markers.
-
-### `page-a4-hatch.js`
-
-The small zones hatched right on the page to colour (mode « Par taille »), on the screen only: a transparent layer laid over the drawing, so the colours of the photo stay a surprise.
-
-- **`paHatchBox(r)`** → `number[]|null` — The place of the drawing on the page, in % of the page: left, top, width, height.
-  - `r` `Object` — the result (svg, sol: x, y, mmw, mmh in mm)
-- **`paHatchHTML(p)`** → `string` — The hatching layer over the page while the markers are shared out ("" otherwise).
-  - `p` `Object` — the props of the sheet
 
 [← detail-4.md](detail-4.md) · [detail-6.md →](detail-6.md)

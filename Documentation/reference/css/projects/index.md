@@ -19,5 +19,6 @@ Projects built from a photo, and the calibration of your own markers (« Mesurer
 - `page-a4-done.css` — The page just computed: the page (with the hatching of the small zones), its figures, the floating button, and the page seen up close.
 - `page-a4-set.css` — Settings of the A4 page: the photo first, the folded « Plus d'options », the way back to a result.
 - `done.css` — The numbers already coloured in a project (tick, progress bar, finished) and « À la table » in large print.
+- `share.css` — « Partager en image »: the preview of the picture, its two switches and the buttons.
 
 [detail-1.md →](detail-1.md)

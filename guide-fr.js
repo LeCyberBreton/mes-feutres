@@ -6,11 +6,9 @@ const a = [];
 a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
-a.push(['spark', 'Nouveautés de la version 2.37', `
+a.push(['spark', 'Nouveautés de la version 2.38', `
     <ul>
-    <li><b>Coche les numéros coloriés</b> dans un projet : touche le numéro (ou le rond) d’une ligne. Les couleurs qui restent passent en tête, une barre montre l’avancement, et quand tout est colorié, <b>Marquer terminé</b> range le projet.</li>
-    <li><b>À la table</b> : les feutres du projet en gros caractères, dans l’ordre des coffrets, à cocher au fil du coloriage ; l’écran reste allumé.</li>
-    <li>L’aide se charge à part sur le site (la page est plus légère) et reste disponible hors connexion.</li></ul>
+    <li><b>Partager un projet en image</b> : le bouton de partage en haut d’un projet prépare une image lisible (nom, chaque numéro avec son feutre et son coffret, avancement si tu veux, miniature si tu veux), à envoyer depuis le téléphone ou à enregistrer en PNG. Elle est faite sur l’appareil.</li></ul>
     <p>Versions précédentes : en bas de cette aide, <b>À propos et licence</b> › <b>Notes de version</b>.</p>`]);
 a.push(['search', 'Retrouver un feutre', `
     <p>Sur l’accueil, touche un coffret pour l’ouvrir. Dans la barre de recherche, tape un <b>numéro</b> (ex. 612), une <b>couleur</b> (ex. « bleu ») ou un mot de tes <b>notes</b>.</p>
@@ -70,7 +68,7 @@ a.push(['palette', 'Page A4 à colorier', `
     <li>Touche la page pour la voir en grand (<b>×2</b>, <b>×4</b>) et lire les plus petits chiffres avant d’imprimer.</li>
     <li>Le bouton rond (disquette) <b>enregistre le projet</b> et l’ouvre : tu y trouves <b>PDF</b>, <b>SVG</b>, <b>Légende</b> (au-delà de 30 couleurs) et les feutres à racheter (sur iPhone, « Enregistrer dans Fichiers »). La flèche ← revient aux réglages sans perdre la page : <b>Revenir au résultat</b> la retrouve, et après un nouveau calcul, <b>Autre résultat</b> passe de l’une à l’autre pour garder la meilleure.</li>
     <li><b>Solution</b> montre le dessin colorié, après une question et un petit calcul ; les contours et les numéros peuvent être masqués.</li></ul>
-    <p>Pendant le coloriage, <b>coche les numéros</b> dans le projet (touche le numéro) ; <b>À la table</b> montre les feutres en gros, dans l’ordre des coffrets.</p>
+    <p>Pendant le coloriage, <b>coche les numéros</b> dans le projet (touche le numéro) ; <b>À la table</b> montre les feutres en gros, dans l’ordre des coffrets. Le bouton de partage en haut du projet en fait une image à envoyer.</p>
     <p class="tip">Le coloriage complet d’un projet reste sur cet appareil : il n’est pas dans la sauvegarde.</p>`]);
 a.push(['bag', 'Gammes, tailles et fournisseurs', `
     <p>Un coloriage peut combiner <b>plusieurs gammes</b> (acryliques, gel pens, alcool…) : coche-les sur la carte « Gammes à combiner » d’un projet ou d’une page A4. Le <b>pailleté</b> n’est jamais choisi tout seul ; avec « Pailleté en touches », le bouton ⇄ d’une ligne propose aussi des pailletés proches.</p>

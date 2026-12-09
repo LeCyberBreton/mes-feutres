@@ -69,6 +69,7 @@
     "projects-mode.test.js",
     "projects-page.test.js",
     "projects-rows.test.js",
+    "projects-share.test.js",
     "projects-size.test.js",
     "projects-solution.test.js",
     "projects-warp-lock.test.js",

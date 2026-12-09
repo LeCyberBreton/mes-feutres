@@ -13,6 +13,13 @@ The rows of a project: the marker to use for each colour, the one it replaces, a
 - two colours of the page do not claim the same marker when a close one is free
 - nothing in stock gives a row without a marker; a bad colour is skipped
 
+### `projects-share.test.js`
+
+« Partager en image »: the file name of the picture and its lines (number, colour, marker, set).
+
+- the file name keeps letters and digits of the project, without accents
+- a line tells the number, the marker and its set; a page project has no colour read
+
 ### `projects-size.test.js`
 
 The mode « Par taille » of a project made from a photo: zone sizes read on a photo of the whole page, the size class of each colour, and the ranges each class proposes.
@@ -87,12 +94,5 @@ The « new version available » banner: when it is offered, only once, and what 
 - the banner is shown once per visit, even if the worker speaks again
 - « Plus tard » takes the banner off, « Recharger » reloads the page
 - the app looks for a new version each time it comes back to the screen, never while hidden
-- a failing update check is ignored
-
-### `sw-worker.test.js`
-
-The service worker template: it removes its own old caches only, and never keeps an address a host may redirect.
-
-- a new version drops its old caches and leaves those of other applications
 
 [← detail-8.md](detail-8.md) · [detail-10.md →](detail-10.md)

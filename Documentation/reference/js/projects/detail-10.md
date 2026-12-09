@@ -2,8 +2,61 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
-### `page-a4-actions.js` (continued)
+### `page-a4-prev.js` (continued)
 
+- **`paSnap(p)`** → `Object` — A result with the settings that made it.
+  - `p` `Object` — the props of the sheet
+- **`paPutSnap(p, s)`** — Shows a result kept aside (in the tone chosen now) and its settings.
+  - `p` `Object` — the props of the sheet
+  - `s` `Object` — a result from paSnap
+- **`paSnapText(s)`** → `string` — « Normal · 20 couleurs · 152 zones »: what a result kept aside is.
+  - `s` `Object` — a result from paSnap
+- **`paPrevHTML(p)`** → `string` — On the result: the way to the other result, when there is one.
+  - `p` `Object` — the props of the sheet
+- **`paPrevBackHTML(p)`** → `string` — In the settings: the way back to the result left with « ← », when there is one.
+  - `p` `Object` — the props of the sheet
+- **`paRestorePrev(L)`** — Puts the result kept aside back on screen (from the settings), with its settings.
+  - `L` `Object` — the layer of the sheet
+- **`ACT.paswap(t, L)`** — Shows the other result: the one on screen is kept aside in its place.
+- **`ACT.paret(t, L)`** — Back from the settings to the result kept aside.
+
+### `page-a4-zoom.js`
+
+The page to colour seen up close: the whole page, twice or four times as large, moved with a finger, to judge the tone of the lines and read the smallest numbers before printing.
+
+- **`PA_ZOOMS`** — Zoom levels offered: 1 = the whole page in the sheet.
+- **`paZoomHTML(p)`** → `string` — Markup of the zoom sheet.
+  - `p` `Object` — props: src (picture), name, z (zoom level)
+- **`paZoomTo(L, z, fx, fy)`** — Changes the zoom level and keeps the same point of the page in the middle of the box.
+  - `L` `Object` — the zoom layer
+  - `z` `number` — new level
+  - `fx` `number` — point to keep, as a fraction of the width (default: the middle of the view)
+  - `fy` `number` — same, of the height
+- **`ACT.pazoom(t, L)`** — Opens the page just computed, enlarged.
+- **`ACT.pazoomz(t, L)`** — Chooses the zoom level.
+
+### `page-a4-sol-kind.js`
+
+Layer kind « pasol »: the solution of a page, behind two checks (« sure? », then a sum).
+
+- **`paSolHTML(p)`** → `string` — What the sheet shows at each step: ask, sum, show.
+  - `p` `Object` — props: step, q (the sum), miss (wrong answers), url (the solution, once shown)
+- **`paSolShown(p)`** → `string` — The solution as shown: whole, or bare when the outlines and the numbers are hidden.
+  - `p` `Object` — props: svg, bare
+- **`paSolUrl(p)`** — Points the sheet at the solution as shown (a new address, the old one freed).
+  - `p` `Object` — props: svg, bare, url
+- **`ACT.pasolyes(t, L)`** — First check passed: on to the sum.
+- **`ACT.pasolok(t, L)`** — Second check: the right sum shows the solution, a wrong one asks another sum.
+- **`ACT.pasolbare(t, L)`** — Hides or shows the outlines and the numbers of the solution.
+- **`ACT.pasolsave(t, L)`** — Saves the solution as shown (with or without its outlines and numbers) as an SVG file.
+- **`ACT.pasolbig(t, L)`** — Opens the solution as large as the screen allows.
+
+### `page-a4-actions.js`
+
+« Page A4 à colorier » : the handlers of the sheet and of the entry buttons.
+
+- **`ACT.pa()`** — Opens the sheet « Page A4 à colorier » (needs markers of a known colour).
+- **`ACT.paori(t, L)`** — Chooses the orientation of the page.
 - **`ACT.papre(t, L)`** — Chooses the fineness of the drawing.
 - **`ACT.pawarp(t, L)`** — Opens the straightening of the photo (four corners to drag).
 - **`ACT.pawauto(t, L)`** — Proposes the corners of the picture found on its background.

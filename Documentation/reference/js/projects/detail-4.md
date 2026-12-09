@@ -72,27 +72,26 @@ The picture of a project enlarged: the sheet that opens when its thumbnail is to
   - `on` `boolean` — ask for it, or let it go
 - **`ACT.pjtable(t, L)`** — Opens « À la table » for the open project.
 
-### `buy-html.js`
+### `share-draw.js`
 
-Markup of « Quoi acheter » : the card of the project, the sets to buy and the colours nothing covers.
+A project drawn as a picture to share: its thumbnail, its name, then each colour with the marker to take, in large print on a paper background (the same in every theme). Two columns above 12 colours.
 
-- **`pjGapHTML(rows)`** → `string` — The card of the project sheet that leads to « Quoi acheter » when some colours have no good marker.
-  - `rows` `Array<Object>` — rows from pjRows()
-- **`pjHitHTML(h)`** → `string` — One colour covered by a set to buy: the colour read, then the marker of that set and how close it is.
-  - `h` `{r: Object, m: Marker, d: number}` — a hit of pjBuyPlan()
-- **`pjPickHTML(pk, total)`** → `string` — A set to buy: what it is, how many open colours it covers with which markers, and the buttons (on the list, or already mine).
-  - `pk` `{set: MarkerSet, hits: Array}` — a pick of pjBuyPlan()
-  - `total` `number` — how many colours are open
-- **`pjBuyHTML(plan, kinds)`** → `string` — The whole sheet « Quoi acheter » : the sets to buy, one card each, then the colours that no set of the catalogue covers.
-  - `plan` `Object` — from pjBuyPlan()
-  - `kinds` `string[]` — the kinds of marker of the project
-
-### `buy.js`
-
-Layer kind « pjbuy » : the sets of the catalogue to buy to cover a project.
-
-- **`ACT.pjbuy(t, L)`** — Opens « Quoi acheter » for the open project.
-- **`ACT.bpwish(t)`** — Puts a set to buy on the shopping list, or takes it off (data-set), with undo.
-
+- **`PJS`** — Width of the picture (px), margin, and the colours above which the list takes two columns.
+- **`pjShareLines(p, rows)`** → `Array<Object>` — The lines of the picture, from the rows of the project.
+  - `p` `Object` — the project
+  - `rows` `Array` — rows from pjRows()
+- **`pjShareText(c, s, x, y, w)`** — Writes a text cut to a width, with « … » when it is too long.
+  - `c` `CanvasRenderingContext2D` — the context
+  - `s` `string` — the text
+  - `x` `number` — left
+  - `y` `number` — baseline
+  - `w` `number` — the widest it may be
+- **`pjShareLine(c, l, x, y, w, h)`** — Draws one line: the number in its badge (the colour read, for a photo), the marker in its colour, its name and set.
+  - `c` `CanvasRenderingContext2D` — the context
+  - `l` `Object` — a line from pjShareLines
+  - `x` `number` — left
+  - `y` `number` — top
+  - `w` `number` — width of the column
+  - `h` `number` — height of the line
 
 [← detail-3.md](detail-3.md) · [detail-5.md →](detail-5.md)

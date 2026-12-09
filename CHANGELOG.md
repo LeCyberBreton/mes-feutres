@@ -2,6 +2,15 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.38 — 2026-12-10
+
+### Added
+- **Share a project as a picture.** The share button at the top of a project opens the preview of a readable picture: project name, each number with its marker (color dot, brand and number) and its set, out-of-stock markers flagged. Two switches: with or without the thumbnail (photo or page), with or without the progress (ticked numbers, “Colored: 7 of 18”). **Share** hands it to the phone’s apps when the browser allows; **Save the picture** gives a PNG 1080 px wide. Everything is made on the device.
+
+### Under the hood
+- `projects/share-draw.js` (drawn on a canvas, two columns above 12 colors), `projects/share.js` (sheet `pjshare`), `css/projects/share.css`.
+- Tests: `projects-share.test.js`, `test_project_share.py`.
+
 ## 2.37 — 2026-12-10
 
 ### Added

@@ -14,11 +14,9 @@ function helpStartFR(local) {
   a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'Nouveautés de la version 2.37', `
+  a.push(['spark', 'Nouveautés de la version 2.38', `
     <ul>
-    <li><b>Coche les numéros coloriés</b> dans un projet : touche le numéro (ou le rond) d’une ligne. Les couleurs qui restent passent en tête, une barre montre l’avancement, et quand tout est colorié, <b>Marquer terminé</b> range le projet.</li>
-    <li><b>À la table</b> : les feutres du projet en gros caractères, dans l’ordre des coffrets, à cocher au fil du coloriage ; l’écran reste allumé.</li>
-    <li>L’aide se charge à part sur le site (la page est plus légère) et reste disponible hors connexion.</li></ul>
+    <li><b>Partager un projet en image</b> : le bouton de partage en haut d’un projet prépare une image lisible (nom, chaque numéro avec son feutre et son coffret, avancement si tu veux, miniature si tu veux), à envoyer depuis le téléphone ou à enregistrer en PNG. Elle est faite sur l’appareil.</li></ul>
     <p>Versions précédentes : en bas de cette aide, <b>À propos et licence</b> › <b>Notes de version</b>.</p>`]);
   a.push(['search', 'Retrouver un feutre', `
     <p>Sur l’accueil, touche un coffret pour l’ouvrir. Dans la barre de recherche, tape un <b>numéro</b> (ex. 612), une <b>couleur</b> (ex. « bleu ») ou un mot de tes <b>notes</b>.</p>

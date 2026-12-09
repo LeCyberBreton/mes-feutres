@@ -37,6 +37,7 @@
     "test_ergonomics.py",
     "test_projects.py",
     "test_project_done.py",
+    "test_project_share.py",
     "test_project_size.py",
     "test_thumbnail.py",
     "test_tour_themes.py",

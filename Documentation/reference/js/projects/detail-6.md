@@ -2,8 +2,54 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
-### `page-a4-hatch.js` (continued)
+### `page-a4-size.js`
 
+« Page A4 à colorier » : the mode « Par taille » (one range for the small zones, another for the large ones): its settings; the threshold is tried on the result, the small zones hatched on the page.
+
+- **`paSizeOn(p)`** → `boolean` — Whether the page is made by size: that mode is chosen and two ranges are ticked.
+  - `p` `Object` — the props of the sheet (mode, kinds)
+- **`paSizeKinds(p)`** → `{sm: string, bg: string}` — The range of the small zones and the one of the large ones: the person's choice when it is valid, else gel for the small ones and the first other range for the large ones.
+  - `p` `Object` — the props of the sheet (kinds, sm, bg)
+- **`paSizeSetHTML(p)`** → `string` — The settings of the mode « Par taille »: the choice between « Par couleur » and « Par taille », and for the second one the two ranges (the threshold comes after the calculation); nothing with a single range.
+  - `p` `Object` — the props of the sheet
+- **`ACT.pamode(t, L)`** — Chooses how the markers are chosen: « Par couleur » or « Par taille ».
+- **`ACT.pasm(t, L)`** — Chooses the range of the small zones.
+- **`ACT.pabg(t, L)`** — Chooses the range of the large zones.
+
+### `page-a4-size-done.js`
+
+« Page A4 à colorier » : the step « Répartir les feutres » of the mode « Par taille »: the small zones hatched on the page itself, the threshold to try without computing the zones again, and the check that must be given before the page can be saved.
+
+- **`paSizeCount(sz, th)`** → `{small: number, big: number}` — How many zones of the preview are small at a threshold.
+  - `sz` `{zones: Float32Array}` — the preview of the result
+  - `th` `number` — the threshold in mm²
+- **`paNeedSplit(p)`** → `boolean` — True when the page waits for its markers to be shared out (mode « Par taille », not checked yet).
+  - `p` `Object` — the props of the sheet
+- **`paSizeDoneHTML(p)`** → `string` — The card under the page in the mode « Par taille »: while sharing out, the count and the threshold; once checked, one line with the count and the way back.
+  - `p` `Object` — the props of the sheet (res, th, split)
+- **`paSizeText(c, k)`** → `string` — « 12 petites zones · Gel — 40 grandes zones · Acryliques ».
+  - `c` `{small: number, big: number}` — the count
+  - `k` `{sm: string, bg: string}` — the ranges of the small and of the large zones
+- **`paSizeLive(L, th)`** — While the slider moves: the number shown, the count and the hatching follow at once.
+  - `L` `Object` — the layer of the sheet
+  - `th` `number` — the threshold in mm²
+- **`paSizeSettle(L)`** — When the slider is let go: the page is made again with this threshold (by the Worker kept open, or by a new calculation).
+  - `L` `Object` — the layer of the sheet
+- **`paRetuned(L, d)`** — The page made again with a new threshold comes back: it replaces the one shown, in the same tone.
+  - `L` `Object` — the layer of the sheet
+  - `d` `Object` — what the Worker sent (svg, leg, pdf, stats, palette, sol, sz)
+- **`IN.pasizeth(el, e)`** — The threshold slider: live while it moves, applied when it is released.
+- **`ACT.pasplit(t, L)`** — Checks the sharing out of the markers: the page can now be saved.
+- **`ACT.paunsplit(t, L)`** — Back to the sharing out of the markers.
+
+### `page-a4-hatch.js`
+
+The small zones hatched right on the page to colour (mode « Par taille »), on the screen only: a transparent layer laid over the drawing, so the colours of the photo stay a surprise.
+
+- **`paHatchBox(r)`** → `number[]|null` — The place of the drawing on the page, in % of the page: left, top, width, height.
+  - `r` `Object` — the result (svg, sol: x, y, mmw, mmh in mm)
+- **`paHatchHTML(p)`** → `string` — The hatching layer over the page while the markers are shared out ("" otherwise).
+  - `p` `Object` — the props of the sheet
 - **`paHatchRgb(cv)`** → `number[]` — The colour of the hatching: the action colour of the theme, as [r, g, b].
   - `cv` `Element` — the canvas (its CSS colour is the theme's)
 - **`paHatchDraw(L)`** — Draws the hatching: every pixel of a small zone is tinted, and one stripe out of three is strong.
@@ -45,52 +91,5 @@
   - `W` `number` — width of the photo
   - `H` `number` — height of the photo
   - `r` `number` — width over height
-- **`paRectDiag(q, i, fx, fy, W, H)`** → `number[]` — Corner i of a zone dragged towards a point: it slides along the diagonal from the opposite corner, which stays in place, so the proportions are kept; the zone stays inside the photo and does not become tiny.
-  - `q` `number[]` — the zone, in fractions
-  - `i` `number` — the corner dragged, 0 to 3
-  - `fx` `number` — the point, in fractions of the width
-  - `fy` `number` — the point, in fractions of the height
-  - `W` `number` — width of the photo
-  - `H` `number` — height of the photo
-- **`paRectMove(q, dx, dy)`** → `number[]` — A zone moved by (dx, dy), in fractions, without leaving the photo.
-  - `q` `number[]` — the zone when the drag started
-  - `dx` `number` — the move across
-  - `dy` `number` — the move down
-- **`paWarpLock(p)`** — Puts the corners of the sheet in step with its mode: a locked mode turns them into the largest zone that fits them.
-  - `p` `Object` — the props of the sheet (wmode, quad, orig)
-
-### `page-a4-warp.js`
-
-« Page A4 à colorier » : straightening a photo taken at an angle (four corners to drag, or a zone of A4 proportions: see page-a4-warp-lock.js). The drags are wired in page-a4-warp-wire.js.
-
-- **`PA_WARP`** — Longest side of the photo read for straightening, and of the straightened picture (pixels).
-- **`paSmall(src, side)`** → `HTMLCanvasElement` — A small copy of a picture: a canvas whose longest side is at most `side` pixels.
-  - `src` `CanvasImageSource` — the picture
-  - `side` `number` — the longest side
-- **`paAutoQuad(cv)`** → `number[]` — The corners proposed for a photo, in fractions of its size: the picture found on a plain background, otherwise the whole photo with a small margin.
-  - `cv` `HTMLCanvasElement` — a small copy of the photo
-- **`paWarpHTML(p)`** → `string` — The straightening step: the photo, the choice of the zone (free corners, A4 portrait, A4 landscape), the four corners to drag and the actions.
-  - `p` `Object` — the props of the sheet
-- **`paWarpDim(q)`** → `string` — The shade outside the zone: the whole photo with the zone cut out (SVG path, in percent).
-  - `q` `number[]` — the corners, in fractions
-- **`paWarpPlace(p, i)`** — Puts handle i at its corner (a run-time rule, as the style rules of the app want).
-  - `p` `Object` — the props of the sheet
-  - `i` `number` — the corner, 0 to 3
-- **`paWarpApply(L)`** — Straightens the photo with the chosen corners; the result replaces the photo of the page.
-  - `L` `Layer` — the sheet
-
-### `page-a4-warp-wire.js`
-
-« Page A4 à colorier » : the drags of the straightening (pointer events, so mouse, finger and pen all work). Free corners move one by one; in an A4 mode a corner slides along the diagonal and the inside moves the zone.
-
-- **`paWarpAt(box, e)`** → `number[]` — Where a pointer is on the photo, in fractions of its size (kept between 0 and 1).
-  - `box` `Element` — the frame of the photo
-  - `e` `PointerEvent` — the event
-- **`paWarpShow(p, box)`** — Shows the corners of the sheet: the four handles, the outline and the shade outside.
-  - `p` `Object` — the props of the sheet
-  - `box` `Element` — the frame of the photo
-- **`paWarpWire(L)`** — Lets the corners (and, in an A4 mode, the whole zone) be dragged.
-  - `L` `Layer` — the sheet
-
 
 [← detail-5.md](detail-5.md) · [detail-7.md →](detail-7.md)

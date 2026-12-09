@@ -44,7 +44,7 @@ function helpToolsFR() {
     <li>Touche la page pour la voir en grand (<b>×2</b>, <b>×4</b>) et lire les plus petits chiffres avant d’imprimer.</li>
     <li>Le bouton rond (disquette) <b>enregistre le projet</b> et l’ouvre : tu y trouves <b>PDF</b>, <b>SVG</b>, <b>Légende</b> (au-delà de 30 couleurs) et les feutres à racheter (sur iPhone, « Enregistrer dans Fichiers »). La flèche ← revient aux réglages sans perdre la page : <b>Revenir au résultat</b> la retrouve, et après un nouveau calcul, <b>Autre résultat</b> passe de l’une à l’autre pour garder la meilleure.</li>
     <li><b>Solution</b> montre le dessin colorié, après une question et un petit calcul ; les contours et les numéros peuvent être masqués.</li></ul>
-    <p>Pendant le coloriage, <b>coche les numéros</b> dans le projet (touche le numéro) ; <b>À la table</b> montre les feutres en gros, dans l’ordre des coffrets.</p>
+    <p>Pendant le coloriage, <b>coche les numéros</b> dans le projet (touche le numéro) ; <b>À la table</b> montre les feutres en gros, dans l’ordre des coffrets. Le bouton de partage en haut du projet en fait une image à envoyer.</p>
     <p class="tip">Le coloriage complet d’un projet reste sur cet appareil : il n’est pas dans la sauvegarde.</p>`]);
   a.push(['bag', 'Gammes, tailles et fournisseurs', `
     <p>Un coloriage peut combiner <b>plusieurs gammes</b> (acryliques, gel pens, alcool…) : coche-les sur la carte « Gammes à combiner » d’un projet ou d’une page A4. Le <b>pailleté</b> n’est jamais choisi tout seul ; avec « Pailleté en touches », le bouton ⇄ d’une ligne propose aussi des pailletés proches.</p>

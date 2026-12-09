@@ -27,6 +27,8 @@
     "actions-cmp.js",
     "viewer.js",
     "table.js",
+    "share-draw.js",
+    "share.js",
     "buy-html.js",
     "buy.js",
     "inputs.js",
