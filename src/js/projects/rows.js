@@ -57,6 +57,13 @@ function pjNeeds(rows) {
 }
 
 /**
+ * The markers a project needs that are épuisé and not yet on the shopping list.
+ * @param {Array} rows - rows from pjRows()
+ * @returns {Object[]} markers
+ */
+const pjPending = rows => pjNeeds(rows).filter(m => m.o && !m.b);
+
+/**
  * A marker as text: "Brand 123 (épuisé)".
  * @param {Marker} m - the marker (see mInfo)
  * @returns {string}

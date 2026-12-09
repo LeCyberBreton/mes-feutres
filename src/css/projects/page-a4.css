@@ -40,6 +40,3 @@
 .pa-rng{width:100%;accent-color:var(--find)}
 .pa-row .pa-rng{margin-top:2px}
 .pa-size{margin-top:12px}
-.pa-size .rowx .pa-rng{flex:1;min-width:0;max-width:150px}
-.pa-szw{padding:0 14px 6px}
-.pa-szc{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}

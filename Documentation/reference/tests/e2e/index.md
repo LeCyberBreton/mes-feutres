@@ -23,20 +23,22 @@ End-to-end tests: the public site is built, served on a local port and driven in
 - [`test_kinds.py`](detail-2.md) — Rule: a project proposes the ranges (acrylic, alcohol, gel) you tick, one at least, glitter apart; the kind of a product can be changed.
 - [`test_home_nav.py`](detail-2.md) — Rule: the bottom bar is the only navigation (Projets, Collection, À racheter, Menu, with their numbers), and the picture button of Projets loads a picture, then asks what to make of it.
 - [`test_page_a4.py`](detail-2.md) — Rule: « Page A4 à colorier » turns a photo into a numbered page, which can be saved as a PDF or an SVG and kept as a project.
+- [`test_page_a4_buy.py`](detail-2.md) — Rule: the markers of a page project that are épuisé go on the shopping list from one button at the top of the project.
 - [`test_page_a4_worker.py`](detail-2.md) — Rule: the Worker of « Page A4 à colorier » answers « Interrompre » at once, is kept for the next calculation, and a calculation the phone stopped in its sleep starts again.
 - [`test_page_a4_warp.py`](detail-2.md) — Rule: a photo taken at an angle can be straightened before the page is made (four corners, found by themselves on a plain background).
-- [`test_page_a4_warp_fit.py`](detail-2.md) — Rule: while a photo is straightened, the photo, its four corners, the choice of the zone and the buttons all show at once, without scrolling or overlapping.
+- [`test_page_a4_warp_fit.py`](detail-3.md) — Rule: while a photo is straightened, the photo, its four corners, the choice of the zone and the buttons all show at once, without scrolling or overlapping.
 - [`test_page_a4_warp_lock.py`](detail-3.md) — Rule: in « A4 portrait » or « A4 paysage », the zone keeps the proportions of an A4 sheet; the inside moves it, a corner slides on the diagonal.
 - [`test_page_a4_project.py`](detail-3.md) — Rule: a project made from a « Page A4 à colorier » shows the blank page, saves it again and reads its colours from the page legend; a phone downloads the files.
 - [`test_page_a4_leave.py`](detail-3.md) — Rule: a « Page A4 à colorier » that is not yet a project is never closed without asking.
 - [`test_page_a4_solution.py`](detail-3.md) — Rule: the solution of a page (the picture already coloured) is shown only after « are you sure? » and a right sum, from the page and from its project.
+- [`test_page_a4_tone.py`](detail-3.md) — Rule: the lines and numbers of an A4 page take a beige or grey tone, chosen above the page without a new calculation, kept for the next page, and changed again from the project (with « Annuler »).
 - [`test_page_a4_size.py`](detail-3.md) — Rule: the A4 page can combine ranges and choose the markers by size of area (gel for the small areas, acrylic for the large ones), with a threshold that can change.
 - [`test_product_kinds.py`](detail-3.md) — Rule: the kind of a product (acrylic, alcohol, gel) can be changed, and a new product takes it from its name.
 - [`test_range.py`](detail-3.md) — Rule: « Par gamme » shows the closest marker of every range, whether you own it or could buy it.
 - [`test_suppliers.py`](detail-3.md) — Rule: the suppliers are a list the person edits, apart from the brands; each marker has a price and a link at each one, the cheapest is marked, and a whole set can share a price.
 - [`test_list_fixes.py`](detail-3.md) — Rule: a price typed with its currency is kept, a text that is not a price is reported, the price of a whole set can be read and taken away, and the × of the shopping list takes any marker off it, an épuisé one included.
 - [`test_ergonomics.py`](detail-3.md) — Rule: a marker is found the way the app names it (« GuangNa 612 »), a link can be typed without https://, the list by supplier opens on the best total and every line of it can be acted on, the menu is in groups, and an empty set shows no filter.
-- [`test_projects.py`](detail-3.md) — Rule: a page scanned from the bottom bar is read the right way (exact for a screenshot, white balance for a photo), and the reading can be changed and undone.
+- [`test_projects.py`](detail-4.md) — Rule: a page scanned from the bottom bar is read the right way (exact for a screenshot, white balance for a photo), and the reading can be changed and undone.
 - [`test_project_size.py`](detail-4.md) — Rule: a project made from a photo can choose its markers by size of area, from a photo of the whole coloring, with a threshold and a size you can correct.
 - [`test_thumbnail.py`](detail-4.md) — Rule: the thumbnail of a project opens enlarged when it is touched, and one tap brings the project back.
 - [`test_tour_themes.py`](detail-4.md) — Rule: besides the discovery, the guided tour has one tour on each theme (A4 page, ranges of a project, suppliers), chosen from the menu, which never changes the data.

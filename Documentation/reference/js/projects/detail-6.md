@@ -4,6 +4,29 @@
 
 ### `page-a4-warp-lock.js` (continued)
 
+- **`paRectQuad(x0, y0, x1, y1, W, H)`** → `number[]` — The four corners of a rectangle given in photo pixels, as fractions (top left, top right, bottom right, bottom left).
+  - `x0` `number` — left
+  - `y0` `number` — top
+  - `x1` `number` — right
+  - `y1` `number` — bottom
+  - `W` `number` — width of the photo
+  - `H` `number` — height of the photo
+- **`paRectFit(q, W, H, r)`** → `number[]` — The largest zone of ratio r centred in the box around four corners (the corners found, the whole photo…).
+  - `q` `number[]` — corners in fractions
+  - `W` `number` — width of the photo
+  - `H` `number` — height of the photo
+  - `r` `number` — width over height
+- **`paRectDiag(q, i, fx, fy, W, H)`** → `number[]` — Corner i of a zone dragged towards a point: it slides along the diagonal from the opposite corner, which stays in place, so the proportions are kept; the zone stays inside the photo and does not become tiny.
+  - `q` `number[]` — the zone, in fractions
+  - `i` `number` — the corner dragged, 0 to 3
+  - `fx` `number` — the point, in fractions of the width
+  - `fy` `number` — the point, in fractions of the height
+  - `W` `number` — width of the photo
+  - `H` `number` — height of the photo
+- **`paRectMove(q, dx, dy)`** → `number[]` — A zone moved by (dx, dy), in fractions, without leaving the photo.
+  - `q` `number[]` — the zone when the drag started
+  - `dx` `number` — the move across
+  - `dy` `number` — the move down
 - **`paWarpLock(p)`** — Puts the corners of the sheet in step with its mode: a locked mode turns them into the largest zone that fits them.
   - `p` `Object` — the props of the sheet (wmode, quad, orig)
 
@@ -71,28 +94,5 @@ Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered co
 « Page A4 à colorier » : the Worker kept between two calculations (its code compiled, the lines and the smoothing of the last photo kept), and the names of the photos that say when those still hold.
 
 - **`PA_SPARE`** — A Worker kept after a calculation, its code already compiled, for the next one (null when none).
-- **`paSpare(w)`** — Keeps a Worker that has finished for the next calculation (or ends it when one is already kept).
-  - `w` `Worker` — the Worker
-- **`PA_PHOTOS`** — A name for each photo given to the calculation (a new one whenever the photo or its straightening changes).
-- **`paPhotoId(img)`** → `number` — The name of a photo, for mysEarlyKey.
-  - `img` `Object` — the photo (image or canvas)
-
-### `page-a4-run.js`
-
-« Page A4 à colorier » : loading the photo and running the calculation.
-
-- **`paLoad(file, L)`** — Loads a photo for the page: decodes it, keeps a small thumbnail and warns when it is small.
-  - `L` `Layer` — the sheet
-  - `file` `File` — the image
-- **`paDone(L, tok, res)`** — Shows the result of a calculation (from the Worker or from the main thread), unless it was cancelled.
-  - `L` `Layer` — the sheet
-  - `tok` `number` — the token of the run
-  - `res` `Object` — svg, stats, palette, sol (from the Worker) and either pdf (bytes) or draw
-- **`paRunMain(L, items, tok)`** — Runs the stages on the main thread, one task at a time (the fallback when no Worker can be used).
-  - `L` `Layer` — the sheet
-  - `items` `Array` — the markers
-  - `tok` `number` — the token of the run
-- **`paRun(L)`** — Runs the calculation: in a Worker when the browser allows it (the screen stays smooth and it can be stopped at once), otherwise on the main thread.
-  - `L` `Layer` — the sheet
 
 [← detail-5.md](detail-5.md) · [detail-7.md →](detail-7.md)

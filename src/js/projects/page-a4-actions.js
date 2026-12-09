@@ -38,18 +38,8 @@ Object.assign(ACT, {
   pacancel(t, L) { paStop(L); L.props.step = 'set'; KINDS.pa.update(L); },
   /** Back to the settings, keeping the photo. */
   paagain(t, L) { paStop(L); L.props.step = 'set'; paFree(L); KINDS.pa.update(L); },
-  /** Saves the page as a PDF. */
-  papdf(t, L) { const r = L.props.res; deliver(paFileName('pdf'), 'application/pdf', r.pdf || mysPdf(r.draw)); },
-  /** Puts the markers of the page that are épuisé on the shopping list. */
-  pacart(t, L) { paCart(L); },
-  /** Saves the page as an SVG. */
-  pasvg(t, L) { deliver(paFileName('svg'), 'image/svg+xml', L.props.res.svg); },
-  /** Saves the legend page as an SVG (pages of more than 30 colours). */
-  pasvgleg(t, L) { deliver(paFileName('svg').replace('.svg', LANG === 'en' ? '-legend.svg' : '-legende.svg'), 'image/svg+xml', L.props.res.leg); },
   /** Opens the solution of the page, behind its two checks. */
-  pasol(t, L) { paSolOpen(paSolOf(L.props), T('Page A4 à colorier')); },
-  /** Creates a project from the page. */
-  paproj(t, L) { if (!L.props.saved) paProject(L); }
+  pasol(t, L) { paSolOpen(paSolOf(L.props), T('Page A4 à colorier')); }
 });
 
 Object.assign(IN, {

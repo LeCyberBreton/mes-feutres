@@ -65,10 +65,15 @@ Rule: the bottom bar is the only navigation (Projets, Collection, À racheter, M
 Rule: « Page A4 à colorier » turns a photo into a numbered page, which can be saved as a PDF or an SVG and kept as a project.
 
 - The page shows, then the PDF and the SVG download as real files.
-- « Créer un projet » adds a project to the strip; Échap closes the sheet.
+- The floating button adds a project and opens it; Échap closes it.
 - The title and the start button are translated.
 - A Worker is started (the module is rebuilt from the page script), runs without error and gives the page itself, not the main thread.
-- With every marker épuisé, one button puts the ones the page uses on the list, then it disappears.
+
+### `test_page_a4_buy.py`
+
+Rule: the markers of a page project that are épuisé go on the shopping list from one button at the top of the project.
+
+- With every marker épuisé, one button at the top of the project puts the ones the page uses on the list, then it disappears.
 
 ### `test_page_a4_worker.py`
 
@@ -85,12 +90,6 @@ Rule: a photo taken at an angle can be straightened before the page is made (fou
 
 - The four handles land within 3 % of the corners of the picture.
 - A drag moves a handle; « Redresser » keeps the new photo; the page is made from it, cut in mystery cells.
-
-### `test_page_a4_warp_fit.py`
-
-Rule: while a photo is straightened, the photo, its four corners, the choice of the zone and the buttons all show at once, without scrolling or overlapping.
-
-- No scroll, handles and buttons on screen, the box keeps the shape of the photo.
 
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)

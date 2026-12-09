@@ -14,11 +14,12 @@ function helpStartFR(local) {
   a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'Nouveautés de la version 2.34', `
+  a.push(['spark', 'Nouveautés de la version 2.35', `
     <ul>
-    <li><b>Languo, stylo gel 0.6 mm</b> : le coffret « 234 couleurs » (ex-238) a ses 234 couleurs (approximatives) ; ce sont des stylos gel, plus des marqueurs acryliques.</li>
-    <li><b>Aide</b> : la rubrique <b>Page A4 à colorier</b> rassemble son mode d’emploi.</li>
-    <li><b>Page A4</b> : <b>Créer un projet</b> est en haut du résultat ; fermer sans l’avoir créé demande d’abord s’il faut enregistrer.</li></ul>
+    <li><b>Page A4 : traits beige ou gris</b> (beige moyen au départ) pour que contours et chiffres se voient moins à travers le coloriage ; la couleur se change aussi dans le projet, PDF et SVG compris.</li>
+    <li><b>Enregistrer</b> : un bouton rond (disquette) en bas à droite enregistre le projet et l’ouvre ; PDF, SVG, Légende et Solution sont des boutons courts dans le projet, les feutres à racheter en haut.</li>
+    <li><b>Par taille</b> : le seuil se règle après le calcul, les petites zones hachurées sur la page elle-même (la surprise reste entière), puis <b>✓</b> pour valider.</li>
+    <li>Touche la page pour la voir en grand, ×2 ou ×4.</li></ul>
     <p>Versions précédentes : en bas de cette aide, <b>À propos et licence</b> › <b>Notes de version</b>.</p>`]);
   a.push(['search', 'Retrouver un feutre', `
     <p>Sur l’accueil, touche un coffret pour l’ouvrir. Dans la barre de recherche, tape un <b>numéro</b> (ex. 612), une <b>couleur</b> (ex. « bleu ») ou un mot de tes <b>notes</b>.</p>

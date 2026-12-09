@@ -50,7 +50,7 @@ function mysSvg(d) {
       W + 'mm" height="' + H + 'mm" viewBox="0 0 ' + W + ' ' + H + '">',
     '<defs>' + d.glyphs.defs + '</defs>',
     '<rect width="' + W + '" height="' + H + '" fill="#fff"/>',
-    '<g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">',
+    mysToneG() + '#000" stroke-linecap="round" stroke-linejoin="round">',
     '<rect x="' + f(b.x) + '" y="' + f(b.y) + '" width="' + f(b.w) + '" height="' + f(b.h) +
       '" stroke-width="' + sw + '" stroke-linejoin="miter"/>',
     '<path stroke-width="' + sw + '" d="' + paths + '"/>',

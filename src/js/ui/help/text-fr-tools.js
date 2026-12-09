@@ -39,12 +39,14 @@ function helpToolsFR() {
     <li><b>De 6 à 99 couleurs</b> ; au-delà de 30, la légende passe sur une 2ᵉ page. Tu peux ne garder que les feutres que tu as en réserve.</li>
     <li><b>Coloriage mystère</b> : les zones sont découpées en cellules de 18 à 3 mm ; le dessin ne se devine qu’une fois colorié.</li>
     <li>Le calcul se fait sur ton téléphone, même sans connexion.</li>
-    <li>Sur le résultat : <b>Créer un projet</b> garde les feutres et le coloriage vide ; enregistre le <b>PDF</b> ou le <b>SVG</b> (sur iPhone, « Enregistrer dans Fichiers »).</li>
-    <li><b>Voir la solution</b> montre le dessin colorié, après une question et un petit calcul ; les contours et les numéros peuvent être masqués.</li></ul>
+    <li><b>Traits</b> : au-dessus de la page, choisis la couleur des contours et des chiffres (trois beiges, trois gris), pour qu’ils se voient moins à travers le coloriage. Tu peux la changer plus tard, dans le projet.</li>
+    <li>Touche la page pour la voir en grand (<b>×2</b>, <b>×4</b>) et lire les plus petits chiffres avant d’imprimer.</li>
+    <li>Le bouton rond (disquette) <b>enregistre le projet</b> et l’ouvre : tu y trouves <b>PDF</b>, <b>SVG</b>, <b>Légende</b> (au-delà de 30 couleurs) et les feutres à racheter (sur iPhone, « Enregistrer dans Fichiers »). La flèche ← revient aux réglages.</li>
+    <li><b>Solution</b> montre le dessin colorié, après une question et un petit calcul ; les contours et les numéros peuvent être masqués.</li></ul>
     <p class="tip">Le coloriage complet d’un projet reste sur cet appareil : il n’est pas dans la sauvegarde.</p>`]);
   a.push(['bag', 'Gammes, tailles et fournisseurs', `
     <p>Un coloriage peut combiner <b>plusieurs gammes</b> (acryliques, gel pens, alcool…) : coche-les sur la carte « Gammes à combiner » d’un projet ou d’une page A4. Le <b>pailleté</b> n’est jamais choisi tout seul ; avec « Pailleté en touches », le bouton ⇄ d’une ligne propose aussi des pailletés proches.</p>
-    <ul><li><b>Par couleur</b> prend le feutre le plus proche ; <b>Par taille</b> met une gamme sur les petites zones (le gel) et une autre sur les grandes. Pour un projet, ajoute la photo du coloriage en entier : la taille des zones est <b>estimée</b> et se corrige ligne par ligne. Sur une page A4, les tailles sont exactes et le seuil se déplace sans refaire le calcul.</li>
+    <ul><li><b>Par couleur</b> prend le feutre le plus proche ; <b>Par taille</b> met une gamme sur les petites zones (le gel) et une autre sur les grandes. Pour un projet, ajoute la photo du coloriage en entier : la taille des zones est <b>estimée</b> et se corrige ligne par ligne. Sur une page A4, les tailles sont exactes : après le calcul, les petites zones sont hachurées sur la page, le seuil se règle sans refaire le calcul, puis tu valides avec <b>✓</b> avant d’enregistrer.</li>
     <li>Le <b>type d’un coffret</b> (standard, pailleté, métallisé, fluo, pastel, ou le tien) se règle dans sa fiche.</li>
     <li><b>Fournisseurs</b> (⋯ › Fournisseurs) : tes boutiques, avec frais de port et port offert. Chaque feutre y a un prix et un lien. Dans « À racheter », <b>Le moins cher</b> cherche le <b>meilleur total</b>, port compris ; <b>Un seul fournisseur</b> achète tout au même endroit. Sur la fiche d’un feutre, <b>Vendu ici</b> se décoche chez un fournisseur qui ne le vend pas.</li></ul>
     <p class="tip">Des visites guidées par thème l’expliquent en images : ⋯ › Visites guidées.</p>`]);

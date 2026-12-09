@@ -2,6 +2,25 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.35 — 2026-12-09
+
+### Added
+- **A4 page: beige or gray lines and numbers.** Six tones (light, medium, dark beige; light, medium, dark gray), medium beige at first, chosen with a row of swatches above the page: the outlines and numbers show less through the coloring. The page changes at once, with no new calculation; the PDF, the SVG and the solution follow; the legend stays black. The last tone chosen is used for the next page.
+- **The tone can also change after saving**, in the project (can be undone): page, PDF, SVG, solution and thumbnail follow. Pages made before 2.35 keep their black lines.
+- **The page up close**: tapping the page opens it whole, ×2 or ×4, moved with a finger, to read the smallest numbers.
+- **Project: “Put N out-of-stock markers on the list”** on the “To buy for this project” card, for every project.
+
+### Changed
+- **Save in one tap**: “Create a project” becomes a round button (floppy disk) at the bottom right; it saves the project and opens it. The ← arrow at the top replaces “Other settings”.
+- **A lighter result**: “Solution” (with its icon) sits next to the number of colors and areas; PDF, SVG, legend and markers to buy move to the project.
+- **Project of an A4 page**: short buttons **PDF**, **SVG**, **Legend** (above 30 colors, now kept with the page) and **Solution**; the markers to buy at the top; the suggested name is highlighted and replaced in one go.
+- **By size: the threshold is set after the calculation**, on the page itself (small areas hatched, on screen only); there is no more preview of the photo in color. The step **“Share out the markers”** must be confirmed (✓) before saving.
+
+### Under the hood
+- `mystery/out/tone.js`: `mysToneSvg`, `mysTonePdf` (fixed-width color operator: the PDF changes tone without moving a byte), `mysToneOf`, `mysToneCan`. Outline group `class="mys-ink"`.
+- `projects/page-a4-tone.js`, `page-a4-fab.js`, `page-a4-hatch.js`, `page-a4-zoom.js`, `page-a4-proj-html.js`, `page-a4-proj-tone.js`; `page-a4-cart.js` removed. Project field `ik` (tone). The size preview no longer carries colors (`mm2`, 480 points wide).
+- Tests: `mystery-tone.test.js`, `test_page_a4_tone.py`; the A4 end-to-end tests updated.
+
 ## 2.34 — 2026-12-04
 
 ### Added

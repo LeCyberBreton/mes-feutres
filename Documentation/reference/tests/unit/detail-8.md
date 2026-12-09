@@ -2,8 +2,19 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `projects-buy.test.js` (continued)
+### `projects-a4-busy.test.js` (continued)
 
+
+### `projects-buy.test.js`
+
+« Quoi acheter » : the colours of a project that nothing you own covers, and the sets of the catalogue that would.
+
+- a colour counts as covered when a marker you own is « proche » of it on a photo, « très proche » on an exact colour
+- a marker picked by hand always counts as covering the colour
+- the set to buy is the one of your catalogue that covers the open colours, with the marker for each
+- only the sets of the kind of the project are proposed: nothing to buy when the project is on another kind
+- a colour that no set of the catalogue is close to is left without an answer
+- with several sets to choose from, the ones that cover the most open colours come first, each colour once
 
 ### `projects-confidence.test.js`
 
@@ -83,16 +94,5 @@ The mode « Par taille » of a project made from a photo: zone sizes read on a p
 - the typical size follows the area that holds the middle of the surface, not the dust
 - the size class of a colour: the person\'s choice first, then the measured area at the threshold
 - the ranges of the small and large areas: the choice when valid, else gel for the small ones
-- in the mode « Par taille » each colour is proposed a marker of the range of its size only
-- a page made by the app has no size mode: its markers were chosen with its zones
-- measuring a photo writes the area of each colour into the project and clears the size choices
-
-### `projects-solution.test.js`
-
-The solution of a page: the painted label map, its place on the page, and the small sum that guards it.
-
-- the solution paints each pixel with the colour of its legend row, and paper where a label has no row
-- the picture goes just after the white page and the numbers are taken away
-- the bare solution loses the frame, the outlines, the zone numbers and the legend numbers, and keeps the picture and the names
 
 [← detail-7.md](detail-7.md) · [detail-9.md →](detail-9.md)

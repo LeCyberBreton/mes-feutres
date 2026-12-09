@@ -25,15 +25,17 @@ function paPageThumb(L) {
 /**
  * Creates a project from the page: the markers it uses with their numbers, in the kind of the page; the
  * blank page (SVG and PDF) is kept on this device.
- * @param {Layer} L - the sheet « pa »
+ * @param {Layer} L - the sheet « pa » (its props get kept: the promise of the page kept on the device)
+ * @returns {string} the id of the new project
  */
 function paProject(L) {
   const p = L.props, r = p.res, id = rid(), thumb = paPageThumb(L), when = new Date().toLocaleDateString(LANG === 'en' ? 'en-US' : 'fr-FR', { day: 'numeric', month: 'long' });
   const room = JSON.stringify(S).length + thumb.length < 800000;       /* the stored data must stay small */
   const list = r.palette.map(e => [String(e.hex).replace(/^#/, '').toUpperCase(), e.id, null, null, e.n]);
-  change({ j: { [id]: { n: T('Page A4 du {0}', when), no: '', st: 0, at: Date.now(), t: room ? thumb : '', g: p.kinds[0], gr: p.kinds, pa: p.touch ? 1 : 0, m: PJ_MODE.EXACT, w: '', a: 1, p: list } } });
-  paKeepPrune().then(() => paKeepPut(id, { svg: r.svg, pdf: r.pdf || mysPdf(r.draw), sol: paSolOf(p) }));
-  p.saved = true; KINDS.pa.update(L); toast(T('Projet créé'));
+  change({ j: { [id]: { n: T('Page A4 du {0}', when), no: '', st: 0, at: Date.now(), t: room ? thumb : '', g: p.kinds[0], gr: p.kinds, pa: p.touch ? 1 : 0, m: PJ_MODE.EXACT, w: '', a: 1, ik: paToneKey(p.tone), p: list } } });
+  p.kept = paKeepPrune().then(() => paKeepPut(id, { svg: r.svg, pdf: r.pdf || mysPdf(r.draw), sol: paSolOf(p), leg: r.leg || '' }));
+  p.saved = true; KINDS.pa.update(L); toast(T('Projet enregistré'));
+  return id;
 }
 
 /**
@@ -48,26 +50,14 @@ function paProjView(L, p) {
     L.props.pg = 0;
     paKeepGet(p.id).then(pg => {
       if (!L.el.isConnected) return;
-      L.props.pg = pg ? Object.assign(pg, { url: URL.createObjectURL(new Blob([pg.svg], { type: 'image/svg+xml' })) }) : null;
+      L.props.pg = pg ? Object.assign(pg, { url: URL.createObjectURL(new Blob([pg.svg], { type: 'image/svg+xml' })), can: mysToneCan(pg.pdf) }) : null;
       KINDS.proj.update(L);
     });
   }
+  paProjToneSync(L, p);
   const html = paProjHTML(p, L.props.pg); if (box.__h === html) return;
   box.innerHTML = html; box.__h = html;
-}
-
-/**
- * The markup of the blank page in the project sheet, with the buttons that save it again.
- * @param {Object} p - the project
- * @param {?(Object|number)} pg - the page kept on the device (see paProjView)
- * @returns {string}
- */
-function paProjHTML(p, pg) {
-  const src = pg && pg.url ? pg.url : p.t; if (!src) return '';
-  const pic = `<button class="pa-pv" data-act="pjimg" aria-label="${esc(T('Agrandir le coloriage'))}"><img class="pa-pg" src="${esc(src)}" alt="${esc(T('Coloriage à imprimer'))}">${ic('expand')}</button>`;
-  const btns = pg && pg.url ? `<div class="pj-btns pa-pb"><button class="pillbtn main" data-act="pjpdf">${T('Enregistrer le PDF')}</button><button class="pillbtn" data-act="pjsvg">${T('Enregistrer le SVG')}</button>${pg.sol ? `<button class="pillbtn" data-act="pjsol">${T('Voir la solution')}</button>` : ''}</div>`
-    : pg === null ? `<p class="hint2">${T('Le coloriage complet est gardé seulement sur l’appareil qui l’a créé.')}</p>` : '';
-  return `<div class="pa-pj">${pic}${btns}</div>`;
+  paProjThumb(L, p);
 }
 
 /**
@@ -84,12 +74,3 @@ function paReadHTML(p, L) {
   const keys = list.map((e, i) => `<span class="pa-key"><b>${(e[4] | 0) || i + 1}</b><i class="mini${ccs(String(e[0]).replace(/^#/, ''))}"></i></span>`).join('');
   return `<div class="cardbox pj-read open">${head}<div class="pj-rb"><p class="pj-rn">${T('Les couleurs sont celles de la légende du coloriage : à chaque numéro de la page, son feutre.')}</p><div class="pa-keys">${keys}</div></div></div>`;
 }
-
-Object.assign(ACT, {
-  /** Saves again the PDF of the page of the open project. */
-  pjpdf(t, L) { const pg = L.props.pg; if (pg && pg.pdf) deliver(paFileName('pdf'), 'application/pdf', pg.pdf); },
-  /** Saves again the SVG of the page of the open project. */
-  pjsvg(t, L) { const pg = L.props.pg; if (pg && pg.svg) deliver(paFileName('svg'), 'image/svg+xml', pg.svg); },
-  /** Opens the solution of the page of the open project, behind its two checks. */
-  pjsol(t, L) { const pg = L.props.pg, p = pjGet(L.props.id); if (pg && pg.sol && p) paSolOpen(pg.sol, pjName(p)); }
-});

@@ -29,13 +29,15 @@ class PageA4Project(helpers.AppCase):
         shutil.rmtree(cls.dir, True)
 
     make = test_page_a4.PageA4.make
+    save = test_page_a4.PageA4.save
 
     def test_an_android_phone_downloads_the_files_instead_of_sharing_them(self):
         """Where the share sheet cannot save on the device, the PDF and the SVG are downloaded."""
         page = self.open_page()
         self.make(page)
+        self.save(page)
         page.evaluate(PHONE)
-        for act, head in (('papdf', b'%PDF-'), ('pasvg', b'<svg')):
+        for act, head in (('pjpdf', b'%PDF-'), ('pjsvg', b'<svg')):
             with page.expect_download() as dl:
                 page.click('[data-act="%s"]' % act)
             with open(dl.value.path(), 'rb') as fh:
@@ -47,9 +49,10 @@ class PageA4Project(helpers.AppCase):
         page = self.open_page()
         self.make(page)
         n = len(page.eval_on_selector('.pa-pg', 'e => e.src'))
-        page.click('[data-act="paproj"]')
+        self.save(page)
         page.keyboard.press('Escape')
         page.wait_for_selector('.sheet', state='detached')
+        page.wait_for_timeout(400)
         self.assertTrue(page.eval_on_selector('.pj-card img', 'e => e.src.startsWith("data:image/jpeg")'))
         page.click('.pj-card')
         page.wait_for_selector('.pa-pj .pa-pg[src^="blob:"]')
@@ -65,5 +68,5 @@ class PageA4Project(helpers.AppCase):
         page.click('.pj-rh')
         self.assertIn('Palette du coloriage', page.inner_text('.pj-rh small'))
         self.assertEqual(page.locator('.pa-key').count(), page.locator('.pjr').count())
-        page.click('.pa-pv')
-        page.wait_for_selector('.pj-big img[src^="blob:"]')
+        page.click('.pa-pj .pa-pv')
+        page.wait_for_selector('.pa-zimg[src^="blob:"]')

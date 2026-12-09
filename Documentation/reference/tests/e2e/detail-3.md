@@ -2,6 +2,12 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
+### `test_page_a4_warp_fit.py`
+
+Rule: while a photo is straightened, the photo, its four corners, the choice of the zone and the buttons all show at once, without scrolling or overlapping.
+
+- No scroll, handles and buttons on screen, the box keeps the shape of the photo.
+
 ### `test_page_a4_warp_lock.py`
 
 Rule: in « A4 portrait » or « A4 paysage », the zone keeps the proportions of an A4 sheet; the inside moves it, a corner slides on the diagonal.
@@ -24,7 +30,7 @@ Rule: a « Page A4 à colorier » that is not yet a project is never closed with
 - Cross, Escape, dimmed background and back button put the question; « Revenir » keeps the page.
 - « Enregistrer le projet et fermer » closes both sheets and adds the project.
 - « Fermer sans enregistrer » closes both sheets and adds no project.
-- « Créer un projet » comes before the picture; once used, the cross closes without a question.
+- The floating button stays in view at the bottom right, over no button; it saves without a question and opens the project, whose cross closes at once.
 
 ### `test_page_a4_solution.py`
 
@@ -33,13 +39,21 @@ Rule: the solution of a page (the picture already coloured) is shown only after 
 - « Non » closes the gate; a wrong sum asks another one; the right sum shows the coloured page with no numbers; the switch hides the outlines and the legend numbers too.
 - The project of the page opens the same gate and shows the solution.
 
+### `test_page_a4_tone.py`
+
+Rule: the lines and numbers of an A4 page take a beige or grey tone, chosen above the page without a new calculation, kept for the next page, and changed again from the project (with « Annuler »).
+
+- Medium beige at first; a swatch recolours the page with no calculation; the choice is kept on the device; the swatches fit on a narrow phone.
+- In the project the swatches rewrite the page, its files and its thumbnail; « Annuler » goes back; after a reload the page keeps its tone.
+- Touching the page opens it whole, then twice and four times as large.
+
 ### `test_page_a4_size.py`
 
 Rule: the A4 page can combine ranges and choose the markers by size of area (gel for the small areas, acrylic for the large ones), with a threshold that can change.
 
-- « Par taille » shows the range of the small areas (gel), the one of the large areas, and the threshold.
-- The picture is drawn, the counts follow the slider, and the page is made again for the new threshold without a calculation.
-- « Créer un projet » keeps the two ranges, so the project opens on both.
+- « Par taille » shows the range of the small areas (gel) and the one of the large areas; the threshold comes after the calculation.
+- The small zones are hatched on the page itself (no picture in colour), the counts follow the slider, the page is made again for the new threshold without a calculation, and it can only be saved once the sharing out is checked.
+- Saving keeps the two ranges, so the project opens on both.
 
 ### `test_product_kinds.py`
 
@@ -80,19 +94,5 @@ Rule: a marker is found the way the app names it (« GuangNa 612 »), a link can
 
 - « GuangNa 612 » finds the 612 of GuangNa only.
 - « marche.example » becomes https://marche.example, on the supplier and on a marker.
-- Each choice says what it does; « Le moins cher » is the best total; a marker without a price has « Ajouter un prix », « Acheté » and the ×.
-- Four headings; the theme line says which one is on.
-- The 120 of GuangNa has no numbers yet: no chips, no search field.
-- « Vendu ici » off: the price of the set no longer counts there and the list sends the marker elsewhere; « Annuler » puts it back.
-
-### `test_projects.py`
-
-Rule: a page scanned from the bottom bar is read the right way (exact for a screenshot, white balance for a photo), and the reading can be changed and undone.
-
-- The first reading depends on the picture; a screenshot gives its colours exactly.
-- Photo, then Capture d’écran: the line changes; « Annuler » brings the first reading back.
-- « Aucune » reads the colours as photographed; « Manuelle » waits for a tap on something white.
-- The row says the second marker is almost as close; « Comparer » shows both; choosing one keeps it.
-
 
 [← detail-2.md](detail-2.md) · [detail-4.md →](detail-4.md)

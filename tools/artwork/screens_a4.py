@@ -69,13 +69,13 @@ def make_page(page):
     page.set_input_files('[data-in="pafile"]', PHOTO)
     page.wait_for_selector('[data-act="pastart"]:not([disabled])')
     page.click('[data-act="pastart"]')
-    page.wait_for_selector('.pa-szc', timeout=300000)
+    page.wait_for_selector('.pa-hatch', timeout=300000)
 
 
 def a4_and_solution(page, paths):
     """The A4 page by size (light theme), then its solution behind the sum (neon theme): paths = (the page, the solution)."""
     make_page(page)
-    scroll_to(page, '.pa-size')
+    scroll_to(page, '.pa-tone')
     save(page, paths[0])
     set_theme(page, 'neon')
     page.click('[data-act="pasol"]')

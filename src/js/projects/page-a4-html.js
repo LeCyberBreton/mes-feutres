@@ -56,20 +56,14 @@ const paStageName = n => ({
 const paBusyHTML = p => `<div class="pa-busy"><p>${T('Calcul en cours · étape {0} sur {1}', p.n || 1, p.of || 9)}<br><small>${paStageName(p.n || 1)}</small></p><progress max="${p.of || 9}" value="${p.n || 1}"></progress></div><div class="pad"><button class="btn ghost" data-act="pacancel">${T('Interrompre le calcul')}</button></div>`;
 
 /**
- * The result step: the page, what it contains and the actions.
+ * The result step: the tone, the page (touched, it opens enlarged), its figures and the solution; the
+ * floating button saves.
  * @param {Object} p - the props of the sheet
  * @returns {string}
  */
 function paDoneHTML(p) {
-  const s = p.res.stats;
-  return `<div class="pad"><button class="btn" data-act="paproj"${p.saved ? ' disabled' : ''}>${p.saved ? T('Projet créé') : T('Créer un projet')}</button></div>
-    <div class="pa-done"><img class="pa-pg" src="${esc(p.url)}" alt="${T('Page A4 à colorier')}">
-    <p class="hint2">${plural(s.colors, T('couleur'), T('couleurs'))} · ${plural(s.zones, T('zone'), T('zones'))}${p.res.leg ? ' · ' + T('légende en page 2') : ''}</p></div>
-    <div class="pad"><button class="btn ghost" data-act="papdf">${T('Enregistrer le PDF')}</button></div>
-    <div class="pad"><button class="btn ghost" data-act="pasvg">${T('Enregistrer le SVG')}</button></div>
-    ${p.res.leg ? `<div class="pad"><button class="btn ghost" data-act="pasvgleg">${T('Enregistrer la légende (SVG)')}</button></div>` : ''}
-    <div class="pad"><button class="btn ghost" data-act="pasol">${ic('spark')}${T('Voir la solution')}</button></div>
-    ${paSizeDoneHTML(p)}
-    ${paCartHTML(p)}
-    <div class="pad"><button class="btn ghost" data-act="paagain">${T('Autres réglages')}</button></div>`;
+  const s = p.res.stats, stats = `${plural(s.colors, T('couleur'), T('couleurs'))} · ${plural(s.zones, T('zone'), T('zones'))}${p.res.leg ? ' · ' + T('légende en page 2') : ''}`;
+  return `${paToneHTML(p.tone, 'patone')}<div class="pa-done"><div class="pa-pgw"><button class="pa-pv" data-act="pazoom" aria-label="${esc(T('Agrandir le coloriage'))}"><img class="pa-pg" src="${esc(p.url)}" alt="${T('Page A4 à colorier')}">${ic('expand')}</button>${paHatchHTML(p)}</div>
+    <div class="pa-meta"><small>${stats}</small><button class="pillbtn" data-act="pasol">${ic('spark')}${T('Solution')}</button></div>
+    ${paSizeDoneHTML(p)}</div>`;
 }

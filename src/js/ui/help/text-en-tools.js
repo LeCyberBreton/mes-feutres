@@ -39,12 +39,14 @@ function helpToolsEN() {
     <li><b>6 to 99 colors</b>; above 30, the legend goes to a 2nd page. You can keep only the markers you have in stock.</li>
     <li><b>Mystery coloring</b>: areas are cut into cells from 18 to 3 mm; the picture only shows once colored.</li>
     <li>The page is made on your phone, even without a connection.</li>
-    <li>On the result: <b>Create a project</b> keeps the markers and the blank page; save the <b>PDF</b> or the <b>SVG</b> (on an iPhone, “Save to Files”).</li>
-    <li><b>See the solution</b> shows the colored picture, after a question and a little sum; the outlines and the numbers can be hidden.</li></ul>
+    <li><b>Lines</b>: above the page, choose the color of the outlines and numbers (three beiges, three grays), so they show less through the coloring. You can change it later, in the project.</li>
+    <li>Tap the page to see it larger (<b>×2</b>, <b>×4</b>) and read the smallest numbers before printing.</li>
+    <li>The round button (floppy disk) <b>saves the project</b> and opens it: there you find <b>PDF</b>, <b>SVG</b>, <b>Legend</b> (above 30 colors) and the markers to buy again (on an iPhone, “Save to Files”). The ← arrow goes back to the settings.</li>
+    <li><b>Solution</b> shows the colored picture, after a question and a little sum; the outlines and the numbers can be hidden.</li></ul>
     <p class="tip">The full coloring page of a project stays on this device: it is not in the backup.</p>`]);
   a.push(['bag', 'Ranges, sizes and suppliers', `
     <p>A coloring can combine <b>several ranges</b> (acrylic, gel pens, alcohol…): tick them on the « Ranges to combine » card of a project or an A4 page. <b>Glitter</b> is never chosen by itself; with « Glitter as accents », the ⇄ button of a row also offers close glitter markers.</p>
-    <ul><li><b>By color</b> takes the closest marker; <b>By size</b> puts one range on the small areas (gel) and another on the large ones. For a project, add the photo of the whole coloring: the size of the areas is <b>estimated</b> and can be corrected row by row. On an A4 page the sizes are exact and the threshold moves without computing the page again.</li>
+    <ul><li><b>By color</b> takes the closest marker; <b>By size</b> puts one range on the small areas (gel) and another on the large ones. For a project, add the photo of the whole coloring: the size of the areas is <b>estimated</b> and can be corrected row by row. On an A4 page the sizes are exact: after the calculation the small areas are hatched on the page, the threshold moves without computing the page again, then you confirm with <b>✓</b> before saving.</li>
     <li>The <b>type of a set</b> (standard, glitter, metallic, neon, pastel, or your own) is set in its form.</li>
     <li><b>Suppliers</b> (⋯ › Suppliers): your shops, with shipping and free shipping. Each marker has a price and a link there. In « Shopping list », <b>Cheapest</b> looks for the <b>best total</b>, shipping included; <b>One supplier only</b> buys everything in one place. On a marker’s card, <b>Sold here</b> is switched off for a supplier that does not sell it.</li></ul>
     <p class="tip">Guided tours by theme explain it step by step: ⋯ › Guided tours.</p>`]);

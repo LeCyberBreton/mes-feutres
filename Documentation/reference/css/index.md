@@ -19,7 +19,7 @@ Style sheet of the application, split by theme; the order below is the cascade o
 - [`help/`](help/index.md) — Notice, tour entrances and about. *(5 files, 0 items)*
 - [`lists/`](lists/index.md) — Rows of a list. *(2 files, 0 items)*
 - [`cart/`](cart/index.md) — Styles of the shopping list: groups, rows, quantities, prices and totals. *(2 files, 0 items)*
-- [`projects/`](projects/index.md) — Projects built from a photo, and the calibration of your own markers (« Mesurer ma gamme »). *(9 files, 0 items)*
+- [`projects/`](projects/index.md) — Projects built from a photo, and the calibration of your own markers (« Mesurer ma gamme »). *(11 files, 0 items)*
 - [`theme/`](theme/index.md) — Looks that depend on the selected theme. *(2 files, 0 items)*
 - [`tour/`](tour/index.md) — Styles of the guided tour: the dimmed screen, the outline around a control and the explanation card. *(1 files, 0 items)*
 - [`utility/`](utility/index.md) — Single-purpose classes used by the markup instead of style attributes, and states switched by the code. *(2 files, 0 items)*

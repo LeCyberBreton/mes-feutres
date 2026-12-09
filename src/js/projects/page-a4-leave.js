@@ -29,7 +29,11 @@ KINDS.paleave = {
 
 Object.assign(ACT, {
   /** Creates the project, then closes the question and the page. */
-  pakeep(t, L) { const page = L.props.from; paProject(page); closeLayer(L); closeLayer(page); },
+  pakeep(t, L) {
+    const page = L.props.from; closeLayer(L);
+    if (paNeedSplit(page.props)) { toast(T('Valide d’abord la répartition des feutres')); return; }
+    paProject(page); closeLayer(page);
+  },
   /** Closes the question and the page, which is lost. */
   padrop(t, L) { const page = L.props.from; closeLayer(L); closeLayer(page); }
 });

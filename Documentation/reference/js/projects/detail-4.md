@@ -4,6 +4,12 @@
 
 ### `actions-read.js` (continued)
 
+- **`pjPickWhite(L, p, xn, yn)`** — Takes what is under a tap as the white of the picture, unless it is too dark to be white.
+  - `L` `Layer` — the sheet of the project
+  - `p` `Object` — the project
+  - `xn` `number` — x of the tap, 0–1
+  - `yn` `number` — y of the tap, 0–1
+- **`ACT.pjrd(t, L)`** — Opens or closes the controls of the card « Lecture des couleurs ».
 - **`ACT.pjsrc(t, L)`** — Chooses the source of the picture: a photograph (data-v 0) or a screenshot / PDF page, read exactly (1).
 - **`ACT.pjwb(t, L)`** — Chooses the white balance of a photograph: automatic (data-v 0), none (1) or a white pointed on the photo (2).
 - **`ACT.pjwhite(t, L)`** — Asks for another white: the next tap on the photo is taken as the white.
@@ -31,7 +37,7 @@ Handlers of the comparison of two markers.
 
 The picture of a project enlarged: the sheet that opens when its thumbnail is touched.
 
-- **`ACT.pjimg(t, L)`** — Opens the thumbnail of the open project, enlarged (the blank page itself for a page project kept on this device).
+- **`ACT.pjimg(t, L)`** — Opens the thumbnail of the open project, enlarged (the blank page itself, up close, for a page project kept on this device).
 
 ### `buy-html.js`
 
@@ -88,11 +94,5 @@ Input handlers of the project sheet.
   - `p` `Object` — the props of the sheet
 - **`paFileName(ext)`** → `string` — A file name for the page: the language and today's date.
   - `ext` `string` — "pdf" or "svg"
-
-### `page-a4-gam.js`
-
-« Page A4 à colorier » : the card « Gammes à combiner » of the settings (several kinds of markers on one page).
-
-- **`paStartKinds()`** → `string[]` — The kinds a new page starts with: those of the latest project that combines some, else its single kind.
 
 [← detail-3.md](detail-3.md) · [detail-5.md →](detail-5.md)

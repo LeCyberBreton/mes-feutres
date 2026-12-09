@@ -38,14 +38,14 @@ function paSolMark(svg, img) {
 
 /**
  * The solution without what serves the colouring: the frame, the outlines and the zone numbers (the group of
- * black lines), and the numbers and notes of the legend (its bold texts). The picture, the swatches and the
+ * lines, whatever their tone), and the numbers and notes of the legend (its bold texts). The picture, the swatches and the
  * marker names stay.
  * @param {string} svg - the solution page (from paSolSvg)
  * @returns {string} the bare picture, "" when there is no solution
  */
 function paSolBare(svg) {
   if (!svg) return '';
-  return svg.replace(/<g fill="none" stroke="#000"[^>]*>[\s\S]*?<\/g><\/g>/, '')
+  return svg.replace(/<g (?:class="mys-ink" )?fill="none" stroke="#[0-9a-fA-F]{3,6}"[^>]*>[\s\S]*?<\/g><\/g>/, '')
     .replace(/<text [^>]*font-weight="bold"[^>]*>[^<]*<\/text>/g, '');
 }
 

@@ -2,6 +2,25 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.35 — 2026-12-09
+
+### Ajouté
+- **Page A4 : traits et chiffres beige ou gris.** Six tons (beige clair, moyen, foncé ; gris clair, moyen, foncé), beige moyen au départ, choisis par une ligne de pastilles au-dessus de la page : les contours et les numéros se voient moins à travers le coloriage. La page change aussitôt, sans nouveau calcul ; le PDF, le SVG et la solution suivent ; la légende reste noire. Le dernier ton choisi sert pour la page suivante.
+- **Le ton se change aussi après l'enregistrement**, dans le projet (annulable) : page, PDF, SVG, solution et miniature suivent. Les pages créées avant la 2.35 gardent leurs traits noirs.
+- **La page en grand** : toucher la page l'ouvre entière, ×2 ou ×4, à déplacer du doigt, pour lire les plus petits chiffres.
+- **Projet : « Mettre N feutres épuisés à racheter »** sur la carte « À racheter pour ce projet », pour tous les projets.
+
+### Modifié
+- **Enregistrer en un geste** : « Créer un projet » devient un bouton rond (disquette) en bas à droite ; il enregistre le projet et l'ouvre. La flèche ← en haut remplace « Autres réglages ».
+- **Le résultat est allégé** : « Solution » (avec son icône) reste à côté du nombre de couleurs et de zones ; PDF, SVG, légende et feutres à racheter passent dans le projet.
+- **Projet d'une page A4** : boutons courts **PDF**, **SVG**, **Légende** (au-delà de 30 couleurs, désormais gardée avec la page) et **Solution** ; les feutres à racheter en haut ; le nom proposé est mis en évidence et se remplace d'un coup.
+- **Par taille : le seuil se règle après le calcul**, sur la page elle-même (petites zones hachurées, à l'écran seulement) ; il n'y a plus d'aperçu de la photo en couleurs. L'étape **« Répartir les feutres »** doit être validée (✓) avant d'enregistrer.
+
+### Sous le capot
+- `mystery/out/tone.js` : `mysToneSvg`, `mysTonePdf` (opérateur de couleur à largeur fixe : le PDF change de ton sans bouger un octet), `mysToneOf`, `mysToneCan`. Groupe des traits `class="mys-ink"`.
+- `projects/page-a4-tone.js`, `page-a4-fab.js`, `page-a4-hatch.js`, `page-a4-zoom.js`, `page-a4-proj-html.js`, `page-a4-proj-tone.js` ; `page-a4-cart.js` retiré. Champ de projet `ik` (ton). L'aperçu de taille ne transporte plus de couleurs (`mm2` sur 480 points de large).
+- Tests : `mystery-tone.test.js`, `test_page_a4_tone.py` ; tests de bout en bout de la page A4 mis à jour.
+
 ## 2.34 — 2026-12-04
 
 ### Ajouté
