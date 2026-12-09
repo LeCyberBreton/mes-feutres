@@ -17,7 +17,7 @@ function paFree(L) {
 KINDS.pa = {
   draw(L) {
     L.sheet.classList.add('mid');
-    L.props = Object.assign({ step: 'set', kinds: paStartKinds(), touch: !!pjStartExtra().pa, img: null, thumb: '', tok: 0, url: '', res: null, saved: false }, PA_OPT, L.props);
+    L.props = Object.assign({ step: 'set', kinds: paStartKinds(), touch: !!pjStartExtra().pa, img: null, thumb: '', tok: 0, url: '', res: null, saved: false }, PA_OPT, paPrefGet(), L.props);
     L.sheet.classList.add('pa-sh');
     L.sheet.innerHTML = head(T('Page A4 à colorier'), '').replace('<div class="tt">', '<span data-r="paback"></span><div class="tt">') + '<div class="sh-scroll" data-r="body"></div><div data-r="pafab"></div>';
     this.update(L);

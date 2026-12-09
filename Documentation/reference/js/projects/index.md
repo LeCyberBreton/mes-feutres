@@ -51,14 +51,17 @@ Projects: a photo of a printed colour chart becomes a list of the closest marker
 - [`page-a4-keep.js`](detail-7.md) — « Page A4 à colorier » : the blank page of a project (SVG and PDF), kept on this device. The notebook (S) stays small and is shared by backups and devices; the page is too large for it, so it lives in IndexedDB, under the id of its project. Everything resolves (never rejects): without IndexedDB the project simply has no page to show.
 - [`page-a4-proj.js`](detail-7.md) — « Page A4 à colorier » : the project made from a page (its thumbnail is the blank page, its colours are the numbered palette of the page) and what the project sheet shows of it.
 - [`page-a4-proj-html.js`](detail-7.md) — The page of a page project: the page to colour (touched, it opens up close), in the tone chosen, and one row of short buttons: PDF, SVG, legend (second page) and solution.
-- [`page-a4-proj-tone.js`](detail-7.md) — The tone of the lines of a page project, changed after it was saved: the project keeps the tone (`ik`), and the page kept on the device (SVG, PDF, solution) and the thumbnail follow it, also after « Annuler ». Pages made before 2.35 keep their black lines.
+- [`page-a4-proj-tone.js`](detail-8.md) — The tone of the lines of a page project, changed after it was saved: the project keeps the tone (`ik`), and the page kept on the device (SVG, PDF, solution) and the thumbnail follow it, also after « Annuler ». Pages made before 2.35 keep their black lines.
 - [`page-a4-sol.js`](detail-8.md) — « Page A4 à colorier » : the solution (the page as it looks once coloured) and the two playful checks before it is shown: « are you sure? », then a small sum.
 - [`page-a4-tone.js`](detail-8.md) — Tone of the lines of an A4 page (frame, outlines and digits): six beiges and greys that show less through the colouring than black, the choice of this device, and the row of swatches.
-- [`page-a4-fab.js`](detail-8.md) — The floating button of the page just computed (✓ to check the sharing out of the markers, then the floppy disk that saves the project and opens it) and the arrow back to the settings.
-- [`page-a4-zoom.js`](detail-8.md) — The page to colour seen up close: the whole page, twice or four times as large, moved with a finger, to judge the tone of the lines and read the smallest numbers before printing.
+- [`page-a4-fab.js`](detail-8.md) — The floating button of the A4 page: in the settings, « Choisir une photo » then « Calculer la page »; on the result, ✓ to check the sharing out of the markers, then the floppy disk that saves the project and opens it; and the arrow back to the settings.
+- [`page-a4-more.js`](detail-8.md) — « Plus d'options » of the A4 page: ranges and the mode « Par taille », orientation, mystery cut, markers in stock only, and back to the default settings; folded, one line says what they are.
+- [`page-a4-prefs.js`](detail-8.md) — The last settings of the A4 page, kept on this device (outside the data and the backup) and given back at the next page; anything unknown or out of range is left out.
+- [`page-a4-prev.js`](detail-9.md) — The previous result of the A4 page, kept in memory while the sheet is open (never saved, the photo neither): « ← » keeps it, the settings can bring it back, and after a new calculation the two can be compared, each with the settings that made it.
+- [`page-a4-zoom.js`](detail-9.md) — The page to colour seen up close: the whole page, twice or four times as large, moved with a finger, to judge the tone of the lines and read the smallest numbers before printing.
 - [`page-a4-sol-kind.js`](detail-9.md) — Layer kind « pasol »: the solution of a page, behind two checks (« sure? », then a sum).
 - [`page-a4-actions.js`](detail-9.md) — « Page A4 à colorier » : the handlers of the sheet and of the entry buttons.
 - [`page-a4-leave.js`](detail-9.md) — « Page A4 à colorier » : the question put before a page that is not yet a project is closed.
-- [`new.js`](detail-9.md) — The button of the Projets page: a picture is chosen first, then what to make of it (find the markers of a printed colour chart, or a numbered A4 page to colour).
+- [`new.js`](detail-10.md) — The button of the Projets page: a picture is chosen first, then what to make of it (find the markers of a printed colour chart, or a numbered A4 page to colour).
 
 [detail-1.md →](detail-1.md)

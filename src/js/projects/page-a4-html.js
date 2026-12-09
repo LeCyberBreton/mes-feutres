@@ -13,27 +13,23 @@
 const paRow = (label, seg) => `<div class="pa-row"><b>${label}</b>${seg}</div>`;
 
 /**
- * The settings step: ranges, orientation, fineness, number of colours, stock, photo, start.
+ * The settings step: the photo first, then the two settings that matter most (fineness and number of
+ * colours), the others folded under « Plus d'options » with a one-line summary; the floating button
+ * chooses the photo, then computes the page.
  * @param {Object} p - the props of the sheet
  * @returns {string}
  */
 function paSetHTML(p) {
-  const on = p.stock ? 'true' : 'false', ready = !!p.img;
-  return '<div class="pa-set">' +
-    paGammesHTML(p) +
-    paRow(T('Orientation'), pjSeg('paori', p.orient, [['auto', T('Auto')], ['port', T('Portrait')], ['land', T('Paysage')]])) +
+  const ready = !!p.img, pick = (cls, inner) => `<label class="${cls}">${inner}<input type="file" accept="image/*" data-in="pafile" hidden></label>`;
+  const photo = ready ? `<div class="pa-ph"><img src="${esc(p.thumb || p.view)}" alt="${esc(T('La photo choisie'))}"><div class="pa-phb">${pick('pillbtn', ic('image') + T('Changer de photo'))}<button class="pillbtn" data-act="pawarp">${ic('expand')}${p.straight ? T('Redressée · modifier') : T('Redresser')}</button></div></div>`
+    : pick('pa-ph0', `${ic('camera')}<b>${T('Choisir une photo')}</b><small>${T('Une photo nette, bien éclairée, prise bien en face.')}</small>`);
+  return '<div class="pa-set">' + paPrevBackHTML(p) + photo +
     paRow(T('Finesse'), pjSeg('papre', p.preset, [['normal', T('Normal')], ['fine', T('Fin')], ['precise', T('Précis')], ['ultra', T('Ultra')], ['lead', T('Vitrail')]])) +
     paRow('', `<small class="pa-tip">${paTip(p.preset)}</small>`) +
     paRow(T('Nombre de couleurs'), pjSeg('pacol', String(p.colors), PA_COLORS.map(n => [String(n), String(n)]))) +
     (p.colors > 30 ? paRow('', `<small class="pa-tip">${T('Au-delà de 30 couleurs, la légende passe sur une 2ᵉ page. Seules les couleurs utiles sont gardées : souvent moins que demandé.')}</small>`) : '') +
-    paRow(T('Coloriage mystère (cellules en mm)'), pjSeg('pacell', String(p.cell || 0), [['0', T('Non')]].concat(PA_CELLS.map(n => [String(n), String(n)])))) +
-    (p.cell ? paRow('', `<small class="pa-tip">${T('Chaque zone est découpée en cellules de cette taille : le dessin ne se devine qu’une fois colorié.')}</small>`) : '') +
     (paDigitMm(p) < 2 ? paRow('', `<small class="pa-tip pa-loupe">${ic('search')}${T('Chiffres d’environ {0} mm : à colorier avec une loupe et un bon éclairage.', String(paDigitMm(p)).replace('.', LANG === 'en' ? '.' : ','))}</small>`) : '') +
-    `<div class="cardbox"><div class="rowx"><span class="lbl">${T('Seulement mes feutres en réserve')}<small>${T('Sinon, les feutres épuisés peuvent aussi servir')}</small></span>
-      <button class="sw" role="switch" aria-checked="${on}" aria-label="${T('Seulement mes feutres en réserve')}" data-act="pastock"></button></div></div>` +
-    `<div class="pad"><label class="btn ghost">${ready ? T('Changer de photo') : T('Choisir une photo')}<input type="file" accept="image/*" data-in="pafile" hidden></label></div>` +
-    (ready ? `<div class="pad"><button class="btn ghost" data-act="pawarp">${p.straight ? T('Photo redressée · modifier') : T('Redresser la photo')}</button></div>` : '') +
-    `<div class="pad"><button class="btn" data-act="pastart"${ready ? '' : ' disabled'}>${T('Calculer la page')}</button></div>` +
+    paMoreHTML(p) +
     `<p class="hint2">${T('Le calcul se fait sur ton téléphone : la photo ne quitte pas l’appareil.')}</p></div>`;
 }
 
@@ -65,5 +61,5 @@ function paDoneHTML(p) {
   const s = p.res.stats, stats = `${plural(s.colors, T('couleur'), T('couleurs'))} · ${plural(s.zones, T('zone'), T('zones'))}${p.res.leg ? ' · ' + T('légende en page 2') : ''}`;
   return `${paToneHTML(p.tone, 'patone')}<div class="pa-done"><div class="pa-pgw"><button class="pa-pv" data-act="pazoom" aria-label="${esc(T('Agrandir le coloriage'))}"><img class="pa-pg" src="${esc(p.url)}" alt="${T('Page A4 à colorier')}">${ic('expand')}</button>${paHatchHTML(p)}</div>
     <div class="pa-meta"><small>${stats}</small><button class="pillbtn" data-act="pasol">${ic('spark')}${T('Solution')}</button></div>
-    ${paSizeDoneHTML(p)}</div>`;
+    ${paPrevHTML(p)}${paSizeDoneHTML(p)}</div>`;
 }

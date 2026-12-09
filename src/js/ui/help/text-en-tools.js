@@ -34,14 +34,15 @@ function helpToolsEN() {
     <p class="tip">For a faithful reading: daylight, no flash, page held flat. The photo is analyzed on your phone and is not sent anywhere.</p>`]);
   a.push(['palette', 'A4 coloring page', `
     <p>A photo becomes a numbered page to color with your markers, ready to print. In <b>Projects</b>, tap the picture button, choose a photo, then <b>A4 coloring page</b>.</p>
-    <ul><li><b>Straighten the photo</b>: in <b>Free</b>, drag the 4 corners onto the edges of the picture; in <b>A4 portrait</b> or <b>A4 landscape</b>, frame a zone with the proportions of a sheet.</li>
+    <ul><li>The photo comes first, then <b>Detail</b> and <b>Number of colors</b>; the rest (ranges, orientation, mystery coloring, stock) is folded under <b>More options</b>, summed up in one line. The round button chooses the photo, then <b>creates the page</b>. Your last settings come back for the next page; <b>Default settings</b> clears them.</li>
+    <li><b>Straighten</b>: in <b>Free</b>, drag the 4 corners onto the edges of the picture; in <b>A4 portrait</b> or <b>A4 landscape</b>, frame a zone with the proportions of a sheet.</li>
     <li><b>Detail</b>: from <b>Normal</b> to <b>Ultra</b>, more and more detail and smaller digits (have a magnifier at hand). <b>Stained glass</b> suits drawings with black outlines.</li>
     <li><b>6 to 99 colors</b>; above 30, the legend goes to a 2nd page. You can keep only the markers you have in stock.</li>
     <li><b>Mystery coloring</b>: areas are cut into cells from 18 to 3 mm; the picture only shows once colored.</li>
     <li>The page is made on your phone, even without a connection.</li>
     <li><b>Lines</b>: above the page, choose the color of the outlines and numbers (three beiges, three grays), so they show less through the coloring. You can change it later, in the project.</li>
     <li>Tap the page to see it larger (<b>×2</b>, <b>×4</b>) and read the smallest numbers before printing.</li>
-    <li>The round button (floppy disk) <b>saves the project</b> and opens it: there you find <b>PDF</b>, <b>SVG</b>, <b>Legend</b> (above 30 colors) and the markers to buy again (on an iPhone, “Save to Files”). The ← arrow goes back to the settings.</li>
+    <li>The round button (floppy disk) <b>saves the project</b> and opens it: there you find <b>PDF</b>, <b>SVG</b>, <b>Legend</b> (above 30 colors) and the markers to buy again (on an iPhone, “Save to Files”). The ← arrow goes back to the settings without losing the page: <b>Back to the result</b> finds it again, and after a new calculation <b>Other result</b> switches between the two so you keep the better one.</li>
     <li><b>Solution</b> shows the colored picture, after a question and a little sum; the outlines and the numbers can be hidden.</li></ul>
     <p class="tip">The full coloring page of a project stays on this device: it is not in the backup.</p>`]);
   a.push(['bag', 'Ranges, sizes and suppliers', `

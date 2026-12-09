@@ -60,6 +60,7 @@
     "mystery-warp.test.js",
     "mystery-zones.test.js",
     "projects-a4-busy.test.js",
+    "projects-a4-prefs.test.js",
     "projects-buy.test.js",
     "projects-confidence.test.js",
     "projects-group.test.js",

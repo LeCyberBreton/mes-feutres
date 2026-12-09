@@ -42,6 +42,7 @@ class PageA4WarpLock(helpers.AppCase):
         page = self.open_page()
         page.click('[data-act="tab"][data-k="pro"]')
         page.click('.pj-cl[data-act="pa"]')
+        page.click('[data-act="pamore"]')
         page.click('[data-act="pastock"]')
         page.set_input_files('[data-in="pafile"]', self.photo)
         page.click('[data-act="pawarp"]')
@@ -90,4 +91,4 @@ class PageA4WarpLock(helpers.AppCase):
             self.assertAlmostEqual(a, x - 40, delta=1.5); self.assertAlmostEqual(b, y, delta=1.5)
         page.click('[data-act="pawok"]')
         page.wait_for_selector('[data-act="paori"][data-v="port"].on')
-        self.assertIn('redressée', page.inner_text('[data-act="pawarp"]'))
+        self.assertIn('redressée', page.inner_text('[data-act="pawarp"]').lower())

@@ -5,12 +5,13 @@
  */
 
 /**
- * Asks what to do when the sheet is closed on a page that is not yet a project.
+ * Asks what to do when the sheet is closed on a page that is not yet a project (shown, or kept aside while
+ * the settings are changed: « Enregistrer » then saves that one).
  * @param {Layer} L - the sheet « pa »
  * @returns {boolean} true when the question is shown (the sheet stays open)
  */
 function paAskLeave(L) {
-  if (L.props.step !== 'done' || L.props.saved) return false;
+  if ((L.props.step !== 'done' && !L.props.prev) || L.props.saved) return false;
   openLayer('paleave', { from: L });
   return true;
 }
@@ -31,6 +32,7 @@ Object.assign(ACT, {
   /** Creates the project, then closes the question and the page. */
   pakeep(t, L) {
     const page = L.props.from; closeLayer(L);
+    if (page.props.step !== 'done') paRestorePrev(page);
     if (paNeedSplit(page.props)) { toast(T('Valide d’abord la répartition des feutres')); return; }
     paProject(page); closeLayer(page);
   },

@@ -2,6 +2,19 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.36 — 2026-12-09
+
+### Modifié
+- **Page A4 : réglages plus courts.** La photo vient en premier (miniature, « Changer de photo », « Redresser »), puis la finesse et le nombre de couleurs ; gammes, « Par taille », orientation, coloriage mystère et « Seulement mes feutres en réserve » se replient sous **Plus d’options**, qui les résume en une ligne. Un bouton rond en bas à droite choisit la photo, puis **calcule la page**.
+
+### Ajouté
+- **Les derniers réglages de la page A4 reviennent** à la page suivante (gardés sur l’appareil, hors sauvegarde) ; **Réglages par défaut** les efface.
+- **Résultat précédent.** La flèche ← garde la page en mémoire : **Revenir au résultat** la retrouve depuis les réglages ; après un nouveau calcul, **Autre résultat** passe de l’une à l’autre, chacune avec ses réglages. Fermer demande s’il faut enregistrer, même depuis les réglages. Rien n’est enregistré, la photo non plus.
+
+### Sous le capot
+- `projects/page-a4-more.js`, `page-a4-prefs.js` (clé `feutres-a4`), `page-a4-prev.js` ; un nouveau seuil, sur un résultat que le Worker ne garde plus, relance le calcul.
+- Tests : `projects-a4-prefs.test.js`, `test_page_a4_settings.py`.
+
 ## 2.35 — 2026-12-09
 
 ### Ajouté

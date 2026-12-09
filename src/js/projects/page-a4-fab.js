@@ -1,8 +1,9 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file The floating button of the page just computed (✓ to check the sharing out of the markers, then
- * the floppy disk that saves the project and opens it) and the arrow back to the settings.
+ * @file The floating button of the A4 page: in the settings, « Choisir une photo » then « Calculer la page »;
+ * on the result, ✓ to check the sharing out of the markers, then the floppy disk that saves the project
+ * and opens it; and the arrow back to the settings.
  */
 
 /**
@@ -11,6 +12,8 @@
  * @returns {string} HTML
  */
 function paFabHTML(p) {
+  if (p.step === 'set') return p.img ? `<button class="pa-fab pa-fx" data-act="pastart">${ic('next')}<span>${T('Calculer la page')}</span></button>`
+    : `<label class="pa-fab pa-fx">${ic('image')}<span>${T('Choisir une photo')}</span><input type="file" accept="image/*" data-in="pafile" hidden></label>`;
   if (p.step !== 'done' || p.saved) return '';
   if (paNeedSplit(p)) return `<button class="pa-fab" data-act="pasplit" aria-label="${esc(T('Valider la répartition'))}" title="${esc(T('Valider la répartition'))}">${ic('check')}</button>`;
   return `<button class="pa-fab" data-act="paproj" aria-label="${esc(T('Enregistrer le projet'))}" title="${esc(T('Enregistrer le projet'))}">${ic('save')}</button>`;

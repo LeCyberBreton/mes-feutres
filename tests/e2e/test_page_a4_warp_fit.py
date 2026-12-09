@@ -33,6 +33,7 @@ class PageA4WarpFit(helpers.AppCase):
                     page = self.open_page(size=size)
                     page.click('[data-act="tab"][data-k="pro"]')
                     page.click('.pj-cl[data-act="pa"]')
+                    page.click('[data-act="pamore"]')
                     page.click('[data-act="pastock"]')
                     page.set_input_files('[data-in="pafile"]', photo)
                     page.click('[data-act="pawarp"]')

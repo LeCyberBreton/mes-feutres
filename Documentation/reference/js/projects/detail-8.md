@@ -2,7 +2,9 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
-### `page-a4-proj-tone.js` (continued)
+### `page-a4-proj-tone.js`
+
+The tone of the lines of a page project, changed after it was saved: the project keeps the tone (`ik`), and the page kept on the device (SVG, PDF, solution) and the thumbnail follow it, also after « Annuler ». Pages made before 2.35 keep their black lines.
 
 - **`paProjToneHTML(p, pg)`** → `string` — The tone swatches above the page of a project ("" while the page is read or when it is elsewhere), or the line that says why the tone cannot change.
   - `p` `Object` — the project
@@ -66,7 +68,7 @@ Tone of the lines of an A4 page (frame, outlines and digits): six beiges and gre
 
 ### `page-a4-fab.js`
 
-The floating button of the page just computed (✓ to check the sharing out of the markers, then the floppy disk that saves the project and opens it) and the arrow back to the settings.
+The floating button of the A4 page: in the settings, « Choisir une photo » then « Calculer la page »; on the result, ✓ to check the sharing out of the markers, then the floppy disk that saves the project and opens it; and the arrow back to the settings.
 
 - **`paFabHTML(p)`** → `string` — The floating button of the sheet, for its current step ("" when there is none).
   - `p` `Object` — the props of the sheet
@@ -76,20 +78,21 @@ The floating button of the page just computed (✓ to check the sharing out of t
   - `L` `Object` — the layer of the sheet
 - **`ACT.paproj(t, L)`** — Saves the page as a project and opens it.
 
-### `page-a4-zoom.js`
+### `page-a4-more.js`
 
-The page to colour seen up close: the whole page, twice or four times as large, moved with a finger, to judge the tone of the lines and read the smallest numbers before printing.
+« Plus d'options » of the A4 page: ranges and the mode « Par taille », orientation, mystery cut, markers in stock only, and back to the default settings; folded, one line says what they are.
 
-- **`PA_ZOOMS`** — Zoom levels offered: 1 = the whole page in the sheet.
-- **`paZoomHTML(p)`** → `string` — Markup of the zoom sheet.
-  - `p` `Object` — props: src (picture), name, z (zoom level)
-- **`paZoomTo(L, z, fx, fy)`** — Changes the zoom level and keeps the same point of the page in the middle of the box.
-  - `L` `Object` — the zoom layer
-  - `z` `number` — new level
-  - `fx` `number` — point to keep, as a fraction of the width (default: the middle of the view)
-  - `fy` `number` — same, of the height
-- **`ACT.pazoom(t, L)`** — Opens the page just computed, enlarged.
-- **`ACT.pazoomz(t, L)`** — Chooses the zoom level.
+- **`paMoreSum(p)`** → `string` — What the folded options are set to, in a few words.
+  - `p` `Object` — the props of the sheet
+- **`paMoreHTML(p)`** → `string` — The folded options: a button with the summary, and when it is open, every other setting.
+  - `p` `Object` — the props of the sheet (more: open)
+- **`ACT.pamore(t, L)`** — Opens or folds « Plus d'options ».
+- **`ACT.padefault(t, L)`** — Back to the settings of a first page (and forgets the ones kept on this device).
 
+### `page-a4-prefs.js`
+
+The last settings of the A4 page, kept on this device (outside the data and the backup) and given back at the next page; anything unknown or out of range is left out.
+
+- **`PA_PREF_KEY`** — localStorage key of the last settings of the A4 page.
 
 [← detail-7.md](detail-7.md) · [detail-9.md →](detail-9.md)

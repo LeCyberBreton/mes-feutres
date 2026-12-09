@@ -67,7 +67,7 @@ function paSizeLive(L, th) {
 function paSizeSettle(L) {
   const p = L.props; if (p.step !== 'done') return;
   p.retune = true; KINDS.pa.update(L);
-  if (p.worker) p.worker.postMessage({ th: p.th }); else paRun(L);
+  if (p.worker && p.wres === p.res.n) p.worker.postMessage({ th: p.th }); else paRun(L);
 }
 
 /**
@@ -90,7 +90,7 @@ Object.assign(IN, {
 
 Object.assign(ACT, {
   /** Checks the sharing out of the markers: the page can now be saved. */
-  pasplit(t, L) { if (L.props.retune) { toast(T('Un instant : la page se met à jour')); return; } L.props.split = true; KINDS.pa.update(L); },
+  pasplit(t, L) { if (L.props.retune) { toast(T('Un instant : la page se met à jour')); return; } L.props.split = true; paPrefPut(L.props); KINDS.pa.update(L); },
   /** Back to the sharing out of the markers. */
   paunsplit(t, L) { L.props.split = false; KINDS.pa.update(L); }
 });

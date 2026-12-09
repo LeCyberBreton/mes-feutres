@@ -2,8 +2,17 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `projects-size.test.js` (continued)
+### `projects-rows.test.js` (continued)
 
+
+### `projects-size.test.js`
+
+The mode « Par taille » of a project made from a photo: zone sizes read on a photo of the whole page, the size class of each colour, and the ranges each class proposes.
+
+- the size of the areas of each colour is read on a photo of the whole page, in mm² of an A4 page
+- the typical size follows the area that holds the middle of the surface, not the dust
+- the size class of a colour: the person\'s choice first, then the measured area at the threshold
+- the ranges of the small and large areas: the choice when valid, else gel for the small ones
 - in the mode « Par taille » each colour is proposed a marker of the range of its size only
 - a page made by the app has no size mode: its markers were chosen with its zones
 - measuring a photo writes the area of each colour into the project and clears the size choices
@@ -85,14 +94,5 @@ Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, i
 
 - esc escapes the five HTML characters and tolerates null
 - clone makes an independent deep copy
-- isObj is true for plain objects only
-- unsafeKey blocks the names that reach the prototype
-- fold removes accents and case, for searching
-- plural follows French (0 and 1 are singular) and English (only 1) rules
-- r2 rounds to two decimals; fmtNum formats with the language of the page
-- rid gives distinct ids starting with u
-- hostOf returns the host without www, or the text itself when it is not a URL
-- stamp is today as YYYY-MM-DD, where the person is
 
-
-[← detail-8.md](detail-8.md)
+[← detail-8.md](detail-8.md) · [detail-10.md →](detail-10.md)

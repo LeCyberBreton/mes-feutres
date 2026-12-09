@@ -17,6 +17,7 @@
 - **`paLoad(file, L)`** — Loads a photo for the page: decodes it, keeps a small thumbnail and warns when it is small.
   - `L` `Layer` — the sheet
   - `file` `File` — the image
+- **`paResN`** — Counter of the results computed (see paDone).
 - **`paDone(L, tok, res)`** — Shows the result of a calculation (from the Worker or from the main thread), unless it was cancelled.
   - `L` `Layer` — the sheet
   - `tok` `number` — the token of the run
@@ -89,10 +90,6 @@ The page of a page project: the page to colour (touched, it opens up close), in 
 - **`ACT.pjsvg(t, L)`** — Saves again the SVG of the page of the open project.
 - **`ACT.pjleg(t, L)`** — Saves the legend page (pages of more than 30 colours) of the open project as an SVG.
 - **`ACT.pjsol(t, L)`** — Opens the solution of the page of the open project, behind its two checks.
-
-### `page-a4-proj-tone.js`
-
-The tone of the lines of a page project, changed after it was saved: the project keeps the tone (`ik`), and the page kept on the device (SVG, PDF, solution) and the thumbnail follow it, also after « Annuler ». Pages made before 2.35 keep their black lines.
 
 
 [← detail-6.md](detail-6.md) · [detail-8.md →](detail-8.md)
