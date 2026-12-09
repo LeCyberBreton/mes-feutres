@@ -2,7 +2,7 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
-## 2.37 — 2026-12-09
+## 2.37 — 2026-12-10
 
 ### Added
 - **Tick the colored numbers.** In a project (A4 page or photo), tapping the number of a row (or its circle) marks it as colored; a second tap removes the mark. The colors left move to the top, a bar shows the progress (“Colored: 7 of 18”) and, once everything is colored, **Mark as finished** sets the project to “Finished”. Kept in the project (`dn`), so in the backup.

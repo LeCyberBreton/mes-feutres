@@ -2,7 +2,7 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
-## 2.37 — 2026-12-09
+## 2.37 — 2026-12-10
 
 ### Ajouté
 - **Cocher les numéros coloriés.** Dans un projet (page A4 ou photo), toucher le numéro d’une ligne (ou son rond) la marque comme coloriée ; un second toucher l’enlève. Les couleurs qui restent passent en tête, une barre montre l’avancement (« Colorié : 7 sur 18 ») et, quand tout est colorié, **Marquer terminé** passe le projet en « Terminé ». Gardé dans le projet (`dn`), donc dans la sauvegarde.
