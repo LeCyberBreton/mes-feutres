@@ -2,8 +2,39 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
-### `page-a4-items.js` (continued)
+### `inputs.js`
 
+Input handlers of the project sheet.
+
+- **`IN.pjfile(el)`** — A photo chosen to start a project.
+- **`IN.pjname(el)`** — Project name field.
+- **`IN.pjnotes(el)`** — Project notes field.
+
+### `page-a4-items.js`
+
+« Page A4 à colorier » : the default settings and the markers given to the mystery module.
+
+- **`PA_OPT`** — The settings a new « Page A4 » sheet starts with (the mystery module's own names).
+- **`PA_CELLS`** — Cell sizes of the mystery cut (mm), largest first: small cells hide the picture best.
+- **`PA_COLORS`** — The numbers of colours offered (a ceiling: only the useful ones are kept); above 30 the legend has its own page.
+- **`PA_SMALL`** — Digits made smaller for small cells (mm), so that a number still fits a cell; the person colours with a magnifier.
+- **`paDigits(cell, preset)`** → `Object` — The digit settings for a cell size and a level of detail: those of PA_SMALL, never larger than the preset's own.
+  - `cell` `number` — the cell size (0 = no cut)
+  - `preset` `string` — the level of detail
+- **`paDigitMm(p)`** → `number` — The height of the digits of the page (mm, one decimal): what the person will read.
+  - `p` `Object` — the props of the sheet
+- **`PA_MIN_SIDE`** — A photo whose shortest side is below this many pixels gives a rough page: the person is warned.
+- **`paTip(k)`** → `string` — What a level of detail is for (shown under the switch).
+  - `k` `string` — the preset
+- **`PA_MIN_ITEMS`** — The fewest markers the module needs to build a page.
+- **`paItems(kinds, stock, size)`** → `Array<{id: string, name: string, hex: string, grp?: string}>` — The markers the page may use: those of the chosen kinds that have a known colour, glitter sets left out, optionally only the ones you still have.
+  - `kinds` `string[]` — values of MKINDS
+  - `stock` `boolean` — leave out the markers that are épuisé
+  - `size` `?{sm: string, bg: string}` — size mode: the kind for the small zones and the one for the large ones (only those two are used, each marker tagged "s" or "b")
+- **`paOptions(p)`** → `Object` — The options given to the module from the settings of the sheet.
+  - `p` `Object` — the props of the sheet
+- **`paFileName(ext)`** → `string` — A file name for the page: the language and today's date.
+  - `ext` `string` — "pdf" or "svg"
 
 ### `page-a4-gam.js`
 
@@ -63,34 +94,5 @@ The small zones hatched right on the page to colour (mode « Par taille »), on 
   - `r` `Object` — the result (svg, sol: x, y, mmw, mmh in mm)
 - **`paHatchHTML(p)`** → `string` — The hatching layer over the page while the markers are shared out ("" otherwise).
   - `p` `Object` — the props of the sheet
-- **`paHatchRgb(cv)`** → `number[]` — The colour of the hatching: the action colour of the theme, as [r, g, b].
-  - `cv` `Element` — the canvas (its CSS colour is the theme's)
-- **`paHatchDraw(L)`** — Draws the hatching: every pixel of a small zone is tinted, and one stripe out of three is strong.
-  - `L` `Object` — the layer of the sheet
-
-### `page-a4-html.js`
-
-« Page A4 à colorier » : what the sheet shows at each step (settings, calculation, result).
-
-- **`paRow(label, seg)`** → `string` — One line of settings: a label and a switch between choices.
-  - `label` `string` — the setting
-  - `seg` `string` — the switch (HTML)
-- **`paSetHTML(p)`** → `string` — The settings step: the photo first, then the two settings that matter most (fineness and number of colours), the others folded under « Plus d'options » with a one-line summary; the floating button chooses the photo, then computes the page.
-  - `p` `Object` — the props of the sheet
-- **`paStageName(n)`** → `string` — What a stage of the calculation does, in a few words (the stages of mysStages, in order).
-  - `n` `number` — the stage, from 1
-- **`paBusyHTML(p)`** → `string` — The calculation step: the stage and what it does, a progress bar and a cancel button.
-  - `p` `Object` — the props of the sheet
-- **`paDoneHTML(p)`** → `string` — The result step: the tone, the page (touched, it opens enlarged), its figures and the solution; the floating button saves.
-  - `p` `Object` — the props of the sheet
-
-### `page-a4-warp-lock.js`
-
-« Page A4 à colorier » : the straightening with the proportions of an A4 sheet (portrait or landscape). The zone is then a rectangle of the photo: a drag inside moves it, a drag on a corner slides that corner along the diagonal, the opposite corner staying in place. Corners in fractions of the photo, as `p.quad`.
-
-- **`PA_WMODE`** — Width over height of the zone in each mode of the straightening (0 = free corners).
-- **`PA_WMIN`** — Smallest side of a locked zone, as a share of the smaller side of the photo.
-- **`paWRatio(m)`** → `number` — Width over height of the zone in a mode, or 0 when the corners are free.
-  - `m` `string` — the mode: free, a4p or a4l
 
 [← detail-4.md](detail-4.md) · [detail-6.md →](detail-6.md)

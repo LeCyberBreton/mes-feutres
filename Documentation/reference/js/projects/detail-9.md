@@ -2,8 +2,34 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
-### `page-a4-prefs.js` (continued)
+### `page-a4-fab.js`
 
+The floating button of the A4 page: in the settings, « Choisir une photo » then « Calculer la page »; on the result, ✓ to check the sharing out of the markers, then the floppy disk that saves the project and opens it; and the arrow back to the settings.
+
+- **`paFabHTML(p)`** → `string` — The floating button of the sheet, for its current step ("" when there is none).
+  - `p` `Object` — the props of the sheet
+- **`paBackHTML(p)`** → `string` — The arrow at the top left of the result: back to the settings, the photo kept.
+  - `p` `Object` — the props of the sheet
+- **`paSave(L)`** — Saves the page as a project, then closes the sheet and opens the project (once the page is kept on the device, so the project shows it at once). Refused while the page is made again or while the markers wait to be shared out.
+  - `L` `Object` — the layer of the sheet
+- **`ACT.paproj(t, L)`** — Saves the page as a project and opens it.
+
+### `page-a4-more.js`
+
+« Plus d'options » of the A4 page: ranges and the mode « Par taille », orientation, mystery cut, markers in stock only, and back to the default settings; folded, one line says what they are.
+
+- **`paMoreSum(p)`** → `string` — What the folded options are set to, in a few words.
+  - `p` `Object` — the props of the sheet
+- **`paMoreHTML(p)`** → `string` — The folded options: a button with the summary, and when it is open, every other setting.
+  - `p` `Object` — the props of the sheet (more: open)
+- **`ACT.pamore(t, L)`** — Opens or folds « Plus d'options ».
+- **`ACT.padefault(t, L)`** — Back to the settings of a first page (and forgets the ones kept on this device).
+
+### `page-a4-prefs.js`
+
+The last settings of the A4 page, kept on this device (outside the data and the backup) and given back at the next page; anything unknown or out of range is left out.
+
+- **`PA_PREF_KEY`** — localStorage key of the last settings of the A4 page.
 - **`paPrefGet(raw)`** → `Object` — The settings kept, checked one by one (only the valid ones come back).
   - `raw` `Object` — settings to check (default: the ones kept on this device)
 - **`paPrefPut(p)`** — Keeps the settings of the sheet on this device.
@@ -68,30 +94,5 @@ Layer kind « pasol »: the solution of a page, behind two checks (« sure? », 
 
 - **`ACT.pa()`** — Opens the sheet « Page A4 à colorier » (needs markers of a known colour).
 - **`ACT.paori(t, L)`** — Chooses the orientation of the page.
-- **`ACT.papre(t, L)`** — Chooses the fineness of the drawing.
-- **`ACT.pawarp(t, L)`** — Opens the straightening of the photo (four corners to drag).
-- **`ACT.pawauto(t, L)`** — Proposes the corners of the picture found on its background.
-- **`ACT.pawfull(t, L)`** — Takes the whole photo (corners at the corners; in an A4 mode, the largest zone of the photo).
-- **`ACT.pawmode(t, L)`** — Chooses the zone of the straightening: free corners, A4 portrait or A4 landscape (proportions locked).
-- **`ACT.pawok(t, L)`** — Straightens the photo with the chosen corners.
-- **`ACT.pawback(t, L)`** — Back to the settings without straightening.
-- **`ACT.pacol(t, L)`** — Chooses the number of colours.
-- **`ACT.pacell(t, L)`** — Chooses the cell size of the mystery cut (0 = no cut).
-- **`ACT.pastock(t, L)`** — Switches « only the markers I have in stock ».
-- **`ACT.pastart(t, L)`** — Starts the calculation.
-- **`ACT.pacancel(t, L)`** — Cancels the calculation.
-- **`ACT.paagain(t, L)`** — Back to the settings, keeping the photo, and the result aside (see page-a4-prev.js).
-- **`ACT.pasol(t, L)`** — Opens the solution of the page, behind its two checks.
-- **`IN.pafile(el)`** — A photo chosen for the page.
-
-### `page-a4-leave.js`
-
-« Page A4 à colorier » : the question put before a page that is not yet a project is closed.
-
-- **`paAskLeave(L)`** → `boolean` — Asks what to do when the sheet is closed on a page that is not yet a project (shown, or kept aside while the settings are changed: « Enregistrer » then saves that one).
-  - `L` `Layer` — the sheet « pa »
-- **`ACT.pakeep(t, L)`** — Creates the project, then closes the question and the page.
-- **`ACT.padrop(t, L)`** — Closes the question and the page, which is lost.
-
 
 [← detail-8.md](detail-8.md) · [detail-10.md →](detail-10.md)

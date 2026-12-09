@@ -63,6 +63,7 @@
     "projects-a4-prefs.test.js",
     "projects-buy.test.js",
     "projects-confidence.test.js",
+    "projects-done.test.js",
     "projects-group.test.js",
     "projects-gammes.test.js",
     "projects-mode.test.js",

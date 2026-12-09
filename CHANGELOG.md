@@ -2,6 +2,19 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.37 — 2026-12-09
+
+### Added
+- **Tick the colored numbers.** In a project (A4 page or photo), tapping the number of a row (or its circle) marks it as colored; a second tap removes the mark. The colors left move to the top, a bar shows the progress (“Colored: 7 of 18”) and, once everything is colored, **Mark as finished** sets the project to “Finished”. Kept in the project (`dn`), so in the backup.
+- **At the table.** From the progress bar: the markers of the project in large print, in the order of the sets (to find them quickly in the box), with the number of the page and a box to tick; the screen stays on while the view is open.
+
+### Changed
+- **Lighter public page**: the French guide is served on its own (`guide-fr.js`), loaded the first time the guide opens and kept by the service worker from installation, so it is available offline. The artifact and the zip keep it in the page.
+
+### Under the hood
+- `projects/done.js`, `projects/table.js`, `css/projects/done.css`; `ui/help/sections.js` (`HELP_FR_URL`, `helpLoadFR`); build: `FR_HELP`, `french_file`, service worker files (`files`).
+- Tests: `projects-done.test.js`, `test_project_done.py`, `test_guide_file.py`.
+
 ## 2.36 — 2026-12-09
 
 ### Changed

@@ -2,8 +2,16 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `util.test.js` (continued)
+### `sw-worker.test.js` (continued)
 
+- the page is kept under the folder address, not under index.html
+
+### `util.test.js`
+
+Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, ids, URLs and dates.
+
+- esc escapes the five HTML characters and tolerates null
+- clone makes an independent deep copy
 - isObj is true for plain objects only
 - unsafeKey blocks the names that reach the prototype
 - fold removes accents and case, for searching

@@ -2,8 +2,37 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
-### `page-a4-warp-lock.js` (continued)
+### `page-a4-hatch.js` (continued)
 
+- **`paHatchRgb(cv)`** → `number[]` — The colour of the hatching: the action colour of the theme, as [r, g, b].
+  - `cv` `Element` — the canvas (its CSS colour is the theme's)
+- **`paHatchDraw(L)`** — Draws the hatching: every pixel of a small zone is tinted, and one stripe out of three is strong.
+  - `L` `Object` — the layer of the sheet
+
+### `page-a4-html.js`
+
+« Page A4 à colorier » : what the sheet shows at each step (settings, calculation, result).
+
+- **`paRow(label, seg)`** → `string` — One line of settings: a label and a switch between choices.
+  - `label` `string` — the setting
+  - `seg` `string` — the switch (HTML)
+- **`paSetHTML(p)`** → `string` — The settings step: the photo first, then the two settings that matter most (fineness and number of colours), the others folded under « Plus d'options » with a one-line summary; the floating button chooses the photo, then computes the page.
+  - `p` `Object` — the props of the sheet
+- **`paStageName(n)`** → `string` — What a stage of the calculation does, in a few words (the stages of mysStages, in order).
+  - `n` `number` — the stage, from 1
+- **`paBusyHTML(p)`** → `string` — The calculation step: the stage and what it does, a progress bar and a cancel button.
+  - `p` `Object` — the props of the sheet
+- **`paDoneHTML(p)`** → `string` — The result step: the tone, the page (touched, it opens enlarged), its figures and the solution; the floating button saves.
+  - `p` `Object` — the props of the sheet
+
+### `page-a4-warp-lock.js`
+
+« Page A4 à colorier » : the straightening with the proportions of an A4 sheet (portrait or landscape). The zone is then a rectangle of the photo: a drag inside moves it, a drag on a corner slides that corner along the diagonal, the opposite corner staying in place. Corners in fractions of the photo, as `p.quad`.
+
+- **`PA_WMODE`** — Width over height of the zone in each mode of the straightening (0 = free corners).
+- **`PA_WMIN`** — Smallest side of a locked zone, as a share of the smaller side of the photo.
+- **`paWRatio(m)`** → `number` — Width over height of the zone in a mode, or 0 when the corners are free.
+  - `m` `string` — the mode: free, a4p or a4l
 - **`paRectQuad(x0, y0, x1, y1, W, H)`** → `number[]` — The four corners of a rectangle given in photo pixels, as fractions (top left, top right, bottom right, bottom left).
   - `x0` `number` — left
   - `y0` `number` — top
@@ -63,36 +92,5 @@
 - **`paWarpWire(L)`** — Lets the corners (and, in an A4 mode, the whole zone) be dragged.
   - `L` `Layer` — the sheet
 
-### `page-a4-kind.js`
-
-Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered colouring page).
-
-- **`paFree(L)`** — Frees what a result holds (the address of the page picture).
-  - `L` `Layer` — the sheet
-
-### `page-a4-glue.js`
-
-« Page A4 à colorier » : the code the Worker runs after the module (see page-a4-worker.js).
-
-- **`PA_GLUE`** — What the Worker runs after the module: every stage, a message before each one, then the result, the PDF and the solution; in size mode it stays open and answers a new threshold without computing the zones again; otherwise it lets the state go and waits for the next calculation. It keeps the lines and the smoothing (mysKeepEarly) for a next calculation with the same key, sent without its grid. Given the module text ({boot}), it smooths big photos by bands in helper Workers (HELP); on any trouble it smooths alone.
-
-### `page-a4-worker.js`
-
-« Page A4 à colorier » : the calculation in a Web Worker, built from the module's own source text.
-
-- **`paModuleSource()`** → `string` — The source text of the module as found in the page script, from its first function to the end of its last one; "" when the page does not hold it in that form.
-- **`paWorkerSource()`** → `string` — The module followed by the Worker code; "" when the module is not found.
-- **`paStop(L)`** — Stops the calculation of a sheet: a new token and the Worker, if any, ended at once.
-  - `L` `Layer` — the sheet
-- **`paWorker(L, items, tok)`** → `boolean` — Starts the calculation in a Worker.
-  - `L` `Layer` — the sheet
-  - `items` `Array` — the markers
-  - `tok` `number` — the token of the run
-
-### `page-a4-spare.js`
-
-« Page A4 à colorier » : the Worker kept between two calculations (its code compiled, the lines and the smoothing of the last photo kept), and the names of the photos that say when those still hold.
-
-- **`PA_SPARE`** — A Worker kept after a calculation, its code already compiled, for the next one (null when none).
 
 [← detail-5.md](detail-5.md) · [detail-7.md →](detail-7.md)

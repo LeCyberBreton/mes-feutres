@@ -41,6 +41,24 @@ For each colour read on the page: the marker to use and the ideal one when it is
 - **`mLabel(m)`** → `string` — A marker as text: "Brand 123 (épuisé)".
   - `m` `Marker` — the marker (see mInfo)
 
+### `done.js`
+
+The numbers already coloured in a project: one touch on a number marks it, the rows still to colour come first, a bar shows how far the colouring is, and the project can then be marked as finished. Kept in the project as `dn` (key of a colour → 1, 0 once unmarked).
+
+- **`pjDoneKey(e)`** → `string` — The key of a colour of the project that stays the same when other colours are removed or read again: its number on an A4 page, otherwise its place on the photo.
+  - `e` `Array` — an entry of p.p
+- **`pjIsDone(p, e)`** → `boolean` — Whether a colour of the project is marked as coloured.
+  - `p` `Object` — the project
+  - `e` `Array` — an entry of p.p
+- **`pjDoneOrder(rows)`** → `Array` — The rows in the order to show them: the colours still to colour first, then the ones done.
+  - `rows` `Array` — rows from pjRows()
+- **`pjProgHTML(p, rows)`** → `string` — The bar of progress above the rows, the way to « À la table », and when everything is coloured the offer to mark the project as finished.
+  - `p` `Object` — the project
+  - `rows` `Array` — rows from pjRows()
+- **`pjDoneBtn(r)`** → `string` — The button at the start of a row: the number of the page (or a circle), ticked once coloured.
+  - `r` `Object` — a row from pjRows()
+- **`ACT.pjdone(t, L)`** — Marks a colour of the project as coloured, or not any more (from the project or from « À la table »).
+
 ### `buy-plan.js`
 
 « Quoi acheter » : the fewest sets of the catalogue that would cover the colours of a project that your markers do not cover.
@@ -74,24 +92,5 @@ Reading a photo file: canvas, colour detection and thumbnail.
 - **`pjLoad(file)`** → `Promise<?{cv: HTMLCanvasElement, det: Detection, exact: boolean, thumb: string}>` — Reads a photo file: canvas, colour detection (as a photograph, or exactly when the picture is a screenshot or a PDF page) and a JPEG thumbnail.
   - `file` `File` — the image
 
-### `start.js`
-
-Starting a project from a photo: analysis, first save, photo chooser.
-
-- **`pjStart(file)`** — Starts a project from a photo: analysis screen, first save and the sheet of the new project.
-  - `file` `File` — the image
-- **`pickImage(fn)`** — Opens the photo chooser from a menu (a file input must be clicked during the touch that asked for it) and gives the chosen file to a function.
-  - `fn` `function(File): void` — called with the photo
-- **`pjPick()`** — Opens the photo chooser to start a project.
-
-### `html.js`
-
-Markup of a project: one colour row and the « à racheter » card.
-
-- **`pjRowHTML(r, hl)`** → `string` — One colour of a project: the colour read, the marker proposed and the buttons.
-  - `r` `Object` — a row of pjRows()
-  - `hl` `boolean` — highlighted
-- **`pjCartHTML(rows)`** → `string` — The « à racheter pour ce projet » card (or « tout est en stock »), and under it the way to « Quoi acheter ».
-  - `rows` `Array` — rows from pjRows()
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)

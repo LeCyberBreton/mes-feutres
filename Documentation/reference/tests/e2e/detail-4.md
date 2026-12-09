@@ -31,6 +31,13 @@ Rule: a page scanned from the bottom bar is read the right way (exact for a scre
 - « Aucune » reads the colours as photographed; « Manuelle » waits for a tap on something white.
 - The row says the second marker is almost as close; « Comparer » shows both; choosing one keeps it.
 
+### `test_project_done.py`
+
+Rule: in a project, a touch on a number marks it as coloured (kept, undone by a second touch); the rows still to colour come first; « À la table » shows the markers in large print, in the order of the boxes, and ticks them too; once all is coloured the project can be marked as finished.
+
+- The first number ticked goes to the end and counts; a reload keeps it; ticking all offers « Marquer terminé ».
+- « À la table » lists every colour, ticks one, and the project shows it ticked.
+
 ### `test_project_size.py`
 
 Rule: a project made from a photo can choose its markers by size of area, from a photo of the whole coloring, with a threshold and a size you can correct.

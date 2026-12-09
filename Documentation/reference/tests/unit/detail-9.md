@@ -2,8 +2,16 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `projects-rows.test.js` (continued)
+### `projects-rows.test.js`
 
+The rows of a project: the marker to use for each colour, the one it replaces, and how sure the choice is.
+
+- each colour gets the nearest marker you still have, with its second choice
+- two markers that differ and are almost as close are a hesitation, except for an exact colour read with a finer scale
+- when the ideal marker is épuisé the next one is used and the ideal one is shown as missing
+- a marker chosen by hand is kept and never questioned
+- two colours of the page do not claim the same marker when a close one is free
+- nothing in stock gives a row without a marker; a bad colour is skipped
 
 ### `projects-size.test.js`
 
@@ -86,13 +94,5 @@ The « new version available » banner: when it is offered, only once, and what 
 The service worker template: it removes its own old caches only, and never keeps an address a host may redirect.
 
 - a new version drops its old caches and leaves those of other applications
-- the page is kept under the folder address, not under index.html
-
-### `util.test.js`
-
-Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, ids, URLs and dates.
-
-- esc escapes the five HTML characters and tolerates null
-- clone makes an independent deep copy
 
 [← detail-8.md](detail-8.md) · [detail-10.md →](detail-10.md)

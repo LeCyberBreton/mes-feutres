@@ -2,8 +2,25 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
-### `actions-read.js` (continued)
+### `actions.js` (continued)
 
+- **`ACT.pjtap(t, L, e)`** — Touch on the project photo: points at a white (when asked to), selects the nearest colour, or reads and adds a new one.
+- **`ACT.pjmenu(t, L)`** — Opens the ⋯ menu of the project.
+- **`ACT.pjcopy(t, L)`** — Copies what is to buy for the project.
+- **`ACT.pjlist()`** — Opens the shopping list.
+- **`ACT.pjtobuy(t, L)`** — Puts the markers of the project that are épuisé on the shopping list.
+- **`ACT.pjph(t, L)`** — Shows or hides the project photo.
+- **`ACT.pjdel(t, L)`** — Deletes the project (with undo).
+
+### `actions-read.js`
+
+Handlers of the card « Lecture des couleurs »: source, white balance, white pointed by hand, new detection.
+
+- **`pjApplyMode(L, p, m, white)`** — Reads the colours of the open project again with another reading mode (undoable).
+  - `L` `Layer` — the sheet of the project
+  - `p` `Object` — the project
+  - `m` `number` — the new reading mode
+  - `white` `string` — the reference white of mode HAND ("" otherwise)
 - **`pjPickWhite(L, p, xn, yn)`** — Takes what is under a tap as the white of the picture, unless it is too dark to be white.
   - `L` `Layer` — the sheet of the project
   - `p` `Object` — the project
@@ -39,6 +56,22 @@ The picture of a project enlarged: the sheet that opens when its thumbnail is to
 
 - **`ACT.pjimg(t, L)`** — Opens the thumbnail of the open project, enlarged (the blank page itself, up close, for a page project kept on this device).
 
+### `table.js`
+
+« À la table »: the markers of a project in large print, in the order of their sets (the way they lie in the boxes), each one ticked once coloured; the screen stays on while it is open.
+
+- **`pjTablePlace(m)`** → `number` — The place of a marker in the boxes: the set (in the order of the collection), then its number in the set.
+  - `m` `Object` — a marker
+- **`pjTableRows(p)`** → `Array` — The rows of « À la table », in the order of the boxes; colours without a marker come last.
+  - `p` `Object` — the project
+- **`pjTableLine(r, k)`** → `string` — One line of « À la table »: the number of the page, the marker in large print, and the tick.
+  - `r` `Object` — a row from pjRows()
+  - `k` `number` — its place in the list (for colours without a number)
+- **`pjTableAwake(L, on)`** — Keeps the screen on while « À la table » is open (when the browser allows it), and again when it comes back.
+  - `L` `Object` — the layer
+  - `on` `boolean` — ask for it, or let it go
+- **`ACT.pjtable(t, L)`** — Opens « À la table » for the open project.
+
 ### `buy-html.js`
 
 Markup of « Quoi acheter » : the card of the project, the sets to buy and the colours nothing covers.
@@ -61,38 +94,5 @@ Layer kind « pjbuy » : the sets of the catalogue to buy to cover a project.
 - **`ACT.pjbuy(t, L)`** — Opens « Quoi acheter » for the open project.
 - **`ACT.bpwish(t)`** — Puts a set to buy on the shopping list, or takes it off (data-set), with undo.
 
-### `inputs.js`
-
-Input handlers of the project sheet.
-
-- **`IN.pjfile(el)`** — A photo chosen to start a project.
-- **`IN.pjname(el)`** — Project name field.
-- **`IN.pjnotes(el)`** — Project notes field.
-
-### `page-a4-items.js`
-
-« Page A4 à colorier » : the default settings and the markers given to the mystery module.
-
-- **`PA_OPT`** — The settings a new « Page A4 » sheet starts with (the mystery module's own names).
-- **`PA_CELLS`** — Cell sizes of the mystery cut (mm), largest first: small cells hide the picture best.
-- **`PA_COLORS`** — The numbers of colours offered (a ceiling: only the useful ones are kept); above 30 the legend has its own page.
-- **`PA_SMALL`** — Digits made smaller for small cells (mm), so that a number still fits a cell; the person colours with a magnifier.
-- **`paDigits(cell, preset)`** → `Object` — The digit settings for a cell size and a level of detail: those of PA_SMALL, never larger than the preset's own.
-  - `cell` `number` — the cell size (0 = no cut)
-  - `preset` `string` — the level of detail
-- **`paDigitMm(p)`** → `number` — The height of the digits of the page (mm, one decimal): what the person will read.
-  - `p` `Object` — the props of the sheet
-- **`PA_MIN_SIDE`** — A photo whose shortest side is below this many pixels gives a rough page: the person is warned.
-- **`paTip(k)`** → `string` — What a level of detail is for (shown under the switch).
-  - `k` `string` — the preset
-- **`PA_MIN_ITEMS`** — The fewest markers the module needs to build a page.
-- **`paItems(kinds, stock, size)`** → `Array<{id: string, name: string, hex: string, grp?: string}>` — The markers the page may use: those of the chosen kinds that have a known colour, glitter sets left out, optionally only the ones you still have.
-  - `kinds` `string[]` — values of MKINDS
-  - `stock` `boolean` — leave out the markers that are épuisé
-  - `size` `?{sm: string, bg: string}` — size mode: the kind for the small zones and the one for the large ones (only those two are used, each marker tagged "s" or "b")
-- **`paOptions(p)`** → `Object` — The options given to the module from the settings of the sheet.
-  - `p` `Object` — the props of the sheet
-- **`paFileName(ext)`** → `string` — A file name for the page: the language and today's date.
-  - `ext` `string` — "pdf" or "svg"
 
 [← detail-3.md](detail-3.md) · [detail-5.md →](detail-5.md)

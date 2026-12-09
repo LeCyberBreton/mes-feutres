@@ -2,8 +2,25 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
-### `html.js` (continued)
+### `start.js`
 
+Starting a project from a photo: analysis, first save, photo chooser.
+
+- **`pjStart(file)`** — Starts a project from a photo: analysis screen, first save and the sheet of the new project.
+  - `file` `File` — the image
+- **`pickImage(fn)`** — Opens the photo chooser from a menu (a file input must be clicked during the touch that asked for it) and gives the chosen file to a function.
+  - `fn` `function(File): void` — called with the photo
+- **`pjPick()`** — Opens the photo chooser to start a project.
+
+### `html.js`
+
+Markup of a project: one colour row and the « à racheter » card.
+
+- **`pjRowHTML(r, hl)`** → `string` — One colour of a project: the colour read, the marker proposed and the buttons.
+  - `r` `Object` — a row of pjRows()
+  - `hl` `boolean` — highlighted
+- **`pjCartHTML(rows)`** → `string` — The « à racheter pour ce projet » card (or « tout est en stock »), and under it the way to « Quoi acheter ».
+  - `rows` `Array` — rows from pjRows()
 - **`pjStockHTML(rows)`** → `string` — The « à racheter pour ce projet » card (or « tout est en stock »).
   - `rows` `Array` — rows from pjRows()
 
@@ -77,22 +94,5 @@ Handlers of the project sheet.
 - **`ACT.pjz(t, L)`** — Zooms the project photo in or out (data-d).
 - **`ACT.pjrm(t, L)`** — Removes a colour from the project (with undo).
 - **`ACT.pjalt(t, L)`** — Lets the person choose another marker for a colour of the project.
-- **`ACT.pjtap(t, L, e)`** — Touch on the project photo: points at a white (when asked to), selects the nearest colour, or reads and adds a new one.
-- **`ACT.pjmenu(t, L)`** — Opens the ⋯ menu of the project.
-- **`ACT.pjcopy(t, L)`** — Copies what is to buy for the project.
-- **`ACT.pjlist()`** — Opens the shopping list.
-- **`ACT.pjtobuy(t, L)`** — Puts the markers of the project that are épuisé on the shopping list.
-- **`ACT.pjph(t, L)`** — Shows or hides the project photo.
-- **`ACT.pjdel(t, L)`** — Deletes the project (with undo).
-
-### `actions-read.js`
-
-Handlers of the card « Lecture des couleurs »: source, white balance, white pointed by hand, new detection.
-
-- **`pjApplyMode(L, p, m, white)`** — Reads the colours of the open project again with another reading mode (undoable).
-  - `L` `Layer` — the sheet of the project
-  - `p` `Object` — the project
-  - `m` `number` — the new reading mode
-  - `white` `string` — the reference white of mode HAND ("" otherwise)
 
 [← detail-2.md](detail-2.md) · [detail-4.md →](detail-4.md)
