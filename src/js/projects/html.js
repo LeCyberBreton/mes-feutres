@@ -39,7 +39,9 @@ function pjStockHTML(rows) {
   if (!rows.length) return '';
   const need = pjNeeds(rows);
   if (!need.length) return `<div class="cardbox pj-cart"><div class="rowx"><span class="ico res">${ic('check')}</span><span class="lbl">${T('Tout est en stock')}<small>${T('Tu as de quoi colorier cette page.')}</small></span></div></div>`;
-  return `<div class="cardbox pj-cart"><div class="rowx"><span class="ico buy">${ic('bag')}</span><span class="lbl">${T('À racheter pour ce projet')}<small>${T('{0} · déjà dans ta liste de courses', plural(need.length, T('feutre'), T('feutres')))}</small></span></div>
+  const n = pjPending(rows).length, all = plural(need.length, T('feutre'), T('feutres'));
+  const put = n ? `<button class="pillbtn main" data-act="pjtobuy">${T('Mettre {0} à racheter', plural(n, T('feutre épuisé'), T('feutres épuisés')))}</button>` : '';
+  return `<div class="cardbox pj-cart"><div class="rowx"><span class="ico buy">${ic('bag')}</span><span class="lbl">${T('À racheter pour ce projet')}<small>${n ? T('{0} · {1} pas encore dans ta liste de courses', all, n) : T('{0} · déjà dans ta liste de courses', all)}</small></span></div>
     <div class="pj-need">${need.map(m => `<div class="nb">${dotHTML(m)}<small>${esc(m.set.product.brand)}</small></div>`).join('')}</div>
-    <div class="pj-btns"><button class="pillbtn main" data-act="pjcopy">${T('Copier la liste')}</button><button class="pillbtn" data-act="pjlist">${T('Ouvrir ma liste de courses')}</button></div></div>`;
+    <div class="pj-btns">${put}<button class="pillbtn${n ? '' : ' main'}" data-act="pjcopy">${T('Copier la liste')}</button><button class="pillbtn" data-act="pjlist">${T('Ouvrir ma liste de courses')}</button></div></div>`;
 }

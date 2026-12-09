@@ -36,6 +36,8 @@ For each colour read on the page: the marker to use and the ideal one when it is
   - `p` `Object` — the project
 - **`pjNeeds(rows)`** → `Marker[]` — Everything to buy for a project: the chosen or ideal markers that are épuisé or already on the shopping list.
   - `rows` `Array` — rows from pjRows()
+- **`pjPending(rows)`** → `Object[]` — The markers a project needs that are épuisé and not yet on the shopping list.
+  - `rows` `Array` — rows from pjRows()
 - **`mLabel(m)`** → `string` — A marker as text: "Brand 123 (épuisé)".
   - `m` `Marker` — the marker (see mInfo)
 
@@ -91,8 +93,5 @@ Markup of a project: one colour row and the « à racheter » card.
   - `hl` `boolean` — highlighted
 - **`pjCartHTML(rows)`** → `string` — The « à racheter pour ce projet » card (or « tout est en stock »), and under it the way to « Quoi acheter ».
   - `rows` `Array` — rows from pjRows()
-- **`pjStockHTML(rows)`** → `string` — The « à racheter pour ce projet » card (or « tout est en stock »).
-  - `rows` `Array` — rows from pjRows()
-
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)

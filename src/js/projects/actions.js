@@ -53,6 +53,12 @@ Object.assign(ACT, {
   pjcopy(t, L) { const p = pjGet(L.props.id); if (!p) return; copyText(pjText(p, pjRows(p), true), T('Liste copiée')).then(ok => { if (!ok) toast(T('Copie impossible ici')); }); },
   /** Opens the shopping list. */
   pjlist() { openLayer('cart'); },
+  /** Puts the markers of the project that are épuisé on the shopping list. */
+  pjtobuy(t, L) {
+    const p = pjGet(L.props.id), list = p ? pjPending(pjRows(p)) : []; if (!list.length) return;
+    const x = {}; for (const m of list) applyPatch(x, stockPart(m.key, m.r, m.o, 1));
+    changeU(x, plural(list.length, T('feutre mis à racheter'), T('feutres mis à racheter')));
+  },
   /** Shows or hides the project photo. */
   pjph(t, L) { L.props.phHide = !L.props.phHide; KINDS.proj.update(L); },
   /** Deletes the project (with undo). */

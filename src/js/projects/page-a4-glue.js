@@ -11,7 +11,7 @@ const PA_GLUE = `
   let jobs = 0;
   const send = (re) => {
     const r = mysResult(st), pdf = mysPdf(r.draw), sol = mysSolution(r), sz = r.sz, tr = [pdf.buffer, sol.rgba.buffer];
-    if (sz) tr.push(sz.rgba.buffer, sz.mm2.buffer, sz.zones.buffer);
+    if (sz) tr.push(sz.mm2.buffer, sz.zones.buffer);
     postMessage({ done: true, re, keep: !!st.sz, svg: r.svg, leg: mysSvgLeg(r.draw), stats: r.stats, palette: r.palette, pdf, sol, sz }, tr);
   };
   const team = (n) => {

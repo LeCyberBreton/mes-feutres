@@ -63,11 +63,17 @@ class PageA4Leave(helpers.AppCase):
         page.wait_for_selector('.sheet', state='detached')
         self.assertEqual(page.locator('.pj-card').count(), 0)
 
-    def test_a_saved_page_closes_at_once_and_the_button_is_on_top(self):
-        """« Créer un projet » comes before the picture; once used, the cross closes without a question."""
+    def test_the_floating_button_saves_and_opens_the_project(self):
+        """The floating button stays in view at the bottom right, over no button; it saves without a question and opens the project, whose cross closes at once."""
         page = self.open_page()
         self.make(page)
-        self.assertLess(page.locator('[data-act="paproj"]').bounding_box()['y'], page.locator('.pa-pg').bounding_box()['y'])
-        page.click('[data-act="paproj"]')
+        fab, sheet = page.locator('.pa-fab').bounding_box(), page.locator('.sheet').bounding_box()
+        self.assertGreater(fab['x'] + fab['width'], sheet['x'] + sheet['width'] - 30)
+        self.assertGreater(fab['y'] + fab['height'], sheet['y'] + sheet['height'] - 100)
+        self.assertEqual(page.get_attribute('.pa-fab', 'aria-label'), 'Enregistrer le projet')
+        page.click('.pa-fab')
+        page.wait_for_selector('.pa-pj .pa-pg[src^="blob:"]')
+        self.assertEqual(page.locator('[data-act="pakeep"]').count(), 0)
+        self.assertTrue(page.eval_on_selector('.pj-in', 'e => e.classList.contains("fresh")'))
         page.click(CROSS)
         page.wait_for_selector('.sheet', state='detached')

@@ -17,7 +17,7 @@ Source tree of the application (JavaScript). The build concatenates the files in
 - [`exporters/`](exporters/index.md) — Files the person takes away: CSV table, printable PDF colour chart and the hand-off of a file to the device. *(6 files, 13 items)*
 - [`mystery/`](mystery/index.md) — Offline photo to numbered A4 colouring page (SVG and PDF): colours, zones, vector tracing, output. *(67 files, 178 items)*
 - [`ui/`](ui/index.md) — Everything drawn on screen: layers (sheets), the home screen, each sheet kind, the click / input handlers and the global listeners. *(110 files, 321 items)*
-- [`projects/`](projects/index.md) — Projects: a photo of a printed colour chart becomes a list of the closest markers you own. *(50 files, 247 items)*
+- [`projects/`](projects/index.md) — Projects: a photo of a printed colour chart becomes a list of the closest markers you own. *(54 files, 262 items)*
 - [`calibrate/`](calibrate/index.md) — « Mesurer ma gamme »: read the real colour of the ink of your own markers from a photo of strokes on white paper, and keep it as the colour of each marker. *(9 files, 32 items)*
 - [`tour/`](tour/index.md) — The guided tour: dims the screen, outlines one real control at a time and explains it. It never changes the data. *(12 files, 29 items)*
 - [`boot/`](boot/index.md) — Start-up: service worker, deep links and the first render. *(3 files, 4 items)*

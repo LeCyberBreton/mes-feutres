@@ -18,15 +18,17 @@ KINDS.pa = {
   draw(L) {
     L.sheet.classList.add('mid');
     L.props = Object.assign({ step: 'set', kinds: paStartKinds(), touch: !!pjStartExtra().pa, img: null, thumb: '', tok: 0, url: '', res: null, saved: false }, PA_OPT, L.props);
-    L.sheet.innerHTML = head(T('Page A4 à colorier'), '') + '<div class="sh-scroll" data-r="body"></div>';
+    L.sheet.classList.add('pa-sh');
+    L.sheet.innerHTML = head(T('Page A4 à colorier'), '').replace('<div class="tt">', '<span data-r="paback"></span><div class="tt">') + '<div class="sh-scroll" data-r="body"></div><div data-r="pafab"></div>';
     this.update(L);
   },
   update(L) {
     const p = L.props;
-    L.sheet.classList.toggle('tall', p.step === 'warp');
+    L.sheet.classList.toggle('tall', p.step === 'warp' || p.step === 'done');      /* the result takes the whole height: the page as large as it can be */
     setR(L.el, 'body', p.step === 'busy' ? paBusyHTML(p) : p.step === 'done' ? paDoneHTML(p) : p.step === 'warp' ? paWarpHTML(p) : paSetHTML(p));
     if (p.step === 'warp') paWarpWire(L);
-    if (p.step === 'done') paSizeDraw(L);
+    setR(L.el, 'paback', paBackHTML(p)); setR(L.el, 'pafab', paFabHTML(p));
+    if (p.step === 'done') paHatchDraw(L);
   },
   ask(L) { return paAskLeave(L); },
   close(L) { paStop(L); paFree(L); }

@@ -2,6 +2,11 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
+### `html.js` (continued)
+
+- **`pjStockHTML(rows)`** → `string` — The « à racheter pour ce projet » card (or « tout est en stock »).
+  - `rows` `Array` — rows from pjRows()
+
 ### `size-html.js`
 
 The mode « Par taille » in the project sheet: the card under the ranges, and the size of each colour in its row.
@@ -76,6 +81,7 @@ Handlers of the project sheet.
 - **`ACT.pjmenu(t, L)`** — Opens the ⋯ menu of the project.
 - **`ACT.pjcopy(t, L)`** — Copies what is to buy for the project.
 - **`ACT.pjlist()`** — Opens the shopping list.
+- **`ACT.pjtobuy(t, L)`** — Puts the markers of the project that are épuisé on the shopping list.
 - **`ACT.pjph(t, L)`** — Shows or hides the project photo.
 - **`ACT.pjdel(t, L)`** — Deletes the project (with undo).
 
@@ -88,11 +94,5 @@ Handlers of the card « Lecture des couleurs »: source, white balance, white po
   - `p` `Object` — the project
   - `m` `number` — the new reading mode
   - `white` `string` — the reference white of mode HAND ("" otherwise)
-- **`pjPickWhite(L, p, xn, yn)`** — Takes what is under a tap as the white of the picture, unless it is too dark to be white.
-  - `L` `Layer` — the sheet of the project
-  - `p` `Object` — the project
-  - `xn` `number` — x of the tap, 0–1
-  - `yn` `number` — y of the tap, 0–1
-- **`ACT.pjrd(t, L)`** — Opens or closes the controls of the card « Lecture des couleurs ».
 
 [← detail-2.md](detail-2.md) · [detail-4.md →](detail-4.md)

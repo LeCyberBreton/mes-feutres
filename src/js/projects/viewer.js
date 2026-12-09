@@ -14,6 +14,9 @@ KINDS.pjimg = {
 };
 
 Object.assign(ACT, {
-  /** Opens the thumbnail of the open project, enlarged (the blank page itself for a page project kept on this device). */
-  pjimg(t, L) { const pg = L.props.pg; openLayer('pjimg', { id: L.props.id, src: (pg && pg.url) || '' }); }
+  /** Opens the thumbnail of the open project, enlarged (the blank page itself, up close, for a page project kept on this device). */
+  pjimg(t, L) {
+    const pg = L.props.pg, p = pjGet(L.props.id);
+    if (pg && pg.url && p) openLayer('pazoom', { src: pg.url, name: pjName(p) }); else openLayer('pjimg', { id: L.props.id, src: '' });
+  }
 });

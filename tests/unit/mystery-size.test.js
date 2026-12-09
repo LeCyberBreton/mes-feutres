@@ -20,7 +20,7 @@ test('without a threshold nothing changes: no preview and every marker is a free
 
 test('size mode gives a preview, keeps every zone numbered and the palette within its limit', () => {
   const r = run(200);
-  assert.ok(r.sz && r.sz.w > 0 && r.sz.rgba.length === r.sz.w * r.sz.h * 4 && r.sz.mm2.length === r.sz.w * r.sz.h);
+  assert.ok(r.sz && r.sz.w > 0 && !r.sz.rgba && r.sz.mm2.length === r.sz.w * r.sz.h);
   assert.strictEqual(r.stats.unnumbered, 0);
   assert.ok(r.palette.length <= 12);
   assert.ok(r.draw.nums.every((n) => Number(n.s) >= 1 && Number(n.s) <= r.palette.length));

@@ -28,9 +28,9 @@ Size mode: each zone is coloured with a marker of the group that suits its size 
 
 ### `preview.js`
 
-Size mode: the whole picture at a small scale with the size of the zone under each point, so a threshold can be tried without computing the page again.
+Size mode: the size of the zone under each point of the drawing, at a small scale, so a threshold can be tried (and the small zones hatched) without computing the page again.
 
-- **`mysSizePreview(st)`** → `{w: number, h: number, rgba: Uint8ClampedArray, mm2: Float32Array, zones: Float32Array}` — A small picture of the page as it will be coloured, the size (mm²) of the zone under every pixel of it, and the size of every zone that carries a marker.
+- **`mysSizePreview(st)`** → `{w: number, h: number, mm2: Float32Array, zones: Float32Array}` — The size (mm²) of the zone under every point of the drawing, at most 480 points wide (no colour: the page stays a surprise), and the size of every zone that carries a marker.
   - `st` `Object` — state with st.sz
 
 

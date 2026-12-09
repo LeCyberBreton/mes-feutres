@@ -9,6 +9,6 @@ Shared data shapes, written as JSDoc @typedef blocks. No code: this folder only 
 - [`state.js`](detail-1.md) — Shape of the saved state S and of the patches that change it.
 - [`model.js`](detail-1.md) — Shape of the model built from the catalogue and the state (products, sets, markers).
 - [`ui.js`](detail-1.md) — Shape of a layer (sheet) and of a menu item.
-- [`detect.js`](detail-1.md) — Shape of what the photo reader returns.
+- [`detect.js`](detail-2.md) — Shape of what the photo reader returns.
 
 [detail-1.md →](detail-1.md)

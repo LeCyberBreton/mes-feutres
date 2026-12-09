@@ -2,7 +2,9 @@
 
 [Reference](../../index.md) › [js](../index.md) › [types](index.md)
 
-### `detect.js` (continued)
+### `detect.js`
+
+Shape of what the photo reader returns.
 
 - **`Swatch`** *(type)* — A colour swatch found on a photo. x, y, r are relative to the width and height of the image.
   - `x` `number` — centre, 0–1

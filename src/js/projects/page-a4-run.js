@@ -32,7 +32,7 @@ function paDone(L, tok, res) {
   paAwake(L, false);
   if (!res.sol && res.labels && res.draw) res.sol = mysSolution(res);       /* computed on the main thread */
   if (res.leg == null) res.leg = res.draw ? mysSvgLeg(res.draw) : '';
-  Object.assign(p, { res, retune: false, solSvg: '', saved: false, step: 'done' });
+  Object.assign(p, { res, retune: false, solSvg: '', saved: false, split: false, step: 'done' });
   paToneApply(p, paToneGet());
   KINDS.pa.update(L);
 }

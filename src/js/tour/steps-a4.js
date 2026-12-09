@@ -55,11 +55,11 @@ function tourStepsA4() {
   A.push({ scene: 'pa-size', el: () => tourPaRow('Choisir les feutres'),
     title: T('Par couleur ou par taille'),
     text: T('Par couleur : chaque couleur prend le feutre le plus proche. Par taille : une gamme pour les petites zones (le gel, plus fin), une autre pour les grandes (l’acrylique, plus large).') });
-  A.push({ scene: 'pa-size', el: () => tourQ('input[data-in="pasizeth"]', tourTop()),
+  A.push({ scene: 'pa-size',
     title: T('Le seuil de taille'),
-    text: T('Une zone plus petite que ce seuil, en mm², prend un feutre des petites zones. Sur le résultat, le dessin entier s’affiche avec les petites zones hachurées, et tu peux déplacer le seuil sans refaire le calcul.') });
+    text: T('Une zone plus petite que ce seuil, en mm², prend un feutre des petites zones. Il se règle après le calcul : les petites zones sont hachurées sur la page elle-même, le seuil se déplace sans refaire le calcul, puis tu valides avec ✓ avant d’enregistrer.') });
   A.push({ scene: 'pa', ok: T('Terminer'),
     title: T('Le résultat et la solution'),
-    text: T('Enregistre la page en PDF ou en SVG, crée un projet pour la garder, puis « Voir la solution » montre le dessin déjà colorié : une question et un petit calcul t’évitent de gâcher la surprise.') });
+    text: T('Au-dessus de la page, choisis la couleur des traits (beige ou gris). Le bouton rond enregistre le projet et l’ouvre : PDF, SVG et légende s’y trouvent. « Solution » montre le dessin déjà colorié : une question et un petit calcul t’évitent de gâcher la surprise.') });
   return A;
 }

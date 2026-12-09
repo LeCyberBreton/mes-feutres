@@ -29,6 +29,7 @@ Shape of the saved state S and of the patches that change it.
   - `m` `number` — how the colours were read: 0 automatic white balance (also when absent), 1 none, 2 white chosen by hand, 3 exact (screenshot or PDF page)
   - `w` `string` — the reference white of reading mode 2, "RRGGBB"
   - `a` `number` — 1 for a project made from a « Page A4 à colorier »: its thumbnail is the blank page, its colours the numbered palette of the page (the page itself, SVG and PDF, is kept on the device in IndexedDB, see page-a4-keep.js)
+  - `ik` `string` — page projects: the tone of the lines and digits of the page (b1 b2 b3 light, medium, dark beige; g1 g2 g3 greys; absent: black, pages before 2.35)
   - `z` `number` — 1 when deleted
 - **`Patch`** *(type)* — A patch is a partial State: objects are merged into the state, other values replace it. Applied by applyPatch(), reversed by inversePatch().
 
@@ -89,10 +90,6 @@ Shape of a layer (sheet) and of a menu item.
   - `c` `string` — colour of a dot shown instead of the icon, "RRGGBB"
   - `dg` `boolean` — dangerous action (red)
   - `fn` `Function` — what to do
-
-### `detect.js`
-
-Shape of what the photo reader returns.
 
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

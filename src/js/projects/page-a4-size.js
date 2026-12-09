@@ -2,7 +2,7 @@
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
  * @file « Page A4 à colorier » : the mode « Par taille » (one range for the small zones, another for the large
- * ones): its settings, and on the result the picture of the whole drawing with the threshold to try.
+ * ones): its settings; the threshold is tried on the result, the small zones hatched on the page.
  */
 
 /**
@@ -25,7 +25,7 @@ function paSizeKinds(p) {
 
 /**
  * The settings of the mode « Par taille »: the choice between « Par couleur » and « Par taille », and for the
- * second one the two ranges and the threshold; nothing with a single range.
+ * second one the two ranges (the threshold comes after the calculation); nothing with a single range.
  * @param {Object} p - the props of the sheet
  * @returns {string}
  */
@@ -35,8 +35,7 @@ function paSizeSetHTML(p) {
   if (!paSizeOn(p)) return head + `<p class="hint2">${T('Chaque couleur prend le feutre le plus proche, toutes les gammes cochées ensemble.')}</p>`;
   const k = paSizeKinds(p), opts = p.kinds.map(x => [x, kindLabel(x)]);
   return head + `<div class="pa-row"><b>${T('Petites zones')}</b>${pjSeg('pasm', k.sm, opts)}</div><div class="pa-row"><b>${T('Grandes zones')}</b>${pjSeg('pabg', k.bg, opts)}</div>` +
-    `<div class="pa-row"><b>${T('Seuil de taille')} · <span data-pa="th">${p.th}</span> mm²</b><input type="range" class="pa-rng" min="20" max="2000" step="10" value="${p.th}" data-in="pasizeth" aria-label="${esc(T('Seuil de taille'))}"></div>` +
-    `<p class="hint2">${T('Une zone plus petite que le seuil prend un feutre des petites zones, une autre un feutre des grandes zones.')}</p>`;
+    `<p class="hint2">${T('Une zone plus petite que le seuil prend un feutre des petites zones, une autre un feutre des grandes zones. Tu régleras le seuil sur le dessin, après le calcul.')}</p>`;
 }
 
 Object.assign(ACT, {
