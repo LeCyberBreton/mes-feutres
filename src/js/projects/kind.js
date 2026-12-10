@@ -14,7 +14,7 @@ KINDS.proj = {
     }
     const p = pjGet(L.props.id); if (!p) { closeLayer(L); return; }
     L.sheet.innerHTML = `<div class="grab"></div><div class="sh-head"><div class="sh-title"><div class="tt"><h2 data-r="ptitle"></h2><p data-r="sub"></p></div>
-      <button class="ibtn s" data-act="pjmenu" aria-label="${esc(T('Plus d’actions'))}">${ic('more')}</button>${closeBtn}</div></div>
+      <button class="ibtn s" data-act="pjshare" aria-label="${esc(T('Partager en image'))}" title="${esc(T('Partager en image'))}">${ic('share')}</button><button class="ibtn s" data-act="pjmenu" aria-label="${esc(T('Plus d’actions'))}">${ic('more')}</button>${closeBtn}</div></div>
       <div class="pj-fix" data-r="pphoto"></div>
       <div class="sh-scroll"><div data-r="ppage"></div><div class="pj-sp" data-r="pcartup"></div><div class="pj-top"><span class="pj-tn" data-r="pthumb"></span><div class="pj-nm"><input type="text" class="pj-in" data-in="pjname" maxlength="80" autocomplete="off" aria-label="${esc(T('Nom du projet'))}" placeholder="${esc(T('Nom du projet'))}"><div class="seg" data-r="pst"></div></div></div>
         <div class="pj-sp" data-r="pread"></div>

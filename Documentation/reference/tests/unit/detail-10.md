@@ -2,8 +2,15 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `sw-worker.test.js` (continued)
+### `ui-update.test.js` (continued)
 
+- a failing update check is ignored
+
+### `sw-worker.test.js`
+
+The service worker template: it removes its own old caches only, and never keeps an address a host may redirect.
+
+- a new version drops its old caches and leaves those of other applications
 - the page is kept under the folder address, not under index.html
 
 ### `util.test.js`

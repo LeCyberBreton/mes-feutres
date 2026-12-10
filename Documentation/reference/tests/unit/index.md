@@ -78,6 +78,7 @@ Unit tests (node:test): the application files are loaded in Node and single func
 - [`projects-mode.test.js`](detail-8.md) — Reading modes of a project (automatic, none, white by hand, exact): which colour each one keeps, and reading again.
 - [`projects-page.test.js`](detail-8.md) — A project made from a « Page A4 à colorier »: its numbered palette, its « Lecture des couleurs » card, and how files reach a phone.
 - [`projects-rows.test.js`](detail-9.md) — The rows of a project: the marker to use for each colour, the one it replaces, and how sure the choice is.
+- [`projects-share.test.js`](detail-9.md) — « Partager en image »: the file name of the picture and its lines (number, colour, marker, set).
 - [`projects-size.test.js`](detail-9.md) — The mode « Par taille » of a project made from a photo: zone sizes read on a photo of the whole page, the size class of each colour, and the ranges each class proposes.
 - [`projects-solution.test.js`](detail-9.md) — The solution of a page: the painted label map, its place on the page, and the small sum that guards it.
 - [`projects-warp-lock.test.js`](detail-9.md) — Straightening with A4 proportions: the zone fitted, a corner slid along the diagonal, the zone moved.
@@ -85,7 +86,7 @@ Unit tests (node:test): the application files are loaded in Node and single func
 - [`ui-home-tabs.test.js`](detail-9.md) — The title of the home screen and the switch between the collection and the projects.
 - [`ui-install.test.js`](detail-9.md) — Installing on a phone: which browser it is, when the invitation shows, and the steps that go with it.
 - [`ui-update.test.js`](detail-9.md) — The « new version available » banner: when it is offered, only once, and what its two buttons do.
-- [`sw-worker.test.js`](detail-9.md) — The service worker template: it removes its own old caches only, and never keeps an address a host may redirect.
+- [`sw-worker.test.js`](detail-10.md) — The service worker template: it removes its own old caches only, and never keeps an address a host may redirect.
 - [`util.test.js`](detail-10.md) — Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, ids, URLs and dates.
 
 [detail-1.md →](detail-1.md)

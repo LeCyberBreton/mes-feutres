@@ -38,6 +38,12 @@ Rule: in a project, a touch on a number marks it as coloured (kept, undone by a 
 - The first number ticked goes to the end and counts; a reload keeps it; ticking all offers « Marquer terminé ».
 - « À la table » lists every colour, ticks one, and the project shows it ticked.
 
+### `test_project_share.py`
+
+Rule: a project can be shared as a picture made on the device: a preview first, with or without the thumbnail and the progress, then the apps of the phone or a PNG file.
+
+- The preview comes, the switches draw it again (smaller without the thumbnail), and the file is a PNG 1080 px wide.
+
 ### `test_project_size.py`
 
 Rule: a project made from a photo can choose its markers by size of area, from a photo of the whole coloring, with a threshold and a size you can correct.

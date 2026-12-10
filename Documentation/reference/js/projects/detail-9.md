@@ -2,6 +2,59 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
+### `page-a4-proj-tone.js` (continued)
+
+- **`ACT.pjtone(t, L)`** — Chooses the tone of the lines of the page of the open project (can be undone; kept for the next pages).
+
+### `page-a4-sol.js`
+
+« Page A4 à colorier » : the solution (the page as it looks once coloured) and the two playful checks before it is shown: « are you sure? », then a small sum.
+
+- **`paSolSvg(svg, sol)`** → `string` — The solution page as SVG: the page, the coloured picture under its outlines, and no numbers.
+  - `svg` `string` — the blank page
+  - `sol` `{w: number, h: number, x: number, y: number, mmw: number, mmh: number, rgba: Uint8ClampedArray}` — from mysSolution
+- **`paSolMark(svg, img)`** → `string` — Puts the picture just after the white background of the page and takes the numbers away (they are the only <use> elements of the page).
+  - `svg` `string` — the blank page
+  - `img` `string` — the <image> element
+- **`paSolBare(svg)`** → `string` — The solution without what serves the colouring: the frame, the outlines and the zone numbers (the group of lines, whatever their tone), and the numbers and notes of the legend (its bold texts). The picture, the swatches and the marker names stay.
+  - `svg` `string` — the solution page (from paSolSvg)
+- **`paSolQuiz(rnd)`** → `{a: number, b: number}` — A new small sum: two numbers from 2 to 9.
+  - `rnd` `function(): number` — random numbers in [0, 1)
+- **`paSolRight(q, text)`** → `boolean` — Whether the answer typed is the sum (spaces allowed).
+  - `q` `{a: number, b: number}` — the sum
+  - `text` `string` — what was typed
+- **`paSolOpen(svg, name)`** — Opens the gate of the solution: nothing is shown before the two checks.
+  - `svg` `string` — the solution page
+  - `name` `string` — its name, for the file
+- **`paSolOf(p)`** → `string` — The solution of the page of the sheet « pa », made the first time it is asked for.
+  - `p` `Object` — the props of the sheet (res, solSvg)
+
+### `page-a4-tone.js`
+
+Tone of the lines of an A4 page (frame, outlines and digits): six beiges and greys that show less through the colouring than black, the choice of this device, and the row of swatches.
+
+- **`PA_TONES`** — The tones: [key, colour]; « b2 » (medium beige) is the default.
+- **`PA_TONE_KEY`** — localStorage key of the last tone chosen (a setting of this device, outside the data and the backup).
+- **`PA_TONE_DEF`** — The default tone.
+- **`paToneName(k)`** → `string` — The name of a tone, as read aloud and shown in the guide.
+  - `k` `string` — tone key
+- **`paToneKey(k)`** → `string` — A known tone key, or the default.
+  - `k` `string` — tone key (maybe unknown)
+- **`paToneHex(k)`** → `string` — The colour of a tone.
+  - `k` `string` — tone key
+- **`paToneOfHex(hex)`** → `string` — The tone of a colour, "" when the colour is none of the tones (black pages of before 2.35).
+  - `hex` `string` — "#rrggbb"
+- **`paToneGet()`** → `string` — The tone last chosen on this device.
+- **`paToneSet(k)`** — Keeps the tone chosen on this device.
+  - `k` `string` — tone key
+- **`paToneHTML(cur, act)`** → `string` — The row of tone swatches above a page: beiges, then greys; the chosen one is ringed.
+  - `cur` `string` — tone key shown
+  - `act` `string` — action of a swatch (« patone » before the project, « pjtone » in the project)
+- **`paToneApply(p, k)`** — Puts the result of a calculation in a tone: page SVG, PDF and the solution already made.
+  - `p` `Object` — props of the sheet « pa » (res, url, solSvg)
+  - `k` `string` — tone key
+- **`ACT.patone(t, L)`** — Chooses the tone of the lines of the page just computed (kept for the next pages).
+
 ### `page-a4-fab.js`
 
 The floating button of the A4 page: in the settings, « Choisir une photo » then « Calculer la page »; on the result, ✓ to check the sharing out of the markers, then the floppy disk that saves the project and opens it; and the arrow back to the settings.
@@ -41,58 +94,5 @@ The last settings of the A4 page, kept on this device (outside the data and the 
 The previous result of the A4 page, kept in memory while the sheet is open (never saved, the photo neither): « ← » keeps it, the settings can bring it back, and after a new calculation the two can be compared, each with the settings that made it.
 
 - **`PA_SNAP_KEYS`** — What makes a result: the settings it was computed with, and whether its markers were shared out.
-- **`paSnap(p)`** → `Object` — A result with the settings that made it.
-  - `p` `Object` — the props of the sheet
-- **`paPutSnap(p, s)`** — Shows a result kept aside (in the tone chosen now) and its settings.
-  - `p` `Object` — the props of the sheet
-  - `s` `Object` — a result from paSnap
-- **`paSnapText(s)`** → `string` — « Normal · 20 couleurs · 152 zones »: what a result kept aside is.
-  - `s` `Object` — a result from paSnap
-- **`paPrevHTML(p)`** → `string` — On the result: the way to the other result, when there is one.
-  - `p` `Object` — the props of the sheet
-- **`paPrevBackHTML(p)`** → `string` — In the settings: the way back to the result left with « ← », when there is one.
-  - `p` `Object` — the props of the sheet
-- **`paRestorePrev(L)`** — Puts the result kept aside back on screen (from the settings), with its settings.
-  - `L` `Object` — the layer of the sheet
-- **`ACT.paswap(t, L)`** — Shows the other result: the one on screen is kept aside in its place.
-- **`ACT.paret(t, L)`** — Back from the settings to the result kept aside.
-
-### `page-a4-zoom.js`
-
-The page to colour seen up close: the whole page, twice or four times as large, moved with a finger, to judge the tone of the lines and read the smallest numbers before printing.
-
-- **`PA_ZOOMS`** — Zoom levels offered: 1 = the whole page in the sheet.
-- **`paZoomHTML(p)`** → `string` — Markup of the zoom sheet.
-  - `p` `Object` — props: src (picture), name, z (zoom level)
-- **`paZoomTo(L, z, fx, fy)`** — Changes the zoom level and keeps the same point of the page in the middle of the box.
-  - `L` `Object` — the zoom layer
-  - `z` `number` — new level
-  - `fx` `number` — point to keep, as a fraction of the width (default: the middle of the view)
-  - `fy` `number` — same, of the height
-- **`ACT.pazoom(t, L)`** — Opens the page just computed, enlarged.
-- **`ACT.pazoomz(t, L)`** — Chooses the zoom level.
-
-### `page-a4-sol-kind.js`
-
-Layer kind « pasol »: the solution of a page, behind two checks (« sure? », then a sum).
-
-- **`paSolHTML(p)`** → `string` — What the sheet shows at each step: ask, sum, show.
-  - `p` `Object` — props: step, q (the sum), miss (wrong answers), url (the solution, once shown)
-- **`paSolShown(p)`** → `string` — The solution as shown: whole, or bare when the outlines and the numbers are hidden.
-  - `p` `Object` — props: svg, bare
-- **`paSolUrl(p)`** — Points the sheet at the solution as shown (a new address, the old one freed).
-  - `p` `Object` — props: svg, bare, url
-- **`ACT.pasolyes(t, L)`** — First check passed: on to the sum.
-- **`ACT.pasolok(t, L)`** — Second check: the right sum shows the solution, a wrong one asks another sum.
-- **`ACT.pasolbare(t, L)`** — Hides or shows the outlines and the numbers of the solution.
-- **`ACT.pasolsave(t, L)`** — Saves the solution as shown (with or without its outlines and numbers) as an SVG file.
-- **`ACT.pasolbig(t, L)`** — Opens the solution as large as the screen allows.
-
-### `page-a4-actions.js`
-
-« Page A4 à colorier » : the handlers of the sheet and of the entry buttons.
-
-- **`ACT.pa()`** — Opens the sheet « Page A4 à colorier » (needs markers of a known colour).
-- **`ACT.paori(t, L)`** — Chooses the orientation of the page.
 
 [← detail-8.md](detail-8.md) · [detail-10.md →](detail-10.md)

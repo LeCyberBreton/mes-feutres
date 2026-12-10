@@ -2,6 +2,55 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
+### `page-a4-warp-lock.js` (continued)
+
+- **`paRectDiag(q, i, fx, fy, W, H)`** → `number[]` — Corner i of a zone dragged towards a point: it slides along the diagonal from the opposite corner, which stays in place, so the proportions are kept; the zone stays inside the photo and does not become tiny.
+  - `q` `number[]` — the zone, in fractions
+  - `i` `number` — the corner dragged, 0 to 3
+  - `fx` `number` — the point, in fractions of the width
+  - `fy` `number` — the point, in fractions of the height
+  - `W` `number` — width of the photo
+  - `H` `number` — height of the photo
+- **`paRectMove(q, dx, dy)`** → `number[]` — A zone moved by (dx, dy), in fractions, without leaving the photo.
+  - `q` `number[]` — the zone when the drag started
+  - `dx` `number` — the move across
+  - `dy` `number` — the move down
+- **`paWarpLock(p)`** — Puts the corners of the sheet in step with its mode: a locked mode turns them into the largest zone that fits them.
+  - `p` `Object` — the props of the sheet (wmode, quad, orig)
+
+### `page-a4-warp.js`
+
+« Page A4 à colorier » : straightening a photo taken at an angle (four corners to drag, or a zone of A4 proportions: see page-a4-warp-lock.js). The drags are wired in page-a4-warp-wire.js.
+
+- **`PA_WARP`** — Longest side of the photo read for straightening, and of the straightened picture (pixels).
+- **`paSmall(src, side)`** → `HTMLCanvasElement` — A small copy of a picture: a canvas whose longest side is at most `side` pixels.
+  - `src` `CanvasImageSource` — the picture
+  - `side` `number` — the longest side
+- **`paAutoQuad(cv)`** → `number[]` — The corners proposed for a photo, in fractions of its size: the picture found on a plain background, otherwise the whole photo with a small margin.
+  - `cv` `HTMLCanvasElement` — a small copy of the photo
+- **`paWarpHTML(p)`** → `string` — The straightening step: the photo, the choice of the zone (free corners, A4 portrait, A4 landscape), the four corners to drag and the actions.
+  - `p` `Object` — the props of the sheet
+- **`paWarpDim(q)`** → `string` — The shade outside the zone: the whole photo with the zone cut out (SVG path, in percent).
+  - `q` `number[]` — the corners, in fractions
+- **`paWarpPlace(p, i)`** — Puts handle i at its corner (a run-time rule, as the style rules of the app want).
+  - `p` `Object` — the props of the sheet
+  - `i` `number` — the corner, 0 to 3
+- **`paWarpApply(L)`** — Straightens the photo with the chosen corners; the result replaces the photo of the page.
+  - `L` `Layer` — the sheet
+
+### `page-a4-warp-wire.js`
+
+« Page A4 à colorier » : the drags of the straightening (pointer events, so mouse, finger and pen all work). Free corners move one by one; in an A4 mode a corner slides along the diagonal and the inside moves the zone.
+
+- **`paWarpAt(box, e)`** → `number[]` — Where a pointer is on the photo, in fractions of its size (kept between 0 and 1).
+  - `box` `Element` — the frame of the photo
+  - `e` `PointerEvent` — the event
+- **`paWarpShow(p, box)`** — Shows the corners of the sheet: the four handles, the outline and the shade outside.
+  - `p` `Object` — the props of the sheet
+  - `box` `Element` — the frame of the photo
+- **`paWarpWire(L)`** — Lets the corners (and, in an A4 mode, the whole zone) be dragged.
+  - `L` `Layer` — the sheet
+
 ### `page-a4-kind.js`
 
 Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered colouring page).
@@ -43,56 +92,5 @@ Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered co
 
 « Page A4 à colorier » : loading the photo and running the calculation.
 
-- **`paLoad(file, L)`** — Loads a photo for the page: decodes it, keeps a small thumbnail and warns when it is small.
-  - `L` `Layer` — the sheet
-  - `file` `File` — the image
-- **`paResN`** — Counter of the results computed (see paDone).
-- **`paDone(L, tok, res)`** — Shows the result of a calculation (from the Worker or from the main thread), unless it was cancelled.
-  - `L` `Layer` — the sheet
-  - `tok` `number` — the token of the run
-  - `res` `Object` — svg, stats, palette, sol (from the Worker) and either pdf (bytes) or draw
-- **`paRunMain(L, items, tok)`** — Runs the stages on the main thread, one task at a time (the fallback when no Worker can be used).
-  - `L` `Layer` — the sheet
-  - `items` `Array` — the markers
-  - `tok` `number` — the token of the run
-- **`paRun(L)`** — Runs the calculation: in a Worker when the browser allows it (the screen stays smooth and it can be stopped at once), otherwise on the main thread.
-  - `L` `Layer` — the sheet
-
-### `page-a4-awake.js`
-
-« Page A4 à colorier » : the screen stays on during the calculation, and a calculation that a phone stopped while asleep starts again when the screen comes back.
-
-- **`PA_STALL`** — How long (ms, at least) a calculation may stay silent after the screen comes back before it starts again.
-- **`paAwake(L, on)`** — Keeps the screen on while the page is calculated, or lets it sleep again; nothing when the browser cannot.
-  - `L` `Layer` — the sheet
-  - `on` `boolean` — true while the calculation runs
-- **`paBeat(L)`** — Notes that the calculation is alive (a message of the Worker or a stage on the main thread) and the longest silence seen, which sets how long to wait after a sleep.
-  - `L` `Layer` — the sheet
-- **`paWake(L)`** — The screen came back during a calculation: the screen is kept on again, and when the calculation says nothing for a while (the phone stopped it in its sleep), it starts again from the beginning.
-  - `L` `Layer` — the sheet
-
-### `page-a4-keep.js`
-
-« Page A4 à colorier » : the blank page of a project (SVG and PDF), kept on this device. The notebook (S) stays small and is shared by backups and devices; the page is too large for it, so it lives in IndexedDB, under the id of its project. Everything resolves (never rejects): without IndexedDB the project simply has no page to show.
-
-- **`PA_KEEP`** — Where the pages are kept.
-- **`paKeepDb`** — The database once opened (a promise of it, or of null when IndexedDB is not available).
-- **`paKeepOpen()`** → `Promise<?IDBDatabase>` — Opens the database of the pages, once.
-- **`paKeepRun(mode, fn)`** → `Promise<*>` — Runs one request on the store of the pages.
-  - `mode` `string` — "readonly" or "readwrite"
-  - `fn` `function(IDBObjectStore): IDBRequest` — the request
-- **`paKeepPut(id, page)`** → `Promise<boolean>` — Keeps the page of a project.
-  - `id` `string` — project id
-  - `page` `{svg: string, pdf: Uint8Array, sol?: string, leg?: string}` — the blank page, its solution and its legend page (SVG)
-- **`paKeepGet(id)`** → `Promise<?{svg: string, pdf: Uint8Array, sol: string}>` — The page kept for a project.
-  - `id` `string` — project id
-- **`paKeepPrune()`** → `Promise<void>` — Forgets the pages of projects that are gone (deleted, or never saved), so the device does not fill up.
-
-### `page-a4-proj.js`
-
-« Page A4 à colorier » : the project made from a page (its thumbnail is the blank page, its colours are the numbered palette of the page) and what the project sheet shows of it.
-
-- **`paPageThumb(L)`** → `string` — The thumbnail of the project: the blank page as shown in the sheet, on white; the thumbnail of the photo when the page cannot be drawn on a canvas.
-  - `L` `Layer` — the sheet « pa »
 
 [← detail-6.md](detail-6.md) · [detail-8.md →](detail-8.md)

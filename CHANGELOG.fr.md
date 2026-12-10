@@ -2,6 +2,15 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.38 — 2026-12-10
+
+### Ajouté
+- **Partager un projet en image.** Le bouton de partage en haut d’un projet ouvre l’aperçu d’une image lisible : nom du projet, chaque numéro avec son feutre (pastille de couleur, marque et numéro) et son coffret, feutres épuisés signalés. Deux interrupteurs : avec ou sans la miniature (photo ou page), avec ou sans l’avancement (numéros cochés, « Colorié : 7 sur 18 »). **Partager** la passe aux applis du téléphone quand le navigateur le permet ; **Enregistrer l’image** donne un PNG de 1080 px de large. Tout est fait sur l’appareil.
+
+### Sous le capot
+- `projects/share-draw.js` (dessin sur canvas, deux colonnes au-delà de 12 couleurs), `projects/share.js` (feuille `pjshare`), `css/projects/share.css`.
+- Tests : `projects-share.test.js`, `test_project_share.py`.
+
 ## 2.37 — 2026-12-10
 
 ### Ajouté

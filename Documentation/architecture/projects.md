@@ -37,15 +37,7 @@ A project can combine several kinds of markers (acrylic, alcohol, gel), keeps gl
 
 ## A project made from an A4 page
 
-The floating save button of the sheet « Page A4 à colorier » (`page-a4-fab.js`, `paSave` → `page-a4-proj.js`, `paProject`) makes a project, waits until its page is kept, closes the sheet and opens the project (`fresh`: the suggested name is highlighted). It is refused while a new threshold is computed, and in « Par taille » until the sharing out is checked (✓, `pasplit`). The project has with `a: 1`, the exact reading mode (`m` 3) and one colour per number of the page, `[hex, markerKey, null, null, n]`: the marker is the one printed in the legend, so it counts as chosen by hand, and `n` is the number on the page (`pjRows` gives it as `row.n`, and it survives a removed colour). Its thumbnail is the blank page drawn on a canvas (`paPageThumb`), the photo's when that fails.
-
-The page itself (SVG text, PDF bytes, solution and, above 30 colours, the legend page) is too large for the notebook, so `page-a4-keep.js` keeps it in IndexedDB (`feutres-pages`, store `pages`, key = project id): `paKeepPut`, `paKeepGet`, and `paKeepPrune`, which forgets the pages of projects that are gone, each time a new page project is made. Every call resolves, never rejects: without IndexedDB, or on another device, the project shows its thumbnail and says the page is kept on the device that made it.
-
-In the project sheet (`kind.js` → `paProjView`, markup in `page-a4-proj-html.js`) the page takes the place of the photo (`data-r="ppage"`), under the row of tone swatches, with short buttons **PDF**, **SVG**, **Légende** and **Solution** (`pjpdf`, `pjsvg`, `pjleg`, `pjsol`, see [mystery](mystery.md)); a tap opens it up close (« pazoom », whole page, ×2, ×4). The card « À racheter pour ce projet » comes first when markers are missing.
-
-**Tone of the lines (2.35).** `mystery/out/tone.js` changes the colour of the frame, outlines and digits of a finished page: the SVG outline group is `<g class="mys-ink" …>`, and the PDF writes its stroke colour as a fixed 20-byte operator, so a new tone replaces bytes at the same place (offsets stay right). The sheet applies the tone of this device (`localStorage` `feutres-a4-ink`) to every result; the project keeps its tone in `ik`, and `page-a4-proj-tone.js` brings the kept page and the thumbnail back to `ik` on every display (so « Annuler » works). Pages made before 2.35 cannot change (`mysToneCan`).
-
-**Settings and previous result (2.36).** The last settings are kept on this device (`page-a4-prefs.js`, `localStorage` `feutres-a4`, checked one by one on reading). « ← » keeps the result aside with its settings (`page-a4-prev.js`, `paSnap`); « Revenir au résultat » and « Autre résultat » bring it back. A result carries a number (`res.n`); the Worker answers a new threshold only for the result it computed (`wres`), otherwise the page is computed again. The card « Lecture des couleurs » becomes `paReadHTML`: the numbered palette of the page, without the photo controls.
+See [page projects and sharing](projects-a4.md): the page kept on the device, its tone, the settings of the sheet, the previous result, the numbers ticked and the picture to share.
 
 ## The enlarged picture
 
