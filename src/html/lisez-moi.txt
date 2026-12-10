@@ -7,6 +7,7 @@ Ce dossier contient tout ce qu'il faut pour mettre l'appli en ligne :
   icon-*.png              les icônes
   sw.js                   permet de l'ouvrir sans connexion après la 1re visite
   LICENSE                 la licence (GNU AGPL v3)
+  THIRD-PARTY.md          ce qui vient d'ailleurs (largeurs Helvetica d'Adobe)
 
 IMPORTANT : mets en ligne TOUT le dossier (pas seulement index.html).
 

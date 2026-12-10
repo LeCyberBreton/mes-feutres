@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="icon-512.png" width="112" alt="Mes feutres icon: a grid of glowing neon dots on black, with a drawing marker in place of the last dot">
+<img src="assets/icon-512.png" width="112" alt="Mes feutres icon: a grid of glowing neon dots on black, with a drawing marker in place of the last dot">
 
 # Mes feutres · My markers
 
@@ -16,7 +16,7 @@ No account · No ads · No tracking · Works offline · French and English
 <table>
 <tr>
 <td align="center"><img src="docs/img/en/home.png" width="170" alt="Home screen"><br><sub>Your collection</sub></td>
-<td align="center"><img src="docs/img/en/photo.png" width="170" alt="The picture button of Projects: a photo of a guitar and two choices, find its markers or make an A4 page"><br><sub>One picture, two uses</sub></td>
+<td align="center"><img src="docs/img/en/photo.png" width="170" alt="The picture button of Projects: a photo of a guitar and two choices, find its markers or make it a mystery photo"><br><sub>One picture, two uses</sub></td>
 <td align="center"><img src="docs/img/en/marker.png" width="170" alt="A marker with its price at two suppliers; a third one does not sell it"><br><sub>Price per supplier</sub></td>
 <td align="center"><img src="docs/img/en/cart.png" width="170" alt="The shopping list shared between two suppliers, shipping included"><br><sub>List by supplier</sub></td>
 </tr>
@@ -48,6 +48,7 @@ Sets of 120, 234 or 360 numbered markers are easy to buy and hard to keep track 
 - **Make it yours.** Favorites and notes, a color editor to correct any dot, your own sets, and **Measure my range** (color a swatch with each marker, photograph the sheet, and the app keeps the real color of the ink). Delete a set after a double confirmation; ⋯ › *Deleted sets* puts it back.
 - **Combine ranges, choose by size.** Tick acrylic, gel pens, alcohol… for one coloring; glitter is never chosen by itself, and you swap it in by hand. *By color* takes the closest marker, *by size* gives gel to the small areas and acrylic to the large ones. Guided tours by theme explain it (Menu ⋯ › Guided tours).
 - **My mystery photo.** In **Projects**, turn a photo into a numbered A4 page ready to print (PDF or SVG) with a legend of the markers you own, 6 to 99 colors (above 30, the legend has a page of its own). Choose the level of detail, from *Normal* to *Precise* (small areas, thin light lines kept) and *Ultra* (the smallest areas, for a magnifier), or *Stained glass*; add **mystery coloring** (areas cut into cells of 18 to 3 mm, the picture only shows once colored; at the smallest, the digits are read with a magnifier); **straighten** a photo taken at an angle, or frame it as **A4 portrait** or **A4 landscape** (the zone keeps the proportions of the sheet: drag it to move it, a corner resizes it along the diagonal). Outlines and numbers are **beige or gray** as you like (six tones, which can be changed later in the project) so they stay discreet under the color; a round button saves the project and opens it. The project keeps the blank page, and **Solution** shows the picture already colored, behind a « are you sure? » and a little random sum, so the surprise is not spoiled by accident; a switch hides its outlines and numbers.
+- **Color, tick, share.** In a project, tap a number once it is colored: the colors left move to the top, a bar shows the progress and **Mark as finished** closes the project. **At the table** lists its markers in large print, in the order of your boxes. The share button turns a project into a picture (PNG) to send or keep, made on the phone.
 - **Private by design.** No account, no analytics, no network request: your data stays in your browser and your photos never leave your phone. Back up to a file and restore it (opening someone else's backup shows what it would change). Works offline, installs on the home screen, neon, light or automatic theme, French and English, and a one-minute guided tour.
 
 ## From a photo to a coloring page
@@ -101,7 +102,7 @@ python3 build.py                         # writes the site to dist/public/
 python3 -m http.server -d dist/public    # then open http://localhost:8000
 ```
 
-`build.py` bundles the small files of `src/` into one `index.html`, together with the service worker, the manifest and the icons. Cloudflare Workers serves `dist/public/`, which it builds itself from the `main` branch (`wrangler.jsonc`). The built files at the root of this repository (`index.html`, `en.js`, `sw.js`, `manifest.webmanifest`, icons) are the copy served at the former GitHub Pages address; they go away when that site is switched off.
+`build.py` bundles the small files of `src/` into one `index.html`, together with the service worker, the manifest and the icons. Cloudflare Workers serves `dist/public/`, which it builds itself from the `main` branch (`wrangler.jsonc`). The built site is not kept in the repository: `dist/` is ignored by git.
 
 | Path | What it holds |
 |---|---|
@@ -135,7 +136,7 @@ Bug reports, ideas and corrections are welcome in the [issues](https://github.co
 
 Mes feutres is free software under the **GNU Affero General Public License v3.0** (AGPL-3.0-only): you can use it, study it, change it and share it. If you share a changed version, or run it for others on a server, you must offer them your source code under the same license, and say what you changed. In short, it stays free for everyone. The app has no warranty. Read the full text in [LICENSE](LICENSE), or from the app itself (⋯ › About and license).
 
-Copyright (C) 2026 LeCyberBreton. No third-party code is bundled.
+Copyright (C) 2026 LeCyberBreton. No third-party library is bundled; the few pieces that come from elsewhere (the Helvetica character widths of the PDF exports, a demo photo, test data) are listed in [THIRD-PARTY.md](THIRD-PARTY.md).
 
 ## Brands
 
