@@ -52,13 +52,13 @@ class PageA4(helpers.AppCase):
         with open(pdf.value.path(), 'rb') as fh:
             data = fh.read()
         self.assertEqual(data[:5], b'%PDF-')
-        self.assertIn(b'0.722 0.627 0.494 RG', data)
+        self.assertIn(b'0.541 0.451 0.322 RG', data)
         with page.expect_download() as svg:
             page.click('[data-act="pjsvg"]')
         with open(svg.value.path(), 'rb') as fh:
             text = fh.read()
         self.assertIn(b'<svg', text[:400])
-        self.assertIn(b'class="mys-ink" fill="none" stroke="#b8a07e"', text)
+        self.assertIn(b'class="mys-ink" fill="none" stroke="#8a7352"', text)
 
     def test_the_page_can_be_kept_as_a_project_and_the_sheet_closes_cleanly(self):
         """The floating button adds a project and opens it; Échap closes it."""

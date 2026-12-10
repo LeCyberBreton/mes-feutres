@@ -41,6 +41,7 @@ function helpToolsFR() {
     <li><b>Coloriage mystère</b> : les zones sont découpées en cellules de 18 à 3 mm ; le dessin ne se devine qu’une fois colorié.</li>
     <li>Le calcul se fait sur ton téléphone, même sans connexion.</li>
     <li><b>Traits</b> : au-dessus de la page, choisis la couleur des contours et des chiffres (trois beiges, trois gris), pour qu’ils se voient moins à travers le coloriage. Tu peux la changer plus tard, dans le projet.</li>
+    <li><b>Zones blanches</b> : « Masquer les numéros des zones blanches » enlève les numéros des zones à laisser en papier ou à colorier avec un feutre blanc.</li>
     <li>Touche la page pour la voir en grand (<b>×2</b>, <b>×4</b>) et lire les plus petits chiffres avant d’imprimer.</li>
     <li>Le bouton rond (disquette) <b>enregistre le projet</b> et l’ouvre : tu y trouves <b>PDF</b>, <b>SVG</b>, <b>Légende</b> (au-delà de 30 couleurs) et les feutres à racheter (sur iPhone, « Enregistrer dans Fichiers »). La flèche ← revient aux réglages sans perdre la page : <b>Revenir au résultat</b> la retrouve, et après un nouveau calcul, <b>Autre résultat</b> passe de l’une à l’autre pour garder la meilleure.</li>
     <li><b>Solution</b> montre le dessin colorié, après une question et un petit calcul ; les contours et les numéros peuvent être masqués.</li></ul>

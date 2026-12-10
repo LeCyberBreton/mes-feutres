@@ -14,10 +14,10 @@ function helpStartFR(local) {
   a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'Nouveautés de la version 2.39', `
+  a.push(['spark', 'Nouveautés de la version 2.40', `
     <ul>
-    <li><b>Ma photo mystère</b> : c’est le nouveau nom de « Page A4 à colorier ».</li>
-    <li>Le calcul de la page est plus rapide (environ 15 à 19 % selon la finesse), pour exactement la même page.</li></ul>
+    <li><b>Ma photo mystère</b> : les six couleurs de traits sont un cran plus foncées, pour rester visibles une fois imprimées.</li>
+    <li>Nouvel interrupteur : <b>masquer les numéros des zones blanches</b>.</li></ul>
     <p>Versions précédentes : en bas de cette aide, <b>À propos et licence</b> › <b>Notes de version</b>.</p>`]);
   a.push(['search', 'Retrouver un feutre', `
     <p>Sur l’accueil, touche un coffret pour l’ouvrir. Dans la barre de recherche, tape un <b>numéro</b> (ex. 612), une <b>couleur</b> (ex. « bleu ») ou un mot de tes <b>notes</b>.</p>

@@ -2,9 +2,24 @@
 
 [Reference](../../../index.md) › [js](../../index.md) › [mystery](../index.md) › [out](index.md)
 
-### `svg.js` (continued)
+### `legfit.js` (continued)
 
-- **`mysSvgNums(d)`** → `string` — Markup of the zone numbers: one <use> per digit.
+
+### `draw.js`
+
+Page model in millimetres, shared by the SVG and PDF writers.
+
+- **`mysDraw(st)`** → `Object` — Convert the fitted curves to page millimetres and gather numbers and legend.
+  - `st` `Object` — state (curves, plan, o, pal, zones, peaks, w)
+
+### `svg.js`
+
+SVG writer: A4 page in millimetres, black 0.25 mm lines, <use> digits, side palette.
+
+- **`mysSvgNums(d, white)`** → `string` — Markup of the zone numbers: one <use> per digit.
+  - `d` `Object` — page model from mysDraw
+  - `white` `boolean` — true for the numbers of the white zones, false for the others
+- **`mysSvgWhite(d)`** → `string` — The numbers of the white zones in their own group, which can be hidden (mysWhiteSvg).
   - `d` `Object` — page model from mysDraw
 - **`mysSvgLegend(d)`** → `string` — Markup of the palette column: swatch, number and marker name per row.
   - `d` `Object` — page model from mysDraw

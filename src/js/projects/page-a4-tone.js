@@ -6,7 +6,7 @@
  */
 
 /** The tones: [key, colour]; « b2 » (medium beige) is the default. */
-const PA_TONES = [['b1', '#d6c7ae'], ['b2', '#b8a07e'], ['b3', '#8a7352'], ['g1', '#c4c4c4'], ['g2', '#999999'], ['g3', '#666666']];
+const PA_TONES = [['b1', '#b8a07e'], ['b2', '#8a7352'], ['b3', '#5c4a30'], ['g1', '#999999'], ['g2', '#666666'], ['g3', '#3d3d3d']];
 
 /** localStorage key of the last tone chosen (a setting of this device, outside the data and the backup). */
 const PA_TONE_KEY = 'feutres-a4-ink';
@@ -79,7 +79,8 @@ function paToneApply(p, k) {
   const r = p.res, hex = paToneHex(k); if (!r) return;
   p.tone = paToneKey(k);
   if (!r.pdf && r.draw) r.pdf = mysPdf(r.draw);
-  r.svg = mysToneSvg(r.svg, hex); r.pdf = mysTonePdf(r.pdf, hex);
+  if (p.noWhite == null) p.noWhite = paWhiteGet();
+  r.svg = mysWhiteSvg(mysToneSvg(r.svg, hex), p.noWhite); r.pdf = mysWhitePdf(mysTonePdf(r.pdf, hex), p.noWhite);
   if (p.solSvg) p.solSvg = mysToneSvg(p.solSvg, hex);
   if (p.url) URL.revokeObjectURL(p.url);
   p.url = URL.createObjectURL(new Blob([r.svg], { type: 'image/svg+xml' }));

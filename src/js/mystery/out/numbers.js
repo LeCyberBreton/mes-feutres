@@ -9,9 +9,9 @@
  * that are too small; zones still without a spot (merge pass limit reached) are counted in
  * `miss` rather than given an illegible number.
  * @param {Object} st state (zones, spots, plan, o, w)
- * @returns {{list: Array<{x: number, y: number, k: number, s: string, zone: number}>,
- *   miss: number}} text boxes (top-left corner in mm on the page, k = digit scale) and the
- *   number of zones left unnumbered
+ * @returns {{list: Array<{x: number, y: number, k: number, s: string, zone: number,
+ *   white: boolean}>, miss: number}} text boxes (top-left corner in mm on the page, k = digit
+ *   scale, white = zone left white) and the number of zones left unnumbered
  */
 function mysNumbers(st) {
   const z = st.zones, plan = st.plan, b = plan.lay.box, list = [];
@@ -30,6 +30,7 @@ function mysNumbers(st) {
       k,
       s: text,
       zone: i,
+      white: mysIsWhite(st.pal && st.pal[z.lab[i]]),
     });
   }
   return { list, miss };

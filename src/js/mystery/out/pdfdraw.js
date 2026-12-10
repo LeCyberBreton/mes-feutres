@@ -47,7 +47,9 @@ function mysPdfContent(d, part) {
     a.push(f(b.x) + ' ' + f(b.y) + ' ' + f(b.w) + ' ' + f(b.h) + ' re S 1 j');
     d.curves.forEach((c) => a.push(mysPdfPath(c.c, c.closed)));
     a.push(d.o.numStroke + ' w');
-    d.nums.forEach((n) => a.push(dig(n, d.glyphs.adv)));
+    d.nums.filter((n) => !n.white).forEach((n) => a.push(dig(n, d.glyphs.adv)));
+    const white = d.nums.filter((n) => n.white);
+    if (white.length) a.push('%mys-wn', ...white.map((n) => dig(n, d.glyphs.adv)), '%mys-nw');
   }
   a.push('0 G ' + d.o.stroke + ' w 1 j');
   (part === 'draw' ? [] : d.rows).forEach((r) => {

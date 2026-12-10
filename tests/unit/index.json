@@ -60,6 +60,7 @@
     "mystery-tone.test.js",
     "mystery-trace.test.js",
     "mystery-warp.test.js",
+    "mystery-white.test.js",
     "mystery-zones.test.js",
     "projects-a4-busy.test.js",
     "projects-a4-prefs.test.js",

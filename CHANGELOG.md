@@ -2,6 +2,14 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.40 — 2026-12-10
+
+### Added
+- **Hide the numbers of the white areas** (paper left blank, or white marker) on a “My mystery photo” page: switch above the page, no recalculation, can be changed in the project (`wn`, with Undo) and is remembered on the device. Pages made with 2.40 or later.
+
+### Changed
+- **Line colors one step darker**, as the light tone did not show in print: beiges `#B8A07E`, `#8A7352` (default), `#5C4A30`; grays `#999999`, `#666666`, `#3D3D3D`. Existing projects (2.35 and later) take the new value of their tone when opened.
+
 ## 2.39 — 2026-12-10
 
 ### Changed

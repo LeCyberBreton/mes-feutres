@@ -5,6 +5,15 @@
 ### `mystery-warp.test.js` (continued)
 
 
+### `mystery-white.test.js`
+
+Numbers of the white zones: written apart, hidden and shown again in the SVG and the PDF without moving a byte of the PDF.
+
+- the paper and white markers are white, pale colours are not
+- the SVG hides and shows the white numbers; the solution still drops every line
+- the PDF hides and shows them at the same length, in any tone
+- a page without white zones has no such group and stays as it is
+
 ### `mystery-zones.test.js`
 
 Zone clean-up tests: merging, number spots, thin parts, palette compaction.
@@ -85,14 +94,5 @@ The types of set, the ranges a project combines, and the glitter option: glitter
 - the proposals come from every kind of the project, and never from a glitter set by themselves
 - with the glitter option on, glitter markers are offered to swap in; a swap you chose is kept whatever the ranges
 - a new project starts with the ranges and the glitter option of the latest one
-- the A4 page uses the chosen kinds without the glitter set, and only what you have when asked
-- a backup keeps the types and the suppliers, and the merge counts them
-
-### `projects-mode.test.js`
-
-Reading modes of a project (automatic, none, white by hand, exact): which colour each one keeps, and reading again.
-
-- a project without a mode was read with the automatic white balance; bad values count as automatic
-- each mode keeps its own colour: corrected, as photographed, white by hand, exact
 
 [← detail-7.md](detail-7.md) · [detail-9.md →](detail-9.md)

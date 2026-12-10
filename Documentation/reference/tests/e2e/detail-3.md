@@ -54,6 +54,12 @@ Rule: the lines and numbers of an A4 page take a beige or grey tone, chosen abov
 - In the project the swatches rewrite the page, its files and its thumbnail; « Annuler » goes back; after a reload the page keeps its tone.
 - Touching the page opens it whole, then twice and four times as large.
 
+### `test_page_a4_white.py`
+
+Rule: the numbers of the white zones of an A4 page can be hidden above the page without a new calculation, the choice follows into the project and its PDF, and can be changed there.
+
+- Shown at first; hidden at a touch, kept in the project and its PDF; shown again there.
+
 ### `test_page_a4_settings.py`
 
 Rule: the settings of the A4 page put the photo first and fold the rarer options; the floating button chooses the photo then computes; the last settings come back; the previous result can be brought back and compared.
@@ -84,15 +90,6 @@ Rule: « Par gamme » shows the closest marker of every range, whether you own i
 - With the Flysea set in the collection, its marker is the identical one; the other ranges follow.
 - Once the set is removed, « Tout » still shows it, marked « à acheter »; « Que j’ai » hides it; « À acheter » keeps only it.
 - The menu offers to put the set on the list or to say you have it.
-
-### `test_suppliers.py`
-
-Rule: the suppliers are a list the person edits, apart from the brands; each marker has a price and a link at each one, the cheapest is marked, and a whole set can share a price.
-
-- Two suppliers, sorted; a bad site is refused; a rename is kept; « Annuler » puts a deleted one back.
-- Prices are saved when the field is left, survive a reload, mark the best price and open links only when they are http.
-- « Même prix pour tout le coffret » fills the other markers of the set; the one with its own price keeps it.
-- Opening the suppliers brings the price and link of a set from the shopping list into « Ma boutique ».
 
 
 [← detail-2.md](detail-2.md) · [detail-4.md →](detail-4.md)
