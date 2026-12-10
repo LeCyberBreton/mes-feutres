@@ -12,11 +12,14 @@
  * @param {Object} st state (lab, w, h, pal, pde)
  * @param {Object} z zones from mysFlood
  * @param {number[]} todo zone ids to merge, smallest first
- * @returns {number} number of zones merged
+ * @returns {{n: number, zl: Uint8Array, adj: Map, open: number}} zones merged (0: nothing
+ *   changed), new colour per zone, the touching pairs of mysAdj and the zones whose walls were
+ *   opened (then the map changed elsewhere too: mysRezone cannot be used)
  */
 function mysApplyMerge(st, z, todo) {
   const Z = z.Z, k = st.pal.length, nbr = Array.from({ length: Z }, () => []);
-  for (const [key, len] of mysAdj(z.zid, Z, st.w, st.h)) {
+  const adj = mysAdj(z.zid, Z, st.w, st.h);
+  for (const [key, len] of adj) {
     const a = Math.floor(key / Z), b = key % Z;
     nbr[a].push([b, len]);
     nbr[b].push([a, len]);
@@ -45,5 +48,6 @@ function mysApplyMerge(st, z, todo) {
     moved++;
   }
   for (let i = 0; i < st.lab.length; i++) st.lab[i] = zl[z.zid[i]];
-  return moved + mysUnwall(st, z, open);
+  const u = mysUnwall(st, z, open);
+  return { n: moved + u, zl, adj, open: u };
 }

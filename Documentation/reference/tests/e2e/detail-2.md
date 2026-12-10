@@ -65,11 +65,11 @@ Rule: a project proposes the ranges (acrylic, alcohol, gel) you tick, one at lea
 Rule: the bottom bar is the only navigation (Projets, Collection, À racheter, Menu, with their numbers), and the picture button of Projets loads a picture, then asks what to make of it.
 
 - The app opens on Projets; no switch at the top; Projets and Collection are shown by the bar, with the number of projects and sets.
-- Picture button, a photo: two choices of the same size; « Page A4 à colorier » opens the sheet with the photo, ready to straighten.
+- Picture button, a photo: two choices of the same size; « Ma photo mystère » opens the sheet with the photo, ready to straighten.
 
 ### `test_page_a4.py`
 
-Rule: « Page A4 à colorier » turns a photo into a numbered page, which can be saved as a PDF or an SVG and kept as a project.
+Rule: « Ma photo mystère » turns a photo into a numbered page, which can be saved as a PDF or an SVG and kept as a project.
 
 - The page shows, then the PDF and the SVG download as real files.
 - The floating button adds a project and opens it; Échap closes it.
@@ -84,7 +84,7 @@ Rule: the markers of a page project that are épuisé go on the shopping list fr
 
 ### `test_page_a4_worker.py`
 
-Rule: the Worker of « Page A4 à colorier » answers « Interrompre » at once, is kept for the next calculation, and a calculation the phone stopped in its sleep starts again.
+Rule: the Worker of « Ma photo mystère » answers « Interrompre » at once, is kept for the next calculation, and a calculation the phone stopped in its sleep starts again.
 
 - The first Worker never answers, as if the phone had stopped it: after the screen comes back, the calculation starts again in a new Worker and gives the page.
 - « Interrompre le calcul » brings the settings back while the Worker computes.

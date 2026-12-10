@@ -53,9 +53,9 @@ Layer kind « pasol »: the solution of a page, behind two checks (« sure? », 
 
 ### `page-a4-actions.js`
 
-« Page A4 à colorier » : the handlers of the sheet and of the entry buttons.
+« Ma photo mystère » : the handlers of the sheet and of the entry buttons.
 
-- **`ACT.pa()`** — Opens the sheet « Page A4 à colorier » (needs markers of a known colour).
+- **`ACT.pa()`** — Opens the sheet « Ma photo mystère » (needs markers of a known colour).
 - **`ACT.paori(t, L)`** — Chooses the orientation of the page.
 - **`ACT.papre(t, L)`** — Chooses the fineness of the drawing.
 - **`ACT.pawarp(t, L)`** — Opens the straightening of the photo (four corners to drag).
@@ -75,7 +75,7 @@ Layer kind « pasol »: the solution of a page, behind two checks (« sure? », 
 
 ### `page-a4-leave.js`
 
-« Page A4 à colorier » : the question put before a page that is not yet a project is closed.
+« Ma photo mystère » : the question put before a page that is not yet a project is closed.
 
 - **`paAskLeave(L)`** → `boolean` — Asks what to do when the sheet is closed on a page that is not yet a project (shown, or kept aside while the settings are changed: « Enregistrer » then saves that one).
   - `L` `Layer` — the sheet « pa »

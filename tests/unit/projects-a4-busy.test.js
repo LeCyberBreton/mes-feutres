@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file « Page A4 à colorier »: the calculation step names what each stage does; the levels of detail.
+ * @file « Ma photo mystère »: the calculation step names what each stage does; the levels of detail.
  */
 'use strict';
 const test = require('node:test');

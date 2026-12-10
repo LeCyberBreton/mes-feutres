@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file « Page A4 à colorier » : the step « Répartir les feutres » of the mode « Par taille »: the small
+ * @file « Ma photo mystère » : the step « Répartir les feutres » of the mode « Par taille »: the small
  * zones hatched on the page itself, the threshold to try without computing the zones again, and the
  * check that must be given before the page can be saved.
  */

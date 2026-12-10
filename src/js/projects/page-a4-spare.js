@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file « Page A4 à colorier » : the Worker kept between two calculations (its code compiled, the lines
+ * @file « Ma photo mystère » : the Worker kept between two calculations (its code compiled, the lines
  * and the smoothing of the last photo kept), and the names of the photos that say when those still hold.
  */
 

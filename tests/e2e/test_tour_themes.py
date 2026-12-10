@@ -38,14 +38,14 @@ class TourThemes(helpers.AppCase):
         page.click('.mi:has-text("Visites guidées")')
         names = page.locator('.mi b, .mi .t').all_inner_texts()
         text = page.inner_text('.menu, .sheet')
-        for name in ('Découverte de l’appli', 'Page A4 à colorier', 'Gammes, tailles et pailleté', 'Fournisseurs et prix'):
+        for name in ('Découverte de l’appli', 'Ma photo mystère', 'Gammes, tailles et pailleté', 'Fournisseurs et prix'):
             self.assertIn(name, text)
         self.assertTrue(names or text)
 
     def test_the_a4_tour_goes_through_the_sheet_and_the_size_mode(self):
         """It opens the sheet, shows the ranges, the choice by size and the threshold, and ends with the solution; nothing is saved."""
         page = self.open_page()
-        self.start(page, 'Page A4 à colorier')
+        self.start(page, 'Ma photo mystère')
         titles = self.run_tour(page)
         for t in ('Une photo, une page à colorier', 'Le niveau de détail', 'Plusieurs gammes sur une page', 'Par couleur ou par taille', 'Le seuil de taille', 'Le résultat et la solution'):
             self.assertIn(t, titles)

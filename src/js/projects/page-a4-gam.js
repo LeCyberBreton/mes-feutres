@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file « Page A4 à colorier » : the card « Gammes à combiner » of the settings (several kinds of markers on one page).
+ * @file « Ma photo mystère » : the card « Gammes à combiner » of the settings (several kinds of markers on one page).
  */
 
 /**

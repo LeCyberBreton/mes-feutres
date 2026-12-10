@@ -26,6 +26,22 @@ The faster grid filters give exactly the values of their plain versions (tests/u
 - the smoothing by bands gives the whole smoothing, and a too narrow overlap does not
 - helpers only with four processors or more, and bands only for big grids
 
+### `mystery-same-grid.test.js`
+
+2.39: the bilateral pass with its weight table and the distance transform by blocks of columns give exactly the values of their plain versions (tests/unit/mystery/plain-grid.js).
+
+- the bilateral pass gives the plain one, bit for bit, at every spacing and size
+- the distance transform by blocks gives the plain one, bit for bit
+
+### `mystery-rezone.test.js`
+
+2.39: after a merge pass, mysRezone gives the zones of mysFlood, mysDistPatch the map of mysDist, and the incremental merge ends in the same state as the plain loop.
+
+- the zones after a pass are those of mysFlood, numbered the same way
+- the patched distance map is mysDist, or the patch says it could not prove it
+- a lone speck in a stripe is patched, and the patch matches mysDist
+- the incremental merge ends in the state of the plain loop, on every preset
+
 ### `mystery-size.test.js`
 
 Size mode of the A4 page: a marker of one group for the small zones, another for the large ones.
@@ -78,21 +94,5 @@ Straightening a photo: homography, warp, automatic corners.
 - auto corners on a plain wall, then the warp gives a straight red | blue picture
 - auto corners: none when the picture fills the photo
 - auto corners: none when the blob runs along three edges (a shelf, not a picture)
-
-### `mystery-zones.test.js`
-
-Zone clean-up tests: merging, number spots, thin parts, palette compaction.
-
-- a speck is absorbed by its surroundings; big zones stay
-- a number spot exists for a 6 mm zone and not for a 2 mm one
-- thin tails are cut, wide shapes keep their outline
-- compaction renumbers the labels that are still used
-
-### `projects-a4-busy.test.js`
-
-« Page A4 à colorier »: the calculation step names what each stage does; the levels of detail.
-
-- every stage of the calculation has a short name, shown under « étape n sur 10 »
-- the levels of detail: no more « Rapide », « Ultra » after « Précis », each with its tip
 
 [← detail-6.md](detail-6.md) · [detail-8.md →](detail-8.md)

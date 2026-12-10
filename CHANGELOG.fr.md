@@ -2,6 +2,17 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.39 — 2026-12-10
+
+### Modifié
+- **« Page A4 à colorier » s’appelle désormais « Ma photo mystère »** (en anglais « My mystery photo ») : bouton de Projets, titre de la feuille, visite guidée, aide. Les nouveaux projets s’appellent « Photo mystère du … » ; les projets déjà faits gardent leur nom.
+- **Calcul de la page plus rapide**, page identique à l’octet près : environ 15 à 19 % de moins selon la finesse (mesuré sur 34 pages, serveur 2 cœurs ; pas encore mesuré sur téléphone). Le lissage de la photo prend 30 à 40 % de temps en moins.
+
+### Sous le capot
+- `grid/smooth.js` : poids du filtre bilatéral calculés une fois (`mysSmoothWeights`) ; `grid/edt.js` : carte des distances par blocs de 16 colonnes.
+- Fusion des zones incrémentale : `zones/rezone.js` (`mysRezone`, zones après une passe sans tout reparcourir) et `zones/distpatch.js` (`mysDistPatch`, distances recalculées seulement autour des zones absorbées, chaque valeur prouvée, sinon calcul complet) ; `mysApplyMerge` rend aussi les nouvelles couleurs et les voisinages.
+- Tests : `mystery-same-grid.test.js`, `mystery-rezone.test.js` (contre les versions d’avant, `tests/unit/mystery/plain-grid.js` et `plain-merge.js`).
+
 ## 2.38 — 2026-12-10
 
 ### Ajouté

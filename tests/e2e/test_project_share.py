@@ -50,7 +50,7 @@ class ProjectShare(helpers.AppCase):
         self.assertLess(self.height(page), with_pic)
         with page.expect_download() as dl:
             page.click('[data-act="pjsharesave"]')
-        self.assertTrue(dl.value.suggested_filename.startswith('mes-feutres-page-a4'))
+        self.assertTrue(dl.value.suggested_filename.startswith('mes-feutres-photo-mystere'))
         shutil.copy(dl.value.path(), '/tmp/share-test.png')
         with open(dl.value.path(), 'rb') as fh:
             head = fh.read(24)

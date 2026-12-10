@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file « Page A4 à colorier » : the drags of the straightening (pointer events, so mouse, finger and pen all work).
+ * @file « Ma photo mystère » : the drags of the straightening (pointer events, so mouse, finger and pen all work).
  * Free corners move one by one; in an A4 mode a corner slides along the diagonal and the inside moves the zone.
  */
 

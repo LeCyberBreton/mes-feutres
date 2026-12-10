@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file « Page A4 à colorier » : the straightening step. The photo takes the room left between the hint
+ * @file « Ma photo mystère » : the straightening step. The photo takes the room left between the hint
  * and the buttons, so nothing has to be scrolled (a drag on the photo moves a corner or, in an A4 mode, the
  * zone: it cannot scroll). The choice of the zone sits between the hint and the photo.
  */

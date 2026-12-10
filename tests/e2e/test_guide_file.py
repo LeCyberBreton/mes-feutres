@@ -21,7 +21,7 @@ class GuideFile(helpers.AppCase):
         page.wait_for_selector('.sheet details.hp')
         text = page.eval_on_selector_all('.sheet details.hp', 'l => l.map(d => d.textContent).join(" | ")')
         self.assertIn('À quoi sert cette appli ?', text)
-        self.assertIn('Page A4 à colorier', text)
+        self.assertIn('Ma photo mystère', text)
         self.assertEqual(self.loaded(page).count('guide-fr.js'), 1)
         page.keyboard.press('Escape')
         page.wait_for_selector('.sheet', state='detached')

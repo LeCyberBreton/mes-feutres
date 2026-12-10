@@ -25,14 +25,14 @@ Rule: in « A4 portrait » or « A4 paysage », the zone keeps the proportions o
 
 ### `test_page_a4_project.py`
 
-Rule: a project made from a « Page A4 à colorier » shows the blank page, saves it again and reads its colours from the page legend; a phone downloads the files.
+Rule: a project made from a « Ma photo mystère » shows the blank page, saves it again and reads its colours from the page legend; a phone downloads the files.
 
 - Where the share sheet cannot save on the device, the PDF and the SVG are downloaded.
 - The project opens on the page (not the photo), with its numbered colours, and saves the PDF and the SVG again.
 
 ### `test_page_a4_leave.py`
 
-Rule: a « Page A4 à colorier » that is not yet a project is never closed without asking.
+Rule: a « Ma photo mystère » that is not yet a project is never closed without asking.
 
 - Cross, Escape, dimmed background and back button put the question; « Revenir » keeps the page.
 - « Enregistrer le projet et fermer » closes both sheets and adds the project.

@@ -2,8 +2,25 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `ui-update.test.js` (continued)
+### `ui-install.test.js` (continued)
 
+- the device and its browser are told apart
+- a phone in the browser is invited to install; a computer, the installed app, a file and the artifact are not
+- « Non merci » is remembered on the device
+- without a request from the browser the steps are shown; with one, a single button that is used once
+- an in-app browser is sent to Safari or Chrome, and a computer gets the address and both lists of steps
+- only an iPhone with data already entered is told to back it up first
+
+### `ui-update.test.js`
+
+The « new version available » banner: when it is offered, only once, and what its two buttons do.
+
+- the page knows the build it was made with, and says nothing when it has none
+- a service worker of another build makes the banner appear, with its two buttons
+- the same build, an empty message or a page without a build do not bother anyone
+- the banner is shown once per visit, even if the worker speaks again
+- « Plus tard » takes the banner off, « Recharger » reloads the page
+- the app looks for a new version each time it comes back to the screen, never while hidden
 - a failing update check is ignored
 
 ### `sw-worker.test.js`

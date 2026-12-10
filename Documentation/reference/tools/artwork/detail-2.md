@@ -20,14 +20,14 @@ The screens that need the photo reader: a project made from a scanned palette, t
 - **`palette_picture(folder)`** — A screenshot of a printed palette (twelve round swatches on white), drawn here; returns its path.
 - **`coloring_picture(folder)`** — A coloring page drawn here, as a photo of the whole coloring: each colour of the palette fills one area, a large one and a small one in turn.
 - **`project(page, path)`** — A project made from a scanned palette: acrylic for the large areas, gel for the small ones, sizes read on the photo of the whole coloring.
-- **`make_page(page)`** — Projets, « Page A4 à colorier »: gel next to acrylic, by size, the photo; waits for the page (it can take a minute).
+- **`make_page(page)`** — Projets, « Ma photo mystère »: gel next to acrylic, by size, the photo; waits for the page (it can take a minute).
 - **`a4_and_solution(page, paths)`** — The A4 page by size (light theme), then its solution behind the sum (neon theme): paths = (the page, the solution).
 
 ### `screens_warp.py`
 
 The screen of the straightening in « A4 portrait »: the photo of the README examples, the zone with the proportions of an A4 sheet.
 
-- **`warp(page, path)`** — Projets, « Page A4 à colorier », the photo, « Redresser la photo », then « A4 portrait » and the zone moved down a little.
+- **`warp(page, path)`** — Projets, « Ma photo mystère », the photo, « Redresser la photo », then « A4 portrait » and the zone moved down a little.
 
 ### `screens.py`
 

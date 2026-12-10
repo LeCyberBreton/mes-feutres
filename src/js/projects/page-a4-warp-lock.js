@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file « Page A4 à colorier » : the straightening with the proportions of an A4 sheet (portrait or landscape).
+ * @file « Ma photo mystère » : the straightening with the proportions of an A4 sheet (portrait or landscape).
  * The zone is then a rectangle of the photo: a drag inside moves it, a drag on a corner slides that corner
  * along the diagonal, the opposite corner staying in place. Corners in fractions of the photo, as `p.quad`.
  */

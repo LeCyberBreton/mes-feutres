@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file « Page A4 à colorier » : straightening a photo taken at an angle (four corners to drag, or a zone of A4
+ * @file « Ma photo mystère » : straightening a photo taken at an angle (four corners to drag, or a zone of A4
  * proportions: see page-a4-warp-lock.js). The drags are wired in page-a4-warp-wire.js.
  */
 

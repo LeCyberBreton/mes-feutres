@@ -60,7 +60,7 @@ def project(page, path):
 
 
 def make_page(page):
-    """Projets, « Page A4 à colorier »: gel next to acrylic, by size, the photo; waits for the page (it can take a minute)."""
+    """Projets, « Ma photo mystère »: gel next to acrylic, by size, the photo; waits for the page (it can take a minute)."""
     page.click('[data-act="tab"][data-k="pro"]')
     page.click('.pj-cl[data-act="pa"]')
     page.click('[data-act="papre"][data-v="%s"]' % PRESET)

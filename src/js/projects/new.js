@@ -22,7 +22,7 @@ KINDS.pjnew = {
     L.sheet.innerHTML = head(T('Que faire de cette image ?'), '') + '<div class="sh-scroll">' +
       `<div class="pjn-img"><img src="${esc(L.props.url)}" alt="${esc(T('Image choisie'))}"></div>` +
       '<div class="pjn-ch">' + pjnChoice('pjnfind', 'camera', T('Trouver les feutres d’un coloriage'), T('Prends en photo la palette de couleurs imprimée sur la page : l’appli cherche les feutres les plus proches dans tous tes coffrets.')) +
-      pjnChoice('pjnpa', 'palette', T('Page A4 à colorier'), T('Transforme une photo en page numérotée à colorier, avec les feutres que tu as.')) +
+      pjnChoice('pjnpa', 'palette', T('Ma photo mystère'), T('Transforme une photo en page numérotée à colorier, avec les feutres que tu as.')) +
       '</div></div>';
   },
   update() {},

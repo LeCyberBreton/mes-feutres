@@ -2,8 +2,24 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `projects-a4-busy.test.js` (continued)
+### `mystery-warp.test.js` (continued)
 
+
+### `mystery-zones.test.js`
+
+Zone clean-up tests: merging, number spots, thin parts, palette compaction.
+
+- a speck is absorbed by its surroundings; big zones stay
+- a number spot exists for a 6 mm zone and not for a 2 mm one
+- thin tails are cut, wide shapes keep their outline
+- compaction renumbers the labels that are still used
+
+### `projects-a4-busy.test.js`
+
+« Ma photo mystère »: the calculation step names what each stage does; the levels of detail.
+
+- every stage of the calculation has a short name, shown under « étape n sur 10 »
+- the levels of detail: no more « Rapide », « Ultra » after « Précis », each with its tip
 
 ### `projects-a4-prefs.test.js`
 
@@ -78,20 +94,5 @@ Reading modes of a project (automatic, none, white by hand, exact): which colour
 
 - a project without a mode was read with the automatic white balance; bad values count as automatic
 - each mode keeps its own colour: corrected, as photographed, white by hand, exact
-- the picture can be read again only while it is in memory and belongs to the project
-- the first reading of a screenshot is exact, of a photograph is not, of a blank page finds nothing
-- reading again keeps the places and changes the colours with the mode; hand-picked markers keep their key
-- without the picture, reading again returns the colours as they are
-- the paper is told from a colour: by the corrected white in a photo, by the page colour on a screenshot
-
-### `projects-page.test.js`
-
-A project made from a « Page A4 à colorier »: its numbered palette, its « Lecture des couleurs » card, and how files reach a phone.
-
-- the colours of a page keep their number, also with the "#rrggbb" written by version 2.14 and earlier
-- a removed colour does not renumber the others
-- the « Lecture des couleurs » card of a page shows its numbered palette, never the photo controls
-- only an iPhone or an iPad puts the share sheet before the download
-
 
 [← detail-7.md](detail-7.md) · [detail-9.md →](detail-9.md)

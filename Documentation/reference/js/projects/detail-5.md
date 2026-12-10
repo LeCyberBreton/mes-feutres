@@ -57,7 +57,7 @@ Input handlers of the project sheet.
 
 ### `page-a4-items.js`
 
-« Page A4 à colorier » : the default settings and the markers given to the mystery module.
+« Ma photo mystère » : the default settings and the markers given to the mystery module.
 
 - **`PA_OPT`** — The settings a new « Page A4 » sheet starts with (the mystery module's own names).
 - **`PA_CELLS`** — Cell sizes of the mystery cut (mm), largest first: small cells hide the picture best.
@@ -83,7 +83,7 @@ Input handlers of the project sheet.
 
 ### `page-a4-gam.js`
 
-« Page A4 à colorier » : the card « Gammes à combiner » of the settings (several kinds of markers on one page).
+« Ma photo mystère » : the card « Gammes à combiner » of the settings (several kinds of markers on one page).
 
 - **`paStartKinds()`** → `string[]` — The kinds a new page starts with: those of the latest project that combines some, else its single kind.
 - **`paGammesHTML(p)`** → `string` — The card of the settings: a switch for each kind of marker you have, and the glitter option; nothing when you have one kind and no glitter set.

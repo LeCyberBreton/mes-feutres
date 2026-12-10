@@ -5,7 +5,7 @@
  */
 
 /**
- * Puts the sheet « Page A4 à colorier » on screen; in size mode it also ticks two ranges (when you have two) and
+ * Puts the sheet « Ma photo mystère » on screen; in size mode it also ticks two ranges (when you have two) and
  * chooses « Par taille », for the sheet only (nothing is saved), so that the controls of that mode are there.
  * @param {boolean} size - show the settings of the mode « Par taille »
  * @returns {boolean} true when a sheet was opened or changed (the step then waits for the animation)
@@ -30,14 +30,14 @@ function tourScenePa(size) {
 const tourPaRow = title => $$('.pa-row', tourTop()).find(r => { const b = $('b', r); return b && b.textContent.trim().indexOf(T(title)) === 0; }) || null;
 
 /**
- * The steps of the tour « Page A4 à colorier ».
+ * The steps of the tour « Ma photo mystère ».
  * @returns {Array<Object>}
  */
 function tourStepsA4() {
   const A = [];
   A.push({ scene: 'projects', el: () => tourQ('.fab-pj'), ok: T('Commencer'),
     title: T('Une photo, une page à colorier'),
-    text: T('Touche ce bouton, choisis une photo puis « Page A4 à colorier » : elle devient une page numérotée à imprimer, avec la légende des feutres que tu as. Le calcul se fait sur ton téléphone et la photo ne le quitte pas.') });
+    text: T('Touche ce bouton, choisis une photo puis « Ma photo mystère » : elle devient une page numérotée à imprimer, avec la légende des feutres que tu as. Le calcul se fait sur ton téléphone et la photo ne le quitte pas.') });
   A.push({ scene: 'pa',
     title: T('Redresser et cadrer la photo'),
     text: T('Une fois la photo choisie, « Redresser » corrige une photo prise de biais : en Libre, tu poses les 4 coins sur les bords de l’image. En A4 portrait ou A4 paysage, la zone garde les proportions d’une feuille : glisse-la pour la déplacer, tire un coin pour l’agrandir.') });

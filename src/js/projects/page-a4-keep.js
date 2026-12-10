@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file « Page A4 à colorier » : the blank page of a project (SVG and PDF), kept on this device.
+ * @file « Ma photo mystère » : the blank page of a project (SVG and PDF), kept on this device.
  * The notebook (S) stays small and is shared by backups and devices; the page is too large for it, so it
  * lives in IndexedDB, under the id of its project. Everything resolves (never rejects): without
  * IndexedDB the project simply has no page to show.

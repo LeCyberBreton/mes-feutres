@@ -1,11 +1,11 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file « Page A4 à colorier » : the handlers of the sheet and of the entry buttons.
+ * @file « Ma photo mystère » : the handlers of the sheet and of the entry buttons.
  */
 
 Object.assign(ACT, {
-  /** Opens the sheet « Page A4 à colorier » (needs markers of a known colour). */
+  /** Opens the sheet « Ma photo mystère » (needs markers of a known colour). */
   pa() {
     if (!pjKinds().length) { toast(T('Ajoute d’abord des feutres avec une couleur connue')); return; }
     openLayer('pa', {});
@@ -39,7 +39,7 @@ Object.assign(ACT, {
   /** Back to the settings, keeping the photo, and the result aside (see page-a4-prev.js). */
   paagain(t, L) { const p = L.props; if (p.step === 'done' && p.res) p.prev = paSnap(p); paStop(L); p.step = 'set'; paFree(L); KINDS.pa.update(L); },
   /** Opens the solution of the page, behind its two checks. */
-  pasol(t, L) { paSolOpen(paSolOf(L.props), T('Page A4 à colorier')); }
+  pasol(t, L) { paSolOpen(paSolOf(L.props), T('Ma photo mystère')); }
 });
 
 Object.assign(IN, {

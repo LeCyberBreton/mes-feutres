@@ -4,7 +4,7 @@
 
 ### `page-a4-size.js`
 
-« Page A4 à colorier » : the mode « Par taille » (one range for the small zones, another for the large ones): its settings; the threshold is tried on the result, the small zones hatched on the page.
+« Ma photo mystère » : the mode « Par taille » (one range for the small zones, another for the large ones): its settings; the threshold is tried on the result, the small zones hatched on the page.
 
 - **`paSizeOn(p)`** → `boolean` — Whether the page is made by size: that mode is chosen and two ranges are ticked.
   - `p` `Object` — the props of the sheet (mode, kinds)
@@ -18,7 +18,7 @@
 
 ### `page-a4-size-done.js`
 
-« Page A4 à colorier » : the step « Répartir les feutres » of the mode « Par taille »: the small zones hatched on the page itself, the threshold to try without computing the zones again, and the check that must be given before the page can be saved.
+« Ma photo mystère » : the step « Répartir les feutres » of the mode « Par taille »: the small zones hatched on the page itself, the threshold to try without computing the zones again, and the check that must be given before the page can be saved.
 
 - **`paSizeCount(sz, th)`** → `{small: number, big: number}` — How many zones of the preview are small at a threshold.
   - `sz` `{zones: Float32Array}` — the preview of the result
@@ -57,7 +57,7 @@ The small zones hatched right on the page to colour (mode « Par taille »), on 
 
 ### `page-a4-html.js`
 
-« Page A4 à colorier » : what the sheet shows at each step (settings, calculation, result).
+« Ma photo mystère » : what the sheet shows at each step (settings, calculation, result).
 
 - **`paRow(label, seg)`** → `string` — One line of settings: a label and a switch between choices.
   - `label` `string` — the setting
@@ -73,7 +73,7 @@ The small zones hatched right on the page to colour (mode « Par taille »), on 
 
 ### `page-a4-warp-lock.js`
 
-« Page A4 à colorier » : the straightening with the proportions of an A4 sheet (portrait or landscape). The zone is then a rectangle of the photo: a drag inside moves it, a drag on a corner slides that corner along the diagonal, the opposite corner staying in place. Corners in fractions of the photo, as `p.quad`.
+« Ma photo mystère » : the straightening with the proportions of an A4 sheet (portrait or landscape). The zone is then a rectangle of the photo: a drag inside moves it, a drag on a corner slides that corner along the diagonal, the opposite corner staying in place. Corners in fractions of the photo, as `p.quad`.
 
 - **`PA_WMODE`** — Width over height of the zone in each mode of the straightening (0 = free corners).
 - **`PA_WMIN`** — Smallest side of a locked zone, as a share of the smaller side of the photo.

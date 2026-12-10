@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres
-"""Rule: « Page A4 à colorier » turns a photo into a numbered page, which can be saved as a PDF or an SVG and kept as a project."""
+"""Rule: « Ma photo mystère » turns a photo into a numbered page, which can be saved as a PDF or an SVG and kept as a project."""
 import shutil
 import tempfile
 
@@ -69,14 +69,14 @@ class PageA4(helpers.AppCase):
         page.keyboard.press('Escape')
         page.wait_for_selector('.sheet', state='detached')
         self.assertEqual(page.locator('.pj-card').count(), 1)
-        self.assertIn('Page A4', page.inner_text('.pj-card b'))
+        self.assertIn('Photo mystère', page.inner_text('.pj-card b'))
 
     def test_the_english_page_speaks_english(self):
         """The title and the floating button are translated."""
         page = self.open_page(locale='en-US')
         page.click('[data-act="tab"][data-k="pro"]')
         page.click('.pj-cl[data-act="pa"]')
-        self.assertIn('A4 coloring page', page.inner_text('.sh-title h2'))
+        self.assertIn('My mystery photo', page.inner_text('.sh-title h2'))
         self.assertEqual(page.inner_text('.pa-fab').strip(), 'Choose a photo')
 
     def test_the_calculation_runs_in_a_worker(self):

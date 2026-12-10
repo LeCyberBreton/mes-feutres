@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file « Page A4 à colorier » : the mode « Par taille » (one range for the small zones, another for the large
+ * @file « Ma photo mystère » : the mode « Par taille » (one range for the small zones, another for the large
  * ones): its settings; the threshold is tried on the result, the small zones hatched on the page.
  */
 

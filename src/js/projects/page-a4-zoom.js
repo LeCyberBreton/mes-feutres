@@ -15,7 +15,7 @@ const PA_ZOOMS = [1, 2, 4];
  */
 function paZoomHTML(p) {
   const seg = pjSeg('pazoomz', String(p.z), PA_ZOOMS.map(z => [String(z), z === 1 ? T('Page entière') : '×' + z]));
-  return `<div class="pa-zbar">${seg}</div><div class="pa-zbox z${p.z}" data-r="zbox"><img class="pa-zimg" src="${esc(p.src)}" alt="${esc(p.name || T('Page A4 à colorier'))}"></div>`;
+  return `<div class="pa-zbar">${seg}</div><div class="pa-zbox z${p.z}" data-r="zbox"><img class="pa-zimg" src="${esc(p.src)}" alt="${esc(p.name || T('Ma photo mystère'))}"></div>`;
 }
 
 /** Layer kind "pazoom": a page to colour, enlarged (props: src, name). Touching the picture zooms in. */
@@ -23,7 +23,7 @@ KINDS.pazoom = {
   draw(L) {
     L.sheet.classList.add('tall');
     L.props.z = L.props.z || 1;
-    L.sheet.innerHTML = head(esc(L.props.name || T('Page A4 à colorier')), null) + `<div class="pa-zoom">${paZoomHTML(L.props)}</div>`;
+    L.sheet.innerHTML = head(esc(L.props.name || T('Ma photo mystère')), null) + `<div class="pa-zoom">${paZoomHTML(L.props)}</div>`;
   },
   update() { }                                        /* zooming moves the picture in place (paZoomTo) */
 };
@@ -48,7 +48,7 @@ function paZoomTo(L, z, fx, fy) {
 
 Object.assign(ACT, {
   /** Opens the page just computed, enlarged. */
-  pazoom(t, L) { if (L.props.url) openLayer('pazoom', { src: L.props.url, name: T('Page A4 à colorier') }); },
+  pazoom(t, L) { if (L.props.url) openLayer('pazoom', { src: L.props.url, name: T('Ma photo mystère') }); },
   /** Chooses the zoom level. */
   pazoomz(t, L) { paZoomTo(L, +t.dataset.v || 1); }
 });

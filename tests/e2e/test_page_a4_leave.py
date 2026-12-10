@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres
-"""Rule: a « Page A4 à colorier » that is not yet a project is never closed without asking."""
+"""Rule: a « Ma photo mystère » that is not yet a project is never closed without asking."""
 import shutil
 import tempfile
 

@@ -15,7 +15,7 @@ Source tree of the application (JavaScript). The build concatenates the files in
 - [`data/`](data/index.md) — Application state, persistence and sync: settings, the patch engine, the saving queue, local / Claude storage, backups and merging. *(15 files, 44 items)*
 - [`model/`](model/index.md) — The collection as the screens see it: products, sets and markers built from the catalogue and the state, plus every query on them. *(22 files, 87 items)*
 - [`exporters/`](exporters/index.md) — Files the person takes away: CSV table, printable PDF colour chart and the hand-off of a file to the device. *(6 files, 13 items)*
-- [`mystery/`](mystery/index.md) — Offline photo to numbered A4 colouring page (SVG and PDF): colours, zones, vector tracing, output. *(67 files, 178 items)*
+- [`mystery/`](mystery/index.md) — Offline photo to numbered A4 colouring page (SVG and PDF): colours, zones, vector tracing, output. *(69 files, 183 items)*
 - [`ui/`](ui/index.md) — Everything drawn on screen: layers (sheets), the home screen, each sheet kind, the click / input handlers and the global listeners. *(110 files, 324 items)*
 - [`projects/`](projects/index.md) — Projects: a photo of a printed colour chart becomes a list of the closest markers you own. *(61 files, 304 items)*
 - [`calibrate/`](calibrate/index.md) — « Mesurer ma gamme »: read the real colour of the ink of your own markers from a photo of strokes on white paper, and keep it as the colour of each marker. *(9 files, 32 items)*

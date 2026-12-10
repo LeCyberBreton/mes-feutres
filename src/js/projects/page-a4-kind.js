@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file Layer kind « pa »: the sheet « Page A4 à colorier » (photo to a numbered colouring page).
+ * @file Layer kind « pa »: the sheet « Ma photo mystère » (photo to a numbered colouring page).
  */
 
 /**
@@ -19,7 +19,7 @@ KINDS.pa = {
     L.sheet.classList.add('mid');
     L.props = Object.assign({ step: 'set', kinds: paStartKinds(), touch: !!pjStartExtra().pa, img: null, thumb: '', tok: 0, url: '', res: null, saved: false }, PA_OPT, paPrefGet(), L.props);
     L.sheet.classList.add('pa-sh');
-    L.sheet.innerHTML = head(T('Page A4 à colorier'), '').replace('<div class="tt">', '<span data-r="paback"></span><div class="tt">') + '<div class="sh-scroll" data-r="body"></div><div data-r="pafab"></div>';
+    L.sheet.innerHTML = head(T('Ma photo mystère'), '').replace('<div class="tt">', '<span data-r="paback"></span><div class="tt">') + '<div class="sh-scroll" data-r="body"></div><div data-r="pafab"></div>';
     this.update(L);
   },
   update(L) {
