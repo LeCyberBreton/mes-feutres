@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="icon-512.png" width="112" alt="Mes feutres icon: a grid of glowing neon dots on black, with a drawing marker in place of the last dot">
+<img src="assets/icon-512.png" width="112" alt="Mes feutres icon: a grid of glowing neon dots on black, with a drawing marker in place of the last dot">
 
 # Mes feutres · My markers
 
@@ -102,7 +102,7 @@ python3 build.py                         # writes the site to dist/public/
 python3 -m http.server -d dist/public    # then open http://localhost:8000
 ```
 
-`build.py` bundles the small files of `src/` into one `index.html`, together with the service worker, the manifest and the icons. Cloudflare Workers serves `dist/public/`, which it builds itself from the `main` branch (`wrangler.jsonc`). The built files at the root of this repository (`index.html`, `en.js`, `sw.js`, `manifest.webmanifest`, icons) were the copy served at the former GitHub Pages address, which is now switched off: nothing serves them any more.
+`build.py` bundles the small files of `src/` into one `index.html`, together with the service worker, the manifest and the icons. Cloudflare Workers serves `dist/public/`, which it builds itself from the `main` branch (`wrangler.jsonc`). The built site is not kept in the repository: `dist/` is ignored by git.
 
 | Path | What it holds |
 |---|---|

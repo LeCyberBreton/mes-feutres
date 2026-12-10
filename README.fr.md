@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="icon-512.png" width="112" alt="Icône de Mes feutres : une grille de pastilles néon lumineuses sur fond noir, avec un feutre de dessin à la place de la dernière pastille">
+<img src="assets/icon-512.png" width="112" alt="Icône de Mes feutres : une grille de pastilles néon lumineuses sur fond noir, avec un feutre de dessin à la place de la dernière pastille">
 
 # Mes feutres · My markers
 
@@ -102,7 +102,7 @@ python3 build.py                         # écrit le site dans dist/public/
 python3 -m http.server -d dist/public    # puis ouvre http://localhost:8000
 ```
 
-`build.py` assemble les petits fichiers de `src/` en un seul `index.html`, avec le service worker, le manifeste et les icônes. Cloudflare Workers sert `dist/public/`, qu’il construit lui-même depuis la branche `main` (`wrangler.jsonc`). Les fichiers construits à la racine de ce dépôt (`index.html`, `en.js`, `sw.js`, `manifest.webmanifest`, icônes) étaient la copie servie à l’ancienne adresse GitHub Pages, désormais désactivée : plus rien ne les sert.
+`build.py` assemble les petits fichiers de `src/` en un seul `index.html`, avec le service worker, le manifeste et les icônes. Cloudflare Workers sert `dist/public/`, qu’il construit lui-même depuis la branche `main` (`wrangler.jsonc`). Le site construit n’est pas gardé dans le dépôt : `dist/` est ignoré par git.
 
 | Chemin | Contenu |
 |---|---|
