@@ -37,6 +37,19 @@ Tone of the lines: the colour of the frame, the outlines and the digits of a pag
 - **`mysToneCan(pdf)`** → `boolean` — True when the tone of this PDF can be changed (written by 2.35 or later).
   - `pdf` `Uint8Array` — PDF bytes
 
+### `white.js`
+
+Numbers of the zones left white (paper or white marker): kept apart in the SVG and the PDF so that they can be hidden and shown again without drawing the page again.
+
+- **`mysIsWhite(c)`** → `boolean` — True for a palette entry that colours nothing visible: the paper, or a marker that is white.
+  - `c` `?{lab: number[], paper: (boolean|undefined)}` — palette entry
+- **`mysWhiteSvg(svg, hide)`** → `string` — The SVG of a page with the numbers of the white zones hidden or shown.
+  - `svg` `string` — page SVG
+  - `hide` `boolean` — true to hide them
+- **`mysWhitePdf(pdf, hide)`** → `Uint8Array` — The PDF of a page with the numbers of the white zones hidden or shown: in their marked block each stroke « S » becomes « n » (path not painted) or back, so no byte moves.
+  - `pdf` `Uint8Array` — PDF written by mysPdf
+  - `hide` `boolean` — true to hide them
+
 ### `font.js`
 
 Single-stroke digit font for the zone numbers (no font file, identical on every printer).
@@ -57,7 +70,7 @@ Single-stroke digit font for the zone numbers (no font file, identical on every 
 
 Zone numbers: one per zone, at the spot found by the merge step.
 
-- **`mysNumbers(st)`** → `{list: Array<{x: number, y: number, k: number, s: string, zone: number}>, miss: number}` — Place the number of every zone that has a spot. The merge step already removed the zones that are too small; zones still without a spot (merge pass limit reached) are counted in `miss` rather than given an illegible number.
+- **`mysNumbers(st)`** → `{list: Array<{x: number, y: number, k: number, s: string, zone: number, white: boolean}>, miss: number}` — Place the number of every zone that has a spot. The merge step already removed the zones that are too small; zones still without a spot (merge pass limit reached) are counted in `miss` rather than given an illegible number.
   - `st` `Object` — state (zones, spots, plan, o, w)
 
 ### `legend.js`
@@ -81,17 +94,5 @@ Legend back on page 1: the page was laid out for many colours (legend on page 2)
   - `o` `Object` — options (margin, gap, legW, legH)
 - **`mysLegFit(st)`** — Moves the legend to page 1 when the palette found has at most legOnPage colours and fits beside or under the picture (st.plan.lay changes; nothing else does).
   - `st` `Object` — state (plan, pal, pen, paper, o)
-
-### `draw.js`
-
-Page model in millimetres, shared by the SVG and PDF writers.
-
-- **`mysDraw(st)`** → `Object` — Convert the fitted curves to page millimetres and gather numbers and legend.
-  - `st` `Object` — state (curves, plan, o, pal, zones, peaks, w)
-
-### `svg.js`
-
-SVG writer: A4 page in millimetres, black 0.25 mm lines, <use> digits, side palette.
-
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

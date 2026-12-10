@@ -2,6 +2,14 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.40 — 2026-12-10
+
+### Ajouté
+- **Masquer les numéros des zones blanches** (papier à laisser en blanc, ou feutre blanc) sur une page « Ma photo mystère » : interrupteur au-dessus de la page, sans recalcul, modifiable dans le projet (`wn`, annulable) et retenu sur l’appareil. Pages créées à partir de la 2.40.
+
+### Modifié
+- **Couleurs des traits un cran plus foncées**, le ton clair n’étant pas visible à l’impression : beiges `#B8A07E`, `#8A7352` (par défaut), `#5C4A30` ; gris `#999999`, `#666666`, `#3D3D3D`. Les projets existants (2.35 et après) prennent la nouvelle valeur de leur ton à l’ouverture.
+
 ## 2.39 — 2026-12-10
 
 ### Modifié

@@ -88,7 +88,7 @@ The tone of the lines of a page project, changed after it was saved: the project
 - **`paProjToneHTML(p, pg)`** → `string` — The tone swatches above the page of a project ("" while the page is read or when it is elsewhere), or the line that says why the tone cannot change.
   - `p` `Object` — the project
   - `pg` `?(Object|number)` — the page kept on the device
-- **`paProjToneSync(L, p)`** — Brings the page kept on the device to the tone of its project: SVG, PDF and solution rewritten (same PDF length), kept again; the thumbnail is made again once the page is shown (pg.thumb).
+- **`paProjToneSync(L, p)`** — Brings the page kept on the device to the look of its project (tone, numbers of the white zones): SVG, PDF and solution rewritten (same PDF length), kept again; the thumbnail is made again once the page is shown (pg.thumb).
   - `L` `Layer` — the sheet « proj »
   - `p` `Object` — the project
 - **`paProjThumb(L, p)`** — Makes the thumbnail of the project again from the page shown, once it is drawn (after a change of tone).

@@ -23,5 +23,9 @@
   "Traits : {0}": "Lines: {0}",
   "Une zone plus petite que ce seuil, en mm², prend un feutre des petites zones. Il se règle après le calcul : les petites zones sont hachurées sur la page elle-même, le seuil se déplace sans refaire le calcul, puis tu valides avec ✓ avant d’enregistrer.": "An area smaller than this threshold, in mm², takes a marker for small areas. It is set after the calculation: the small areas are hatched on the page itself, the threshold moves without computing the page again, then you confirm with ✓ before saving.",
   "Au-dessus de la page, choisis la couleur des traits (beige ou gris). Le bouton rond enregistre le projet et l’ouvre : PDF, SVG et légende s’y trouvent. « Solution » montre le dessin déjà colorié : une question et un petit calcul t’évitent de gâcher la surprise.": "Above the page, choose the color of the lines (beige or gray). The round button saves the project and opens it: PDF, SVG and legend are there. “Solution” shows the picture already colored: a question and a little sum keep you from spoiling the surprise.",
-  "Hachuré = petites zones · ✓ pour valider": "Hatched = small areas · ✓ to confirm"
+  "Hachuré = petites zones · ✓ pour valider": "Hatched = small areas · ✓ to confirm",
+  "Masquer les numéros des zones blanches": "Hide the numbers of the white areas",
+  "Numéros des zones blanches masqués": "Numbers of the white areas hidden",
+  "Numéros des zones blanches affichés": "Numbers of the white areas shown",
+  "Attention : sur cette page, de petites zones sans numéro sont aussi à colorier avec le feutre noir.": "Note: on this page, some small areas without a number are also to be colored with the black marker."
 }

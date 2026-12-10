@@ -2,6 +2,15 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
+### `test_suppliers.py`
+
+Rule: the suppliers are a list the person edits, apart from the brands; each marker has a price and a link at each one, the cheapest is marked, and a whole set can share a price.
+
+- Two suppliers, sorted; a bad site is refused; a rename is kept; « Annuler » puts a deleted one back.
+- Prices are saved when the field is left, survive a reload, mark the best price and open links only when they are http.
+- « Même prix pour tout le coffret » fills the other markers of the set; the one with its own price keeps it.
+- Opening the suppliers brings the price and link of a set from the shopping list into « Ma boutique ».
+
 ### `test_list_fixes.py`
 
 Rule: a price typed with its currency is kept, a text that is not a price is reported, the price of a whole set can be read and taken away, and the × of the shopping list takes any marker off it, an épuisé one included.

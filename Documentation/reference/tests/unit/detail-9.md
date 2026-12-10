@@ -2,8 +2,17 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `projects-mode.test.js` (continued)
+### `projects-gammes.test.js` (continued)
 
+- the A4 page uses the chosen kinds without the glitter set, and only what you have when asked
+- a backup keeps the types and the suppliers, and the merge counts them
+
+### `projects-mode.test.js`
+
+Reading modes of a project (automatic, none, white by hand, exact): which colour each one keeps, and reading again.
+
+- a project without a mode was read with the automatic white balance; bad values count as automatic
+- each mode keeps its own colour: corrected, as photographed, white by hand, exact
 - the picture can be read again only while it is in memory and belongs to the project
 - the first reading of a screenshot is exact, of a photograph is not, of a blank page finds nothing
 - reading again keeps the places and changes the colours with the mode; hand-picked markers keep their key
@@ -85,14 +94,5 @@ The bottom bar of the home screen: its four buttons and the handlers behind them
 The title of the home screen and the switch between the collection and the projects.
 
 - the title is the mark, then « Mes » and « feutres » as two words
-- the app opens on the projects
-- the sections have a handler, and a search always shows the collection
-- in English the title speaks English
-- the counters keep their three buttons
-
-### `ui-install.test.js`
-
-Installing on a phone: which browser it is, when the invitation shows, and the steps that go with it.
-
 
 [← detail-8.md](detail-8.md) · [detail-10.md →](detail-10.md)

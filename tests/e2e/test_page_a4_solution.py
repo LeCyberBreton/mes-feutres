@@ -54,7 +54,7 @@ class PageA4Solution(helpers.AppCase):
         svg = page.evaluate("fetch(document.querySelector('.pa-sol img').src).then(r => r.text())")
         self.assertIn('<image ', svg)
         self.assertNotIn('<use ', svg)
-        self.assertIn('<g class="mys-ink" fill="none" stroke="#b8a07e"', svg)
+        self.assertIn('<g class="mys-ink" fill="none" stroke="#8a7352"', svg)
         with page.expect_download() as dl:
             page.click('[data-act="pasolsave"]')
         self.assertTrue(dl.value.suggested_filename.endswith('-solution.svg'))

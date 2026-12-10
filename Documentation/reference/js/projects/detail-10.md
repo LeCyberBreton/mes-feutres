@@ -2,8 +2,22 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
-### `page-a4-prev.js` (continued)
+### `page-a4-prefs.js`
 
+The last settings of the A4 page, kept on this device (outside the data and the backup) and given back at the next page; anything unknown or out of range is left out.
+
+- **`PA_PREF_KEY`** — localStorage key of the last settings of the A4 page.
+- **`paPrefGet(raw)`** → `Object` — The settings kept, checked one by one (only the valid ones come back).
+  - `raw` `Object` — settings to check (default: the ones kept on this device)
+- **`paPrefPut(p)`** — Keeps the settings of the sheet on this device.
+  - `p` `Object` — the props of the sheet « pa »
+- **`paPrefClear()`** — Forgets the settings kept on this device.
+
+### `page-a4-prev.js`
+
+The previous result of the A4 page, kept in memory while the sheet is open (never saved, the photo neither): « ← » keeps it, the settings can bring it back, and after a new calculation the two can be compared, each with the settings that made it.
+
+- **`PA_SNAP_KEYS`** — What makes a result: the settings it was computed with, and whether its markers were shared out.
 - **`paSnap(p)`** → `Object` — A result with the settings that made it.
   - `p` `Object` — the props of the sheet
 - **`paPutSnap(p, s)`** — Shows a result kept aside (in the tone chosen now) and its settings.
@@ -80,19 +94,5 @@ Layer kind « pasol »: the solution of a page, behind two checks (« sure? », 
 - **`paAskLeave(L)`** → `boolean` — Asks what to do when the sheet is closed on a page that is not yet a project (shown, or kept aside while the settings are changed: « Enregistrer » then saves that one).
   - `L` `Layer` — the sheet « pa »
 - **`ACT.pakeep(t, L)`** — Creates the project, then closes the question and the page.
-- **`ACT.padrop(t, L)`** — Closes the question and the page, which is lost.
 
-### `new.js`
-
-The button of the Projets page: a picture is chosen first, then what to make of it (find the markers of a printed colour chart, or a numbered A4 page to colour).
-
-- **`pjnChoice(act, icon, title, text)`** → `string` — One choice of the sheet: icon, title, what it does.
-  - `act` `string` — the action
-  - `icon` `string` — name of the icon
-  - `title` `string` — the choice
-  - `text` `string` — what it does
-- **`ACT.pjnfind(t, L)`** — The picture is a printed colour chart: its markers are looked for (a new project).
-- **`ACT.pjnpa(t, L)`** — The picture becomes an A4 page to colour: the sheet opens with the picture already given.
-
-
-[← detail-9.md](detail-9.md)
+[← detail-9.md](detail-9.md) · [detail-11.md →](detail-11.md)

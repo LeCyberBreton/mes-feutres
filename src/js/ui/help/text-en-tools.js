@@ -41,6 +41,7 @@ function helpToolsEN() {
     <li><b>Mystery coloring</b>: areas are cut into cells from 18 to 3 mm; the picture only shows once colored.</li>
     <li>The page is made on your phone, even without a connection.</li>
     <li><b>Lines</b>: above the page, choose the color of the outlines and numbers (three beiges, three grays), so they show less through the coloring. You can change it later, in the project.</li>
+    <li><b>White areas</b>: “Hide the numbers of the white areas” removes the numbers of the areas left blank or colored with a white marker.</li>
     <li>Tap the page to see it larger (<b>×2</b>, <b>×4</b>) and read the smallest numbers before printing.</li>
     <li>The round button (floppy disk) <b>saves the project</b> and opens it: there you find <b>PDF</b>, <b>SVG</b>, <b>Legend</b> (above 30 colors) and the markers to buy again (on an iPhone, “Save to Files”). The ← arrow goes back to the settings without losing the page: <b>Back to the result</b> finds it again, and after a new calculation <b>Other result</b> switches between the two so you keep the better one.</li>
     <li><b>Solution</b> shows the colored picture, after a question and a little sum; the outlines and the numbers can be hidden.</li></ul>

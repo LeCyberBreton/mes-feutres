@@ -16,19 +16,21 @@
 function paProjToneHTML(p, pg) {
   if (!pg || !pg.url) return '';
   if (!pg.can) return `<p class="hint2 pa-told">${T('Traits en noir : page créée avant la version 2.35.')}</p>`;
-  return paToneHTML(p.ik || paToneOfHex(mysToneOf(pg.svg)), 'pjtone');
+  return paToneHTML(p.ik || paToneOfHex(mysToneOf(pg.svg)), 'pjtone') + paWhiteHTML(pg.svg, !!p.wn, 'pjwn');
 }
 
 /**
- * Brings the page kept on the device to the tone of its project: SVG, PDF and solution rewritten (same
- * PDF length), kept again; the thumbnail is made again once the page is shown (pg.thumb).
+ * Brings the page kept on the device to the look of its project (tone, numbers of the white zones): SVG,
+ * PDF and solution rewritten (same PDF length), kept again; the thumbnail is made again once the page is
+ * shown (pg.thumb).
  * @param {Layer} L - the sheet « proj »
  * @param {Object} p - the project
  */
 function paProjToneSync(L, p) {
-  const pg = L.props.pg; if (!pg || !pg.url || !pg.can || !p.ik) return;
-  const hex = paToneHex(p.ik); if (mysToneOf(pg.svg) === hex) return;
-  pg.svg = mysToneSvg(pg.svg, hex); pg.pdf = mysTonePdf(pg.pdf, hex); if (pg.sol) pg.sol = mysToneSvg(pg.sol, hex);
+  const pg = L.props.pg; if (!pg || !pg.url || !pg.can) return;
+  const hex = p.ik ? paToneHex(p.ik) : '';
+  const svg = mysWhiteSvg(hex ? mysToneSvg(pg.svg, hex) : pg.svg, !!p.wn); if (svg === pg.svg) return;
+  pg.svg = svg; pg.pdf = mysWhitePdf(hex ? mysTonePdf(pg.pdf, hex) : pg.pdf, !!p.wn); if (pg.sol && hex) pg.sol = mysToneSvg(pg.sol, hex);
   URL.revokeObjectURL(pg.url); pg.url = URL.createObjectURL(new Blob([pg.svg], { type: 'image/svg+xml' }));
   paKeepPut(p.id, pg); pg.thumb = true;
 }
@@ -53,5 +55,10 @@ Object.assign(ACT, {
   pjtone(t, L) {
     const p = pjGet(L.props.id), k = paToneKey(t.dataset.v); if (!p || p.ik === k) return;
     paToneSet(k); changeU({ j: { [p.id]: { ik: k } } }, T('Traits : {0}', paToneName(k).toLowerCase()));
+  },
+  /** Hides or shows the numbers of the white zones of the page of the open project (can be undone). */
+  pjwn(t, L) {
+    const p = pjGet(L.props.id); if (!p) return;
+    const wn = p.wn ? 0 : 1; paWhiteSet(!!wn); changeU({ j: { [p.id]: { wn } } }, wn ? T('Numéros des zones blanches masqués') : T('Numéros des zones blanches affichés'));
   }
 });

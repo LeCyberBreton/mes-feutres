@@ -7,16 +7,27 @@
 /**
  * Markup of the zone numbers: one <use> per digit.
  * @param {Object} d page model from mysDraw
+ * @param {boolean} white true for the numbers of the white zones, false for the others
  * @returns {string} SVG fragment
  */
-function mysSvgNums(d) {
+function mysSvgNums(d, white) {
   const f = (v) => mysFmt(Math.round(v * 100));
-  return d.nums.map((n) => n.s.split('').map((ch, i) => {
+  return d.nums.filter((n) => !!n.white === white).map((n) => n.s.split('').map((ch, i) => {
     const k = n.k || 1, x = f(n.x + i * k * d.glyphs.adv), y = f(n.y);
     const at = k === 1 ? '" x="' + x + '" y="' + y : '" transform="matrix(' +
       f(k) + ' 0 0 ' + f(k) + ' ' + x + ' ' + y + ')';
     return '<use xlink:href="#d' + ch + at + '"/>';
   }).join('')).join('');
+}
+
+/**
+ * The numbers of the white zones in their own group, which can be hidden (mysWhiteSvg).
+ * @param {Object} d page model from mysDraw
+ * @returns {string} SVG fragment, "" when there is none
+ */
+function mysSvgWhite(d) {
+  const u = mysSvgNums(d, true);
+  return u && '<g class="mys-wn" stroke-width="' + d.o.numStroke + '">' + u + '</g>';
 }
 
 /**
@@ -54,7 +65,8 @@ function mysSvg(d) {
     '<rect x="' + f(b.x) + '" y="' + f(b.y) + '" width="' + f(b.w) + '" height="' + f(b.h) +
       '" stroke-width="' + sw + '" stroke-linejoin="miter"/>',
     '<path stroke-width="' + sw + '" d="' + paths + '"/>',
-    '<g stroke-width="' + d.o.numStroke + '">' + mysSvgNums(d) + '</g></g>',
+    '<g stroke-width="' + d.o.numStroke + '">' + mysSvgNums(d, false) + '</g>' +
+      mysSvgWhite(d) + '</g>',
     d.two ? '' : mysSvgLegG(d),
     '</svg>',
   ].join('\n');

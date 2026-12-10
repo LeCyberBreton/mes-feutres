@@ -29,8 +29,8 @@ test('ranges come back only when this collection has them', () => {
 
 test('an unknown tone falls back to medium beige; a colour of the tones gives its key back', () => {
   assert.equal(A.paToneKey('zz'), 'b2');
-  assert.equal(A.paToneHex('g3'), '#666666');
-  assert.equal(A.paToneOfHex('#B8A07E'), 'b2');
+  assert.equal(A.paToneHex('g3'), '#3d3d3d');
+  assert.equal(A.paToneOfHex('#B8A07E'), 'b1');
   assert.equal(A.paToneOfHex('#000000'), '');
 });
 

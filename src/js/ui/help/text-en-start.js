@@ -14,10 +14,10 @@ function helpStartEN(local) {
   a.push(['book', 'What is this app for?', `
     <p><b>My markers</b> is your notebook for coloring markers: free, no account, no ads. Each set (GuangNa, Flysea, Languo, Chen Rui…) is stored with all its numbers, shown as dots in the marker’s color.</p>
     <p>For each number, you note how many spares you have <b>in stock</b>, whether it is <b>out of stock</b> (you no longer have it) and whether you want to <b>buy it again</b>. A photo of a coloring page tells you which markers in your collection come closest.</p>${local ? '\n    <p>Your data stays <b>on this device</b>: nothing is sent, nothing is tracked.</p>' : ''}${legendHTML()}`, true]);
-  a.push(['spark', 'What’s new in version 2.39', `
+  a.push(['spark', 'What’s new in version 2.40', `
     <ul>
-    <li><b>My mystery photo</b>: the new name of “A4 coloring page”.</li>
-    <li>The page is calculated faster (about 15 to 19% depending on the detail level), for exactly the same page.</li></ul>
+    <li><b>My mystery photo</b>: the six line colors are one step darker, so they stay visible once printed.</li>
+    <li>New switch: <b>hide the numbers of the white areas</b>.</li></ul>
     <p>Earlier versions: at the bottom of this guide, <b>About and license</b> › <b>Release notes</b>.</p>`]);
   a.push(['search', 'Finding a marker', `
     <p>On the home screen, tap a set to open it. In the search bar, type a <b>number</b> (e.g. 612), a <b>color</b> (e.g. “blue”) or a word from your <b>notes</b>.</p>

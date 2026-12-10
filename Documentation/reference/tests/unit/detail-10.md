@@ -2,7 +2,16 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
-### `ui-install.test.js` (continued)
+### `ui-home-tabs.test.js` (continued)
+
+- the app opens on the projects
+- the sections have a handler, and a search always shows the collection
+- in English the title speaks English
+- the counters keep their three buttons
+
+### `ui-install.test.js`
+
+Installing on a phone: which browser it is, when the invitation shows, and the steps that go with it.
 
 - the device and its browser are told apart
 - a phone in the browser is invited to install; a computer, the installed app, a file and the artifact are not

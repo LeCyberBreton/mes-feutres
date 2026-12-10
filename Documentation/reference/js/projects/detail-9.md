@@ -5,6 +5,7 @@
 ### `page-a4-proj-tone.js` (continued)
 
 - **`ACT.pjtone(t, L)`** — Chooses the tone of the lines of the page of the open project (can be undone; kept for the next pages).
+- **`ACT.pjwn(t, L)`** — Hides or shows the numbers of the white zones of the page of the open project (can be undone).
 
 ### `page-a4-sol.js`
 
@@ -55,6 +56,20 @@ Tone of the lines of an A4 page (frame, outlines and digits): six beiges and gre
   - `k` `string` — tone key
 - **`ACT.patone(t, L)`** — Chooses the tone of the lines of the page just computed (kept for the next pages).
 
+### `page-a4-white.js`
+
+The switch « hide the numbers of the white zones » above a page, and the choice of this device.
+
+- **`PA_WHITE_KEY`** — localStorage key of the choice (a setting of this device, outside the data and the backup).
+- **`paWhiteGet()`** → `boolean` — Whether the numbers of the white zones were hidden the last time.
+- **`paWhiteSet(hide)`** — Keeps the choice.
+  - `hide` `boolean` — true to hide the numbers
+- **`paWhiteHTML(svg, hide, act)`** → `string` — The switch, "" for a page without numbers in white zones. With a black lead noted « zones without number » in the legend, hidden white zones have no number either: a line says so.
+  - `svg` `string` — the page shown
+  - `hide` `boolean` — true when they are hidden
+  - `act` `string` — action of the switch (« pawn » before the project, « pjwn » in the project)
+- **`ACT.pawn(t, L)`** — Hides or shows the numbers of the white zones of the page just computed.
+
 ### `page-a4-fab.js`
 
 The floating button of the A4 page: in the settings, « Choisir une photo » then « Calculer la page »; on the result, ✓ to check the sharing out of the markers, then the floppy disk that saves the project and opens it; and the arrow back to the settings.
@@ -78,21 +93,5 @@ The floating button of the A4 page: in the settings, « Choisir une photo » the
 - **`ACT.pamore(t, L)`** — Opens or folds « Plus d'options ».
 - **`ACT.padefault(t, L)`** — Back to the settings of a first page (and forgets the ones kept on this device).
 
-### `page-a4-prefs.js`
-
-The last settings of the A4 page, kept on this device (outside the data and the backup) and given back at the next page; anything unknown or out of range is left out.
-
-- **`PA_PREF_KEY`** — localStorage key of the last settings of the A4 page.
-- **`paPrefGet(raw)`** → `Object` — The settings kept, checked one by one (only the valid ones come back).
-  - `raw` `Object` — settings to check (default: the ones kept on this device)
-- **`paPrefPut(p)`** — Keeps the settings of the sheet on this device.
-  - `p` `Object` — the props of the sheet « pa »
-- **`paPrefClear()`** — Forgets the settings kept on this device.
-
-### `page-a4-prev.js`
-
-The previous result of the A4 page, kept in memory while the sheet is open (never saved, the photo neither): « ← » keeps it, the settings can bring it back, and after a new calculation the two can be compared, each with the settings that made it.
-
-- **`PA_SNAP_KEYS`** — What makes a result: the settings it was computed with, and whether its markers were shared out.
 
 [← detail-8.md](detail-8.md) · [detail-10.md →](detail-10.md)

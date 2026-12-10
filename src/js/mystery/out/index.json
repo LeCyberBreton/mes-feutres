@@ -1,4 +1,4 @@
 {
   "about": "Page output: digit font, number placement, legend, SVG and hand-written PDF writers, preview.",
-  "order": ["fmt.js", "tone.js", "font.js", "numbers.js", "legend.js", "legfit.js", "draw.js", "svg.js", "pdfdraw.js", "pdf.js", "preview.js", "solution.js"]
+  "order": ["fmt.js", "tone.js", "white.js", "font.js", "numbers.js", "legend.js", "legfit.js", "draw.js", "svg.js", "pdfdraw.js", "pdf.js", "preview.js", "solution.js"]
 }
