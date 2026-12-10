@@ -13,6 +13,7 @@ What must never be published, and how a version is released. Checked by `test_re
 - **No secret** in any file: no token, key or password. A test scans for the usual patterns. Never paste a token into a command that is logged.
 - **No other application's name, code or data.** The code, the tests and these pages do not name the application the first colours were read from (a test searches for it), and nothing of it is copied: the code is written from the problem. The catalogue colours are approximate, and the person's own colour always wins.
 - **Licence**: AGPL-3.0-only. Every source file carries the two licence lines, `LICENSE` is copied into every output and the About sheet links to the source code.
+- **Third-party material**: anything that comes from elsewhere (data, a picture, a table of numbers) gets a credit next to it and a line in `THIRD-PARTY.md`, which is copied next to `LICENSE`. Code is only mixed in under a licence compatible with the AGPL (MIT, BSD, Apache-2.0…), and only after checking it.
 - **No dependency at run time.** Do not add a library, a font, an analytics script or a remote image: the page works offline and calls no server.
 
 ## Versions
