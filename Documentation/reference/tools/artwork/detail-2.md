@@ -5,6 +5,7 @@
 ### `screens_flows.py` (continued)
 
 - **`scroll_to(page, selector, block)`** — Scrolls the open sheet (or the page) so that an element is at its top or at its bottom.
+- **`collection(page)`** — Shows the Collection side of the home screen (the app opens on Projects).
 - **`home(page, path)`** — The home screen: counters, search, the first sets.
 - **`open_set(page)`** — Opens the sheet of the first product (GuangNa) on its set of 360.
 - **`set_sheet(page, path)`** — A set: the dots, with the stock, favourite and shopping marks on them.

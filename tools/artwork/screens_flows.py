@@ -12,13 +12,21 @@ def scroll_to(page, selector, block='start'):
     page.eval_on_selector(selector, "(e, b) => e.scrollIntoView({block: b})", block)
 
 
+def collection(page):
+    """Shows the Collection side of the home screen (the app opens on Projects)."""
+    page.click('.bbar [data-act="tab"][data-k="col"]')
+    page.wait_for_selector('#app .pcard')
+
+
 def home(page, path):
     """The home screen: counters, search, the first sets."""
+    collection(page)
     save(page, path)
 
 
 def open_set(page):
     """Opens the sheet of the first product (GuangNa) on its set of 360."""
+    collection(page)
     page.click('#app .pcard >> nth=0')
     page.wait_for_selector('.sheet .dotb')
 

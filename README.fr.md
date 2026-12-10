@@ -16,7 +16,7 @@ Sans compte · Sans publicité · Sans suivi · Fonctionne hors connexion · Fra
 <table>
 <tr>
 <td align="center"><img src="docs/img/fr/home.png" width="170" alt="Écran d’accueil"><br><sub>Ta collection</sub></td>
-<td align="center"><img src="docs/img/fr/photo.png" width="170" alt="Le bouton image de Projets : une photo de guitare et deux choix, trouver ses feutres ou en faire une page A4"><br><sub>Une image, deux usages</sub></td>
+<td align="center"><img src="docs/img/fr/photo.png" width="170" alt="Le bouton image de Projets : une photo de guitare et deux choix, trouver ses feutres ou en faire une photo mystère"><br><sub>Une image, deux usages</sub></td>
 <td align="center"><img src="docs/img/fr/marker.png" width="170" alt="Un feutre avec son prix chez deux fournisseurs ; un troisième ne le vend pas"><br><sub>Prix par fournisseur</sub></td>
 <td align="center"><img src="docs/img/fr/cart.png" width="170" alt="La liste à racheter répartie entre deux fournisseurs, port compris"><br><sub>Liste par fournisseur</sub></td>
 </tr>
@@ -48,6 +48,7 @@ Des coffrets de 120, 234 ou 360 feutres numérotés, c’est facile à acheter e
 - **Faire à ton idée.** Favoris et notes, éditeur de couleur pour corriger une pastille, tes propres coffrets, et **Mesurer ma gamme** (colorie une pastille avec chaque feutre, photographie la feuille, et l’appli retient la vraie couleur de l’encre). Supprime un coffret après une double confirmation ; ⋯ › *Coffrets supprimés* le remet.
 - **Combiner des gammes, choisir par taille.** Coche acryliques, gel pens, alcool… pour un même coloriage ; le pailleté n’est jamais choisi tout seul, tu l’ajoutes à la main. *Par couleur* prend le feutre le plus proche, *par taille* donne le gel aux petites zones et l’acrylique aux grandes. Des visites guidées par thème l’expliquent (Menu ⋯ › Visites guidées).
 - **Ma photo mystère.** Dans **Projets**, transforme une photo en page A4 numérotée prête à imprimer (PDF ou SVG), avec la légende des feutres que tu possèdes, de 6 à 99 couleurs (au-delà de 30, la légende a sa propre page). Choisis la finesse, de *Normal* à *Précis* (petites zones, traits fins et clairs gardés) et *Ultra* (les plus petites zones, à la loupe), ou *Vitrail* ; ajoute le **coloriage mystère** (zones découpées en cellules de 18 à 3 mm, le dessin n’apparaît qu’une fois colorié ; aux plus petites, les chiffres se lisent à la loupe) ; **redresse** une photo prise de biais, ou cadre-la au format **A4 portrait** ou **A4 paysage** (la zone garde les proportions de la feuille : on la déplace en la faisant glisser, un coin l’agrandit selon la diagonale). Contours et chiffres sont **beige ou gris** au choix (six tons, modifiables ensuite dans le projet) pour se faire discrets sous la couleur ; un bouton rond enregistre le projet et l’ouvre. Le projet garde la page vide, et **Solution** montre le dessin déjà colorié, derrière un « tu es sûr ? » et un petit calcul au hasard, pour que la surprise ne soit pas gâchée par accident ; un interrupteur masque ses contours et ses numéros.
+- **Colorier, cocher, partager.** Dans un projet, touche un numéro une fois colorié : les couleurs qui restent passent en tête, une barre montre l’avancement et **Marquer terminé** clôt le projet. **À la table** liste ses feutres en gros caractères, dans l’ordre de tes boîtes. Le bouton de partage fait d’un projet une image (PNG) à envoyer ou garder, faite sur le téléphone.
 - **Privé par conception.** Pas de compte, pas d’analyse, aucune requête réseau : tes données restent dans ton navigateur et tes photos ne quittent jamais ton téléphone. Sauvegarde dans un fichier et restaure (ouvrir la sauvegarde d’un autre montre ce qu’elle changerait). Fonctionne hors connexion, s’installe sur l’écran d’accueil, thème néon, clair ou automatique, français et anglais, et une visite guidée d’une minute.
 
 ## De la photo à la page à colorier
@@ -101,7 +102,7 @@ python3 build.py                         # écrit le site dans dist/public/
 python3 -m http.server -d dist/public    # puis ouvre http://localhost:8000
 ```
 
-`build.py` assemble les petits fichiers de `src/` en un seul `index.html`, avec le service worker, le manifeste et les icônes. Cloudflare Workers sert `dist/public/`, qu’il construit lui-même depuis la branche `main` (`wrangler.jsonc`). Les fichiers construits à la racine de ce dépôt (`index.html`, `en.js`, `sw.js`, `manifest.webmanifest`, icônes) sont la copie servie à l’ancienne adresse GitHub Pages ; ils disparaîtront quand ce site sera désactivé.
+`build.py` assemble les petits fichiers de `src/` en un seul `index.html`, avec le service worker, le manifeste et les icônes. Cloudflare Workers sert `dist/public/`, qu’il construit lui-même depuis la branche `main` (`wrangler.jsonc`). Les fichiers construits à la racine de ce dépôt (`index.html`, `en.js`, `sw.js`, `manifest.webmanifest`, icônes) étaient la copie servie à l’ancienne adresse GitHub Pages, désormais désactivée : plus rien ne les sert.
 
 | Chemin | Contenu |
 |---|---|
@@ -135,7 +136,7 @@ Signalements, idées et corrections sont les bienvenus dans les [tickets](https:
 
 Mes feutres est un logiciel libre sous **licence publique générale GNU Affero v3.0** (AGPL-3.0-only) : tu peux l’utiliser, l’étudier, le modifier et le partager. Si tu partages une version modifiée, ou si tu la fais fonctionner pour d’autres sur un serveur, tu dois leur proposer ton code source sous la même licence et indiquer ce que tu as changé. En bref, il reste libre pour tout le monde. L’appli est fournie sans garantie. Le texte complet est dans [LICENSE](LICENSE) (en anglais, seule version qui fait foi), et dans l’appli elle-même (⋯ › À propos et licence).
 
-Copyright (C) 2026 LeCyberBreton. Aucun code tiers n’est inclus.
+Copyright (C) 2026 LeCyberBreton. Aucune librairie tierce n’est incluse ; les quelques éléments venus d’ailleurs (les largeurs de caractères d’Helvetica des exports PDF, une photo de démonstration, des données de test) sont listés dans [THIRD-PARTY.md](THIRD-PARTY.md).
 
 ## Marques
 
