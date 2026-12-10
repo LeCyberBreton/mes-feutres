@@ -58,5 +58,27 @@ The plain box, minimum and maximum filters, as they were before they were made f
   - `r` `number` — radius
   - `max` `boolean` — true for the maximum
 
+### `plain-grid.js`
+
+The plain bilateral pass and distance transform, as they were before 2.39: the tests require the faster ones to give the same values, to the last bit.
+
+- **`plainSmooth1(g, sigma, k)`** → `{w: number, h: number, rgb: Uint8ClampedArray}` — Plain bilateral pass, 5 x 5 taps `k` pixels apart, weights multiplied at every tap.
+  - `g` `{w: number, h: number, rgb: Uint8ClampedArray}` — grid
+  - `sigma` `number` — range sigma in L1 colour units
+  - `k` `number` — tap spacing
+- **`plainEdt2(edt1, f, w, h)`** → `Float32Array` — Plain separable distance transform: columns one at a time, then rows (mysEdt1 does the 1D part).
+  - `edt1` `function` — the module's mysEdt1
+  - `f` `Float32Array` — 0 at seeds, 1e20 elsewhere (modified)
+  - `w` `number` — width
+  - `h` `number` — height
+
+### `plain-merge.js`
+
+The merge loop as it was before 2.39: zones and distance map computed again over the whole grid after every pass. The tests require the incremental loop to end in the same state.
+
+- **`plainMergeLoop(m, st)`** — Plain merge loop (whole mysFlood and mysDist at every pass).
+  - `m` `Object` — module functions from load()
+  - `st` `Object` — state (lab, w, h, o, plan, pal, pde)
+
 
 [← index.md](index.md)

@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file « Page A4 à colorier » : loading the photo and running the calculation.
+ * @file « Ma photo mystère » : loading the photo and running the calculation.
  */
 
 /**

@@ -6,9 +6,10 @@ const a = [];
 a.push(['book', 'À quoi sert cette appli ?', `
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>${local ? '\n    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>' : ''}${legendHTML()}`, true]);
-a.push(['spark', 'Nouveautés de la version 2.38', `
+a.push(['spark', 'Nouveautés de la version 2.39', `
     <ul>
-    <li><b>Partager un projet en image</b> : le bouton de partage en haut d’un projet prépare une image lisible (nom, chaque numéro avec son feutre et son coffret, avancement si tu veux, miniature si tu veux), à envoyer depuis le téléphone ou à enregistrer en PNG. Elle est faite sur l’appareil.</li></ul>
+    <li><b>Ma photo mystère</b> : c’est le nouveau nom de « Page A4 à colorier ».</li>
+    <li>Le calcul de la page est plus rapide (environ 15 à 19 % selon la finesse), pour exactement la même page.</li></ul>
     <p>Versions précédentes : en bas de cette aide, <b>À propos et licence</b> › <b>Notes de version</b>.</p>`]);
 a.push(['search', 'Retrouver un feutre', `
     <p>Sur l’accueil, touche un coffret pour l’ouvrir. Dans la barre de recherche, tape un <b>numéro</b> (ex. 612), une <b>couleur</b> (ex. « bleu ») ou un mot de tes <b>notes</b>.</p>
@@ -49,15 +50,15 @@ a.push(['camera', 'Trouver les feutres d’un coloriage', `
     <ul><li>Dans <b>Projets</b> (barre du bas), touche le bouton image, prends ou choisis une photo, puis « Trouver les feutres d’un coloriage » (ou ⋯ › Photo d’un nuancier).</li>
     <li>Chaque pastille repérée reçoit un feutre proposé, avec son degré de ressemblance. Si le plus proche est <b>épuisé</b>, l’appli propose celui que tu as encore.</li>
     <li><b>⇄</b> choisit un autre feutre, <b>✕</b> retire une couleur, et toucher la photo ajoute une pastille oubliée.</li>
-    <li><b>Lecture des couleurs</b>, sous le nom du projet : <b>Auto</b> prend le papier pour blanc et corrige la lampe et les ombres, <b>Manuelle</b> te laisse toucher une zone blanche de la photo, <b>Aucune</b> garde les couleurs de l’appareil. Pour une capture d’écran ou un PDF, choisis <b>Capture d’écran</b> : les couleurs sont exactes. Ces réglages ne sont possibles que tant que la photo est ouverte. Pour un projet fait depuis une <b>Page A4</b>, elle montre la palette numérotée du coloriage, et le coloriage vide s’affiche en haut du projet, prêt à être enregistré de nouveau.</li>
+    <li><b>Lecture des couleurs</b>, sous le nom du projet : <b>Auto</b> prend le papier pour blanc et corrige la lampe et les ombres, <b>Manuelle</b> te laisse toucher une zone blanche de la photo, <b>Aucune</b> garde les couleurs de l’appareil. Pour une capture d’écran ou un PDF, choisis <b>Capture d’écran</b> : les couleurs sont exactes. Ces réglages ne sont possibles que tant que la photo est ouverte. Pour un projet fait avec <b>Ma photo mystère</b>, elle montre la palette numérotée du coloriage, et le coloriage vide s’affiche en haut du projet, prêt à être enregistré de nouveau.</li>
     <li><b>Quoi acheter ?</b> : quand des couleurs n’ont aucun feutre assez proche dans ta collection, une carte te le dit et propose les coffrets du catalogue qui les couvriraient (trois au plus, du type du projet). <b>Ajouter à la liste de courses</b> pour y penser, <b>Je l’ai</b> si tu l’as déjà.</li>
     <li>Quand deux feutres sont presque aussi proches, une ligne <b>Hésitation</b> apparaît : <b>Comparer</b> les montre côte à côte, en grand, avec leur écart.</li>
     <li><b>Type de feutres</b>, au-dessus de la liste : acryliques, alcool ou gel, jamais mélangés. L’appli commence par le type dont tu as le plus. Le type d’un produit se règle dans sa fiche (⋯ › Modifier le produit).</li>
     <li>Le projet est gardé avec son nom, ses notes, son état (en cours, terminé) et une miniature de la photo : touche-la pour l’agrandir. Les feutres épuisés sont déjà dans ta liste de courses.</li></ul>
     <p>Sur la fiche d’un feutre, <b>Couleurs proches</b> montre les voisins de sa couleur dans tous tes coffrets.</p>
     <p class="tip">Pour une lecture fidèle : lumière du jour, sans flash, page à plat. La photo est analysée sur ton téléphone, elle n’est envoyée nulle part.</p>`]);
-a.push(['palette', 'Page A4 à colorier', `
-    <p>Une photo devient une page numérotée à colorier avec tes feutres, prête à imprimer. Dans <b>Projets</b>, touche le bouton image, choisis une photo, puis <b>Page A4 à colorier</b>.</p>
+a.push(['palette', 'Ma photo mystère', `
+    <p>Une photo devient une page numérotée à colorier avec tes feutres, prête à imprimer. Dans <b>Projets</b>, touche le bouton image, choisis une photo, puis <b>Ma photo mystère</b>.</p>
     <ul><li>La photo vient en premier, puis <b>Finesse</b> et <b>Nombre de couleurs</b> ; le reste (gammes, orientation, coloriage mystère, réserve) est replié sous <b>Plus d’options</b>, qui le résume en une ligne. Le bouton rond choisit la photo, puis <b>calcule la page</b>. Tes derniers réglages reviennent à la page suivante ; <b>Réglages par défaut</b> les efface.</li>
     <li><b>Redresser</b> : en <b>Libre</b>, fais glisser les 4 coins sur les bords de l’image ; en <b>A4 portrait</b> ou <b>A4 paysage</b>, cadre une zone aux proportions d’une feuille.</li>
     <li><b>Finesse</b> : de <b>Normal</b> à <b>Ultra</b>, de plus en plus de détails et des chiffres plus petits (prévois une loupe). <b>Vitrail</b> convient aux dessins à contours noirs.</li>

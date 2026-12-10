@@ -23,14 +23,14 @@ End-to-end tests: the public site is built, served on a local port and driven in
 - [`test_guide_file.py`](detail-2.md) — Rule: the public site serves the French guide as a file (guide-fr.js), fetched the first time the guide opens and kept by the service worker for offline use; the page itself no longer holds it.
 - [`test_kinds.py`](detail-2.md) — Rule: a project proposes the ranges (acrylic, alcohol, gel) you tick, one at least, glitter apart; the kind of a product can be changed.
 - [`test_home_nav.py`](detail-2.md) — Rule: the bottom bar is the only navigation (Projets, Collection, À racheter, Menu, with their numbers), and the picture button of Projets loads a picture, then asks what to make of it.
-- [`test_page_a4.py`](detail-2.md) — Rule: « Page A4 à colorier » turns a photo into a numbered page, which can be saved as a PDF or an SVG and kept as a project.
+- [`test_page_a4.py`](detail-2.md) — Rule: « Ma photo mystère » turns a photo into a numbered page, which can be saved as a PDF or an SVG and kept as a project.
 - [`test_page_a4_buy.py`](detail-2.md) — Rule: the markers of a page project that are épuisé go on the shopping list from one button at the top of the project.
-- [`test_page_a4_worker.py`](detail-2.md) — Rule: the Worker of « Page A4 à colorier » answers « Interrompre » at once, is kept for the next calculation, and a calculation the phone stopped in its sleep starts again.
+- [`test_page_a4_worker.py`](detail-2.md) — Rule: the Worker of « Ma photo mystère » answers « Interrompre » at once, is kept for the next calculation, and a calculation the phone stopped in its sleep starts again.
 - [`test_page_a4_warp.py`](detail-3.md) — Rule: a photo taken at an angle can be straightened before the page is made (four corners, found by themselves on a plain background).
 - [`test_page_a4_warp_fit.py`](detail-3.md) — Rule: while a photo is straightened, the photo, its four corners, the choice of the zone and the buttons all show at once, without scrolling or overlapping.
 - [`test_page_a4_warp_lock.py`](detail-3.md) — Rule: in « A4 portrait » or « A4 paysage », the zone keeps the proportions of an A4 sheet; the inside moves it, a corner slides on the diagonal.
-- [`test_page_a4_project.py`](detail-3.md) — Rule: a project made from a « Page A4 à colorier » shows the blank page, saves it again and reads its colours from the page legend; a phone downloads the files.
-- [`test_page_a4_leave.py`](detail-3.md) — Rule: a « Page A4 à colorier » that is not yet a project is never closed without asking.
+- [`test_page_a4_project.py`](detail-3.md) — Rule: a project made from a « Ma photo mystère » shows the blank page, saves it again and reads its colours from the page legend; a phone downloads the files.
+- [`test_page_a4_leave.py`](detail-3.md) — Rule: a « Ma photo mystère » that is not yet a project is never closed without asking.
 - [`test_page_a4_solution.py`](detail-3.md) — Rule: the solution of a page (the picture already coloured) is shown only after « are you sure? » and a right sum, from the page and from its project.
 - [`test_page_a4_tone.py`](detail-3.md) — Rule: the lines and numbers of an A4 page take a beige or grey tone, chosen above the page without a new calculation, kept for the next page, and changed again from the project (with « Annuler »).
 - [`test_page_a4_settings.py`](detail-3.md) — Rule: the settings of the A4 page put the photo first and fold the rarer options; the floating button chooses the photo then computes; the last settings come back; the previous result can be brought back and compared.

@@ -21,7 +21,7 @@
 
 ### `page-a4-awake.js`
 
-« Page A4 à colorier » : the screen stays on during the calculation, and a calculation that a phone stopped while asleep starts again when the screen comes back.
+« Ma photo mystère » : the screen stays on during the calculation, and a calculation that a phone stopped while asleep starts again when the screen comes back.
 
 - **`PA_STALL`** — How long (ms, at least) a calculation may stay silent after the screen comes back before it starts again.
 - **`paAwake(L, on)`** — Keeps the screen on while the page is calculated, or lets it sleep again; nothing when the browser cannot.
@@ -34,7 +34,7 @@
 
 ### `page-a4-keep.js`
 
-« Page A4 à colorier » : the blank page of a project (SVG and PDF), kept on this device. The notebook (S) stays small and is shared by backups and devices; the page is too large for it, so it lives in IndexedDB, under the id of its project. Everything resolves (never rejects): without IndexedDB the project simply has no page to show.
+« Ma photo mystère » : the blank page of a project (SVG and PDF), kept on this device. The notebook (S) stays small and is shared by backups and devices; the page is too large for it, so it lives in IndexedDB, under the id of its project. Everything resolves (never rejects): without IndexedDB the project simply has no page to show.
 
 - **`PA_KEEP`** — Where the pages are kept.
 - **`paKeepDb`** — The database once opened (a promise of it, or of null when IndexedDB is not available).
@@ -51,7 +51,7 @@
 
 ### `page-a4-proj.js`
 
-« Page A4 à colorier » : the project made from a page (its thumbnail is the blank page, its colours are the numbered palette of the page) and what the project sheet shows of it.
+« Ma photo mystère » : the project made from a page (its thumbnail is the blank page, its colours are the numbered palette of the page) and what the project sheet shows of it.
 
 - **`paPageThumb(L)`** → `string` — The thumbnail of the project: the blank page as shown in the sheet, on white; the thumbnail of the photo when the page cannot be drawn on a canvas.
   - `L` `Layer` — the sheet « pa »

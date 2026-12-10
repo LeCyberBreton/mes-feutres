@@ -29,11 +29,11 @@ The steps of the tour: which scene, which control, which text.
 
 The tour on the A4 page to colour: from the photo to the solution.
 
-- **`tourScenePa(size)`** → `boolean` — Puts the sheet « Page A4 à colorier » on screen; in size mode it also ticks two ranges (when you have two) and chooses « Par taille », for the sheet only (nothing is saved), so that the controls of that mode are there.
+- **`tourScenePa(size)`** → `boolean` — Puts the sheet « Ma photo mystère » on screen; in size mode it also ticks two ranges (when you have two) and chooses « Par taille », for the sheet only (nothing is saved), so that the controls of that mode are there.
   - `size` `boolean` — show the settings of the mode « Par taille »
 - **`tourPaRow(title)`** → `?Element` — A row of the settings of the page, found by its title.
   - `title` `string` — the French title of the row
-- **`tourStepsA4()`** → `Array<Object>` — The steps of the tour « Page A4 à colorier ».
+- **`tourStepsA4()`** → `Array<Object>` — The steps of the tour « Ma photo mystère ».
 
 ### `steps-ranges.js`
 

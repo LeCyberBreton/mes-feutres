@@ -29,7 +29,7 @@ class PageA4Settings(helpers.AppCase):
     save = test_page_a4.PageA4.save
 
     def open_sheet(self, page):
-        """Opens « Page A4 à colorier » from the Projets tab."""
+        """Opens « Ma photo mystère » from the Projets tab."""
         page.click('[data-act="tab"][data-k="pro"]')
         page.click('.pj-cl[data-act="pa"]')
         page.wait_for_selector('.pa-set')

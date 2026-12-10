@@ -5,6 +5,8 @@
     "scene.js",
     "plain.js",
     "plain-filters.js",
+    "plain-grid.js",
+    "plain-merge.js",
     "de00_ref.json",
     "lab_ref.json"
   ]

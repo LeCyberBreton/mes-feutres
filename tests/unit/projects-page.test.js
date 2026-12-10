@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file A project made from a « Page A4 à colorier »: its numbered palette, its « Lecture des couleurs » card, and how files reach a phone.
+ * @file A project made from a « Ma photo mystère »: its numbered palette, its « Lecture des couleurs » card, and how files reach a phone.
  */
 'use strict';
 const test = require('node:test');

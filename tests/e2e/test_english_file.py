@@ -37,7 +37,7 @@ class EnglishFile(helpers.AppCase):
         self.assertNotIn('What is this app for?', page.content())
         text = self.guide(page)
         self.assertIn('What is this app for?', text)
-        self.assertIn('A4 coloring page', text)
+        self.assertIn('My mystery photo', text)
 
     def test_the_guide_is_in_english_after_switching(self):
         """From French: the guide follows the language once en.js is there."""

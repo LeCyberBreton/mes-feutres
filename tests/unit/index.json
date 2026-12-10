@@ -53,6 +53,8 @@
     "mystery-run.test.js",
     "mystery-smooth.test.js",
     "mystery-same.test.js",
+    "mystery-same-grid.test.js",
+    "mystery-rezone.test.js",
     "mystery-size.test.js",
     "mystery-style.test.js",
     "mystery-tone.test.js",

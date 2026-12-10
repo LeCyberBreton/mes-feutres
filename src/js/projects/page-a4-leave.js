@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file « Page A4 à colorier » : the question put before a page that is not yet a project is closed.
+ * @file « Ma photo mystère » : the question put before a page that is not yet a project is closed.
  */
 
 /**

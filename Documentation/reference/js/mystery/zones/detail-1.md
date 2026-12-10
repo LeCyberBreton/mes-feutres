@@ -16,7 +16,7 @@ Zone adjacency: shared border length between every pair of neighbouring zones.
 
 Merge the listed zones into their most similar neighbour and relabel the map.
 
-- **`mysApplyMerge(st, z, todo)`** → `number` — Give every listed zone the palette label of the neighbour it resembles most. Cost = colour distance / (0.25 + share of the zone border). A zone that received another zone is locked for this pass; chains of merges settle over the next passes. A zone walled in by light lines only (no colour neighbour) opens its walls instead (mysUnwall).
+- **`mysApplyMerge(st, z, todo)`** → `{n: number, zl: Uint8Array, adj: Map, open: number}` — Give every listed zone the palette label of the neighbour it resembles most. Cost = colour distance / (0.25 + share of the zone border). A zone that received another zone is locked for this pass; chains of merges settle over the next passes. A zone walled in by light lines only (no colour neighbour) opens its walls instead (mysUnwall).
   - `st` `Object` — state (lab, w, h, pal, pde)
   - `z` `Object` — zones from mysFlood
   - `todo` `number[]` — zone ids to merge, smallest first
@@ -64,34 +64,32 @@ Remove the parts of zones that are too thin to colour (morphological opening).
 - **`mysThin(st)`** → `boolean` — Opening of every zone by a disc of radius minWidth / 2: pixels not covered by any disc that fits inside their zone go to the nearest zone that does cover them. Thin tails, slivers and double lines vanish; shapes made of wide parts keep their outline.
   - `st` `Object` — state (lab, w, h, dist, o, plan); dist must match lab
 
+### `rezone.js`
+
+After a merge pass, the zones and the distance map are brought up to date where the page changed instead of over the whole grid; the result is the one mysFlood and mysDist would give.
+
+- **`mysRezone(z, zl, adj, w)`** → `{z: Object, up: Int32Array, boxes: number[][]}` — Zones after a merge pass: touching zones that now have the same colour become one (union of the zone graph instead of every pixel). The new zone takes the smallest old id, so the numbers keep the raster order of mysFlood. `z.zid` is renumbered in place.
+  - `z` `Object` — zones before the pass (mysFlood)
+  - `zl` `Uint8Array` — new colour per old zone
+  - `adj` `Map<number, number>` — touching pairs of mysAdj (key a * Z + b)
+  - `w` `number` — width
+
+### `distpatch.js`
+
+The distance map after a merge pass, computed again only near the zones that changed, with a proof for every value kept (else the caller computes the whole map with mysDist).
+
+- **`mysPatchJobs(st, r, rad)`** → `number[][]` — Rectangles to compute again: around each box of mysRezone, the window where a distance may change (its free radius D plus one pixel) and a crop twice as wide; touching crops are joined.
+  - `st` `Object` — state (w, h)
+  - `r` `Object` — result of mysRezone
+  - `rad` `Float32Array` — free radius per old zone (mysPeaks r)
+- **`mysDistPatch(st, r, rad)`** → `boolean` — Bring st.dist up to date after mysRezone. Borders only disappear in a pass, inside the boxes of the zones that changed colour (one pixel around), and the nearest border of a pixel is always one of its own zone: so a distance only changes within the free radius of such a box, in its zone. Each window is computed again on its crop; a value is kept only when no border outside the crop could be nearer. Too large crops, or a value that cannot be proved: nothing decided.
+  - `st` `Object` — state (w, h, dist for the zones before the pass)
+  - `r` `Object` — result of mysRezone
+  - `rad` `Float32Array` — free radius per old zone (mysPeaks r)
+
 ### `merge.js`
 
 Remove the zones that cannot carry a number: too small or too thin.
-
-- **`mysSmall(z, spots, st)`** → `number[]` — List the zones to merge: area below the minimum, or no spot where the number fits.
-  - `z` `Object` — zones from mysFlood
-  - `spots` `Int32Array|null` — number position per zone (-1 = none); null = area test only
-  - `st` `Object` — state (plan)
-- **`mysPoles(st, z)`** → `{r: Float32Array, at: Int32Array}` — Distance map (kept in st.dist) and pole of every zone.
-  - `st` `Object` — state
-  - `z` `Object` — zones from mysFlood
-- **`mysMergeLoop(st)`** — Merge until every zone has a number spot. The first two passes only look at the area (most zones are noise specks, no distance map needed); later passes use the exact box test. Leaves st.zones, st.dist and st.spots describing the final label map.
-  - `st` `Object` — state (lab, w, h, o, plan, pal, pde)
-- **`mysMerge(st)`** — Clean the zones: merge the small ones, cut the thin parts, merge again.
-  - `st` `Object` — state (see mysMergeLoop)
-
-### `compact.js`
-
-Palette bookkeeping around the merge step.
-
-- **`mysPalDe(st)`** — Pairwise CIEDE2000 distances between the palette colours (stored as st.pde, k x k).
-  - `st` `Object` — state with `pal`
-- **`mysCompact(st)`** — Drop the palette colours that no zone uses any more and renumber the labels.
-  - `st` `Object` — state (lab, zones, pal)
-
-### `cells.js`
-
-Mystery cut, the cells: a jittered Voronoi tiling and the zones it makes with the colour zones (each cell keeps the colour of the zone it comes from).
 
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

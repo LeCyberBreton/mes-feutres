@@ -45,12 +45,18 @@ function mysEdt1(f, n, d, v, z) {
  * @returns {Float32Array} Euclidean distance in pixels
  */
 function mysEdt2(f, w, h) {
-  const m = Math.max(w, h), col = new Float64Array(m), out = new Float64Array(m);
+  const m = Math.max(w, h), col = new Float64Array(m), out = new Float64Array(m), B = 16;
   const v = new Int32Array(m), z = new Float64Array(m + 1), res = new Float32Array(w * h);
-  for (let x = 0; x < w; x++) {
-    for (let y = 0; y < h; y++) col[y] = f[y * w + x];
-    mysEdt1(col, h, out, v, z);
-    for (let y = 0; y < h; y++) f[y * w + x] = out[y];
+  const cols = new Float32Array(B * h);       /* 16 columns read and written row by row (cache) */
+  for (let x0 = 0; x0 < w; x0 += B) {
+    const nb = Math.min(B, w - x0);
+    for (let y = 0; y < h; y++) for (let b = 0; b < nb; b++) cols[b * h + y] = f[y * w + x0 + b];
+    for (let b = 0; b < nb; b++) {
+      for (let y = 0; y < h; y++) col[y] = cols[b * h + y];
+      mysEdt1(col, h, out, v, z);
+      for (let y = 0; y < h; y++) cols[b * h + y] = out[y];
+    }
+    for (let y = 0; y < h; y++) for (let b = 0; b < nb; b++) f[y * w + x0 + b] = cols[b * h + y];
   }
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) col[x] = f[y * w + x];

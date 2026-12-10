@@ -13,7 +13,7 @@ function projHomeHTML() {
   const list = pjAll();
   const file = '<input type="file" accept="image/*" data-in="pjfile" hidden>';
   if (!list.length) {
-    return `<div class="pj-cta"><label class="pj-cl"><span class="pj-ci">${ic('camera')}</span><span class="pj-ct"><b>${T('Trouver les feutres d’un coloriage')}</b><small>${T('Prends en photo la palette de couleurs imprimée sur la page : l’appli cherche les feutres les plus proches dans tous tes coffrets.')}</small></span><span class="chev">${ic('next')}</span>${file}</label></div><div class="pj-cta"><button class="pj-cl" data-act="pa"><span class="pj-ci">${ic('palette')}</span><span class="pj-ct"><b>${T('Page A4 à colorier')}</b><small>${T('Transforme une photo en page numérotée à colorier, avec les feutres que tu as.')}</small></span><span class="chev">${ic('next')}</span></button></div>`;
+    return `<div class="pj-cta"><label class="pj-cl"><span class="pj-ci">${ic('camera')}</span><span class="pj-ct"><b>${T('Trouver les feutres d’un coloriage')}</b><small>${T('Prends en photo la palette de couleurs imprimée sur la page : l’appli cherche les feutres les plus proches dans tous tes coffrets.')}</small></span><span class="chev">${ic('next')}</span>${file}</label></div><div class="pj-cta"><button class="pj-cl" data-act="pa"><span class="pj-ci">${ic('palette')}</span><span class="pj-ct"><b>${T('Ma photo mystère')}</b><small>${T('Transforme une photo en page numérotée à colorier, avec les feutres que tu as.')}</small></span><span class="chev">${ic('next')}</span></button></div>`;
   }
   const card = p => {
     const n = pjList(p).length, done = p.st === 1;

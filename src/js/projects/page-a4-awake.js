@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file « Page A4 à colorier » : the screen stays on during the calculation, and a calculation that a phone
+ * @file « Ma photo mystère » : the screen stays on during the calculation, and a calculation that a phone
  * stopped while asleep starts again when the screen comes back.
  */
 

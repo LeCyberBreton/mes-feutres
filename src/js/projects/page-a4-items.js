@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file « Page A4 à colorier » : the default settings and the markers given to the mystery module.
+ * @file « Ma photo mystère » : the default settings and the markers given to the mystery module.
  */
 
 /** The settings a new « Page A4 » sheet starts with (the mystery module's own names). */

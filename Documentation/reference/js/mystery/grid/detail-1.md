@@ -55,6 +55,8 @@ Edge-preserving smoothing (small bilateral filter) of the RGB grid.
   - `passes` `number` — number of filter passes (0 copies the input)
   - `sigma` `number` — range sigma in L1 colour units (about 30)
   - `reach` `number` — pixels on each side to cover with spaced taps (mysSmoothSteps)
+- **`mysSmoothWeights(sigma)`** → `Float64Array` — Weights of the bilateral filter, range x space, for the 25 taps and the 766 L1 distances. Each is the product of two Float32 values, exact in a Float64, so the page does not change.
+  - `sigma` `number` — range sigma in L1 colour units
 - **`mysSmooth1(g, sigma, k)`** → `{w: number, h: number, rgb: Uint8ClampedArray}` — One bilateral pass with its 5 x 5 taps `k` pixels apart.
   - `g` `{w: number, h: number, rgb: Uint8ClampedArray}` — source grid (left untouched)
   - `sigma` `number` — range sigma in L1 colour units
@@ -88,10 +90,6 @@ The smoothing by horizontal bands: each pixel of the smoothing only looks at pix
 - **`mysTeamSize(st, cores)`** → `number` — How many bands to smooth side by side: the helpers and the Worker of the calculation, only for a grid of a million pixels or more whose smoothing does something (else starting costs more).
   - `st` `Object` — state (w, h, o, plan)
   - `cores` `number` — navigator.hardwareConcurrency (0 or undefined when unknown)
-
-### `mode.js`
-
-3 x 3 majority filter on a label map (removes isolated pixels and 1 px lines).
 
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

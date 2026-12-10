@@ -1,5 +1,5 @@
 {
-  "Page A4 à colorier": "A4 coloring page",
+  "Ma photo mystère": "My mystery photo",
   "Transforme une photo en page numérotée à colorier, avec les feutres que tu as.": "Turns a photo into a numbered page to color, with the markers you own.",
   "Ajoute d’abord des feutres avec une couleur connue": "First add markers with a known color",
   "Orientation": "Orientation",
@@ -26,7 +26,7 @@
   "Il faut au moins 3 feutres de ce type avec une couleur connue": "At least 3 markers of this type with a known color are needed",
   "Calcul relancé après la mise en veille": "The phone went to sleep: the calculation started again",
   "Calcul impossible avec cette photo": "This photo could not be turned into a page",
-  "Page A4 du {0}": "A4 page of {0}",
+  "Photo mystère du {0}": "Mystery photo, {0}",
   "Mettre {0} à racheter": "Put {0} on the shopping list",
   "feutre mis à racheter": "marker put on the shopping list",
   "feutres mis à racheter": "markers put on the shopping list",

@@ -35,7 +35,7 @@ class HomeNav(helpers.AppCase):
         self.assertEqual(self.errors, [])
 
     def test_the_picture_button_leads_to_an_a4_page(self):
-        """Picture button, a photo: two choices of the same size; « Page A4 à colorier » opens the sheet with the photo, ready to straighten."""
+        """Picture button, a photo: two choices of the same size; « Ma photo mystère » opens the sheet with the photo, ready to straighten."""
         folder = tempfile.mkdtemp(prefix='feutres-nav-')
         self.addCleanup(shutil.rmtree, folder, True)
         photo = folder + '/p.png'

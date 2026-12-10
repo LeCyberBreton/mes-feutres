@@ -33,26 +33,45 @@ function mysPoles(st, z) {
 }
 
 /**
+ * Zones and poles after a merge pass. Without opened walls, mysRezone and mysDistPatch only redo
+ * what changed (same values as mysFlood and mysDist); the poles are found again on the new map.
+ * @param {Object} st state
+ * @param {Object} z zones before the pass
+ * @param {?Object} pk their poles (st.dist matches them), or null
+ * @param {Object} m result of mysApplyMerge
+ * @returns {Array} [zones, poles or null]
+ */
+function mysAfterMerge(st, z, pk, m) {
+  if (m.open) return [mysFlood(st.lab, st.w, st.h), null];
+  const r = mysRezone(z, m.zl, m.adj, st.w);
+  if (!pk) return [r.z, null];
+  if (!mysDistPatch(st, r, pk.r)) st.dist = mysDist(r.z.zid, st.w, st.h);
+  return [r.z, mysPeaks(r.z.zid, st.dist, r.z.Z, st.w, st.h)];
+}
+
+/**
  * Merge until every zone has a number spot. The first two passes only look at the area (most
  * zones are noise specks, no distance map needed); later passes use the exact box test.
  * Leaves st.zones, st.dist and st.spots describing the final label map.
  * @param {Object} st state (lab, w, h, o, plan, pal, pde)
  */
 function mysMergeLoop(st) {
-  let z, spots, quick = 0, full = 0;
+  let z = mysFlood(st.lab, st.w, st.h), pk = null, spots, quick = 0, full = 0;
   for (;;) {
-    z = mysFlood(st.lab, st.w, st.h);
     let todo = quick < 2 ? mysSmall(z, null, st) : [];
     spots = null;
     if (todo.length) quick++;
     else {
-      spots = mysSpots(st, z, mysPoles(st, z));
+      if (!pk) pk = mysPoles(st, z);
+      spots = mysSpots(st, z, pk);
       todo = mysSmall(z, spots, st);
       if (!todo.length || full++ >= st.o.maxMerge) break;
     }
-    if (!mysApplyMerge(st, z, todo)) break;
+    const m = mysApplyMerge(st, z, todo);
+    if (!m.n) break;
+    [z, pk] = mysAfterMerge(st, z, pk, m);
   }
-  if (!spots) spots = mysSpots(st, z, mysPoles(st, z));
+  if (!spots) spots = mysSpots(st, z, pk || mysPoles(st, z));
   st.zones = z;
   st.spots = spots;
   st.passes = (st.passes || 0) + full;

@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file « Page A4 à colorier » : the solution (the page as it looks once coloured) and the two playful
+ * @file « Ma photo mystère » : the solution (the page as it looks once coloured) and the two playful
  * checks before it is shown: « are you sure? », then a small sum.
  */
 

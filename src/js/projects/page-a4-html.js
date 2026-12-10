@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file « Page A4 à colorier » : what the sheet shows at each step (settings, calculation, result).
+ * @file « Ma photo mystère » : what the sheet shows at each step (settings, calculation, result).
  */
 
 /**
@@ -59,7 +59,7 @@ const paBusyHTML = p => `<div class="pa-busy"><p>${T('Calcul en cours · étape 
  */
 function paDoneHTML(p) {
   const s = p.res.stats, stats = `${plural(s.colors, T('couleur'), T('couleurs'))} · ${plural(s.zones, T('zone'), T('zones'))}${p.res.leg ? ' · ' + T('légende en page 2') : ''}`;
-  return `${paToneHTML(p.tone, 'patone')}<div class="pa-done"><div class="pa-pgw"><button class="pa-pv" data-act="pazoom" aria-label="${esc(T('Agrandir le coloriage'))}"><img class="pa-pg" src="${esc(p.url)}" alt="${T('Page A4 à colorier')}">${ic('expand')}</button>${paHatchHTML(p)}</div>
+  return `${paToneHTML(p.tone, 'patone')}<div class="pa-done"><div class="pa-pgw"><button class="pa-pv" data-act="pazoom" aria-label="${esc(T('Agrandir le coloriage'))}"><img class="pa-pg" src="${esc(p.url)}" alt="${T('Ma photo mystère')}">${ic('expand')}</button>${paHatchHTML(p)}</div>
     <div class="pa-meta"><small>${stats}</small><button class="pillbtn" data-act="pasol">${ic('spark')}${T('Solution')}</button></div>
     ${paPrevHTML(p)}${paSizeDoneHTML(p)}</div>`;
 }

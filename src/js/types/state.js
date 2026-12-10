@@ -32,7 +32,7 @@
  * @property {string} [g] - the kind of marker the project proposes (acrylic, alcohol, gel, other): one kind at a time, never a mix
  * @property {number} [m] - how the colours were read: 0 automatic white balance (also when absent), 1 none, 2 white chosen by hand, 3 exact (screenshot or PDF page)
  * @property {string} [w] - the reference white of reading mode 2, "RRGGBB"
- * @property {number} [a] - 1 for a project made from a « Page A4 à colorier »: its thumbnail is the blank page, its colours the numbered palette of the page (the page itself, SVG and PDF, is kept on the device in IndexedDB, see page-a4-keep.js)
+ * @property {number} [a] - 1 for a project made from a « Ma photo mystère »: its thumbnail is the blank page, its colours the numbered palette of the page (the page itself, SVG and PDF, is kept on the device in IndexedDB, see page-a4-keep.js)
  * @property {string} [ik] - page projects: the tone of the lines and digits of the page (b1 b2 b3 light, medium, dark beige; g1 g2 g3 greys; absent: black, pages before 2.35)
  * @property {Object<string, number>} [dn] - colours already coloured: key « n12 » (number on an A4 page) or « x,y » (place on the photo) → 1, 0 once unmarked (2.37)
  * @property {number} [z] - 1 when deleted

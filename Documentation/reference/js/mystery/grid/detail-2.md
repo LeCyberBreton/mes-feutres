@@ -2,7 +2,9 @@
 
 [Reference](../../../index.md) › [js](../../index.md) › [mystery](../index.md) › [grid](index.md)
 
-### `mode.js` (continued)
+### `mode.js`
+
+3 x 3 majority filter on a label map (removes isolated pixels and 1 px lines).
 
 - **`mysMode(lab, w, h, passes)`** → `Uint8Array` — Replace a label by the most frequent one of its 3 x 3 window when that one has 5 votes or more.
   - `lab` `Uint8Array` — label per pixel (left untouched)

@@ -1,8 +1,8 @@
 /* Mes feutres : fonctionne aussi sans connexion après la première ouverture.
    Réseau d'abord (toujours la dernière version quand on est en ligne), cache en secours.
    SPDX-License-Identifier: AGPL-3.0-only */
-const CACHE = 'feutres-dacbbfd8';
-const FILES = ['./', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './guide-fr.js?v=7d6dcd5c'];
+const CACHE = 'feutres-28d291ee';
+const FILES = ['./', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './guide-fr.js?v=5b9f6ba5'];
 /* Fichiers gardés seulement sur un appareil qui s'en sert (en.js : la page en anglais le demande) ; une mise à jour les reprend. */
 const KEEP = ['./en.js'];
 const kept = u => KEEP.some(f => new URL(f, location).pathname === new URL(u, location).pathname);
@@ -16,7 +16,7 @@ self.addEventListener('message', e => {
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('feutres-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())
-    .then(() => self.clients.matchAll({ type: 'window' })).then(cs => cs.forEach(c => c.postMessage({ build: 'dacbbfd8' }))));
+    .then(() => self.clients.matchAll({ type: 'window' })).then(cs => cs.forEach(c => c.postMessage({ build: '28d291ee' }))));
 });
 self.addEventListener('fetch', e => {
   const r = e.request;

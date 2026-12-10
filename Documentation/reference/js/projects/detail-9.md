@@ -8,7 +8,7 @@
 
 ### `page-a4-sol.js`
 
-« Page A4 à colorier » : the solution (the page as it looks once coloured) and the two playful checks before it is shown: « are you sure? », then a small sum.
+« Ma photo mystère » : the solution (the page as it looks once coloured) and the two playful checks before it is shown: « are you sure? », then a small sum.
 
 - **`paSolSvg(svg, sol)`** → `string` — The solution page as SVG: the page, the coloured picture under its outlines, and no numbers.
   - `svg` `string` — the blank page
