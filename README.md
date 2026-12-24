@@ -4,8 +4,8 @@
 
 # Mes feutres · My markers
 
-**Tes feutres enfin rangés. Tes photos prêtes à colorier.**<br>
-Le carnet gratuit qui sait quels feutres tu possèdes, trouve les bons pour chaque coloriage,<br>et transforme tes photos en pages numérotées ou mystère.
+📸 **Ta photo devient un coloriage mystère, numéroté avec les feutres que tu as déjà !** 🖍️<br>
+Et ton carnet garde toute ta collection : fini les doublons.
 
 <a href="https://mes-feutres.lecyberbreton.workers.dev/"><kbd><br>&nbsp;&nbsp;&nbsp;<b>Ouvrir l’appli</b>&nbsp;&nbsp;&nbsp;<br><br></kbd></a>
 
@@ -15,27 +15,28 @@ Sans compte · Sans publicité · Sans suivi · Fonctionne hors connexion · Fra
 
 </div>
 
-## Transforme une photo en coloriage mystère
+## 📸 Ta photo, ton coloriage
 
-Choisis une photo. L’appli la découpe en petites zones numérotées, choisit les couleurs **parmi les feutres que tu possèdes** et te donne une page A4 à imprimer. Le dessin se cache parmi les cellules et se révèle à mesure que tu colories.
+Ton chat, tes vacances, ta guitare… Choisis une photo : l’appli la découpe en petites zones numérotées, avec **les feutres que tu as déjà**. Imprime la page, sors tes feutres, et regarde le dessin apparaître case après case.
 
 <table>
 <tr>
-<td align="center"><img src="docs/img/examples/guitar-photo.jpg" width="146" alt="Une guitare électrique noire posée sur un parquet"><br><sub>Ta photo</sub></td>
-<td align="center"><img src="docs/img/examples/guitar-mystery-page.png" width="230" alt="La page mystère : la guitare se cache parmi de petites cellules numérotées"><br><sub>La page à imprimer</sub></td>
-<td align="center"><img src="docs/img/examples/guitar-mystery-colored.png" width="230" alt="La page mystère coloriée : la guitare apparaît"><br><sub>Une fois coloriée</sub></td>
+<td align="center"><img src="docs/img/examples/guitar-photo.jpg" width="146" alt="Une guitare électrique noire posée sur un parquet"><br><b>1. Choisis ta photo</b></td>
+<td align="center"><img src="docs/img/examples/guitar-mystery-page.png" width="230" alt="La page mystère : la guitare se cache parmi de petites cellules numérotées"><br><b>2. Imprime la page</b></td>
+<td align="center"><img src="docs/img/examples/guitar-mystery-colored.png" width="230" alt="La page mystère coloriée : la guitare apparaît"><br><b>3. Colorie, et surprise !</b></td>
 </tr>
 </table>
 
-Tu préfères voir le dessin dès le départ ? Les pages numérotées font cela aussi, de 6 à 99 couleurs, en PDF ou en SVG.
+Pas envie de mystère ? Demande une page numérotée classique. Un portrait ? Le mode *Visages* soigne la peau, les yeux et le sourire. De 6 à 99 couleurs, en PDF ou en SVG.
 
-## Trois questions, la réponse dans ta poche
+## 🖍️ Tout tient dans ta poche
 
 <table>
 <tr>
-<td align="center" valign="top" width="33%"><img src="docs/img/fr/set.png" width="220" alt="Un coffret de 360 feutres : des pastilles numérotées avec la réserve, les favoris et les épuisés"><br><br><b>« Est-ce qu’il me reste du 612 ? »</b><br><sub>Chaque coffret est une grille de pastilles colorées, avec ta réserve et tes feutres épuisés.</sub></td>
-<td align="center" valign="top" width="33%"><img src="docs/img/fr/find.png" width="220" alt="Trouver par couleur : un bleu clair et les feutres les plus proches de la collection"><br><br><b>« Quel feutre pour ce bleu ? »</b><br><sub>Photographie la palette d’un coloriage ou choisis une couleur : tes feutres les plus proches s’affichent.</sub></td>
-<td align="center" valign="top" width="33%"><img src="docs/img/fr/cart.png" width="220" alt="La liste à racheter répartie entre deux fournisseurs, port compris"><br><br><b>« Qu’est-ce que je dois racheter ? »</b><br><sub>La liste se remplit avec ce qui est épuisé et trouve la répartition la moins chère, port compris.</sub></td>
+<td align="center" valign="top" width="25%"><img src="docs/img/fr/photo.png" width="180" alt="Écran d’accueil : trouver les feutres d’un coloriage, transformer ma photo en coloriage, voir mes feutres"><br><br><b>« Que veux-tu faire ? »</b><br><sub>Trois grands choix, et c’est parti.</sub></td>
+<td align="center" valign="top" width="25%"><img src="docs/img/fr/set.png" width="180" alt="Un coffret de 360 feutres : des pastilles numérotées avec la réserve, les favoris et les épuisés, sous une rangée de couleurs"><br><br><b>« Il me reste du 612 ? »</b><br><sub>Tous tes feutres en pastilles, avec ta réserve et les épuisés.</sub></td>
+<td align="center" valign="top" width="25%"><img src="docs/img/fr/find.png" width="180" alt="Trouver par couleur : un bleu clair et les feutres les plus proches de la collection"><br><br><b>« Quel feutre pour ce bleu ? »</b><br><sub>Choisis une couleur ou prends-la en photo : les plus proches s’affichent.</sub></td>
+<td align="center" valign="top" width="25%"><img src="docs/img/fr/cart.png" width="180" alt="La liste de courses répartie entre deux fournisseurs, port compris"><br><br><b>« Je rachète quoi ? »</b><br><sub>La liste se remplit toute seule et cherche le total le moins cher.</sub></td>
 </tr>
 </table>
 
@@ -43,7 +44,7 @@ Et pendant que tu colories : coche chaque numéro au fur et à mesure, lis tes f
 
 **Facile à lire, à tout âge.** Textes et boutons sont grands dès le départ, et l’affichage « Grand » (Menu › Affichage) les agrandit encore d’environ 30 %.
 
-## À toi, et rien qu’à toi
+## 🔒 Tes photos restent chez toi
 
 Tout se calcule sur ton appareil. **Tes photos et ta collection ne sont jamais envoyées** : pas de compte, pas de serveur qui les garde, pas de mesure d’audience. L’appli est un logiciel libre, donc chacun peut le vérifier.
 
@@ -64,16 +65,16 @@ Liens pratiques (à ajouter à l’adresse) : `?go=cart` liste de courses · `?g
 <details>
 <summary><b>Toutes les fonctions en détail</b></summary>
 
-- **Savoir ce que tu as.** Chaque coffret est une grille de pastilles de la couleur du feutre, avec le numéro de son capuchon. Par feutre : la réserve (− / +), épuisé, acheter plus tard. Trois compteurs sur l’accueil couvrent tous les coffrets. Cherche par numéro (`612`, `BG 181`), nom de couleur (`bleu`) ou mot de tes notes ; filtre par famille de couleur ou trie par teinte.
-- **Tout depuis la barre du bas.** **Projets**, **Collection**, **À racheter** et **Menu**, avec le nombre de projets, de coffrets et de feutres à racheter. Dans Projets, le bouton image charge une image ou une photo, puis propose d’en trouver les feutres ou d’en faire une page A4 à colorier.
-- **De la photo aux feutres.** Dans **Projets**, touche le bouton image et photographie la palette imprimée sur un coloriage (ou choisis une capture d’écran ou une page de PDF). Pour chaque couleur, l’appli propose le feutre le plus proche que tu possèdes, dit à quel point il est proche, propose un remplaçant quand l’idéal est épuisé et met ce qui manque sur ta liste de courses. Chaque page est gardée comme projet.
+- **Savoir ce que tu as.** Chaque coffret est une grille de pastilles de la couleur du feutre, avec le numéro de son capuchon. Par feutre : la réserve (− / +), épuisé, à acheter. Trois compteurs dans **Feutres** couvrent tous les coffrets. Cherche par numéro (`612`, `BG 181`), nom de couleur (`bleu`) ou mot de tes notes ; choisis une couleur dans la rangée de ronds pour ne garder que les rouges, les bleus, les beiges…, ou trie par teinte.
+- **Un accueil tout simple.** « Que veux-tu faire ? » : trouver les feutres d’un coloriage, transformer ta photo en coloriage ou voir tes feutres. **Continuer** rouvre ton dernier projet non terminé. En bas : **Accueil**, **Feutres**, **Courses** et **Menu**.
+- **De la photo aux feutres.** Sur l’accueil, touche **Trouver les feutres d’un coloriage** et photographie la palette imprimée sur un coloriage (ou choisis une capture d’écran ou une page de PDF). Pour chaque couleur, l’appli propose le feutre le plus proche que tu possèdes, dit à quel point il est proche, propose un remplaçant quand l’idéal est épuisé et met ce qui manque sur ta liste de courses. Chaque page est gardée comme projet.
   - Une photo est lue avec une balance des blancs automatique (le papier compte pour du blanc) ; tu peux la lire telle que photographiée ou pointer toi-même un blanc. Une capture d’écran ou une page de PDF est lue exactement. Quand deux feutres sont presque aussi proches, l’appli dit qu’elle hésite et les montre côte à côte.
   - Un projet propose un seul type à la fois (acrylique, alcool ou gel). **Quoi acheter ?** suggère le moins de coffrets du catalogue (trois au plus) qui couvriraient les couleurs qui te manquent.
 - **Trouver par couleur.** Choisis une couleur, tape `#RRGGBB` ou prends-la sur une photo : tes feutres les plus proches apparaissent dans tous tes coffrets, ou gamme par gamme (l’équivalent d’une couleur d’une marque à l’autre).
-- **Acheter malin.** La liste **À racheter** (dans la barre du bas) réunit ce qui est épuisé et les coffrets que tu décides d’acheter, avec les quantités et un total toujours visible. Garde tes **fournisseurs** (distincts des marques) avec leurs frais de port, donne à chaque feutre un prix et un lien par fournisseur (et décoche *Vendu ici* chez celui qui ne le vend pas), puis choisis comment lire la liste : *Prix des coffrets*, *Le moins cher* (les feutres répartis entre tes fournisseurs pour le total le plus bas, **port compris**) ou *Un seul fournisseur* ; une phrase sous le choix dit ce qu’il fait. Copie la commande d’un fournisseur, partage la liste, ou exporte ton nuancier en **PDF** imprimable ou en **CSV**.
-- **Faire à ton idée.** Favoris et notes, éditeur de couleur pour corriger une pastille, tes propres coffrets, et **Mesurer ma gamme** (colorie une pastille avec chaque feutre, photographie la feuille, et l’appli retient la vraie couleur de l’encre). Supprime un coffret après une double confirmation ; ⋯ › *Coffrets supprimés* le remet.
+- **Acheter malin.** La liste **Courses** (dans la barre du bas) réunit ce qui est épuisé et les coffrets que tu décides d’acheter, avec les quantités et un total toujours visible. Garde tes **fournisseurs** (distincts des marques) avec leurs frais de port, donne à chaque feutre un prix et un lien par fournisseur (et décoche *Vendu ici* chez celui qui ne le vend pas), puis choisis comment lire la liste : *Prix des coffrets*, *Le moins cher* (les feutres répartis entre tes fournisseurs pour le total le plus bas, **port compris**) ou *Un seul fournisseur* ; une phrase sous le choix dit ce qu’il fait. Copie la commande d’un fournisseur, partage la liste, ou exporte ton nuancier en **PDF** imprimable ou en **CSV**.
+- **Faire à ton idée.** Favoris et notes (sous **Plus**, dans la fiche d’un feutre), éditeur de couleur pour corriger une pastille, tes propres coffrets, et **Mesurer ma gamme** (colorie une pastille avec chaque feutre, photographie la feuille, et l’appli retient la vraie couleur de l’encre). Supprime un coffret après une double confirmation ; ⋯ › *Coffrets supprimés* le remet.
 - **Combiner des gammes, choisir par taille.** Coche acryliques, gel pens, alcool… pour un même coloriage ; le pailleté n’est jamais choisi tout seul, tu l’ajoutes à la main. *Par couleur* prend le feutre le plus proche, *par taille* donne le gel aux petites zones et l’acrylique aux grandes. Des visites guidées par thème l’expliquent (Menu ⋯ › Visites guidées).
-- **Ma photo mystère.** Dans **Projets**, transforme une photo en page A4 numérotée prête à imprimer (PDF ou SVG), avec la légende des feutres que tu possèdes, de 6 à 99 couleurs (au-delà de 30, la légende a sa propre page). Choisis la finesse, de *Normal* à *Précis* (petites zones, traits fins et clairs gardés) et *Ultra* (les plus petites zones, à la loupe), *Vitrail*, ou *Visages* pour les portraits (les visages sont repérés sur l’appareil) ; ajoute le **coloriage mystère** (zones découpées en cellules de 18 à 3 mm, le dessin n’apparaît qu’une fois colorié ; aux plus petites, les chiffres se lisent à la loupe) ; **redresse** une photo prise de biais, ou cadre-la au format **A4 portrait** ou **A4 paysage** (la zone garde les proportions de la feuille : on la déplace en la faisant glisser, un coin l’agrandit selon la diagonale). Contours et chiffres sont **beige ou gris** au choix (six tons, modifiables ensuite dans le projet) pour se faire discrets sous la couleur ; un bouton rond enregistre le projet et l’ouvre. Le projet garde la page vide, et **Solution** montre le dessin déjà colorié, derrière un « tu es sûr ? », pour que la surprise ne soit pas gâchée par accident ; un interrupteur masque ses contours et ses numéros, un autre écrit le numéro de chaque zone sur la couleur.
+- **Ma photo mystère.** Sur l’accueil, touche **Transformer ma photo en coloriage** : ta photo devient une page A4 numérotée prête à imprimer (PDF ou SVG), avec la légende des feutres que tu possèdes, de 6 à 99 couleurs (au-delà de 30, la légende a sa propre page). Choisis la finesse, de *Normal* à *Précis* (petites zones, traits fins et clairs gardés) et *Ultra* (les plus petites zones, à la loupe), *Vitrail*, ou *Visages* pour les portraits (les visages sont repérés sur l’appareil) ; ajoute le **coloriage mystère** (zones découpées en cellules de 18 à 3 mm, le dessin n’apparaît qu’une fois colorié ; aux plus petites, les chiffres se lisent à la loupe) ; **redresse** une photo prise de biais, ou cadre-la au format **A4 portrait** ou **A4 paysage** (la zone garde les proportions de la feuille : on la déplace en la faisant glisser, un coin l’agrandit selon la diagonale). Contours et chiffres sont **beige ou gris** au choix (six tons, modifiables ensuite dans le projet) pour se faire discrets sous la couleur ; un bouton rond enregistre le projet et l’ouvre. Le projet garde la page vide, et **Solution** montre le dessin déjà colorié, derrière un « tu es sûr ? », pour que la surprise ne soit pas gâchée par accident ; un interrupteur masque ses contours et ses numéros, un autre écrit le numéro de chaque zone sur la couleur.
 - **Colorier, cocher, partager.** Dans un projet, touche un numéro une fois colorié : les couleurs qui restent passent en tête, une barre montre l’avancement et **Marquer terminé** clôt le projet. **À la table** liste ses feutres en gros caractères, dans l’ordre de tes boîtes. Le bouton de partage fait d’un projet une image (PNG) à envoyer ou garder, faite sur le téléphone.
 - **Privé par conception.** Pas de compte, pas d’analyse : tes données restent dans ton navigateur et tes photos ne quittent jamais ton téléphone. Sauvegarde dans un fichier et restaure (ouvrir la sauvegarde d’un autre montre ce qu’elle changerait). Fonctionne hors connexion, s’installe sur l’écran d’accueil, thème néon, clair ou automatique, affichage normal ou « Grand », français et anglais, et une visite guidée d’une minute.
 
@@ -84,8 +85,7 @@ Liens pratiques (à ajouter à l’adresse) : `?go=cart` liste de courses · `?g
 
 <table>
 <tr>
-<td align="center"><img src="docs/img/fr/home.png" width="170" alt="Écran d’accueil : compteurs, recherche et premiers coffrets"><br><sub>Ta collection</sub></td>
-<td align="center"><img src="docs/img/fr/photo.png" width="170" alt="Le bouton image de Projets : une photo de guitare et deux choix, trouver ses feutres ou en faire une photo mystère"><br><sub>Une image, deux usages</sub></td>
+<td align="center"><img src="docs/img/fr/home.png" width="170" alt="La section Feutres : compteurs, recherche et premiers coffrets"><br><sub>Ta collection</sub></td>
 <td align="center"><img src="docs/img/fr/marker.png" width="170" alt="Un feutre avec son prix chez deux fournisseurs ; un troisième ne le vend pas"><br><sub>Prix par fournisseur</sub></td>
 <td align="center"><img src="docs/img/fr/project.png" width="170" alt="Un projet : gammes et tailles"><br><sub>Gammes et tailles</sub></td>
 </tr>

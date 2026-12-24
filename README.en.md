@@ -4,8 +4,8 @@
 
 # Mes feutres · My markers
 
-**Your markers, sorted at last. Your photos, ready to color.**<br>
-The free notebook that knows which markers you own, finds the right ones for any coloring page,<br>and turns your photos into numbered or mystery pages.
+📸 **Your photo becomes a mystery coloring page, numbered with the markers you already own!** 🖍️<br>
+And your notebook keeps track of the whole collection: no more duplicates.
 
 <a href="https://mes-feutres.lecyberbreton.workers.dev/"><kbd><br>&nbsp;&nbsp;&nbsp;<b>Open the app</b>&nbsp;&nbsp;&nbsp;<br><br></kbd></a>
 
@@ -15,27 +15,28 @@ No account · No ads · No tracking · Works offline · French and English
 
 </div>
 
-## Turn a photo into a mystery coloring page
+## 📸 Your photo, your coloring page
 
-Pick a photo. The app cuts it into small numbered areas, chooses the colors **among the markers you own**, and gives you an A4 page to print. The picture hides among the cells and comes out as you color.
+Your cat, your holidays, your guitar… Pick a photo: the app cuts it into small numbered areas, with **the markers you already own**. Print the page, grab your markers, and watch the picture appear cell after cell.
 
 <table>
 <tr>
-<td align="center"><img src="docs/img/examples/guitar-photo.jpg" width="146" alt="A black electric guitar lying on a wooden floor"><br><sub>Your photo</sub></td>
-<td align="center"><img src="docs/img/examples/guitar-mystery-page.png" width="230" alt="The mystery page: the guitar is hidden among small numbered cells"><br><sub>The page to print</sub></td>
-<td align="center"><img src="docs/img/examples/guitar-mystery-colored.png" width="230" alt="The mystery page colored: the guitar appears"><br><sub>Once colored</sub></td>
+<td align="center"><img src="docs/img/examples/guitar-photo.jpg" width="146" alt="A black electric guitar lying on a wooden floor"><br><b>1. Pick your photo</b></td>
+<td align="center"><img src="docs/img/examples/guitar-mystery-page.png" width="230" alt="The mystery page: the guitar is hidden among small numbered cells"><br><b>2. Print the page</b></td>
+<td align="center"><img src="docs/img/examples/guitar-mystery-colored.png" width="230" alt="The mystery page colored: the guitar appears"><br><b>3. Color it, and surprise!</b></td>
 </tr>
 </table>
 
-Prefer to see the picture from the start? Numbered pages do that too, from 6 to 99 colors, as a PDF or an SVG.
+Not in the mood for a mystery? Ask for a plain numbered page. A portrait? The *Faces* level takes care of the skin, the eyes and the smile. From 6 to 99 colors, as a PDF or an SVG.
 
-## Three questions, answered in your pocket
+## 🖍️ All of it in your pocket
 
 <table>
 <tr>
-<td align="center" valign="top" width="33%"><img src="docs/img/en/set.png" width="220" alt="A set of 360 markers: numbered dots with the stock, favorite and out-of-stock marks"><br><br><b>“Do I still have number 612?”</b><br><sub>Every set is a grid of colored dots with its spares and its empty markers.</sub></td>
-<td align="center" valign="top" width="33%"><img src="docs/img/en/find.png" width="220" alt="Find by color: a light blue and the closest markers of the collection"><br><br><b>“Which marker matches this blue?”</b><br><sub>Photograph the palette of a coloring page, or pick a color: your closest markers show up.</sub></td>
-<td align="center" valign="top" width="33%"><img src="docs/img/en/cart.png" width="220" alt="The shopping list shared between two suppliers, shipping included"><br><br><b>“What do I need to buy?”</b><br><sub>The list fills itself with what ran out, and finds the cheapest split, shipping included.</sub></td>
+<td align="center" valign="top" width="25%"><img src="docs/img/en/photo.png" width="180" alt="Home screen: find the markers for a coloring page, turn my photo into a coloring page, see my markers"><br><br><b>“What would you like to do?”</b><br><sub>Three big choices, and off you go.</sub></td>
+<td align="center" valign="top" width="25%"><img src="docs/img/en/set.png" width="180" alt="A set of 360 markers: numbered dots with the stock, favorite and out-of-stock marks, under a row of colors"><br><br><b>“Do I still have 612?”</b><br><sub>All your markers as dots, with your spares and the empty ones.</sub></td>
+<td align="center" valign="top" width="25%"><img src="docs/img/en/find.png" width="180" alt="Find by color: a light blue and the closest markers of the collection"><br><br><b>“Which marker for this blue?”</b><br><sub>Choose a color or take it from a photo: the closest ones show up.</sub></td>
+<td align="center" valign="top" width="25%"><img src="docs/img/en/cart.png" width="180" alt="The shopping list shared between two suppliers, shipping included"><br><br><b>“What should I buy?”</b><br><sub>The list fills itself and looks for the cheapest total.</sub></td>
 </tr>
 </table>
 
@@ -43,7 +44,7 @@ And while you color: tick each number as you go, read your markers in large prin
 
 **Easy to read at any age.** Texts and buttons are large from the start, and the *Large* display (Menu › Display) makes them about 30% bigger still.
 
-## Yours, and only yours
+## 🔒 Your photos stay with you
 
 Everything is computed on your device. **Your photos and your collection are never sent anywhere**: there is no account, no server that stores them and no analytics. The app is free software, so anyone can check.
 
@@ -64,16 +65,16 @@ Handy links (add them to the address): `?go=cart` shopping list · `?go=out` out
 <details>
 <summary><b>Every feature, in detail</b></summary>
 
-- **Know what you have.** Each set is a grid of dots in the color of the marker, with its cap number. Per marker: spares (− / +), out of stock, buy later. Three counters on the home screen cover every set. Search by number (`612`, `BG 181`), color name (`blue`) or a word from your notes; filter by color family or sort by hue.
-- **Everything from the bottom bar.** **Projects**, **Collection**, **Shopping list** and **Menu**, with the number of projects, sets and markers to buy. In Projects, the picture button loads a picture or a photo, then offers to find its markers or to turn it into an A4 coloring page (**My mystery photo**).
-- **Photo to markers.** In **Projects**, tap the picture button and photograph the palette printed on a coloring page (or pick a screenshot or a PDF page). For each color the app suggests the closest marker you own, says how close it is, shows a replacement when the ideal one is out of stock, and puts what is missing on your shopping list. Each page is kept as a project.
+- **Know what you have.** Each set is a grid of dots in the color of the marker, with its cap number. Per marker: spares (− / +), out of stock, buy later. Three counters in **Markers** cover every set. Search by number (`612`, `BG 181`), color name (`blue`) or a word from your notes; choose a color in the row of dots to keep only the reds, the blues, the beiges…, or sort by hue.
+- **A simple home screen.** “What would you like to do?”: find the markers for a coloring page, turn your photo into a coloring page, or see your markers. **Continue** reopens your latest unfinished project. At the bottom: **Home**, **Markers**, **Shopping** and **Menu**.
+- **Photo to markers.** On the home screen, tap **Find the markers for a coloring page** and photograph the palette printed on a coloring page (or pick a screenshot or a PDF page). For each color the app suggests the closest marker you own, says how close it is, shows a replacement when the ideal one is out of stock, and puts what is missing on your shopping list. Each page is kept as a project.
   - A photo is read with an automatic white balance (the paper counts as white); you can read it as photographed or point at a white yourself. A screenshot or a PDF page is read exactly. When two markers are almost as close, the app says it hesitates and shows them side by side.
   - A project proposes one type at a time (acrylic, alcohol or gel). **What to buy?** suggests the fewest catalogue sets (three at most) that would cover the colors you lack.
 - **Find by color.** Pick a color, type `#RRGGBB` or take it from a photo: your closest markers appear across all your sets, or range by range (the equivalent of a color from one brand to the next).
-- **Shop smartly.** The **shopping list** (*Shopping list* in the bottom bar) gathers what is out of stock and the sets you decide to buy, with quantities and a total always in view. Keep your own **suppliers** (not brands) with shipping costs, give each marker a price and a link per supplier (and switch off *Sold here* where a supplier does not sell it), then choose how the list is read: *Set prices*, *Cheapest* (the markers shared between your suppliers for the lowest total, **shipping included**) or *One supplier only*; a sentence under the choice says what it does. Copy one supplier's order, share the list, or export your color chart as a printable **PDF** or a **CSV**.
-- **Make it yours.** Favorites and notes, a color editor to correct any dot, your own sets, and **Measure my range** (color a swatch with each marker, photograph the sheet, and the app keeps the real color of the ink). Delete a set after a double confirmation; ⋯ › *Deleted sets* puts it back.
+- **Shop smartly.** The **shopping list** (*Shopping* in the bottom bar) gathers what is out of stock and the sets you decide to buy, with quantities and a total always in view. Keep your own **suppliers** (not brands) with shipping costs, give each marker a price and a link per supplier (and switch off *Sold here* where a supplier does not sell it), then choose how the list is read: *Set prices*, *Cheapest* (the markers shared between your suppliers for the lowest total, **shipping included**) or *One supplier only*; a sentence under the choice says what it does. Copy one supplier's order, share the list, or export your color chart as a printable **PDF** or a **CSV**.
+- **Make it yours.** Favorites and notes (under **More**, on the card of a marker), a color editor to correct any dot, your own sets, and **Measure my range** (color a swatch with each marker, photograph the sheet, and the app keeps the real color of the ink). Delete a set after a double confirmation; ⋯ › *Deleted sets* puts it back.
 - **Combine ranges, choose by size.** Tick acrylic, gel pens, alcohol… for one coloring; glitter is never chosen by itself, and you swap it in by hand. *By color* takes the closest marker, *by size* gives gel to the small areas and acrylic to the large ones. Guided tours by theme explain it (Menu ⋯ › Guided tours).
-- **My mystery photo.** In **Projects**, turn a photo into a numbered A4 page ready to print (PDF or SVG) with a legend of the markers you own, 6 to 99 colors (above 30, the legend has a page of its own). Choose the level of detail, from *Normal* to *Precise* (small areas, thin light lines kept) and *Ultra* (the smallest areas, for a magnifier), *Stained glass*, or *Faces* for portraits (faces are found on the device); add **mystery coloring** (areas cut into cells of 18 to 3 mm, the picture only shows once colored; at the smallest, the digits are read with a magnifier); **straighten** a photo taken at an angle, or frame it as **A4 portrait** or **A4 landscape** (the zone keeps the proportions of the sheet: drag it to move it, a corner resizes it along the diagonal). Outlines and numbers are **beige or gray** as you like (six tones, which can be changed later in the project) so they stay discreet under the color; a round button saves the project and opens it. The project keeps the blank page, and **Solution** shows the picture already colored, behind an « are you sure? », so the surprise is not spoiled by accident; a switch hides its outlines and numbers, another writes the number of each area over its color.
+- **My mystery photo.** On the home screen, tap **Turn my photo into a coloring page** to turn a photo into a numbered A4 page ready to print (PDF or SVG) with a legend of the markers you own, 6 to 99 colors (above 30, the legend has a page of its own). Choose the level of detail, from *Normal* to *Precise* (small areas, thin light lines kept) and *Ultra* (the smallest areas, for a magnifier), *Stained glass*, or *Faces* for portraits (faces are found on the device); add **mystery coloring** (areas cut into cells of 18 to 3 mm, the picture only shows once colored; at the smallest, the digits are read with a magnifier); **straighten** a photo taken at an angle, or frame it as **A4 portrait** or **A4 landscape** (the zone keeps the proportions of the sheet: drag it to move it, a corner resizes it along the diagonal). Outlines and numbers are **beige or gray** as you like (six tones, which can be changed later in the project) so they stay discreet under the color; a round button saves the project and opens it. The project keeps the blank page, and **Solution** shows the picture already colored, behind an « are you sure? », so the surprise is not spoiled by accident; a switch hides its outlines and numbers, another writes the number of each area over its color.
 - **Color, tick, share.** In a project, tap a number once it is colored: the colors left move to the top, a bar shows the progress and **Mark as finished** closes the project. **At the table** lists its markers in large print, in the order of your boxes. The share button turns a project into a picture (PNG) to send or keep, made on the phone.
 - **Private by design.** No account, no analytics: your data stays in your browser and your photos never leave your phone. Back up to a file and restore it (opening someone else's backup shows what it would change). Works offline, installs on the home screen, neon, light or automatic theme, normal or *Large* display, French and English, and a one-minute guided tour.
 
@@ -84,8 +85,7 @@ Handy links (add them to the address): `?go=cart` shopping list · `?go=out` out
 
 <table>
 <tr>
-<td align="center"><img src="docs/img/en/home.png" width="170" alt="Home screen: counters, search and the first sets"><br><sub>Your collection</sub></td>
-<td align="center"><img src="docs/img/en/photo.png" width="170" alt="The picture button of Projects: a photo of a guitar and two choices, find its markers or make it a mystery photo"><br><sub>One picture, two uses</sub></td>
+<td align="center"><img src="docs/img/en/home.png" width="170" alt="The Markers section: counters, search and the first sets"><br><sub>Your collection</sub></td>
 <td align="center"><img src="docs/img/en/marker.png" width="170" alt="A marker with its price at two suppliers; a third one does not sell it"><br><sub>Price per supplier</sub></td>
 <td align="center"><img src="docs/img/en/project.png" width="170" alt="A project: ranges and sizes"><br><sub>Ranges and sizes</sub></td>
 </tr>

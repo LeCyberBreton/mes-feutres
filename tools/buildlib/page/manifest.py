@@ -6,10 +6,10 @@ import struct
 
 from .. import config
 
-SHOTS = [('home', 'Accueil : stock, à racheter, recherche · Home: stock, shopping list, search'), ('set', 'Un coffret : pastilles numérotées · A set of numbered dots'),
+SHOTS = [('home', 'Feutres : stock, à racheter, recherche · Markers: stock, shopping list, search'), ('set', 'Un coffret : pastilles numérotées · A set of numbered dots'),
          ('marker', 'Un feutre : réserve, prix par fournisseur · One marker: stock, price per supplier'), ('find', 'Trouver par couleur · Find by color'),
          ('project', 'Un projet : gammes et tailles · A project: ranges and sizes'), ('cart', 'Liste à racheter par fournisseur · Shopping list by supplier'),
-         ('a4', 'Ma photo mystère, par taille · My mystery photo, by size'), ('photo', 'Une image : ses feutres ou une page A4 · A picture: its markers or an A4 page')]
+         ('a4', 'Ma photo mystère, par taille · My mystery photo, by size'), ('photo', 'Accueil : que veux-tu faire ? · Home: what would you like to do?')]
 
 
 def base():
