@@ -1,0 +1,26 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file Photo panel: empty state, scrolling image, reticle, magnifier and zoom bar.
+ */
+.ph{padding:6px 16px 0}
+.ph-empty{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:20px 6px 4px}
+.ph-empty .ic{width:36px;height:36px;color:var(--accent-d)}
+.ph-empty p{font-size:14.5px}
+.ph-empty small{font-size:12.5px;color:var(--mute)}
+.ph-empty .btn{width:auto;padding:13px 26px;cursor:pointer}
+.ph-scroll{
+  position:relative;overflow:auto;max-height:36vh;max-height:36dvh;border-radius:14px;border:1.5px solid var(--line);background:var(--soft);
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch
+}
+.ph-in{position:relative}
+.ph-cv{display:block;width:100%;height:auto;cursor:crosshair}
+.ph-ret{
+  position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:2.5px solid #fff;
+  box-shadow:0 0 0 1.5px rgba(0,0,0,.7),inset 0 0 0 1.5px rgba(0,0,0,.7);pointer-events:none
+}
+.ph-bar{display:flex;align-items:center;gap:10px;margin-top:10px}
+.lens{width:64px;height:64px;flex:none;border-radius:14px;border:2px solid var(--line);background:var(--soft)}
+.zoom{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.zoom b{min-width:34px;text-align:center;font-variant-numeric:tabular-nums}
+.ph-bar .btn{width:auto;flex:none;padding:11px 14px;font-size:14px;cursor:pointer}

@@ -1,0 +1,26 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file The notice: fold-out sections, legend of the dots, footer and version button.
+ */
+details.hp{margin:10px 16px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+details.hp>summary{
+  display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer;font-weight:650;font-size:16px;color:var(--ink);list-style:none
+}
+details.hp>summary::-webkit-details-marker{display:none}
+details.hp>summary .ic{color:var(--accent-d);width:22px;height:22px}
+details.hp>summary::after{content:"›";margin-left:auto;color:var(--mute);font-size:24px;line-height:1;transition:transform .15s}
+details.hp[open]>summary::after{transform:rotate(90deg)}
+.hp-body{padding:0 16px 14px;font-size:15px;line-height:1.5}
+.hp-body p{margin:8px 0}
+.hp-body ul{margin:6px 0;padding-left:20px}
+.hp-body li{margin:5px 0}
+.hp-body .tip{background:var(--soft);border-radius:12px;padding:9px 12px;font-size:14px}
+.legend{margin:12px 0 2px;display:grid;gap:12px}
+.lg{display:flex;align-items:center;gap:14px}
+.lg .dotb{width:46px;flex:none}
+.lg .dot{font-size:14px}
+.lg p{margin:0;font-size:14.5px}
+.hfoot{flex:none;padding:10px 16px 14px;border-top:1px solid var(--line);background:var(--bg)}
+.ver{display:block;width:100%;text-align:center;color:var(--mute);font-size:12.5px;padding:16px 0 20px}
+.ver:active{color:var(--ink)}

@@ -1,0 +1,8 @@
+{
+  "about": "The two outputs of the build: standalone folder with its zip, public site.",
+  "order": [
+    "common.py",
+    "standalone.py",
+    "public.py"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "about": "Styles of the guided tour: the dimmed screen, the outline around a control and the explanation card.",
+  "order": [
+    "tour.css"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "about": "Helpers of the mystery page tests: the module loader, a synthetic scene and reference tables for the colour maths.",
+  "order": [
+    "load.js",
+    "scene.js",
+    "portrait.js",
+    "plain.js",
+    "plain-filters.js",
+    "plain-grid.js",
+    "plain-merge.js",
+    "de00_ref.json",
+    "lab_ref.json"
+  ]
+}

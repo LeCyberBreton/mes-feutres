@@ -1,0 +1,9 @@
+{
+  "about": "Menus: the generic menu sheet, language, theme and the long-press quick menu.",
+  "order": [
+    "kind.js",
+    "language.js",
+    "theme.js",
+    "quick.js"
+  ]
+}

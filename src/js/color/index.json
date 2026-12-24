@@ -1,0 +1,14 @@
+{
+  "about": "Colour maths and vocabulary: conversions, CIELAB distance, names, families, sorting and the preset palette. Pure functions.",
+  "order": [
+    "convert.js",
+    "linear.js",
+    "balance.js",
+    "lab.js",
+    "contrast.js",
+    "name.js",
+    "family.js",
+    "sort.js",
+    "preset.js"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "about": "Files the person takes away: CSV table, printable PDF colour chart and the hand-off of a file to the device.",
+  "order": [
+    "sets.js",
+    "csv.js",
+    "pdf/",
+    "deliver.js"
+  ]
+}

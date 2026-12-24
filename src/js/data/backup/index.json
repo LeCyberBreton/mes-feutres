@@ -1,0 +1,7 @@
+{
+  "about": "Backup files: writing the state to a file, reading a file back and replacing the state with it.",
+  "order": [
+    "export.js",
+    "restore.js"
+  ]
+}

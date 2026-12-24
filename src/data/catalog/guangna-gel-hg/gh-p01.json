@@ -1,0 +1,11 @@
+{
+  "id": "gh-p01",
+  "name": "12 couleurs",
+  "tag": "Peach Pink Series · P01–P12",
+  "nums": "P01-P12",
+  "colors": {
+    "P01":"E1D8E4", "P02":"F5D6E6", "P03":"F3B8D2", "P04":"ECA9CA", "P05":"EF9AC3", "P06":"EA94BD",
+    "P07":"F7BEDC", "P08":"BCB8C5", "P09":"DB9DAE", "P10":"E581A9", "P11":"D55D93", "P12":"D25482"
+  },
+  "src": "Couleur relevée sur le nuancier (approx.)"
+}

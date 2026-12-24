@@ -1,0 +1,8 @@
+{
+  "about": "Data of the application: the product catalogue, the translations and the networks of the « Visages » mode.",
+  "order": [
+    "catalog/",
+    "i18n/",
+    "faces/"
+  ]
+}

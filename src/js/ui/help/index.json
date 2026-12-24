@@ -1,0 +1,18 @@
+{
+  "about": "Help: first-visit welcome, legend, the user guide (FR / EN) and the about sheet.",
+  "order": [
+    "welcome.js",
+    "legend.js",
+    "sections.js",
+    "text-fr.js",
+    "text-fr-start.js",
+    "text-fr-tools.js",
+    "text-fr-more.js",
+    "text-en.js",
+    "text-en-start.js",
+    "text-en-tools.js",
+    "text-en-more.js",
+    "kind.js",
+    "about.js"
+  ]
+}

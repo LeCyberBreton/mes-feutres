@@ -1,0 +1,8 @@
+{
+  "about": "Picking a colour on a photo or a screenshot (tab « Photo » of the colour editor).",
+  "order": [
+    "load.js",
+    "sample.js",
+    "render.js"
+  ]
+}

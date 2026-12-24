@@ -1,0 +1,7 @@
+{
+  "about": "Language of the interface: FR / EN detection and the T() translation function.",
+  "order": [
+    "lang.js",
+    "translate.js"
+  ]
+}

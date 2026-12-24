@@ -1,0 +1,11 @@
+{
+  "id": "gh-g25",
+  "name": "12 couleurs",
+  "tag": "Grayish Green S · G25–G36",
+  "nums": "G25-G36",
+  "colors": {
+    "G25":"B4AF80", "G26":"9B9A63", "G27":"9D9854", "G28":"AF8F37", "G29":"BD934A", "G30":"A0C1B4",
+    "G31":"8BA586", "G32":"728F72", "G33":"5C9373", "G34":"4E7C57", "G35":"675F4B"
+  },
+  "src": "Couleur relevée sur le nuancier (approx.)"
+}

@@ -1,0 +1,97 @@
+# tests / e2e
+
+[Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
+
+### `test_calibrate.py`
+
+Rule: « Mesurer ma gamme » reads strokes on white paper, shows what it understood and saves nothing before the person says so.
+
+- Twelve markers to start with, the instructions, and a photo button that is off when no number is left.
+- Twelve strokes for twelve markers: one pin each, a save button that counts them, and nothing saved before the tap.
+- No stroke on the paper: a message, and the first screen is still there.
+
+### `test_calibrate_fix.py`
+
+Rule: what « Mesurer ma gamme » got wrong can be fixed row by row before anything is saved.
+
+- Eleven strokes for twelve markers: the summary says so, « Pas d’aplat pour ce feutre » realigns the rows.
+- Touch a row, choose « Échanger », touch the other row: the colours change places in the pins and in the save.
+- Markers that already have a colour: strokes in the wrong order are flagged and left out of the save; « Échanger » fixes both.
+- « Garder » says the order is right after all: the colour read goes in, whatever the marker looked like before.
+
+### `test_collection.py`
+
+Rule: counting markers, running out of one and finding it on the shopping list works, and survives a reload.
+
+- + adds a spare in reserve; « Je ne l’ai plus » moves it to épuisé and to the shopping list; a reload keeps it all.
+- The tab and the tile « À racheter » open the same list.
+- Number of sets, épuisés and réserve stay side by side from the narrowest phone to a tablet; the full label comes when there is room.
+- Typing a number in the search box lists the sets that hold it.
+
+### `test_backup.py`
+
+Rule: a backup saved from one notebook restores the same stock into another one.
+
+- Download the file from the first notebook, give it to the second one, confirm: same counters.
+- Pasting nonsense shows a message and changes nothing.
+
+### `test_delete_set.py`
+
+Rule: a set leaves the collection only after two deliberate steps, and comes back from the list of deleted sets.
+
+- Touching « Supprimer » is not enough: the sheet names the set and what goes with it, and asks for a tick.
+- The set goes, the product stays (it has another set); « Annuler » brings it back; so does the menu.
+- Chen Rui has one set: deleting it removes the card from the home screen; the list brings both back.
+- The colours of a deleted alcohol set are not offered any more; the card of ranges has gone with it.
+
+### `test_english_file.py`
+
+Rule: the English translations are a file (en.js) that the public site loads only for readers whose language is English, or when they switch to English.
+
+- No request for en.js, and the page is in French.
+- en.js is loaded and the page is in English from the first screen.
+- The page of the public site does not hold it; an English reader reads it all the same.
+- From French: the guide follows the language once en.js is there.
+- From French: en.js is fetched, then the screens are in English, and a reload keeps English.
+- A failed load shows a message in French and changes nothing.
+- The page asks the service worker to keep en.js; offline, with no browser cache, the app still opens in English.
+
+### `test_guide_file.py`
+
+Rule: the public site serves the French guide as a file (guide-fr.js), fetched the first time the guide opens and kept by the service worker for offline use; the page itself no longer holds it.
+
+- Not in the page, not loaded at start; opening the guide brings it, with its sections, and opening it again needs nothing more.
+- Once the service worker is installed, the guide is in its cache before anyone opened it: the guide works offline.
+
+### `test_kinds.py`
+
+Rule: a project proposes the ranges (acrylic, alcohol, gel) you tick, one at least, glitter apart; the kind of a product can be changed.
+
+- Acrylic first (you own the most of it); alcohol joins it, then acrylic leaves; the last range cannot be switched off; « Annuler » goes back.
+- After a reload the project keeps its ranges; the next project starts on them.
+- No range in the project: the proposals are acrylic, and the card is there.
+
+### `test_home_nav.py`
+
+Rule: the bottom bar is the only navigation (Projets, Collection, À racheter, Menu, with their numbers), and the picture button of Projets loads a picture, then asks what to make of it.
+
+- The app opens on Projets; no switch at the top; Projets and Collection are shown by the bar, with the number of projects and sets.
+- Picture button, a photo: two choices of the same size; « Ma photo mystère » opens the sheet with the photo, ready to straighten.
+
+### `test_page_a4.py`
+
+Rule: « Ma photo mystère » turns a photo into a numbered page, which can be saved as a PDF or an SVG and kept as a project.
+
+- The page shows, then the PDF and the SVG download as real files.
+- The floating button adds a project and opens it; Échap closes it.
+- The title and the floating button are translated.
+- A Worker is started (the module is rebuilt from the page script), runs without error and gives the page itself, not the main thread.
+
+### `test_page_a4_buy.py`
+
+Rule: the markers of a page project that are épuisé go on the shopping list from one button at the top of the project.
+
+- With every marker épuisé, one button at the top of the project puts the ones the page uses on the list, then it disappears.
+
+
+[← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)

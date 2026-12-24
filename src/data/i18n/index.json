@@ -1,0 +1,6 @@
+{
+  "about": "Translations. French is the language of the code; each language folder maps a French sentence to its text.",
+  "order": [
+    "en/"
+  ]
+}

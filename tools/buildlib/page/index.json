@@ -1,0 +1,11 @@
+{
+  "about": "Assembling the page: templates, head tags, manifest and service worker.",
+  "order": [
+    "render.py",
+    "head.py",
+    "manifest.py",
+    "stamp.py",
+    "sw.py",
+    "assemble.py"
+  ]
+}

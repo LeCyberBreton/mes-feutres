@@ -1,0 +1,12 @@
+{
+  "about": "The shopping list: quantities and prices, parsing what the person types, grouping by set, the text to share and the purchase patch.",
+  "order": [
+    "settings.js",
+    "parse.js",
+    "groups.js",
+    "plan.js",
+    "compare.js",
+    "text.js",
+    "bought.js"
+  ]
+}

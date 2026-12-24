@@ -1,0 +1,16 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file The « Hésitation » line under a colour and the sheet « Comparer ».
+ */
+.pj-warn{display:flex;align-items:center;gap:8px;margin:7px 0 0 38px;font-size:12.5px;color:var(--mute)}
+.pj-warn>.ic{width:16px;height:16px;flex:none;color:var(--fav-d)}
+.pj-warn span{flex:1;min-width:0}
+.pj-warn .pillbtn{flex:none;padding:6px 12px;font-size:13px}
+.cmp{padding:6px 16px 0}
+.cmp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cmp-col{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cmp-col b{font-size:15px;overflow-wrap:anywhere}
+.cmp-col small{color:var(--mute);font-size:12.5px;line-height:1.3}
+.cmp-sw{display:block;width:100%;aspect-ratio:1;margin-bottom:4px;border-radius:18px;background:var(--c);box-shadow:inset 0 0 0 1.5px var(--ring)}
+.cmp-col .btn{margin-top:6px;padding:11px 6px;font-size:14px}

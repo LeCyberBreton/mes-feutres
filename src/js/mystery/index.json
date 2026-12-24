@@ -1,0 +1,20 @@
+{
+  "about": "Offline photo to numbered A4 colouring page (SVG and PDF): colours, zones, vector tracing, output.",
+  "order": [
+    "config.js",
+    "layout.js",
+    "color/",
+    "grid/",
+    "zones/",
+    "size/",
+    "warp/",
+    "ink/",
+    "trace/",
+    "out/",
+    "face/",
+    "stages.js",
+    "run.js",
+    "reuse.js",
+    "dom.js"
+  ]
+}

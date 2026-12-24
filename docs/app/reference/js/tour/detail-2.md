@@ -1,0 +1,22 @@
+# js / tour
+
+[Reference](../../index.md) › [js](../index.md) › [tour](index.md)
+
+### `start.js`
+
+Starting and stopping the tour.
+
+- **`tourStart(auto, theme)`** — Starts the tour: dims the screen and shows the first step.
+  - `auto` `boolean` — true when it started by itself (first visit)
+  - `theme` `string` — "a4", "ranges" or "shop" for a tour on one theme
+- **`tourStop(fromPop)`** — Ends the tour, restores the screen and remembers that it was seen.
+  - `fromPop` `boolean` — true when the back button caused it
+
+### `invite.js`
+
+The invitation card shown to returning users.
+
+- **`tourInviteHTML()`** → `string` — The card inviting returning users to take the tour.
+
+
+[← detail-1.md](detail-1.md)

@@ -109,7 +109,8 @@ fois : ouvrir d'abord une première PR.
 2. Dans *Rules*, cocher **Require status checks to pass**.
 3. Cliquer sur **+ Add checks**, rechercher puis sélectionner :
    `privacy / files`, `privacy / commits`, `privacy / pull request text`,
-   `docs / check`, `workflows / lint` et `dependency review`. Source : **GitHub Actions**.
+   `docs / check`, `workflows / lint`, `tests / application` et
+   `dependency review`. Source : **GitHub Actions**.
 4. Laisser décochée **Require branches to be up to date before merging** :
    inutile pour un mainteneur seul.
 5. Cliquer sur **Save changes**.

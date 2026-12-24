@@ -1,0 +1,18 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file Buttons (main, ghost, teal, danger, small) and the padded block that holds them.
+ */
+.pad{padding:14px 16px 0}
+.pad+.pad{padding-top:10px}
+.btn{
+  display:block;width:100%;padding:16px 18px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:17px;
+  text-align:center
+}
+.btn:active{filter:brightness(.94)}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn.teal{background:var(--reserve);color:var(--reserve-ink)}
+.btn.danger{background:transparent;color:var(--out);border:1.5px solid var(--out)}
+.btn.danger.armed{background:var(--out);color:var(--out-ink)}
+.btn.sm{width:auto;padding:10px 18px;font-size:15px;flex:none}
+.btn:disabled{opacity:.45}

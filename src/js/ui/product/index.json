@@ -1,0 +1,9 @@
+{
+  "about": "The product sheet: its sets, filter chips and the grid of dots.",
+  "order": [
+    "set.js",
+    "chips.js",
+    "body.js",
+    "kind.js"
+  ]
+}

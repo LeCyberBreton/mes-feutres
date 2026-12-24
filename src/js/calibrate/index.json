@@ -1,0 +1,14 @@
+{
+  "about": "« Mesurer ma gamme »: read the real colour of the ink of your own markers from a photo of strokes on white paper, and keep it as the colour of each marker.",
+  "order": [
+    "plan.js",
+    "doubt.js",
+    "photo.js",
+    "state.js",
+    "html-prep.js",
+    "html-review.js",
+    "kind.js",
+    "actions.js",
+    "choose.js"
+  ]
+}

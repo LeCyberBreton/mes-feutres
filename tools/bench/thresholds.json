@@ -1,0 +1,7 @@
+{
+  "default": { "recall": 0.97, "fp": 0.25, "de": 0.6, "top3": 0.95, "order": 1 },
+  "hand-shadow": { "de": 1.6, "top3": 0.8 },
+  "glare": { "de": 3.2, "top3": 0.75 },
+  "phone": { "de": 1.0 },
+  "hurried": { "recall": 0.9, "fp": 2, "de": 2.4, "top3": 0.8 }
+}

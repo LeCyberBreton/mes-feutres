@@ -41,3 +41,7 @@ desktop.ini
 *.local.*
 *.swp
 *~
+
+# Private sample data and compiled Python files
+seed_stock.json
+*.pyc

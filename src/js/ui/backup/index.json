@@ -1,0 +1,8 @@
+{
+  "about": "The backup sheet: export, restore and merge.",
+  "order": [
+    "kind.js",
+    "preview.js",
+    "merge.js"
+  ]
+}

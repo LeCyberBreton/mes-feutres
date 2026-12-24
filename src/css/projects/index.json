@@ -1,0 +1,19 @@
+{
+  "about": "Projects built from a photo, and the calibration of your own markers (« Mesurer ma gamme »).",
+  "order": [
+    "home.css",
+    "sheet.css",
+    "read.css",
+    "compare.css",
+    "viewer.css",
+    "buy.css",
+    "calibrate.css",
+    "page-a4.css",
+    "page-a4-warp.css",
+    "page-a4-tone.css",
+    "page-a4-done.css",
+    "page-a4-set.css",
+    "done.css",
+    "share.css"
+  ]
+}

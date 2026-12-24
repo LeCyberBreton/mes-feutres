@@ -1,0 +1,4 @@
+{
+  "about": "Straighten a photo taken at an angle: four corners, homography, bilinear resampling, automatic corners.",
+  "order": ["homog.js", "auto.js"]
+}
