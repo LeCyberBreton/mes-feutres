@@ -64,7 +64,7 @@ def photo(page, path):
     save(page, path)
 
 
-# name, theme, notebook, deeplink, function, also in English (the README shows the English ones only)
-SIMPLE = [('home', 'neon', screens_data.collection, '', home, True), ('set', 'neon', screens_data.collection, '', set_sheet, False),
-          ('marker', 'light', screens_data.collection, '', marker, True), ('find', 'neon', screens_data.collection, 'find', find, False),
+# name, theme, notebook, deeplink, function, also in English
+SIMPLE = [('home', 'neon', screens_data.collection, '', home, True), ('set', 'neon', screens_data.collection, '', set_sheet, True),
+          ('marker', 'light', screens_data.collection, '', marker, True), ('find', 'neon', screens_data.collection, 'find', find, True),
           ('cart', 'light', screens_data.shopping, 'cart', cart, True), ('photo', 'light', screens_data.collection, 'pro', photo, True)]

@@ -52,7 +52,7 @@ If the feature saves something:
 
 - Run `python3 tools/make_docs.py` and commit the reference pages.
 - Update the page of [architecture](../architecture/index.md) that describes the area, and the table of [guidelines](index.md) if you added a rule.
-- Add the entry to `CHANGELOG.md` and `CHANGELOG.fr.md`; update `README.md` and `README.fr.md` if the feature is a headline.
+- Add the entry to `CHANGELOG.md` and `CHANGELOG.fr.md`; update `README.md` and `README.en.md` if the feature is a headline.
 
 ## 8. Before you publish
 

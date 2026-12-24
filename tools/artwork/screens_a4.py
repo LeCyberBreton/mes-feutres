@@ -48,7 +48,7 @@ def project(page, path):
             page.click('.pj-cl[data-act="pjfind"]')
         chooser.value.set_files(picture)
         page.wait_for_selector('.pjr', timeout=60000)
-        page.click('.pj-gam .sw[aria-label="Gel"]')
+        page.click('.pj-gam .sw >> nth=0')                          # acrylic: the app starts with the gel pens, the closest range of this notebook
         page.click('[data-act="pjrp"][data-v="size"]')
         page.set_input_files('input[data-in="pjfull"]', coloring_picture(tmp))
         page.wait_for_function("document.querySelectorAll('.pjr .zc').length >= 10", timeout=60000)

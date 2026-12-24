@@ -24,7 +24,7 @@ class Images(unittest.TestCase):
 
     def test_every_picture_is_used_by_a_readme_or_the_manifest(self):
         """A picture that no README and no manifest (the French screenshots) names is deleted: it would only weigh on the repository."""
-        text = helpers.read('README.md') + helpers.read('README.fr.md')
+        text = helpers.read('README.md') + helpers.read('README.en.md')
         manifest = re.findall(r"\('([a-z0-9-]+)', '", helpers.read('tools/buildlib/page/manifest.py').split('def base')[0])
         unused = [f for f in files() if 'docs/img/' + f not in text and not (f.startswith('fr/') and os.path.splitext(f[3:])[0] in manifest)]
         self.assertEqual(unused, [], 'unused pictures: delete them (git keeps the history)')

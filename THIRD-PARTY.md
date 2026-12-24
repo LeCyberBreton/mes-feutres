@@ -1,6 +1,6 @@
 # Third-party material
 
-Mes feutres is written in this repository and bundles no third-party library; it holds the weights of two small neural networks (below), run by its own code. The few pieces that come from elsewhere are listed here, with their terms. [Français : la même liste, en bref, dans le README.](README.fr.md#licence)
+Mes feutres is written in this repository and bundles no third-party library; it holds the weights of two small neural networks (below), run by its own code. The few pieces that come from elsewhere are listed here, with their terms. [Français : la même liste, en bref, dans le README.](README.md#licence)
 
 ## In the app
 

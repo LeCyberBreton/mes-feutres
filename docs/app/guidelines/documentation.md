@@ -50,11 +50,11 @@ A page never has more than 100 lines: long lists are cut into `index-2.md`, `det
 | a comment, a file, a folder, an `index.json` | run `python3 tools/make_docs.py` |
 | how something works | the page of `architecture/` that describes it |
 | a rule or a test | the page of `guidelines/` and the table in its `index.md` |
-| the user-visible behaviour | the user guide (`ui/help/text-*`), `README.md`, `README.fr.md` and both changelogs |
+| the user-visible behaviour | the user guide (`ui/help/text-*`), `README.md`, `README.en.md` and both changelogs |
 
 ## The README and the changelogs
 
-`README.md` (English) and `README.fr.md` (French) are for visitors: what the app is, how to use it, how to build it, and a link to this folder. `CHANGELOG.md` and `CHANGELOG.fr.md` list the changes by version, newest first; the first entry has the version of `APP_VER` (a test compares them).
+`README.md` (French, the one the repository page shows: most users are French) and `README.en.md` (English) are for visitors: what the app is, how to use it, how to build it, and a link to this folder. `CHANGELOG.md` and `CHANGELOG.fr.md` list the changes by version, newest first; the first entry has the version of `APP_VER` (a test compares them).
 
 ## Next
 

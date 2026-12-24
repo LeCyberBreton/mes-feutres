@@ -31,12 +31,12 @@ class RepoHygiene(unittest.TestCase):
 
     def test_no_mention_of_the_third_party_app(self):
         """The app, its documentation and its tests stay neutral about where the first colours were read."""
-        files = helpers.walk(['src', 'tools', 'tests', 'docs/app', 'README.md', 'README.fr.md', 'CHANGELOG.md', 'CHANGELOG.fr.md'])
+        files = helpers.walk(['src', 'tools', 'tests', 'docs/app', 'README.md', 'README.en.md', 'CHANGELOG.md', 'CHANGELOG.fr.md'])
         self.assertEqual([f for f in files if FORBIDDEN.search(helpers.read(f))], [])
 
     def test_no_secret_in_the_files(self):
         """No access token or private key was pasted by mistake."""
-        files = helpers.walk(['src', 'tools', 'tests', 'docs/app', 'build.py', 'README.md', 'README.fr.md'])
+        files = helpers.walk(['src', 'tools', 'tests', 'docs/app', 'build.py', 'README.md', 'README.en.md'])
         self.assertEqual([f for f in files if SECRET.search(helpers.read(f))], [])
 
     def test_version_is_the_same_in_the_code_and_the_changelogs(self):
