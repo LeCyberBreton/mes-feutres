@@ -2,7 +2,6 @@
 # Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres
 """The screens that need the photo reader: a project made from a scanned palette, then the A4 page made from a photo and its solution."""
 import os
-import re
 import tempfile
 
 from PIL import Image, ImageDraw
@@ -73,16 +72,13 @@ def make_page(page):
 
 
 def a4_and_solution(page, paths):
-    """The A4 page by size (light theme), then its solution behind the sum (neon theme): paths = (the page, the solution)."""
+    """The A4 page by size (light theme), then its solution (neon theme): paths = (the page, the solution)."""
     make_page(page)
     scroll_to(page, '.pa-tone')
     save(page, paths[0])
     set_theme(page, 'neon')
     page.click('[data-act="pasol"]')
     page.click('[data-act="pasolyes"]')
-    a, b = map(int, re.findall(r'\d+', page.inner_text('.pa-sum b')))
-    page.fill('[data-in="pasolin"]', str(a + b))
-    page.click('[data-act="pasolok"]')
     page.wait_for_selector('.pa-sol img[src^="blob:"]')
     page.eval_on_selector('.pa-sol img', 'e => e.decode()')
     save(page, paths[1])

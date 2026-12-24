@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file The solution of a page: the painted label map, its place on the page, and the small sum that guards it.
+ * @file The solution of a page: the painted label map, its place on the page, and its numbers.
  */
 'use strict';
 const test = require('node:test');
@@ -61,14 +61,4 @@ test('black or white, a number has a contrast of 4.5 or more on every grey', () 
     const white = A.paSolNums('</svg>', page).includes('stroke="#fff"');
     assert.ok((white ? 1.05 / (L + 0.05) : (L + 0.05) / 0.05) >= 4.5, h);
   }
-});
-
-test('the sum uses two numbers from 2 to 9, and only the right total opens the solution', () => {
-  assert.deepEqual(A.paSolQuiz(() => 0), { a: 2, b: 2 });
-  assert.deepEqual(A.paSolQuiz(() => 0.999), { a: 9, b: 9 });
-  for (let i = 0; i < 200; i++) { const q = A.paSolQuiz(); assert.ok(q.a >= 2 && q.a <= 9 && q.b >= 2 && q.b <= 9); }
-  const q = { a: 3, b: 5 };
-  assert.equal(A.paSolRight(q, '8'), true);
-  assert.equal(A.paSolRight(q, ' 8 '), true);
-  assert.deepEqual(['7', '', '8.0', '08x', null, '3+5'].map(t => A.paSolRight(q, t)), [false, false, false, false, false, false]);
 });

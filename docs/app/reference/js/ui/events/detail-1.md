@@ -48,9 +48,9 @@ The − / + buttons repeat while held.
 
 ### `keyboard.js`
 
-Keyboard: Escape, « / » to search, arrows, Enter in the hex field and in the sum of the solution.
+Keyboard: Escape, « / » to search, arrows, Enter in the hex field.
 
-- **`onKeyDown(e)`** — Keyboard: Escape closes the top sheet, « / » focuses the search, ← → change marker, Enter validates the hex field and the sum that opens the solution of a page.
+- **`onKeyDown(e)`** — Keyboard: Escape closes the top sheet, « / » focuses the search, ← → change marker, Enter validates the hex field.
   - `e` `Event` — the DOM event
 
 

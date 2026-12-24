@@ -12,7 +12,7 @@
 
 ### `page-a4-sol.js`
 
-« Ma photo mystère » : the solution (the page as it looks once coloured) and the two playful checks before it is shown: « are you sure? », then a small sum.
+« Ma photo mystère » : the solution (the page as it looks once coloured) and the question asked before it is shown: « are you sure? ».
 
 - **`paSolSvg(svg, sol)`** → `string` — The solution page as SVG: the page, the coloured picture under its outlines, and no numbers.
   - `svg` `string` — the blank page
@@ -22,12 +22,7 @@
   - `img` `string` — the <image> element
 - **`paSolBare(svg)`** → `string` — The solution without what serves the colouring: the frame, the outlines and the zone numbers (the group of lines, whatever their tone), and the numbers and notes of the legend (its bold texts). The picture, the swatches and the marker names stay.
   - `svg` `string` — the solution page (from paSolSvg)
-- **`paSolQuiz(rnd)`** → `{a: number, b: number}` — A new small sum: two numbers from 2 to 9.
-  - `rnd` `function(): number` — random numbers in [0, 1)
-- **`paSolRight(q, text)`** → `boolean` — Whether the answer typed is the sum (spaces allowed).
-  - `q` `{a: number, b: number}` — the sum
-  - `text` `string` — what was typed
-- **`paSolOpen(svg, name, page, leg)`** — Opens the gate of the solution: nothing is shown before the two checks.
+- **`paSolOpen(svg, name, page, leg)`** — Opens the gate of the solution: nothing is shown before the person says yes.
   - `svg` `string` — the solution page
   - `name` `string` — its name, for the file
   - `page` `string` — the blank page, where the zone numbers are read
@@ -94,5 +89,10 @@ The floating button of the A4 page: in the settings, « Choisir une photo » the
 
 - **`paFabHTML(p)`** → `string` — The floating button of the sheet, for its current step ("" when there is none).
   - `p` `Object` — the props of the sheet
+- **`paBackHTML(p)`** → `string` — The arrow at the top left of the result: back to the settings, the photo kept.
+  - `p` `Object` — the props of the sheet
+- **`paSave(L)`** — Saves the page as a project, then closes the sheet and opens the project (once the page is kept on the device, so the project shows it at once). Refused while the page is made again or while the markers wait to be shared out.
+  - `L` `Object` — the layer of the sheet
+- **`ACT.paproj(t, L)`** — Saves the page as a project and opens it.
 
 [← detail-8.md](detail-8.md) · [detail-10.md →](detail-10.md)

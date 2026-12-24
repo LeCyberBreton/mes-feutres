@@ -81,7 +81,7 @@ starts it from a Blob. If no Worker can be started it runs `mysBuildAsync` on th
 per task. The stop button ends the Worker at once. The files go through `deliver()`: a plain download, and the
 share sheet first only on an iPhone or an iPad (`dlShareFirst`). « Créer un projet » keeps the page with the project
 (see [projects](projects.md)). « Voir la solution » paints the label map with the legend colours (`mysSolution`, sent
-by the Worker) under the outlines, without the numbers (`page-a4-sol.js`), behind « sure? » and a random sum.
+by the Worker) under the outlines, without the numbers (`page-a4-sol.js`), behind « sure? ».
 Its switch « Masquer les contours et les numéros » (`pasolbare`, prop `bare`) shows and saves `paSolBare(svg)`:
 the same page without the group of black lines (frame, outlines, zone numbers) nor the bold texts of the legend
 (numbers and notes); the picture, the swatches and the marker names stay. « Afficher les numéros des zones »

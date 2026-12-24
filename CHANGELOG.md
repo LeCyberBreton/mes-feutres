@@ -2,6 +2,14 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.51 — 2026-12-24
+
+### Removed
+- **No more sum before the solution** of “My mystery photo”: it opens as soon as you answer “Yes, show me”. The question “Do you really want to see the solution?” stays, so that the surprise is not spoiled by accident.
+
+### Under the hood
+- `page-a4-sol.js` and `page-a4-sol-kind.js`: the step of the sum (`paSolQuiz`, `paSolRight`, `pasolok`) is gone, with its texts and its style.
+
 ## 2.50 — 2026-12-24
 
 ### Added

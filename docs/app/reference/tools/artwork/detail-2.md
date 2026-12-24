@@ -22,7 +22,7 @@ The screens that need the photo reader: a project made from a scanned palette, t
 - **`coloring_picture(folder)`** — A coloring page drawn here, as a photo of the whole coloring: each colour of the palette fills one area, a large one and a small one in turn.
 - **`project(page, path)`** — A project made from a scanned palette: acrylic for the large areas, gel for the small ones, sizes read on the photo of the whole coloring.
 - **`make_page(page)`** — Projets, « Ma photo mystère »: gel and acrylic (ticked from the start), by size, the photo; waits for the page (it can take a minute).
-- **`a4_and_solution(page, paths)`** — The A4 page by size (light theme), then its solution behind the sum (neon theme): paths = (the page, the solution).
+- **`a4_and_solution(page, paths)`** — The A4 page by size (light theme), then its solution (neon theme): paths = (the page, the solution).
 
 ### `screens_warp.py`
 

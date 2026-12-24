@@ -61,6 +61,6 @@ function tourStepsA4() {
     text: T('Une zone plus petite que ce seuil, en mm², prend un feutre des petites zones. Il se règle après le calcul : les petites zones sont hachurées sur la page elle-même, le seuil se déplace sans refaire le calcul, puis tu valides avec ✓ avant d’enregistrer.') });
   A.push({ scene: 'pa', ok: T('Terminer'),
     title: T('Le résultat et la solution'),
-    text: T('Au-dessus de la page, choisis la couleur des traits (beige ou gris). Le bouton rond enregistre le projet et l’ouvre : PDF, SVG et légende s’y trouvent. « Solution » montre le dessin déjà colorié : une question et un petit calcul t’évitent de gâcher la surprise.') });
+    text: T('Au-dessus de la page, choisis la couleur des traits (beige ou gris). Le bouton rond enregistre le projet et l’ouvre : PDF, SVG et légende s’y trouvent. « Solution » montre le dessin déjà colorié : une question t’évite de gâcher la surprise.') });
   return A;
 }

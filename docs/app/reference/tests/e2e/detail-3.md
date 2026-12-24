@@ -74,9 +74,9 @@ Rule: a « Ma photo mystère » that is not yet a project is never closed withou
 
 ### `test_page_a4_solution.py`
 
-Rule: the solution of a page (the picture already coloured) is shown only after « are you sure? » and a right sum, from the page and from its project.
+Rule: the solution of a page (the picture already coloured) is shown only after « are you sure? », from the page and from its project.
 
-- « Non » closes the gate; a wrong sum asks another one; the right sum shows the coloured page with no numbers; the switch hides the outlines and the legend numbers too.
+- « Non » closes the gate; « Oui » shows the coloured page at once, with no numbers; the switch hides the outlines and the legend numbers too.
 - The project of the page opens the same gate and shows the solution.
 
 ### `test_page_a4_tone.py`

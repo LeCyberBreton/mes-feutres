@@ -90,7 +90,7 @@ The mode « Par taille » of a project made from a photo: zone sizes read on a p
 
 ### `projects-solution.test.js`
 
-The solution of a page: the painted label map, its place on the page, and the small sum that guards it.
+The solution of a page: the painted label map, its place on the page, and its numbers.
 
 - the solution paints each pixel with the colour of its legend row, and paper where a label has no row
 - the picture goes just after the white page and the numbers are taken away

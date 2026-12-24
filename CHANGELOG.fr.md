@@ -2,6 +2,14 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.51 — 2026-12-24
+
+### Supprimé
+- **Plus d’addition avant la solution** de « Ma photo mystère » : elle s’ouvre dès que tu réponds « Oui, je veux voir ». La question « Tu veux vraiment voir la solution ? » reste, pour ne pas gâcher la surprise par accident.
+
+### Sous le capot
+- `page-a4-sol.js` et `page-a4-sol-kind.js` : l’étape du calcul (`paSolQuiz`, `paSolRight`, `pasolok`) est retirée, avec ses textes et son style.
+
 ## 2.50 — 2026-12-24
 
 ### Ajouté

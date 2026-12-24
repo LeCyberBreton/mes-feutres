@@ -4,12 +4,6 @@
 
 ### `page-a4-actions.js` (continued)
 
-- **`ACT.pa()`** — Opens the sheet « Ma photo mystère » (needs markers of a known colour).
-- **`ACT.paori(t, L)`** — Chooses the orientation of the page.
-- **`ACT.papre(t, L)`** — Chooses the fineness of the drawing; « Visages » starts from 99 colours, the others get back the number they had.
-- **`ACT.pawarp(t, L)`** — Opens the straightening of the photo (four corners to drag).
-- **`ACT.pawauto(t, L)`** — Proposes the corners of the picture found on its background.
-- **`ACT.pawfull(t, L)`** — Takes the whole photo (corners at the corners; in an A4 mode, the largest zone of the photo).
 - **`ACT.pawmode(t, L)`** — Chooses the zone of the straightening: free corners, A4 portrait or A4 landscape (proportions locked).
 - **`ACT.pawok(t, L)`** — Straightens the photo with the chosen corners.
 - **`ACT.pawback(t, L)`** — Back to the settings without straightening.

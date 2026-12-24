@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres
-"""Rule: the solution of a page (the picture already coloured) is shown only after « are you sure? » and a right sum, from the page and from its project."""
-import re
+"""Rule: the solution of a page (the picture already coloured) is shown only after « are you sure? », from the page and from its project."""
 import shutil
 import tempfile
 
@@ -28,15 +27,8 @@ class PageA4Solution(helpers.AppCase):
 
     make = test_page_a4.PageA4.make
 
-    @staticmethod
-    def answer(page, right):
-        """Types the answer of the sum shown (or a wrong one) and checks it."""
-        a, b = map(int, re.findall(r'\d+', page.inner_text('.pa-sum b')))
-        page.fill('[data-in="pasolin"]', str(a + b + (0 if right else 1)))
-        page.click('[data-act="pasolok"]')
-
-    def test_the_solution_needs_both_checks(self):
-        """« Non » closes the gate; a wrong sum asks another one; the right sum shows the coloured page with no numbers; the switch hides the outlines and the legend numbers too."""
+    def test_the_solution_needs_a_yes(self):
+        """« Non » closes the gate; « Oui » shows the coloured page at once, with no numbers; the switch hides the outlines and the legend numbers too."""
         page = self.open_page()
         self.make(page)
         page.click('[data-act="pasol"]')
@@ -45,10 +37,6 @@ class PageA4Solution(helpers.AppCase):
         self.assertEqual(page.locator('.pa-sol').count(), 0)
         page.click('[data-act="pasol"]')
         page.click('[data-act="pasolyes"]')
-        self.answer(page, False)
-        self.assertIn('Presque', page.inner_text('.pa-gate'))
-        self.assertEqual(page.locator('.pa-sol').count(), 0)
-        self.answer(page, True)
         page.wait_for_selector('.pa-sol img[src^="blob:"]')
         self.assertGreater(page.eval_on_selector('.pa-sol img', 'e => e.decode().then(() => e.naturalWidth)'), 100)
         svg = page.evaluate("fetch(document.querySelector('.pa-sol img').src).then(r => r.text())")
@@ -93,5 +81,4 @@ class PageA4Solution(helpers.AppCase):
         page.click('.pj-card')
         page.click('[data-act="pjsol"]')
         page.click('[data-act="pasolyes"]')
-        self.answer(page, True)
         page.wait_for_selector('.pa-sol img[src^="blob:"]')
