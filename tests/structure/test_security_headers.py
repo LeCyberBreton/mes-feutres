@@ -19,8 +19,11 @@ class SecurityHeaders(unittest.TestCase):
         """One build in a temporary folder."""
         cls.tmp = tempfile.TemporaryDirectory()
         subprocess.run([sys.executable, helpers.ROOT + 'build.py'], check=True, capture_output=True, env=dict(os.environ, OUTDIR=cls.tmp.name))
-        read = lambda name: open(cls.tmp.name + '/public/' + name, encoding='utf-8').read()
-        cls.html, cls.text = read('index.html'), read('_headers')
+        texts = []
+        for name in ('index.html', '_headers'):
+            with open(cls.tmp.name + '/public/' + name, encoding='utf-8') as f:
+                texts.append(f.read())
+        cls.html, cls.text = texts
 
     @classmethod
     def tearDownClass(cls):

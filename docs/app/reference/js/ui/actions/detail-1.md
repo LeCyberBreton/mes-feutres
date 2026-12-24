@@ -29,6 +29,7 @@ Handlers for navigation: open a sheet, close, tiles, language.
 - **`ACT.tour()`** — Starts the guided tour.
 - **`ACT.tours()`** — Opens the choice of guided tours.
 - **`ACT.about()`** — Opens the About sheet.
+- **`ACT.legal()`** — Opens the legal notice.
 - **`ACT.tourno()`** — Dismisses the tour invitation for good (flags t and w).
 - **`ACT.bkopen()`** — Opens the backup sheet.
 - **`ACT.tile(t)`** — Opens the list behind a home tile (data-k: out, res or cart).
@@ -93,6 +94,5 @@ Handlers of the colour editor and the quick colour mode.
 - **`ACT.cpal(t, L)`** — Picks a palette colour in the editor (data-hex).
 - **`ACT.crestore(t, L)`** — Puts back the colour the editor started with.
 - **`ACT.phz(t, L)`** — Zooms the photo in or out (data-d).
-- **`ACT.phtap(t, L, e)`** — Reads the colour where the photo was touched.
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

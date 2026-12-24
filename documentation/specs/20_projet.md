@@ -29,7 +29,7 @@ qu'il manipule et les décisions prises en application des autres specs.
 | --- | --- | --- | --- | --- |
 | Carnet : réserve, notes, projets, miniatures, réglages | Faire fonctionner l'application | Aucun traitement par le mainteneur : les données ne quittent pas l'appareil | Jusqu'à l'effacement par la personne | Navigateur de la personne |
 | Photos choisies pour une page à colorier | Calcul de la page | Idem | Le temps du calcul ; la page seulement si la personne la garde | Navigateur de la personne |
-| Adresse IP de connexion | Acheminer les pages | Intérêt légitime (fournir le site) | Fixée par l'hébergeur | Cloudflare, sous-traitant |
+| Adresse IP de connexion | Acheminer les pages | Intérêt légitime (fournir et protéger le site) | Fixée par l'hébergeur | Cloudflare, sous-traitant situé aux États-Unis ; transfert encadré par son accord de traitement (clauses contractuelles types) |
 
 ## Journaux
 
@@ -49,7 +49,16 @@ qu'il manipule et les décisions prises en application des autres specs.
   l'hébergeur n'est pas utilisée, car elle publie l'identifiant de compte
   ([CONF-012](2_confidentialite.md#secrets-et-identifiants-techniques)).
 
-## Reste à faire avant la mise en ligne
+## Information des personnes
 
-- Mentions légales et information des personnes
-  ([DRO-001 et DRO-002](19_droits_et_information.md#informer-les-personnes)).
+- **PROJ-008** L'écran « Mentions légales et données », ouvert depuis
+  « À propos », donne les informations de
+  [DRO-001 et DRO-002](19_droits_et_information.md#informer-les-personnes).
+  Toute modification du registre ci-dessus le met à jour dans la même PR.
+- **PROJ-009** L'éditeur est un particulier et reste anonyme sur le site : son
+  identité DOIT être à jour chez l'hébergeur.
+- **PROJ-010** Le canal des demandes
+  ([DRO-020](19_droits_et_information.md#répondre-aux-demandes)) est la page
+  publique des issues du dépôt. Ce choix évite de publier une adresse ; l'écran
+  rappelle de n'y écrire aucune donnée personnelle, et le mainteneur ne détient
+  aucune donnée de la personne.

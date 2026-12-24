@@ -25,5 +25,12 @@ Rule: when a new version of the app is published, the page that is open says so 
 - A second new version, after « Plus tard », does not bring it back.
 - « Recharger » navigates to the same address.
 
+### `test_legal.py`
+
+Rule: the legal notice is two touches away, complete in both languages, and offers a public contact.
+
+- In French and in English; no text is left untranslated.
+- Nothing sticks out of a screen 320 pixels wide.
+
 
 [← detail-4.md](detail-4.md)

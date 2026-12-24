@@ -1,5 +1,5 @@
 {
-  "about": "Help: first-visit welcome, legend, the user guide (FR / EN) and the about sheet.",
+  "about": "Help: first-visit welcome, legend, the user guide (FR / EN) the about sheet and the legal notice.",
   "order": [
     "welcome.js",
     "legend.js",
@@ -13,6 +13,7 @@
     "text-en-tools.js",
     "text-en-more.js",
     "kind.js",
-    "about.js"
+    "about.js",
+    "legal.js"
   ]
 }

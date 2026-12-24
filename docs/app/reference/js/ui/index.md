@@ -18,12 +18,12 @@ Everything drawn on screen: layers (sheets), the home screen, each sheet kind, t
 - [`quick/`](quick/index.md) — Quick colour mode: define the colours of a whole set, one number after the other. *(2 files, 2 items)*
 - [`lists/`](lists/index.md) — The lists opened from the home tiles and the menu: épuisés, réserve, favourites, notes. *(1 files, 1 items)*
 - [`cart/`](cart/index.md) — The shopping list sheet: the markers to buy and the sets to buy. *(5 files, 14 items)*
-- [`help/`](help/index.md) — Help: first-visit welcome, legend, the user guide (FR / EN) and the about sheet. *(13 files, 17 items)*
+- [`help/`](help/index.md) — Help: first-visit welcome, legend, the user guide (FR / EN) the about sheet and the legal notice. *(14 files, 19 items)*
 - [`menu/`](menu/index.md) — Menus: the generic menu sheet, language, theme and the long-press quick menu. *(4 files, 12 items)*
 - [`forms/`](forms/index.md) — Generic form sheet and the forms built on it (new set, edit set, rename product). *(5 files, 8 items)*
 - [`export/`](export/index.md) — The export sheet (PDF and CSV). *(1 files, 0 items)*
 - [`backup/`](backup/index.md) — The backup sheet: export, restore and merge. *(3 files, 6 items)*
-- [`actions/`](actions/index.md) — Click handlers (ACT, keyed by data-act) and input handlers (IN, keyed by data-in), grouped by screen. *(13 files, 98 items)*
+- [`actions/`](actions/index.md) — Click handlers (ACT, keyed by data-act) and input handlers (IN, keyed by data-in), grouped by screen. *(13 files, 99 items)*
 - [`sets/`](sets/index.md) — Taking a set out of the collection (a sheet that asks twice), bringing it back, and what to do with a set you do not have. *(5 files, 13 items)*
 - [`prices/`](prices/index.md) — The suppliers (shops and sites, not brands): their list and the forms that edit them, and the price and link of each marker at each of them. *(3 files, 17 items)*
 - [`update/`](update/index.md) — The « new version available » banner of the web and installed builds: it watches the service worker and offers a reload. *(3 files, 9 items)*
