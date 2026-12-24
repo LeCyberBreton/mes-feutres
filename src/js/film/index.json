@@ -1,0 +1,16 @@
+{
+  "about": "The video of a page « Ma photo mystère » (the photo becomes a page, which colours itself), made on the device. Outside the public page: in video.js, loaded when it is asked for.",
+  "order": [
+    "time.js",
+    "layers.js",
+    "track.js",
+    "plan.js",
+    "mp4.js",
+    "encode.js",
+    "marker.js",
+    "parts.js",
+    "scene.js",
+    "sheet.js",
+    "kind.js"
+  ]
+}

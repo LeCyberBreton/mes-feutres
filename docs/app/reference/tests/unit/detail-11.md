@@ -2,6 +2,16 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [unit](index.md)
 
+### `sw-worker.test.js`
+
+The service worker template: it removes its own old caches only, and never keeps an address a host may redirect.
+
+- a new version drops its old caches and leaves those of other applications
+- a network that never answers does not block the app: the copy opens, and the next requests hardly wait
+- without a network the copy opens; without a copy the answer is an error
+- a network that answers gives the latest version, and a slow one is awaited when there is no copy
+- the page is kept under the folder address, not under index.html
+
 ### `util.test.js`
 
 Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, ids, URLs and dates.

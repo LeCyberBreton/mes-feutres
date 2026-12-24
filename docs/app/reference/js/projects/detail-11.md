@@ -2,6 +2,16 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
+### `page-a4-sol-kind.js` (continued)
+
+- **`paSolUrl(p)`** — Points the sheet at the solution as shown (a new address, the old one freed).
+  - `p` `Object` — props: svg, page, leg, nums, bare, url
+- **`ACT.pasolyes(t, L)`** — « Yes »: shows the solution.
+- **`ACT.pasolbare(t, L)`** — Hides or shows the outlines and the numbers of the solution.
+- **`ACT.pasolnum(t, L)`** — Shows or hides the numbers of the zones over the colours (the outlines come back with them).
+- **`ACT.pasolsave(t, L)`** — Saves the solution as shown (with its numbers, or without its outlines) as an SVG file.
+- **`ACT.pasolbig(t, L)`** — Opens the solution up close (×2, ×4), to read the smallest numbers.
+
 ### `page-a4-actions.js`
 
 « Ma photo mystère » : the handlers of the sheet and of the entry buttons.

@@ -67,6 +67,15 @@ The small zones hatched right on the page to colour (mode « Par taille »), on 
 - **`paHatchDraw(L)`** — Draws the hatching: every pixel of a small zone is tinted, and one stripe out of three is strong.
   - `L` `Object` — the layer of the sheet
 
+### `page-a4-film.js`
+
+« Ma photo mystère » : the button of the video on the result. The code of the video (folder film/) is not in the public page: it comes with video.js, the first time it is asked for (then kept for offline use).
+
+- **`PA_FILM_URL`** — Address of the file of the video on the public site; "" when its code is inside the page.
+- **`paFilmHTML(p)`** → `string` — The button of the video, "" where the browser cannot encode one or while the page is not final.
+  - `p` `Object` — the props of the sheet « pa »
+- **`ACT.pafilm(t, L)`** — Opens the sheet of the video, its code loaded first on the public site.
+
 ### `page-a4-html.js`
 
 « Ma photo mystère » : what the sheet shows at each step (settings, calculation, result).
@@ -84,13 +93,5 @@ The small zones hatched right on the page to colour (mode « Par taille »), on 
 - **`paDoneHTML(p)`** → `string` — The result step: the tone, the page (touched, it opens enlarged), its figures and the solution; the floating button saves.
   - `p` `Object` — the props of the sheet
 
-### `page-a4-warp-lock.js`
-
-« Ma photo mystère » : the straightening with the proportions of an A4 sheet (portrait or landscape). The zone is then a rectangle of the photo: a drag inside moves it, a drag on a corner slides that corner along the diagonal, the opposite corner staying in place. Corners in fractions of the photo, as `p.quad`.
-
-- **`PA_WMODE`** — Width over height of the zone in each mode of the straightening (0 = free corners).
-- **`PA_WMIN`** — Smallest side of a locked zone, as a share of the smaller side of the photo.
-- **`paWRatio(m)`** → `number` — Width over height of the zone in a mode, or 0 when the corners are free.
-  - `m` `string` — the mode: free, a4p or a4l
 
 [← detail-5.md](detail-5.md) · [detail-7.md →](detail-7.md)

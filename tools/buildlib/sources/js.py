@@ -57,6 +57,11 @@ def face_code(path):
     return path.startswith(config.FACE_CODE)
 
 
+def film_code(path):
+    """Whether a file of src/js/ belongs to the video of a page."""
+    return path.startswith(config.FILM_CODE)
+
+
 def version(js):
     """The version number written in the code (APP_VER)."""
     return re.search(r"APP_VER = '([\d.]+)'", js).group(1)

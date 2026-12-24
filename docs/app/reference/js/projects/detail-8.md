@@ -2,6 +2,13 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
+### `page-a4-worker.js` (continued)
+
+- **`paWorker(L, items, tok)`** → `boolean` — Starts the calculation in a Worker.
+  - `L` `Layer` — the sheet
+  - `items` `Array` — the markers
+  - `tok` `number` — the token of the run
+
 ### `page-a4-spare.js`
 
 « Ma photo mystère » : the Worker kept between two calculations (its code compiled, the lines and the smoothing of the last photo kept), and the names of the photos that say when those still hold.
@@ -87,9 +94,5 @@ The page of a page project: the page to colour (touched, it opens up close), in 
   - `p` `Object` — the project
   - `pg` `?(Object|number)` — the page kept on the device (see paProjView)
 - **`ACT.pjpdf(t, L)`** — Saves again the PDF of the page of the open project.
-- **`ACT.pjsvg(t, L)`** — Saves again the SVG of the page of the open project.
-- **`ACT.pjleg(t, L)`** — Saves the legend page (pages of more than 30 colours) of the open project as an SVG.
-- **`ACT.pjsol(t, L)`** — Opens the solution of the page of the open project, behind its two checks.
-
 
 [← detail-7.md](detail-7.md) · [detail-9.md →](detail-9.md)

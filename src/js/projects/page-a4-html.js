@@ -61,6 +61,6 @@ const paBusyHTML = p => `<div class="pa-busy"><p>${T('Calcul en cours · étape 
 function paDoneHTML(p) {
   const s = p.res.stats, stats = `${plural(s.colors, T('couleur'), T('couleurs'))} · ${plural(s.zones, T('zone'), T('zones'))}${p.res.leg ? ' · ' + T('légende en page 2') : ''}`, f = s.faces;
   return `${paToneHTML(p.tone, 'patone')}${paWhiteHTML(p.res.svg, p.noWhite, 'pawn')}<div class="pa-done"><div class="pa-pgw"><button class="pa-pv" data-act="pazoom" aria-label="${esc(T('Agrandir le coloriage'))}"><img class="pa-pg" src="${esc(p.url)}" alt="${T('Ma photo mystère')}">${ic('expand')}</button>${paHatchHTML(p)}</div>
-    <div class="pa-meta"><small>${stats}${f ? '<br>' + (f[0] ? plural(f[0], T('visage'), T('visages')) + (f[1] < 35 ? ' · ' + T('petits sur la page : recadre avec « Redresser » pour plus de détails') : '') : T('Aucun visage repéré : photo traitée d’un seul tenant')) : ''}</small><button class="pillbtn" data-act="pasol">${ic('spark')}${T('Solution')}</button></div>
+    <div class="pa-meta"><small>${stats}${f ? '<br>' + (f[0] ? plural(f[0], T('visage'), T('visages')) + (f[1] < 35 ? ' · ' + T('petits sur la page : recadre avec « Redresser » pour plus de détails') : '') : T('Aucun visage repéré : photo traitée d’un seul tenant')) : ''}</small><span class="pa-mb">${paFilmHTML(p)}<button class="pillbtn" data-act="pasol">${ic('spark')}${T('Solution')}</button></span></div>
     ${paPrevHTML(p)}${paSizeDoneHTML(p)}</div>`;
 }

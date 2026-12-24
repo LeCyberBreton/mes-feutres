@@ -2,6 +2,18 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.57 — 2026-12-24
+
+### Added
+- **Your photo colors itself, on video**: once the page is ready in “My mystery photo”, the **Video** button makes a vertical film of twelve seconds, without sound: the photo becomes a numbered page, then colors itself marker by marker. The app first says that the video shows the solution. Then “Share”, “Save the video” (MP4) or “Play again”.
+- The video is made on the device, nothing is sent. The button only shows if the browser can make a video.
+
+### Changed
+- Under the finished page, “Video” and “Solution” are on their own line, beside the save button and no longer under it.
+
+### Under the hood
+- Code of the video in `src/js/film/`: frames drawn on a canvas, encoded in H.264 by WebCodecs, then put in an MP4 file written by hand, without any dependency. It is served as `video.js`, loaded the first time it is asked for, then kept for offline use: the public page only grows by about 1 KB.
+
 ## 2.56 — 2026-12-24
 
 ### Added

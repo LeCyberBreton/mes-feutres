@@ -13,6 +13,7 @@ EN_HELP = 'ui/help/text-en'       # start of the paths (below src/js/) of the En
 FR_HELP = 'ui/help/text-fr'       # same for the French guide: in guide-fr.js on the public site, loaded when the guide opens
 TOUR_STEPS = 'tour/steps'         # same for the texts of the guided tours: in visite.js, loaded when a tour starts
 FACE_CODE = 'mystery/face/'      # same for the « Visages » mode: in visages.js, loaded when it is used
+FILM_CODE = 'film/'               # same for the video of a page: in video.js, loaded when it is asked for
 
 PAGES_URL = 'https://mes-feutres.lecyberbreton.workers.dev/'   # public address (Cloudflare Workers, wrangler.jsonc): used for link previews
 LICENSE_URL = 'https://www.gnu.org/licenses/agpl-3.0.html'

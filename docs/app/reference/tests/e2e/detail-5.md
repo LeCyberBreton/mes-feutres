@@ -2,7 +2,16 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
-### `test_projects.py` (continued)
+### `test_ergonomics.py` (continued)
+
+- Each choice says what it does; « Le moins cher » is the best total; a marker without a price has « Ajouter un prix », « Acheté » and the ×.
+- Four headings; the theme line says which one is on.
+- A set without numbers: no chips, no search field.
+- « Vendu ici » off: the price of the set no longer counts there and the list sends the marker elsewhere; « Annuler » puts it back.
+
+### `test_projects.py`
+
+Rule: a page scanned from the bottom bar is read the right way (exact for a screenshot, white balance for a photo), and the reading can be changed and undone.
 
 - The first reading depends on the picture; a screenshot gives its colours exactly.
 - Photo, then Capture d’écran: the line changes; « Annuler » brings the first reading back.

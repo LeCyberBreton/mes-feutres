@@ -2,6 +2,14 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
+### `page-a4-white.js` (continued)
+
+- **`paWhiteHTML(svg, hide, act)`** → `string` — The switch, "" for a page without numbers in white zones. With a black lead noted « zones without number » in the legend, hidden white zones have no number either: a line says so.
+  - `svg` `string` — the page shown
+  - `hide` `boolean` — true when they are hidden
+  - `act` `string` — action of the switch (« pawn » before the project, « pjwn » in the project)
+- **`ACT.pawn(t, L)`** — Hides or shows the numbers of the white zones of the page just computed.
+
 ### `page-a4-fab.js`
 
 The floating button of the A4 page: in the settings, « Choisir une photo » then « Calculer la page »; on the result, ✓ to check the sharing out of the markers, then the floppy disk that saves the project and opens it; and the arrow back to the settings.
@@ -85,13 +93,5 @@ Layer kind « pasol »: the solution of a page, behind one question (« sure? »
   - `p` `Object` — props: step, url (the solution, once shown)
 - **`paSolShown(p)`** → `string` — The solution as shown: whole, with the numbers of the zones, or bare when the outlines and the numbers are hidden.
   - `p` `Object` — props: svg, page, leg, nums, bare
-- **`paSolUrl(p)`** — Points the sheet at the solution as shown (a new address, the old one freed).
-  - `p` `Object` — props: svg, page, leg, nums, bare, url
-- **`ACT.pasolyes(t, L)`** — « Yes »: shows the solution.
-- **`ACT.pasolbare(t, L)`** — Hides or shows the outlines and the numbers of the solution.
-- **`ACT.pasolnum(t, L)`** — Shows or hides the numbers of the zones over the colours (the outlines come back with them).
-- **`ACT.pasolsave(t, L)`** — Saves the solution as shown (with its numbers, or without its outlines) as an SVG file.
-- **`ACT.pasolbig(t, L)`** — Opens the solution up close (×2, ×4), to read the smallest numbers.
-
 
 [← detail-9.md](detail-9.md) · [detail-11.md →](detail-11.md)

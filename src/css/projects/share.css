@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file « Partager en image »: the preview of the picture, its two switches and the buttons.
+ * @file « Partager en image »: the preview of the picture, its two switches and the buttons; the video of a page.
  */
 .pjs-pv{padding:6px 16px 0}
 .pjs-pv img{display:block;width:100%;height:auto;max-height:52vh;max-height:52dvh;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:#FBF8F3}
@@ -9,3 +9,4 @@
 .pjs-b{display:grid;gap:10px;padding:14px 16px 0}
 .pjs-b .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .pjs-b .btn .ic{width:20px;height:20px}
+.fm-pv canvas{display:block;margin:6px auto 0;max-width:calc(100% - 32px);max-height:52vh;max-height:52dvh;border:1px solid var(--line);border-radius:12px}

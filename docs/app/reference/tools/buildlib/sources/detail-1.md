@@ -26,6 +26,7 @@ The JavaScript sources: one text, comments removed (whole lines, and the block c
 - **`french_help(path)`** — Whether a file of src/js/ belongs to the French guide.
 - **`tour_steps(path)`** — Whether a file of src/js/ belongs to the steps of the guided tours.
 - **`face_code(path)`** — Whether a file of src/js/ belongs to the « Visages » mode.
+- **`film_code(path)`** — Whether a file of src/js/ belongs to the video of a page.
 - **`version(js)`** — The version number written in the code (APP_VER).
 
 ### `css.py`
@@ -46,10 +47,11 @@ The data sources: the product catalogue (one folder per product) and the English
 
 All the sources of one build, loaded once: version, style sheet, catalogue and JavaScript (with the English dictionary, or without it and the English guide for the public site, which serves both as a file: js_lean and en_file).
 
-- **`load()`** — The parts of the page: {'version', 'css', 'cat' (JSON text), 'js', 'js_lean', 'en_file' (the text of en.js), 'en_url', 'fr_file' (the text of guide-fr.js), 'fr_url', 'tour_file' (the text of visite.js), 'tour_url', 'face_file' (the text of visages.js)}.
+- **`load()`** — The parts of the page: {'version', 'css', 'cat' (JSON text), 'js', 'js_lean', 'en_file' (the text of en.js), 'en_url', 'fr_file' (the text of guide-fr.js), 'fr_url', 'tour_file' (the text of visite.js), 'tour_url', 'face_file' (the text of visages.js), 'film_file' (the text of video.js)}.
 - **`nets(code)`** — The code with the two networks of the « Visages » mode in their slot.
 - **`french_file()`** — The text of guide-fr.js: the French guide (window.__HELP_FR), code of the page that gets legendHTML() from it (the first argument is there for the pages of older versions); the public page loads it when the guide opens, and its service worker keeps it for offline use.
 - **`tours_file()`** — The text of visite.js: the steps of the guided tours (window.__TOUR), code of the page that gets from it the names it uses; the public page loads it when a tour starts, and its service worker keeps it for offline use.
+- **`video_file()`** — The text of video.js: the video of a page (window.__FILM), code of the page that gets from it the names it uses; the public page loads it when a video is asked for.
 - **`english_file(dictionary)`** — The text of en.js: the dictionary (window.__EN) and the English guide (window.__HELP_EN), which is code of the page: the page hands it legendHTML() (the first argument is there for the pages of older versions).
 - **`english_url(text)`** — The address of en.js, with a fingerprint of its text: a changed one is fetched anew, and the page loads the same address at start-up and when the person switches to English.
 - **`seed()`** — The private sample data as JSON text, or None when the file is absent (public checkouts never have it).
