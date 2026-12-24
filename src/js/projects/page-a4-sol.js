@@ -68,10 +68,12 @@ const paSolRight = (q, text) => /^\s*\d+\s*$/.test(String(text || '')) && +text 
  * Opens the gate of the solution: nothing is shown before the two checks.
  * @param {string} svg - the solution page
  * @param {string} name - its name, for the file
+ * @param {string} page - the blank page, where the zone numbers are read
+ * @param {string} [leg] - its legend page, when it has one
  */
-function paSolOpen(svg, name) {
+function paSolOpen(svg, name, page, leg) {
   if (!svg) { toast(T('Pas de solution pour cette page')); return; }
-  openLayer('pasol', { svg, name, step: 'ask', q: paSolQuiz(), miss: 0, url: '', bare: false });
+  openLayer('pasol', { svg, name, page, leg, step: 'ask', q: paSolQuiz(), miss: 0, url: '', bare: false, nums: false });
 }
 
 /**

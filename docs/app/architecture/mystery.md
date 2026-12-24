@@ -84,7 +84,9 @@ share sheet first only on an iPhone or an iPad (`dlShareFirst`). « Créer un pr
 by the Worker) under the outlines, without the numbers (`page-a4-sol.js`), behind « sure? » and a random sum.
 Its switch « Masquer les contours et les numéros » (`pasolbare`, prop `bare`) shows and saves `paSolBare(svg)`:
 the same page without the group of black lines (frame, outlines, zone numbers) nor the bold texts of the legend
-(numbers and notes); the picture, the swatches and the marker names stay.
+(numbers and notes); the picture, the swatches and the marker names stay. « Afficher les numéros des zones »
+(`pasolnum`, prop `nums`, never on together with `bare`) shows and saves `paSolNums`: the digits of the blank page,
+coloured from its legend, black or white with a contrast of 4.5 or more. Numbers hidden in white zones stay hidden.
 
 ## Size mode (« Par taille »)
 

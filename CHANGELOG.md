@@ -2,6 +2,17 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.50 — 2026-12-24
+
+### Added
+- **Numbers on the solution** of “My mystery photo”: “Show the numbers of the areas” writes the number of each area over the colored picture, in black or white depending on the color, so that it stays readable. Works with projects already saved too. “Save the solution” keeps the numbers shown.
+
+### Changed
+- **Solution up close**: it now enlarges ×2 and ×4, like the page to color.
+
+### Under the hood
+- `page-a4-sol-nums.js` reads the digits of the blank page and the colors of its legend again: nothing new is stored. The contrast between a number and its color is at least 4.5.
+
 ## 2.49 — 2026-12-24
 
 ### Fixed

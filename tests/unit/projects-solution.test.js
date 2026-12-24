@@ -38,6 +38,31 @@ test('the bare solution loses the frame, the outlines, the zone numbers and the 
   assert.equal(A.paSolBare(''), '');
 });
 
+test('the numbers of the zones come back on the solution, black on light colours and white on dark ones', () => {
+  const o = { numStroke: 0.22, stroke: 0.25 }, glyphs = A.mysGlyphs(0.16);
+  const row = (n, hex) => ({ n, hex, label: 'Martin', nx: 1, ny: 1, nf: 3, sx: 1, sy: 1, sw: 1, sh: 1, lx: 1, ly: 1, lf: 2 });
+  const nums = [{ x: 10, y: 20, s: '12' }, { x: 40, y: 20, s: '3', k: 0.75 }, { x: 41.5, y: 20, s: '12', k: 0.75 }, { x: 60, y: 20, s: '4', white: true }];
+  const d = { page: { w: 210, h: 297 }, box: { x: 1, y: 1, w: 9, h: 9 }, o, curves: [], nums, glyphs, rows: [row('12', '#101060'), row('3', '#ffee00'), row('4', '#ffffff')] };
+  const svg = A.mysSvg(d), sol = A.paSolMark(svg, '<image/>');
+  assert.deepEqual(Array.from(A.paSolDigits(svg), x => x.n), ['12', '3', '12', '4']);
+  const count = (s, c) => ((s.match(new RegExp('stroke="' + c + '" stroke-width="0.22"[^>]*>(.*?)</g>')) || ['', ''])[1].match(/<use /g) || []).length;
+  const out = A.paSolNums(sol, svg);
+  assert.deepEqual([count(out, '#fff'), count(out, '#000')], [4, 2]);
+  assert.ok(out.endsWith('</svg>') && out.includes('<image/>'));
+  assert.equal(count(A.paSolNums(sol, A.mysWhiteSvg(svg, true)), '#000'), 1, 'the hidden numbers of the white zones stay hidden');
+  const two = Object.assign({}, d, { two: true }), page = A.mysSvg(two);
+  assert.equal(count(A.paSolNums(A.paSolMark(page, '<image/>'), page, A.mysSvgLeg(two)), '#fff'), 4, 'the legend may be on its own page');
+});
+
+test('black or white, a number has a contrast of 4.5 or more on every grey', () => {
+  for (let v = 0; v < 256; v++) {
+    const h = v.toString(16).padStart(2, '0').repeat(3), L = A.lum(h);
+    const page = '<path id="d1" d="M0 0L1 9.8"/><use xlink:href="#d1" x="1" y="1"/><rect fill="#' + h + '"/><text x="1">1</text>';
+    const white = A.paSolNums('</svg>', page).includes('stroke="#fff"');
+    assert.ok((white ? 1.05 / (L + 0.05) : (L + 0.05) / 0.05) >= 4.5, h);
+  }
+});
+
 test('the sum uses two numbers from 2 to 9, and only the right total opens the solution', () => {
   assert.deepEqual(A.paSolQuiz(() => 0), { a: 2, b: 2 });
   assert.deepEqual(A.paSolQuiz(() => 0.999), { a: 9, b: 9 });
