@@ -1,0 +1,24 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file Settings of the A4 page: the photo first, the folded « Plus d'options », the way back to a result.
+ */
+.pa-ph{display:flex;gap:12px;align-items:center;padding:6px 0 2px}
+.pa-ph img{width:84px;height:84px;object-fit:cover;border-radius:14px;border:1px solid var(--line);flex:none}
+.pa-phb{display:grid;gap:8px;min-width:0}
+.pa-phb .pillbtn{display:inline-flex;align-items:center;gap:6px;justify-content:flex-start;cursor:pointer}
+.pa-phb .pillbtn .ic{width:16px;height:16px;flex:none}
+.pa-ph0{display:grid;justify-items:center;gap:4px;margin:6px 0 2px;padding:18px 14px;border:1.5px dashed var(--dash);border-radius:16px;text-align:center;cursor:pointer;color:var(--ink)}
+.pa-ph0 .ic{width:30px;height:30px;color:var(--find)}
+.pa-ph0 b{font-size:16px}
+.pa-ph0 small{color:var(--mute);font-size:13px}
+.pa-more,.pa-ret{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;color:var(--ink);text-align:left}
+.pa-more>.ic{width:20px;height:20px;flex:none;color:var(--mute);transition:transform .15s}
+.pa-more>.ic:first-child{color:var(--find)}
+.pa-more .lbl,.pa-ret .lbl{flex:1;min-width:0;font-weight:650;font-size:15.5px}
+.pa-more .lbl small,.pa-ret .lbl small{display:block;color:var(--mute);font-weight:500;font-size:13px;margin-top:1px}
+.pa-mo.open .pa-more>.ic:last-child{transform:rotate(180deg)}
+.pa-ret{margin:6px 0 4px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.pa-ret>.ic{width:20px;height:20px;flex:none;color:var(--find)}
+.pa-set .pad .btn .ic{width:18px;height:18px;margin-right:6px;vertical-align:-3px}
+@media (prefers-reduced-motion:reduce){.pa-more>.ic{transition:none}}

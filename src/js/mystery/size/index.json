@@ -1,0 +1,4 @@
+{
+  "about": "Size mode: a marker of one range for the small zones and of another for the large ones.",
+  "order": ["twin.js", "apply.js", "preview.js"]
+}

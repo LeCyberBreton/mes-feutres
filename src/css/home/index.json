@@ -1,0 +1,8 @@
+{
+  "about": "Product cards and the floating add button of the home screen.",
+  "order": [
+    "products.css",
+    "fab.css",
+    "bbar.css"
+  ]
+}

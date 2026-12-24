@@ -20,6 +20,11 @@ Ce fichier reste court : les règles détaillées sont dans les specs.
 - Aucune mention d'autres dépôts ou projets du mainteneur.
 - Pas de fichier d'instructions propre à un outil : ce fichier est le seul.
 
+## Code de l'application
+
+Sources dans `src/`, assemblées par `build.py`. Règles de code et architecture :
+[documentation technique](docs/app/index.md).
+
 ## Méthode de travail
 
 - Une branche par sujet, puis une pull request vers `main`.
@@ -31,6 +36,9 @@ Ce fichier reste court : les règles détaillées sont dans les specs.
 ```sh
 npm run hooks:install  # once per clone
 npm run check          # all checks: must pass before a task is done
+python3 tests/run.py   # unit and structure tests of the application
+python3 build.py       # builds the site into dist/public/
+python3 tools/make_docs.py  # after a change in src, tools or tests
 ```
 
 Une tâche est terminée quand ces contrôles passent

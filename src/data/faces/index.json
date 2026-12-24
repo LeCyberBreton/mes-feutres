@@ -1,0 +1,7 @@
+{
+  "about": "The two neural networks of the « Visages » mode (operations, then weights on 8 bits as base64), made by tools/faces/convert.py; Google, Apache-2.0 (see THIRD-PARTY.md).",
+  "order": [
+    "face.json",
+    "body.json"
+  ]
+}

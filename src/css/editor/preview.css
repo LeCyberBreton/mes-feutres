@@ -1,0 +1,21 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file Top of the colour editor: big preview dot, hex field, colour name and « colour before » link.
+ */
+.edtop{display:flex;align-items:center;gap:16px;padding:12px 16px 4px}
+.edprev{flex:none}
+.edprev .dot{width:92px;font-size:24px}
+.edinfo{flex:1;min-width:0}
+.hexin{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:0 12px;height:48px}
+.hexin:focus-within{border-color:var(--accent)}
+.hexin span{color:var(--mute);font-weight:700;font-size:18px}
+.hexin input{
+  flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:19px;font-weight:650;letter-spacing:1px;color:var(--ink);
+  text-transform:uppercase;font-variant-numeric:tabular-nums
+}
+.hexin input:focus-visible{outline:0}
+.edname{margin-top:7px;font-size:13.5px;color:var(--mute);line-height:1.4}
+.edname b{color:var(--ink);font-size:15px;margin-right:8px}
+.lnk{display:inline-flex;align-items:center;gap:5px;margin-top:3px;color:var(--accent-d);font-weight:650;font-size:13.5px}
+.lnk .ic{width:15px;height:15px}

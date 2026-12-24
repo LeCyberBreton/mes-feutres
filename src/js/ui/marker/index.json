@@ -1,0 +1,9 @@
+{
+  "about": "The marker card: stock, favourite, colour, note and nearby colours.",
+  "order": [
+    "near.js",
+    "note.js",
+    "prices.js",
+    "kind.js"
+  ]
+}

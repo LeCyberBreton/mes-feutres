@@ -1,0 +1,6 @@
+{
+  "about": "Pieces of markup used by several screens: dots, number labels.",
+  "order": [
+    "dots.js"
+  ]
+}

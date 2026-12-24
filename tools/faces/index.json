@@ -1,0 +1,7 @@
+{
+  "about": "Preparation of the two neural networks of the « Visages » mode (run by hand, when a model changes).",
+  "order": [
+    "convert.py",
+    "pack.py"
+  ]
+}

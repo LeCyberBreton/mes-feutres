@@ -1,0 +1,22 @@
+{
+  "about": "Style sheet of the application, split by theme; the order below is the cascade order.",
+  "order": [
+    "base/",
+    "header/",
+    "home/",
+    "dots/",
+    "sheets/",
+    "common/",
+    "marker/",
+    "editor/",
+    "find/",
+    "photo/",
+    "help/",
+    "lists/",
+    "cart/",
+    "projects/",
+    "theme/",
+    "tour/",
+    "utility/"
+  ]
+}

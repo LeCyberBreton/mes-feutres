@@ -1,0 +1,6 @@
+{
+  "about": "The export sheet (PDF and CSV).",
+  "order": [
+    "kind.js"
+  ]
+}

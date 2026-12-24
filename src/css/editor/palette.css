@@ -1,0 +1,20 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file Palette of ready-made colours and the colour preview.
+ */
+.pal{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:7px;padding:8px 16px}
+.pal button{aspect-ratio:1;border-radius:11px;background:var(--c);box-shadow:inset 0 0 0 1.5px var(--ring)}
+.pal button:active{transform:scale(.92)}
+.pal button.on{outline:3px solid var(--accent);outline-offset:2px}
+.cprev{display:flex;align-items:center;justify-content:center;gap:18px;padding:6px 16px}
+.cprev .dot{width:96px;font-size:26px}
+.cprev .ibtn{background:var(--soft)}
+.hexrow{display:flex;gap:10px;align-items:center;padding:6px 16px 0}
+.hexrow input[type=text]{
+  flex:1;min-width:0;font:inherit;font-size:16px;padding:11px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);
+  color:var(--ink);text-transform:uppercase
+}
+.hexrow input[type=color]{width:50px;height:46px;border:1.5px solid var(--line);border-radius:14px;padding:3px;background:var(--card);flex:none}
+.hexrow .btn.sm{padding:11px 16px}
+.cprev.sm .dot{width:76px;font-size:22px}

@@ -1,0 +1,12 @@
+{
+  "about": "Photo reader: finds the printed colour swatches of a photographed page (or of a screenshot, read exactly) and reads their colours; a second entry reads strokes of felt-tip on white paper. Pure functions on pixel arrays; nothing leaves the phone.",
+  "order": [
+    "image/",
+    "shapes/",
+    "result/",
+    "scan.js",
+    "exact.js",
+    "strokes.js",
+    "size.js"
+  ]
+}

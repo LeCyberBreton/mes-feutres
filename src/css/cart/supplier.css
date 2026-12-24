@@ -1,0 +1,24 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file The shopping list by supplier: the choice of mode, the comparison, the lines of a supplier and its total.
+ */
+.cmode{padding:4px 16px 2px}
+.ccmp{margin:10px 16px 6px}
+.ccmp .rowx{width:100%;text-align:left}
+.ccmp .rowx+.rowx{border-top:1px solid var(--line)}
+.ccmp .rowx b{white-space:nowrap;font-size:16px;font-variant-numeric:tabular-nums}
+.ccmp .rowx.on{background:var(--find-tint)}
+.ccmp .lbl{flex:1;min-width:0}
+.ccmp em.best{margin-left:8px;font-style:normal;font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--reserve);color:var(--reserve-ink);vertical-align:middle}
+.gfoot.gsup{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-weight:650}
+.gsup .gs{flex:1;min-width:0}
+.gsup b{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:16px}
+.gsup .gbt{flex-basis:100%;display:flex;justify-content:flex-end;gap:8px}
+.ccmp .chev.up{transform:rotate(180deg)}
+.ccmp-b{border-top:1px solid var(--line)}
+.ccmp-b .hint{padding:8px 14px 0}
+.ctot small+small{margin-top:2px}
+.li .qs .go{display:inline-grid;place-items:center;width:30px;height:30px;margin-left:6px;border-radius:9px;background:var(--soft);color:var(--ink)}
+.li .qs .go .ic{width:16px;height:16px}
+.ctot.dim span,.ctot.dim b{color:var(--mute)}

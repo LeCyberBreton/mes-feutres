@@ -1,0 +1,7 @@
+{
+  "about": "The line-icon set (inline SVG paths) and the function that draws one.",
+  "order": [
+    "paths.js",
+    "render.js"
+  ]
+}

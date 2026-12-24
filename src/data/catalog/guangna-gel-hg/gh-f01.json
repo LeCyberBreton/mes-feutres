@@ -1,0 +1,11 @@
+{
+  "id": "gh-f01",
+  "name": "12 couleurs",
+  "tag": "Brown Serie · F01–F12",
+  "nums": "F01-F12",
+  "colors": {
+    "F01":"FDC8B2", "F02":"EEBB96", "F03":"CD8C65", "F04":"C26A56", "F05":"A26949", "F06":"894533",
+    "F07":"7D4F3E", "F08":"835148", "F09":"76675D", "F10":"4F463D", "F11":"7B6661", "F12":"5A4C4C"
+  },
+  "src": "Couleur relevée sur le nuancier (approx.)"
+}

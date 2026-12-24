@@ -1,0 +1,56 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file Puts the app in the state a step needs (home, product, marker).
+ */
+
+/** Closes every sheet. */
+function tourCloseAll() { for (const L of layers.slice().reverse()) closeLayer(L); }
+
+/**
+ * Puts the app in the state a step needs.
+ * @param {string} sc - home | product | marker | projects | pa | pa-size | proj | editset | sup | cart | supform
+ * @returns {boolean} true when a sheet was opened or closed (the step then waits for the animation)
+ */
+function tourScene(sc) {
+  const n = layers.length, k = n ? layers[n - 1].kind : '';
+  if (sc === 'home') { if (!n) return false; tourCloseAll(); return true; }
+  if (sc === 'product') {
+    if (n === 1 && k === 'product') return false;
+    if (n === 2 && layers[0].kind === 'product') { closeLayer(layers[1]); return true; }
+    tourCloseAll(); openProduct(TOUR.pid); return true;
+  }
+  if (sc === 'projects') {
+    if (!n && ui.tab === 'pro') return false;
+    tourCloseAll(); ui.tab = 'pro'; renderHome(); return true;
+  }
+  if (sc === 'pa' || sc === 'pa-size') return tourScenePa(sc === 'pa-size');
+  if (sc === 'proj') {
+    const p = pjAll().find(x => !x.a) || pjAll()[0];
+    if (!p || (k === 'proj' && layers[n - 1].props.id === p.id)) return false;
+    tourCloseAll(); openLayer('proj', { id: p.id }); return true;
+  }
+  if (sc === 'editset') {
+    const P = M.pmap[TOUR.pid], s = P && P.sets[0];
+    if (k === 'form' || !s) return false;
+    tourCloseAll(); openEditSet(s); return true;
+  }
+  if (sc === 'supform') { if (k === 'form') return false; tourCloseAll(); const s = supList()[0]; openSupForm(s ? s.id : ''); return true; }
+  if (sc === 'cart') { if (k === 'cart') return false; tourCloseAll(); openLayer('cart'); return true; }
+  if (sc === 'sup') { if (k === 'sup') return false; tourCloseAll(); openLayer('sup'); return true; }
+  if (sc === 'marker') {
+    if (k === 'marker') return false;
+    if (!(n && layers[0].kind === 'product')) { tourCloseAll(); openProduct(TOUR.pid); }
+    const d = tourDot();
+    if (d) openLayer('marker', { sid: d.dataset.set, num: d.dataset.num });
+    return true;
+  }
+  return false;
+}
+
+/**
+ * True when an element is on the page and has a size.
+ * @param {Element} el - the element
+ * @returns {boolean}
+ */
+const tourVisible = el => !!(el && el.isConnected && el.getBoundingClientRect().width > 0);

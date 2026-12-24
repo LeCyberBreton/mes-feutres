@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test de vitesse Mes feutres</title>
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<main>
+<h1>Test de vitesse</h1>
+<p>Convertit une photo en page A4 numérotée sur ce téléphone, sans connexion, et chronomètre
+chaque étape. La première passe part « à froid », comme lors d’une vraie première
+conversion.</p>
+<section>
+<div class="row">
+<label>Qualité
+<select id="preset">
+<option value="fast">Rapide</option>
+<option value="normal" selected>Normale</option>
+<option value="fine">Fine</option>
+</select></label>
+<label>Passes
+<select id="passes">
+<option value="1">1 (à froid)</option><option value="2">2</option>
+<option value="4" selected>4</option><option value="6">6</option>
+</select></label>
+</div>
+<label>Photo
+<input id="file" type="file" accept="image/*"></label>
+<div class="pic"><img id="thumb" alt="Photo utilisée">
+<p id="picnote">Photo de démonstration (tasse de café, domaine public). Choisis la tienne pour
+mesurer un cas réel.</p></div>
+<button id="go" type="button">Lancer le test</button>
+<progress id="bar" value="0" max="1"></progress>
+<p id="prog">Prêt.</p>
+</section>
+<div id="res" hidden>
+<section>
+<h2>Temps d’attente</h2>
+<div class="row">
+<div class="tile"><b id="t1"></b><span>première conversion, photo décodée</span></div>
+<div class="tile"><b id="t2"></b><span>conversions suivantes, à chaud</span></div>
+</div>
+<div class="wide"><table id="tab"></table></div>
+<p>Total mesuré : temps réel de la conversion, mise à l’échelle de la photo et pauses de
+l’interface comprises.</p>
+<p id="info"></p>
+</section>
+<section>
+<h2>Résultat à copier</h2>
+<textarea id="sum" readonly></textarea>
+<button id="copy" type="button">Copier le résultat</button>
+</section>
+<section>
+<h2>Page obtenue</h2>
+<img id="preview" alt="Aperçu de la page A4">
+<div class="row">
+<button id="svgbtn" class="alt" type="button">Enregistrer le SVG</button>
+<button id="pdfbtn" class="alt" type="button">Enregistrer le PDF</button>
+</div>
+</section>
+</div>
+</main>
+<script>
+/*MODULE*/
+</script>
+<script>
+var PH_CATALOG = /*CATALOG*/;
+var PH_DEMO_B64 = '/*DEMO*/';
+/*PAGE*/
+</script>
+</body>
+</html>

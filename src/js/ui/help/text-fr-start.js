@@ -1,0 +1,41 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file The user guide in French, part 1: the app, what is new, searching, stock and shopping list.
+ */
+
+/**
+ * The first sections of the guide in French: the app, what is new, searching, the stock and the shopping list.
+ * @returns {Array<Array>} [icon, title, html, open?]
+ */
+function helpStartFR() {
+  const a = [];
+  a.push(['book', 'À quoi sert cette appli ?', `
+    <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
+    <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>
+    <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>${legendHTML()}`, true]);
+  a.push(['spark', 'Nouveautés de la version 2.47', `
+    <ul>
+    <li><b>Dégradés plus doux</b> dans « Ma photo mystère » (Précis, Ultra, Vitrail, et le décor de Visages) : des feutres de teintes plus proches servent sur une même page. Elle a un peu plus de zones.</li>
+    <li><b>Gel et acrylique ensemble d’office</b> quand tu as les deux : deux fois plus de nuances. Pour n’en garder qu’une, ouvre « Plus d’options » et décoche l’autre.</li></ul>`]);
+  a.push(['search', 'Retrouver un feutre', `
+    <p>Sur l’accueil, touche un coffret pour l’ouvrir. Dans la barre de recherche, tape un <b>numéro</b> (ex. 612), une <b>couleur</b> (ex. « bleu ») ou un mot de tes <b>notes</b>.</p>
+    <ul><li>Les boutons <b>Tous · Épuisés · En réserve · À acheter</b> (et <b>Favoris</b>, <b>Avec note</b> quand il y en a) filtrent la liste.</li>
+    <li><b>Couleur</b> ne garde qu’une famille : rouge, bleu, beige…</li>
+    <li><b>Teinte</b> range les pastilles par couleur.</li>
+    <li>Les trois pastilles sous le titre montrent d’un coup tous les feutres épuisés, en réserve ou à racheter, tous coffrets confondus.</li></ul>`]);
+  a.push(['layers', 'Noter son stock', `
+    <p>Touche une pastille pour ouvrir sa fiche :</p>
+    <ul><li><b>En réserve</b> : les boutons − et + comptent tes exemplaires de rechange.</li>
+    <li><b>Je ne l’ai plus</b> : le feutre est marqué épuisé (pastille pâle avec une croix). « Je l’ai de nouveau » annule.</li>
+    <li><b>Acheter plus tard</b> : l’ajoute à ta liste de courses.</li>
+    <li><b>Précédent / Suivant</b> : passe au numéro voisin sans fermer la fiche.</li></ul>`]);
+  a.push(['bag', 'Liste de courses', `
+    <p><b>À racheter</b>, dans la barre du bas, rassemble les feutres épuisés et ceux marqués « acheter plus tard ».</p>
+    <ul><li><b>− / +</b> : la quantité à racheter de chaque feutre.</li>
+    <li><b>Coffrets à acheter</b> : ceux que tu ajoutes depuis « Quoi acheter ? » ou depuis une proposition de feutre sont aussi dans la liste, et dans la liste partagée.</li>
+    <li><b>Acheté</b> : le feutre sort de la liste et ta réserve augmente de la quantité achetée. <b>Tout acheté</b> en fait autant pour un coffret entier. « Annuler » rattrape une erreur.</li>
+    <li><b>Prix et lien</b>, sous le nom du coffret : note le prix d’un feutre et l’adresse de la page où tu le rachètes. Le total de la liste se calcule tout seul, et le lien s’ouvre d’un toucher.</li>
+    <li><b>Partager</b> ou <b>Copier</b> : la liste complète (quantités, prix, liens) à envoyer par message ou à emporter en magasin.</li></ul>`]);
+  return a;
+}

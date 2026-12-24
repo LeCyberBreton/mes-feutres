@@ -1,0 +1,9 @@
+{
+  "about": "Tokens (colours, shadows) of both themes, the reset and respect for « reduce motion ».",
+  "order": [
+    "tokens-neon.css",
+    "tokens-light.css",
+    "reset.css",
+    "motion.css"
+  ]
+}

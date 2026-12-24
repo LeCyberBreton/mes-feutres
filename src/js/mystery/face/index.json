@@ -1,0 +1,29 @@
+{
+  "about": "The « Visages » mode: two small neural networks (faces, silhouettes) in plain JavaScript, the map of the parts of each face, and the stages it replaces. Outside the public page: in visages.js, loaded when the mode is used.",
+  "order": [
+    "mix.js",
+    "ops.js",
+    "ops2.js",
+    "net.js",
+    "find.js",
+    "map.js",
+    "paint.js",
+    "box.js",
+    "pick.js",
+    "eye.js",
+    "spark.js",
+    "look.js",
+    "soft.js",
+    "class.js",
+    "first.js",
+    "label.js",
+    "heap.js",
+    "region.js",
+    "join.js",
+    "marker.js",
+    "grow.js",
+    "smooth.js",
+    "mode.js",
+    "nets.js"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "about": "Sources of the application: JavaScript, style sheets, HTML templates and data. build.py assembles them into one page.",
+  "order": [
+    "js/",
+    "css/",
+    "html/",
+    "data/"
+  ]
+}

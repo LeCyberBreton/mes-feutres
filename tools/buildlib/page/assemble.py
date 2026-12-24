@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres
+"""Putting the pieces together: the page and its public variant."""
+from . import head
+from .render import render
+
+PLAIN_TITLE = '<title>Mes feutres</title>\n'
+
+
+def seeded_js(code, seed):
+    """The JavaScript of the page with the sample data in its slot ('null' = an empty notebook)."""
+    assert code.count('/*SEED*/null') == 1, 'the slot of the sample data is missing in the JavaScript'
+    return code.replace('/*SEED*/null', '/*SEED*/' + seed)
+
+
+def english_loader(url):
+    """The tag that loads en.js (url: its address, with the fingerprint of that file), before the page script, for a
+    reader whose language is English (the same choice as detectLang() in i18n/lang.js)."""
+    return ("<script>(function(){var s='';try{s=localStorage.getItem('feutres-lang')||''}catch(e){}"
+            "if(s!=='en'&&s!=='fr'){var n='';try{n=String((navigator.languages&&navigator.languages[0])||navigator.language||'')}catch(e){}"
+            "s=/^fr([-_]|$)/i.test(n)?'fr':'en'}if(s==='en')document.write('<script src=\"%s\"><\\/script>')})()</script>\n" % url)
+
+
+def page(parts, seed='null', lean=False):
+    """One page, with its install tags. parts: what sources.parts.load() returns. seed: JSON text of the sample data ('null' = an empty notebook).
+    lean: the English dictionary and guide are not in the page: they are a file (en.js) loaded for English readers (public site)."""
+    code = seeded_js(parts['js_lean'] if lean else parts['js'], seed)
+    return render('page.html', notice=head.notice(parts['version']), extra=head.extra(), lang=english_loader(parts['en_url']) if lean else '',
+                  css=parts['css'], cat=parts['cat'], core=code)
+
+
+def public(standalone_html, version):
+    """The public page: the standalone page with the link-preview tags in place of the plain title."""
+    assert standalone_html.count(PLAIN_TITLE) == 1
+    return standalone_html.replace(PLAIN_TITLE, head.share(version), 1)

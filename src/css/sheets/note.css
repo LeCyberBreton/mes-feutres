@@ -1,0 +1,11 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file The grey information box shown inside a sheet.
+ */
+.note{
+  display:flex;align-items:center;gap:12px;margin:8px 16px 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;font-size:14px
+}
+.note>div{flex:1}
+.note span{color:var(--mute)}

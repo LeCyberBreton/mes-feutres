@@ -1,0 +1,7 @@
+{
+  "about": "Quick colour mode: define the colours of a whole set, one number after the other.",
+  "order": [
+    "next.js",
+    "kind.js"
+  ]
+}

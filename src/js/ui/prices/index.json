@@ -1,0 +1,4 @@
+{
+  "about": "The suppliers (shops and sites, not brands): their list and the forms that edit them, and the price and link of each marker at each of them.",
+  "order": ["kind.js", "forms.js", "actions.js"]
+}

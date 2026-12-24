@@ -1,0 +1,11 @@
+{
+  "id": "gh-l01",
+  "name": "12 couleurs",
+  "tag": "Marine Blue Series · L01–L12",
+  "nums": "L01-L12",
+  "colors": {
+    "L01":"7ED6EA", "L02":"19B9E5", "L03":"0094DB", "L04":"0064B9", "L05":"01529C", "L06":"094260",
+    "L08":"448ED1", "L10":"0B4A99", "L12":"1A355A"
+  },
+  "src": "Couleur relevée sur le nuancier (approx.)"
+}
