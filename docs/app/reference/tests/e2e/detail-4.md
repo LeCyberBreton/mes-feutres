@@ -2,8 +2,11 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
-### `test_page_a4_settings.py` (continued)
+### `test_page_a4_settings.py`
 
+Rule: the settings of the A4 page put the photo first and fold the rarer options; the floating button chooses the photo then computes; the last settings come back; the previous result can be brought back and compared.
+
+- The floating button chooses the photo, then computes; fineness and colours are in view; the other options are folded with a summary.
 - A page made in « Précis », 20 colours, cells of 9 mm: the next sheet opens on them; « Réglages par défaut » goes back to Normal and 10.
 - « ← » keeps the result: the settings offer to come back to it; after a new page « Autre résultat » goes from one to the other with its settings; the one shown is saved.
 
@@ -88,11 +91,5 @@ Rule: a project made from a photo can choose its markers by size of area, from a
 - Without a photo of the whole coloring no row has a size; the card says what to add.
 - The big circles are large areas; a threshold above their size makes them small; a tap on a size changes one row.
 
-### `test_thumbnail.py`
-
-Rule: the thumbnail of a project opens enlarged when it is touched, and one tap brings the project back.
-
-- While the photo is in memory the photo itself is shown; once saved the thumbnail is about 360 pixels and under 36 000 characters.
-- The enlarged picture fills the sheet; a tap, the cross and Escape all bring the project back.
 
 [← detail-3.md](detail-3.md) · [detail-5.md →](detail-5.md)

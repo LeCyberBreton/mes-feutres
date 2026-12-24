@@ -47,6 +47,7 @@
     "test_thumbnail.py",
     "test_tour_themes.py",
     "test_update.py",
-    "test_legal.py"
+    "test_legal.py",
+    "test_mute_network.py"
   ]
 }

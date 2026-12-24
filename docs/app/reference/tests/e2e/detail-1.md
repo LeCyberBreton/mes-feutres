@@ -15,6 +15,7 @@ A small web server for the end-to-end tests: serves a folder on a free local por
 
 - **`site_headers(folder)`** — [(name, value)] of the _headers file of the folder (one rule for every address), or nothing.
 - **`Handler`** — Serves files quietly, with the headers the real host adds.
+- **`Handler.do_GET()`** — Answers, unless the network is mute: the browser then waits, as behind a VPN with no network.
 - **`Handler.log_message(args)`** — Nothing in the console.
 - **`Handler.end_headers()`** — Adds the headers of the site to every answer.
 - **`Server`** — Serves a folder; `url` is the address to open.
@@ -93,6 +94,5 @@ Rule: « Quoi acheter » proposes only the sets you do not own; a set goes on th
 Rule: the GuangNa High Gloss 1 mm gel pens are in the catalogue as ten packs of twelve, with the colours read on the swatch charts.
 
 - Ten packs of twelve; the first one has all its colours, G36 of the second has a number but none.
-
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

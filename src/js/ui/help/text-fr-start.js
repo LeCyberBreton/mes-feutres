@@ -14,9 +14,10 @@ function helpStartFR() {
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>
     <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>${legendHTML()}`, true]);
-  a.push(['spark', 'Nouveautés de la version 2.48', `
+  a.push(['spark', 'Nouveautés de la version 2.49', `
     <ul>
-    <li><b>Mentions légales et données</b> : ⋯ › À propos et licence dit qui publie et héberge l’appli, ce que deviennent tes données et comment écrire à l’éditeur. Le lien vers le <b>code source</b> y est de retour.</li></ul>`]);
+    <li><b>Ouverture sans réseau plus sûre</b> : en mode avion avec un VPN, ou avec un réseau très faible, l’appli s’ouvre après deux à trois secondes.</li>
+    <li><b>Mentions légales et données</b> : ⋯ › À propos et licence dit qui publie et héberge l’appli et ce que deviennent tes données.</li></ul>`]);
   a.push(['search', 'Retrouver un feutre', `
     <p>Sur l’accueil, touche un coffret pour l’ouvrir. Dans la barre de recherche, tape un <b>numéro</b> (ex. 612), une <b>couleur</b> (ex. « bleu ») ou un mot de tes <b>notes</b>.</p>
     <ul><li>Les boutons <b>Tous · Épuisés · En réserve · À acheter</b> (et <b>Favoris</b>, <b>Avec note</b> quand il y en a) filtrent la liste.</li>
