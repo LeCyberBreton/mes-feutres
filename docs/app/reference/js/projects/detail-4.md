@@ -4,6 +4,10 @@
 
 ### `kind.js` (continued)
 
+- **`pjText(p, rows, only)`** → `string` — The project as text to copy.
+  - `p` `Object` — the project
+  - `rows` `Array` — rows from pjRows()
+  - `only` `boolean` — only what has to be bought
 
 ### `actions.js`
 

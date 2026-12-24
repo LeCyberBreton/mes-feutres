@@ -10,6 +10,7 @@ Numbers already coloured: a key that survives removed and re-read colours, the o
 - the colours still to colour come first, in their order, then the ones done
 - the progress counts the colours done and offers to finish only when all are done
 - « À la table » lists the markers in the order of the boxes
+- a small card says « 7 sur 18 », the wide one adds « coloriées », and a project not started its number of colours
 
 ### `projects-group.test.js`
 
@@ -93,6 +94,5 @@ The mode « Par taille » of a project made from a photo: zone sizes read on a p
 The solution of a page: the painted label map, its place on the page, and its numbers.
 
 - the solution paints each pixel with the colour of its legend row, and paper where a label has no row
-- the picture goes just after the white page and the numbers are taken away
 
 [← detail-8.md](detail-8.md) · [detail-10.md →](detail-10.md)

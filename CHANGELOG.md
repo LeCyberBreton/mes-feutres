@@ -2,6 +2,11 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.55 — 2026-12-24
+
+### Changed
+- **Progress on the project cards**: under each thumbnail of “My other projects”, “7 of 18” shows in full. The text could be cut. “Continue” keeps the whole sentence.
+
 ## 2.54 — 2026-12-24
 
 ### Added

@@ -18,7 +18,7 @@ Projects: a photo of a printed colour chart becomes a list of the closest marker
 - [`done.js`](detail-2.md) — The numbers already coloured in a project: one touch on a number marks it, the rows still to colour come first, a bar shows how far the colouring is, and the project can then be marked as finished. Kept in the project as `dn` (key of a colour → 1, 0 once unmarked).
 - [`buy-plan.js`](detail-2.md) — « Quoi acheter » : the fewest sets of the catalogue that would cover the colours of a project that your markers do not cover.
 - [`home.js`](detail-2.md) — The home screen « Que veux-tu faire ? »: the three choices, the project to go on with, then the other projects.
-- [`load.js`](detail-2.md) — Reading a photo file: canvas, colour detection and thumbnail.
+- [`load.js`](detail-3.md) — Reading a photo file: canvas, colour detection and thumbnail.
 - [`start.js`](detail-3.md) — Starting a project from a photo: analysis, first save, photo chooser.
 - [`html.js`](detail-3.md) — Markup of a project: one colour row and the « à racheter » card.
 - [`size-html.js`](detail-3.md) — The mode « Par taille » in the project sheet: the card under the ranges, and the size of each colour in its row.

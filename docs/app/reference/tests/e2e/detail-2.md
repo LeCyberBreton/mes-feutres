@@ -90,6 +90,7 @@ Rule: the bottom bar is the only navigation (Accueil, Feutres, Courses, Menu); A
 
 - The app opens on Accueil, with no search, counter or round button; Feutres brings them.
 - The three choices stay above it; the finished project is with the others; a touch opens the project.
+- « 45 sur 99 » fits under the small cards, on an ordinary and a narrow phone, in both displays.
 - ?go=search (a shortcut of the installed app) puts the cursor in the search field, which is not on Accueil.
 - « Transformer ma photo en coloriage » opens the sheet « Ma photo mystère »; the photo given there can be straightened, and the page made.
 

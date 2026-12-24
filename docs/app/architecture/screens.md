@@ -56,7 +56,7 @@ Handlers are registered as `ACT.name = function …` and `IN.name = …`, groupe
 
 `home/skeleton.js` writes the fixed structure once; `renderHome()` (`home/render.js`) fills its regions for the section that is shown (`ui.tab`; a search always shows the markers, see `homeTab()`):
 
-- **Accueil** (`pro`, when the app opens; `projects/home.js`): « Que veux-tu faire ? » and three large choices, always there (find the markers of a coloring page, `ACT.pjfind`; turn a photo into a page, `ACT.pa`; see the markers), then « Continuer » with the newest project that is not finished and how far it is, then the other projects.
+- **Accueil** (`pro`, when the app opens; `projects/home.js`): « Que veux-tu faire ? » and three large choices, always there (find the markers of a coloring page, `ACT.pjfind`; turn a photo into a page, `ACT.pa`; see the markers), then « Continuer » with the newest project that is not finished and how far it is (« 7 sur 18 coloriées »), then the other projects, with the short « 7 sur 18 » that fits under a small thumbnail (`pjFar()`).
 - **Feutres** (`col`): the search, the three counters (épuisés, en réserve, à racheter), the tour invitation, the backup reminder, the product cards grouped by brand and the round `+` button (a new set).
 
 The bottom bar (`bottombar.js`: Accueil · Feutres · Courses · Menu) is the only navigation: `bbarSync()` writes the number of markers to buy and marks the section with `aria-current`. `body[data-tab]` mirrors the section, so that the style sheet hides on Accueil what belongs to Feutres.

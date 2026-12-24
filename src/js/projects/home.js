@@ -28,11 +28,13 @@ function pjChoicesHTML() {
 /**
  * How far a project is: « 7 sur 18 coloriées » once a colour is ticked, otherwise the number of colours.
  * @param {Object} p - the project
+ * @param {boolean} [wide] - room for the whole sentence; without it « 7 sur 18 », never cut under a small thumbnail
  * @returns {string}
  */
-function pjFar(p) {
+function pjFar(p, wide) {
   const all = pjList(p), done = all.filter(e => pjIsDone(p, e)).length;
-  return done ? T('{0} sur {1} coloriées', done, all.length) : plural(all.length, T('couleur'), T('couleurs'));
+  if (!done) return plural(all.length, T('couleur'), T('couleurs'));
+  return wide ? T('{0} sur {1} coloriées', done, all.length) : T('{0} sur {1}', done, all.length);
 }
 
 /**
@@ -41,7 +43,7 @@ function pjFar(p) {
  * @param {string} [cls] - « pj-go » for the wide card of the project to go on with
  * @returns {string}
  */
-const pjCard = (p, cls) => `<button class="pj-card${cls ? ' ' + cls : ''}" data-act="pj" data-id="${esc(p.id)}"><span class="pj-th">${p.t ? `<img src="${esc(p.t)}" alt="">` : ic('image')}${p.st === 1 ? `<i class="pj-ok">${ic('check')}</i>` : ''}</span><span class="pj-ct"><b>${esc(pjName(p))}</b><small>${pjFar(p)}</small></span>${cls ? `<span class="chev">${ic('next')}</span>` : ''}</button>`;
+const pjCard = (p, cls) => `<button class="pj-card${cls ? ' ' + cls : ''}" data-act="pj" data-id="${esc(p.id)}"><span class="pj-th">${p.t ? `<img src="${esc(p.t)}" alt="">` : ic('image')}${p.st === 1 ? `<i class="pj-ok">${ic('check')}</i>` : ''}</span><span class="pj-ct"><b>${esc(pjName(p))}</b><small>${pjFar(p, !!cls)}</small></span>${cls ? `<span class="chev">${ic('next')}</span>` : ''}</button>`;
 
 /**
  * The home screen: the choices, « Continuer » with the newest project that is not finished, then the others.

@@ -11,4 +11,4 @@ const LS = 'feutres-v1';
 const SEED = /*SEED*/null;
 
 /** Version number shown in the About sheet. */
-const APP_VER = '2.54';
+const APP_VER = '2.55';
