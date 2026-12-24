@@ -14,5 +14,9 @@
 .btn.teal{background:var(--reserve);color:var(--reserve-ink)}
 .btn.danger{background:transparent;color:var(--out);border:1.5px solid var(--out)}
 .btn.danger.armed{background:var(--out);color:var(--out-ink)}
+.btn.line{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--card);color:var(--ink);border:1.5px solid var(--dash)}
+.btn.line .ic{width:1.25rem;height:1.25rem}
+.btn.line[aria-expanded=true] .ic{transform:rotate(180deg)}
+.btn.line[aria-pressed=true]{border-color:var(--accent);background:var(--accent-tint);color:var(--accent-d)}
 .btn.sm{width:auto;min-height:var(--tap);padding:8px 18px;font-size:1rem;flex:none}
 .btn:disabled{opacity:.45}

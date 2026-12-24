@@ -38,5 +38,18 @@ The card « Où l'acheter » of the marker sheet: the price and the link of the 
   - `L` `Layer` — the marker sheet
   - `m` `Marker` — the marker
 
+### `html.js`
+
+The marker card: what is always shown (colour, stock, « Je ne l'ai plus », « À acheter ») and the rows under « Plus ».
+
+- **`mkTopHTML(m)`** → `string` — The top of the card: back, the marker in large, the name of its colour, where it is, its note when there is one.
+  - `m` `Marker` — the marker (see mInfo)
+- **`mkMainHTML(m)`** → `string` — The stock with its − and +, « Je ne l'ai plus » and « À acheter ».
+  - `m` `Marker` — the marker
+- **`mkMoreHTML(more)`** → `string` — The button « Plus », which unfolds and folds the rest of the card.
+  - `more` `boolean` — whether the rest is shown
+- **`mkRowsHTML(m)`** → `string` — The first rows under « Plus »: favourite and colour.
+  - `m` `Marker` — the marker
+
 
 [← index.md](index.md)

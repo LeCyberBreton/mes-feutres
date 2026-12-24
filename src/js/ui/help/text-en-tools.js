@@ -12,7 +12,7 @@ function helpToolsEN() {
   const a = [];
   a.push(['palette', 'The colors of the dots', `
     <p>Many dots already have their color, read from screenshots: it is <b>approximate</b>. The <b>dashed gray</b> dots have no color yet: it is up to you to set them.</p>
-    <ul><li><b>A single marker</b>: tap its dot, then <b>Color</b>.</li>
+    <ul><li><b>A single marker</b>: tap its dot, then <b>More</b> and <b>Color</b>.</li>
     <li><b>Several in a row</b>: open the set and tap <b>Set colors</b> (or ⋯ › Set colors). The app moves on to the next number by itself.</li>
     <li><b>From a photo of your ink</b>: ⋯ › <b>Measure my range</b>. Color a small swatch with each marker on white paper, in the order of the numbers, in a column from top to bottom, then photograph the sheet from above in full light. The app reads the ink color; you check the flagged rows, then save (“Undo” fixes a mistake).</li></ul>
     <p>The color editor has three tabs:</p>
@@ -30,7 +30,7 @@ function helpToolsEN() {
     <li>When two markers are almost equally close, a <b>Hesitation</b> line appears: <b>Compare</b> shows them side by side, large, with their gap.</li>
     <li><b>Marker type</b>, above the list: acrylic, alcohol or gel, never mixed. The app starts with the type you own the most of. A product’s type is set on its sheet (⋯ › Edit the product).</li>
     <li>The project is kept with its name, notes, status (in progress, done) and a thumbnail of the photo: tap it to enlarge. Markers that are out of stock are already on your shopping list.</li></ul>
-    <p>On a marker’s card, <b>Similar colors</b> shows its neighbors in all your sets.</p>
+    <p>On a marker’s card, under <b>More</b>, <b>Similar colors</b> shows its neighbors in all your sets.</p>
     <p class="tip">For a faithful reading: daylight, no flash, page held flat. The photo is analyzed on your phone and is not sent anywhere.</p>`]);
   a.push(['palette', 'My mystery photo', `
     <p>A photo becomes a numbered page to color with your markers, ready to print. In <b>Home</b>, tap <b>Turn my photo into a coloring page</b>, then choose a photo.</p>
@@ -51,10 +51,10 @@ function helpToolsEN() {
     <p>A coloring can combine <b>several ranges</b> (acrylic, gel pens, alcohol…): tick them on the « Ranges to combine » card of a project or an A4 page. <b>Glitter</b> is never chosen by itself; with « Glitter as accents », the ⇄ button of a row also offers close glitter markers.</p>
     <ul><li><b>By color</b> takes the closest marker; <b>By size</b> puts one range on the small areas (gel) and another on the large ones. For a project, add the photo of the whole coloring: the size of the areas is <b>estimated</b> and can be corrected row by row. On an A4 page the sizes are exact: after the calculation the small areas are hatched on the page, the threshold moves without computing the page again, then you confirm with <b>✓</b> before saving.</li>
     <li>The <b>type of a set</b> (standard, glitter, metallic, neon, pastel, or your own) is set in its form.</li>
-    <li><b>Suppliers</b> (⋯ › Suppliers): your shops, with shipping and free shipping. Each marker has a price and a link there. In « Shopping list », <b>Cheapest</b> looks for the <b>best total</b>, shipping included; <b>One supplier only</b> buys everything in one place. On a marker’s card, <b>Sold here</b> is switched off for a supplier that does not sell it.</li></ul>
+    <li><b>Suppliers</b> (⋯ › Suppliers): your shops, with shipping and free shipping. Each marker has a price and a link there. In “Shopping”, <b>Cheapest</b> looks for the <b>best total</b>, shipping included; <b>One supplier only</b> buys everything in one place. On a marker’s card, <b>Sold here</b> is switched off for a supplier that does not sell it.</li></ul>
     <p class="tip">Guided tours by theme explain it step by step: ⋯ › Guided tours.</p>`]);
   a.push(['star', 'Notes and favorites', `
-    <p>On a marker’s card:</p>
+    <p>On a marker’s card, under <b>More</b>:</p>
     <ul><li><b>Favorite</b>: puts a ★ star on its dot. Find them with a set’s <b>Favorites</b> button, or with ⋯ › <b>My favorites</b> for all sets.</li>
     <li><b>Note</b>: write whatever you like (“perfect for skies”, “buy again at…”). It saves by itself. The <b>With note</b> button and the search find it.</li></ul>`]);
   a.push(['palette', 'Finding a color', `

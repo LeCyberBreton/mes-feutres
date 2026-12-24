@@ -68,7 +68,9 @@ Puts the app in the state a step needs (home, product, marker).
 
 - **`tourCloseAll()`** — Closes every sheet.
 - **`tourScene(sc)`** → `boolean` — Puts the app in the state a step needs.
-  - `sc` `string` — home | col | product | marker | projects | pa | pa-size | proj | editset | sup | cart | supform
+  - `sc` `string` — home | col | product | marker | marker-more | projects | pa | pa-size | proj | editset | sup | cart | supform
+- **`tourSceneMarker(more)`** → `boolean` — Puts the card of a marker on screen, with « Plus » unfolded or not.
+  - `more` `boolean` — show what is under « Plus »
 - **`tourVisible(el)`** → `boolean` — True when an element is on the page and has a size.
   - `el` `Element` — the element
 - **`tourDot()`** → `?Element` — The dot the tour talks about: one with a small sign on it if there is one, and never an épuisé one.
@@ -89,10 +91,6 @@ Shows one step: text, progress and scrolling the control into view.
   - `on` `boolean` — whether the step offers it
 - **`tourReveal(el)`** — Brings the control into view; when neither side has room for the card, puts it as high as it can go.
   - `el` `Element` — the element
-
-### `place.js`
-
-Places the spotlight and the card around the control.
 
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

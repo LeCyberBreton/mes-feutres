@@ -2,11 +2,9 @@
   "Modifiée par toi": "Edited by you",
   "Couleur estimée — à vérifier": "Estimated color — please check",
   "Non définie — touche pour choisir": "Not set — tap to choose",
-  "Dans le coffret {0}": "In set {0}",
   "n° {0} sur {1}": "#{0} of {1}",
   "Retirer un feutre de la réserve": "Remove one marker from stock",
   "Ajouter un feutre à la réserve": "Add one marker to stock",
-  "Acheter plus tard": "Buy later",
   "Je l’ai de nouveau": "I have it again",
   "Je ne l’ai plus": "I’ve run out",
   "Précédent": "Previous",
@@ -21,5 +19,8 @@
   "Retirer ce numéro du coffret": "Remove this number from the set",
   "Vendu ici": "Sold here",
   "{0} vend ce feutre": "{0} sells this marker",
-  "Ne vend pas ce feutre : la liste ne le propose jamais chez lui.": "Does not sell this marker: the list never sends it there."
+  "Ne vend pas ce feutre : la liste ne le propose jamais chez lui.": "Does not sell this marker: the list never sends it there.",
+  "coffret {0}": "set {0}",
+  "Moins": "Less",
+  "Plus : note, prix, favori…": "More: note, price, favorite…"
 }

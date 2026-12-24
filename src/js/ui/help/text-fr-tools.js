@@ -12,7 +12,7 @@ function helpToolsFR() {
   const a = [];
   a.push(['palette', 'Les couleurs des pastilles', `
     <p>Beaucoup de pastilles ont déjà leur couleur, relevée sur des captures d’écran : elle est <b>approximative</b>. Les pastilles <b>grises en pointillés</b> n’ont pas encore de couleur : à toi de les définir.</p>
-    <ul><li><b>Un seul feutre</b> : touche sa pastille, puis <b>Couleur</b>.</li>
+    <ul><li><b>Un seul feutre</b> : touche sa pastille, puis <b>Plus</b> et <b>Couleur</b>.</li>
     <li><b>Plusieurs d’affilée</b> : ouvre le coffret et touche <b>Définir</b> (ou ⋯ › Définir les couleurs). L’appli passe seule au numéro suivant.</li>
     <li><b>Avec une photo de ton encre</b> : ⋯ › <b>Mesurer ma gamme</b>. Colorie un petit aplat avec chaque feutre, sur du papier blanc, dans l’ordre des numéros, en colonne de haut en bas, puis photographie la feuille d’en haut, en pleine lumière. L’appli lit la couleur de l’encre ; tu vérifies les lignes signalées, puis tu enregistres (« Annuler » rattrape).</li></ul>
     <p>L’éditeur de couleur a trois onglets :</p>
@@ -30,7 +30,7 @@ function helpToolsFR() {
     <li>Quand deux feutres sont presque aussi proches, une ligne <b>Hésitation</b> apparaît : <b>Comparer</b> les montre côte à côte, en grand, avec leur écart.</li>
     <li><b>Type de feutres</b>, au-dessus de la liste : acryliques, alcool ou gel, jamais mélangés. L’appli commence par le type dont tu as le plus. Le type d’un produit se règle dans sa fiche (⋯ › Modifier le produit).</li>
     <li>Le projet est gardé avec son nom, ses notes, son état (en cours, terminé) et une miniature de la photo : touche-la pour l’agrandir. Les feutres épuisés sont déjà dans ta liste de courses.</li></ul>
-    <p>Sur la fiche d’un feutre, <b>Couleurs proches</b> montre les voisins de sa couleur dans tous tes coffrets.</p>
+    <p>Sur la fiche d’un feutre, sous <b>Plus</b>, <b>Couleurs proches</b> montre les voisins de sa couleur dans tous tes coffrets.</p>
     <p class="tip">Pour une lecture fidèle : lumière du jour, sans flash, page à plat. La photo est analysée sur ton téléphone, elle n’est envoyée nulle part.</p>`]);
   a.push(['palette', 'Ma photo mystère', `
     <p>Une photo devient une page numérotée à colorier avec tes feutres, prête à imprimer. Dans <b>Accueil</b>, touche <b>Transformer ma photo en coloriage</b>, puis choisis une photo.</p>
@@ -51,10 +51,10 @@ function helpToolsFR() {
     <p>Un coloriage peut combiner <b>plusieurs gammes</b> (acryliques, gel pens, alcool…) : coche-les sur la carte « Gammes à combiner » d’un projet ou d’une page A4. Le <b>pailleté</b> n’est jamais choisi tout seul ; avec « Pailleté en touches », le bouton ⇄ d’une ligne propose aussi des pailletés proches.</p>
     <ul><li><b>Par couleur</b> prend le feutre le plus proche ; <b>Par taille</b> met une gamme sur les petites zones (le gel) et une autre sur les grandes. Pour un projet, ajoute la photo du coloriage en entier : la taille des zones est <b>estimée</b> et se corrige ligne par ligne. Sur une page A4, les tailles sont exactes : après le calcul, les petites zones sont hachurées sur la page, le seuil se règle sans refaire le calcul, puis tu valides avec <b>✓</b> avant d’enregistrer.</li>
     <li>Le <b>type d’un coffret</b> (standard, pailleté, métallisé, fluo, pastel, ou le tien) se règle dans sa fiche.</li>
-    <li><b>Fournisseurs</b> (⋯ › Fournisseurs) : tes boutiques, avec frais de port et port offert. Chaque feutre y a un prix et un lien. Dans « À racheter », <b>Le moins cher</b> cherche le <b>meilleur total</b>, port compris ; <b>Un seul fournisseur</b> achète tout au même endroit. Sur la fiche d’un feutre, <b>Vendu ici</b> se décoche chez un fournisseur qui ne le vend pas.</li></ul>
+    <li><b>Fournisseurs</b> (⋯ › Fournisseurs) : tes boutiques, avec frais de port et port offert. Chaque feutre y a un prix et un lien. Dans « Courses », <b>Le moins cher</b> cherche le <b>meilleur total</b>, port compris ; <b>Un seul fournisseur</b> achète tout au même endroit. Sur la fiche d’un feutre, <b>Vendu ici</b> se décoche chez un fournisseur qui ne le vend pas.</li></ul>
     <p class="tip">Des visites guidées par thème l’expliquent en images : ⋯ › Visites guidées.</p>`]);
   a.push(['star', 'Notes et favoris', `
-    <p>Sur la fiche d’un feutre :</p>
+    <p>Sur la fiche d’un feutre, sous <b>Plus</b> :</p>
     <ul><li><b>Favori</b> : met une étoile ★ sur sa pastille. Retrouve-les avec le bouton <b>Favoris</b> d’un coffret, ou avec ⋯ › <b>Mes favoris</b> pour tous les coffrets.</li>
     <li><b>Note</b> : écris ce que tu veux (« parfait pour les ciels », « à racheter chez… »). Elle s’enregistre toute seule. Le bouton <b>Avec note</b> et la recherche la retrouvent.</li></ul>`]);
   a.push(['palette', 'Trouver par couleur', `

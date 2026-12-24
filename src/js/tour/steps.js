@@ -41,19 +41,19 @@ function tourStepsMain() {
     A.push({ scene: 'product', el: tourDot,
       title: T('Une pastille, un feutre'),
       text: T('Elle porte la couleur et le numéro du capuchon. Le rond chiffré compte tes exemplaires en réserve, la croix signale un feutre épuisé, le sac un achat prévu et l’étoile un favori.') });
-    A.push({ scene: 'marker', el: () => tourQ('.cardbox', tourTop()),
+    A.push({ scene: 'marker', el: () => tourQ('.mk-stock', tourTop()),
       title: T('Note ton stock'),
-      text: T('Avec − et +, compte tes exemplaires en réserve. « Acheter plus tard » l’ajoute à tes courses, « Favori » lui met une étoile, « Couleur » corrige sa teinte.') });
-    A.push({ scene: 'marker', el: () => tourQ('.pad .btn', tourTop()),
+      text: T('Avec − et +, compte tes exemplaires en réserve. Dessous, « À acheter » l’ajoute à tes courses.') });
+    A.push({ scene: 'marker', el: () => tourQ('.mk-acts .btn', tourTop()),
       title: T('Plus un seul feutre ?'),
       text: T('« Je ne l’ai plus » le marque épuisé et l’ajoute à ta liste de courses. L’appli propose aussitôt des remplaçants proches que tu as encore.') });
-    A.push({ scene: 'marker', el: () => tourQ('.notebox', tourTop()),
-      title: T('Une note par feutre'),
-      text: T('Écris ce que tu veux : elle s’enregistre toute seule et la recherche la retrouve. Dessous, « Couleurs proches » montre ses voisins dans tous tes coffrets.') });
+    A.push({ scene: 'marker', el: () => tourQ('[data-act="mkmore"]', tourTop()),
+      title: T('Le reste sous « Plus »'),
+      text: T('Une étoile pour tes favoris, la correction de sa couleur, tes fournisseurs et leurs prix, une note que la recherche retrouve, et ses « Couleurs proches » dans tous tes coffrets.') });
   }
   A.push({ scene: 'projects', el: () => tourQ('.pj-ask'),
     title: T('Trois grands choix'),
-    text: T('Sur l’accueil : trouver les feutres d’un coloriage à partir d’une photo de sa palette, transformer ta photo en coloriage numéroté, ou voir tes feutres. Dessous, « Continuer » rouvre ton dernier projet.') });
+    text: T('Sur l’accueil : trouver les feutres d’un coloriage à partir d’une photo de sa palette, transformer ta photo en coloriage numéroté, ou voir tes feutres. Dessous, « Continuer » rouvre ton dernier projet.') });
   A.push({ scene: 'home', el: () => tourQ('.bbar [data-k="cart"]'),
     title: T('Ta liste de courses'),
     text: T('Les feutres épuisés et ceux à racheter s’y retrouvent, avec quantité, prix et lien. « Acheté » remet ta réserve à jour, et tu peux partager la liste.') });

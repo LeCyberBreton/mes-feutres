@@ -2,6 +2,15 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.54 — 2026-12-24
+
+### Added
+- **Choose a color**: a row of round buttons above the dots of a set keeps only the reds, the blues, the beiges… It replaces the small “Color” filter.
+
+### Changed
+- **Simpler marker card**: its color very large with its name, its stock, “I’ve run out” and “Buy later”. Favorite, color, price, note and similar colors are under “More”.
+- The note of a marker and its star show at the top of the card; the replacements of a marker out of stock show at once.
+
 ## 2.53 — 2026-12-24
 
 ### Added

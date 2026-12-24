@@ -11,8 +11,10 @@ Object.assign(ACT, {
     const d = +t.dataset.d, r = Math.max(0, Math.min(99, m.r + d));
     setStock(m.key, r, d > 0 ? 0 : m.o, m.b);
   },
-  /** Toggles « acheter plus tard » for the open marker. */
+  /** Toggles « À acheter » for the open marker. */
   buy(t, L) { const m = markerOf(L); if (m) setStock(m.key, m.r, m.o, m.b ? 0 : 1); },
+  /** « Plus »: unfolds or folds the rest of the card. */
+  mkmore(t, L) { L.props.more = !L.props.more; KINDS.marker.draw(L); },
   /** Toggles the favourite star of the open marker. */
   fav(t, L) { const m = markerOf(L); if (m) setFav(m.key, !m.fav); },
   /** Marks the open marker as épuisé (with undo). */

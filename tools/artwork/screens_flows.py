@@ -39,6 +39,7 @@ def marker(page, path):
     """One marker: stock, then the card « Où l'acheter » with three suppliers (the third does not sell it)."""
     open_set(page)
     page.click('.sheet .dotb[data-num="602"]')
+    page.click('[data-act="mkmore"]')
     page.wait_for_selector('.sup-card .sup.off')
     scroll_to(page, '.sup-card', 'end')
     save(page, path)

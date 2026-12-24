@@ -2,6 +2,16 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.54 — 2026-12-24
+
+### Ajouté
+- **Choisis une couleur** : une rangée de ronds au-dessus des pastilles d’un coffret ne garde que les rouges, les bleus, les beiges… Elle remplace le petit filtre « Couleur ».
+
+### Modifié
+- **Fiche d’un feutre allégée** : sa couleur en très grand avec son nom, sa réserve, « Je ne l’ai plus » et « À acheter ». Favori, couleur, prix, note et couleurs proches sont sous « Plus ».
+- La note d’un feutre et son étoile se voient en haut de la fiche ; les remplaçants d’un feutre épuisé s’affichent tout de suite.
+- « À acheter » remplace « Acheter plus tard » partout.
+
 ## 2.53 — 2026-12-24
 
 ### Ajouté

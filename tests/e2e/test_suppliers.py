@@ -52,6 +52,7 @@ class Suppliers(helpers.AppCase):
         page = self.open_page(nb=nb)
         page.click('.pcard:has-text("360")')
         page.click('.dotb[data-num="600"]')
+        page.click('[data-act="mkmore"]')
         page.wait_for_selector('.sup-card .sup')
         page.fill('input[data-in="supprice"][data-s="a"]', '1,90')
         page.fill('input[data-in="suplink"][data-s="a"]', 'https://boutique.example/600')
@@ -70,6 +71,7 @@ class Suppliers(helpers.AppCase):
         page.click('.bbar [data-k="col"]')
         page.click('.pcard:has-text("360")')
         page.click('.dotb[data-num="600"]')
+        page.click('[data-act="mkmore"]')
         self.assertEqual(page.input_value('input[data-in="supprice"][data-s="a"]'), '1,90')
 
     def test_one_price_can_be_given_to_a_whole_set_and_a_marker_keeps_its_own(self):
@@ -78,6 +80,7 @@ class Suppliers(helpers.AppCase):
         page = self.open_page(nb=nb)
         page.click('.pcard:has-text("360")')
         page.click('.dotb[data-num="601"]')
+        page.click('[data-act="mkmore"]')
         page.click('[data-act="supset"]')
         page.fill('input[data-f="sprice"]', '1,5')
         page.click('[data-act="fsubmit"]')

@@ -14,6 +14,7 @@ class ListFixes(helpers.AppCase):
         """Opens a marker of the set of 360."""
         page.click('.pcard:has-text("360")')
         page.click('.dotb[data-num="%s"]' % num)
+        page.click('[data-act="mkmore"]')
         page.wait_for_selector('.sup-card .sup')
 
     def stored(self, page):
@@ -68,7 +69,7 @@ class ListFixes(helpers.AppCase):
         self.assertEqual(page.input_value('input[data-in="supprice"][data-s="b"]'), '')
 
     def test_the_cross_takes_an_epuise_marker_off_the_list_and_it_stays_epuise(self):
-        """The marker leaves the list and the counter, stays épuisé; « Acheter plus tard » puts it back."""
+        """The marker leaves the list and the counter, stays épuisé; « À acheter » puts it back."""
         nb = helpers.notebook(s={'gn-360:605': [0, 1, 1], 'gn-360:606': [0, 1, 0]})
         page = self.open_page(nb=nb)
         page.click('.bbar [data-k="cart"]')

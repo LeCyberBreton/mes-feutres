@@ -10,7 +10,6 @@
   "Une pastille, un feutre": "One dot, one marker",
   "Elle porte la couleur et le numéro du capuchon. Le rond chiffré compte tes exemplaires en réserve, la croix signale un feutre épuisé, le sac un achat prévu et l’étoile un favori.": "It shows the cap’s color and number. The numbered circle counts your spares, the cross flags a marker that is out of stock, the bag a planned purchase and the star a favorite.",
   "Note ton stock": "Keep track of your stock",
-  "Une note par feutre": "A note for each marker",
   "Ta liste de courses": "Your shopping list",
   "Passer la visite": "Skip the tour",
   "Une minute pour découvrir les fonctions de l’appli, pas à pas.": "A minute to discover the app’s features, step by step.",
@@ -19,10 +18,8 @@
   "Ton carnet de feutres de coloriage : numéros, couleurs, réserve et courses. Cette visite dure une minute et ne modifie rien.": "Your notebook for coloring markers: numbers, colors, stock and shopping. This tour takes a minute and changes nothing.",
   "Tape un numéro, une couleur (« bleu ») ou un mot de tes notes : la recherche parcourt tous tes coffrets. La palette, à droite, classe tes feutres selon une couleur choisie ou photographiée.": "Type a number, a color (“blue”) or a word from your notes: the search covers all your sets. The palette on the right ranks your markers by closeness to a color you pick or photograph.",
   "Épuisés, en réserve, à racheter : ces trois pastilles comptent tous tes coffrets. Touches-en une pour voir la liste.": "Out of stock, in stock, to buy: these three pills count across all your sets. Tap one to see the list.",
-  "Avec − et +, compte tes exemplaires en réserve. « Acheter plus tard » l’ajoute à tes courses, « Favori » lui met une étoile, « Couleur » corrige sa teinte.": "With − and +, count how many you keep in stock. “Buy later” adds it to your shopping list, “Favorite” gives it a star, “Color” corrects its shade.",
   "Plus un seul feutre ?": "Run out of one?",
   "« Je ne l’ai plus » le marque épuisé et l’ajoute à ta liste de courses. L’appli propose aussitôt des remplaçants proches que tu as encore.": "“I’ve run out” marks it as out of stock and adds it to your shopping list. The app immediately suggests close replacements you still have.",
-  "Écris ce que tu veux : elle s’enregistre toute seule et la recherche la retrouve. Dessous, « Couleurs proches » montre ses voisins dans tous tes coffrets.": "Write anything: it saves by itself and the search finds it. Below, “Similar colors” shows its neighbors in all your sets.",
   "Les feutres épuisés et ceux à racheter s’y retrouvent, avec quantité, prix et lien. « Acheté » remet ta réserve à jour, et tu peux partager la liste.": "Markers that are out of stock or to buy end up here, with quantity, price and link. “Bought” updates your stock, and you can share the list.",
   "Sans compte : tes données restent sur ton appareil.": "No account: your data stays on your device.",
   "Visite guidée : relance-la depuis le menu ⋯": "Guided tour: replay it from the ⋯ menu",
@@ -31,5 +28,8 @@
   "Tout part de la barre du bas": "Everything starts from the bottom bar",
   "Accueil pour commencer, Feutres pour ta collection, Courses pour ce qu’il faut acheter, et Menu pour le reste.": "Home to get started, Markers for your collection, Shopping for what you need to buy, and Menu for the rest.",
   "Trois grands choix": "Three big choices",
-  "Sur l’accueil : trouver les feutres d’un coloriage à partir d’une photo de sa palette, transformer ta photo en coloriage numéroté, ou voir tes feutres. Dessous, « Continuer » rouvre ton dernier projet.": "On the home screen: find the markers for a coloring page from a photo of its palette, turn your photo into a numbered coloring page, or see your markers. Below, “Continue” reopens your last project."
+  "Sur l’accueil : trouver les feutres d’un coloriage à partir d’une photo de sa palette, transformer ta photo en coloriage numéroté, ou voir tes feutres. Dessous, « Continuer » rouvre ton dernier projet.": "On the home screen: find the markers for a coloring page from a photo of its palette, turn your photo into a numbered coloring page, or see your markers. Below, “Continue” reopens your last project.",
+  "Avec − et +, compte tes exemplaires en réserve. Dessous, « À acheter » l’ajoute à tes courses.": "With − and +, count the spares you have in stock. Below, “Buy later” adds it to your shopping list.",
+  "Le reste sous « Plus »": "The rest is under “More”",
+  "Une étoile pour tes favoris, la correction de sa couleur, tes fournisseurs et leurs prix, une note que la recherche retrouve, et ses « Couleurs proches » dans tous tes coffrets.": "A star for your favorites, its color to correct, your suppliers and their prices, a note that the search finds, and its “Similar colors” in all your sets."
 }
