@@ -43,7 +43,7 @@ The _headers file of the public site: security headers, with the fingerprints of
 
 The service worker: opens the app without a network after the first visit.
 
-- **`sw_js(build, keep, files)`** — The worker for a page with a given build number; a new page gets a new cache name, so old copies are dropped, and the worker announces its build to the open pages when it takes over. keep: files of the site kept only on a device that asks for them, and carried over to the next version there (the public site: en.js, for English readers). files: more files cached on every device at install (the public site: guide-fr.js).
+- **`sw_js(build, keep, files)`** — The worker for a page with a given build number; a new page gets a new cache name, so old copies are dropped, and the worker announces its build to the open pages when it takes over. keep: files of the site kept only on a device that asks for them, and carried over to the next version there (the public site: en.js, for English readers). files: more files cached on every device at install (the public site: guide-fr.js, visite.js).
 
 ### `assemble.py`
 

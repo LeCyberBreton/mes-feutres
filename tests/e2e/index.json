@@ -45,6 +45,7 @@
     "test_project_share.py",
     "test_project_size.py",
     "test_thumbnail.py",
+    "test_tour_file.py",
     "test_tour_themes.py",
     "test_update.py",
     "test_legal.py",

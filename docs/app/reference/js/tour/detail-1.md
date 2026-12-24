@@ -20,7 +20,6 @@ The tour state and its small helpers.
 
 The steps of the tour: which scene, which control, which text.
 
-- **`tourDot()`** → `?Element` — The dot the tour talks about: one with a small sign on it if there is one, and never an épuisé one.
 - **`tourSteps(theme)`** → `Array<Object>` — The steps of a tour: the scene the app must be in, the real control to outline, the title and the text.
   - `theme` `string` — "a4", "ranges" or "shop" for a tour on one theme; the first discovery otherwise
 - **`tourStepsMain()`** → `Array<Object>` — The steps of the first tour, the discovery of the app (a minute).
@@ -29,8 +28,6 @@ The steps of the tour: which scene, which control, which text.
 
 The tour on the A4 page to colour: from the photo to the solution.
 
-- **`tourScenePa(size)`** → `boolean` — Puts the sheet « Ma photo mystère » on screen; in size mode it also ticks two ranges (when you have two) and chooses « Par taille », for the sheet only (nothing is saved), so that the controls of that mode are there.
-  - `size` `boolean` — show the settings of the mode « Par taille »
 - **`tourPaRow(title)`** → `?Element` — A row of the settings of the page, found by its title.
   - `title` `string` — the French title of the row
 - **`tourStepsA4()`** → `Array<Object>` — The steps of the tour « Ma photo mystère ».
@@ -55,6 +52,16 @@ The choice of a tour: the discovery of the app, and one tour on each theme.
 
 - **`tourChoose()`** — Opens the menu of tours: the discovery (a minute), then the A4 page, the ranges of a project, the suppliers.
 
+### `load.js`
+
+Finds the steps of the tours. The public site does not hold their texts in its page: they come with visite.js, loaded the first time a tour starts (and kept by the service worker for offline use).
+
+- **`TOUR_URL`** — Address of the file of the tours on the public site; "" when they are inside the page.
+- **`tourBook()`** → `?function(string=): Array<Object>` — The function that gives the steps of a tour, or null while visite.js is not there yet.
+- **`tourFetch(auto, theme)`** → `Promise<void>` — Loads the tours, then starts the one that was asked for.
+  - `auto` `boolean` — true when it started by itself: it then gives way to a person who already opened something
+  - `theme` `string` — the tour on one theme
+
 ### `scene.js`
 
 Puts the app in the state a step needs (home, product, marker).
@@ -64,6 +71,9 @@ Puts the app in the state a step needs (home, product, marker).
   - `sc` `string` — home | product | marker | projects | pa | pa-size | proj | editset | sup | cart | supform
 - **`tourVisible(el)`** → `boolean` — True when an element is on the page and has a size.
   - `el` `Element` — the element
+- **`tourDot()`** → `?Element` — The dot the tour talks about: one with a small sign on it if there is one, and never an épuisé one.
+- **`tourScenePa(size)`** → `boolean` — Puts the sheet « Ma photo mystère » on screen; in size mode it also ticks two ranges (when you have two) and chooses « Par taille », for the sheet only (nothing is saved), so that the controls of that mode are there.
+  - `size` `boolean` — show the settings of the mode « Par taille »
 
 ### `show.js`
 
@@ -82,17 +92,6 @@ Shows one step: text, progress and scrolling the control into view.
 Places the spotlight and the card around the control.
 
 - **`tourPlace()`** — Places the spotlight around the control and the card next to it (or in the middle when there is no control).
-
-### `input.js`
-
-Clicks and keyboard while the tour is open.
-
-- **`tourClick(e)`** — Clicks on the card: next, previous or skip.
-  - `e` `Event` — the DOM event
-- **`tourNext()`** — Next step, or the end.
-- **`tourPrev()`** — Previous step.
-- **`tourKey(e)`** — While the tour is open the keyboard belongs to it: Escape skips, ← → move, Tab stays inside the card.
-  - `e` `Event` — the DOM event
 
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

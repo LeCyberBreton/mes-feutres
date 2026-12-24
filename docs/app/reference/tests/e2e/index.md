@@ -50,6 +50,7 @@ End-to-end tests: the public site is built, served on a local port and driven in
 - [`test_project_share.py`](detail-4.md) — Rule: a project can be shared as a picture made on the device: a preview first, with or without the thumbnail and the progress, then the apps of the phone or a PNG file.
 - [`test_project_size.py`](detail-4.md) — Rule: a project made from a photo can choose its markers by size of area, from a photo of the whole coloring, with a threshold and a size you can correct.
 - [`test_thumbnail.py`](detail-5.md) — Rule: the thumbnail of a project opens enlarged when it is touched, and one tap brings the project back.
+- [`test_tour_file.py`](detail-5.md) — Rule: the public site serves the texts of the guided tours as a file (visite.js), fetched when a tour starts and kept by the service worker for offline use; the page itself no longer holds them.
 - [`test_tour_themes.py`](detail-5.md) — Rule: besides the discovery, the guided tour has one tour on each theme (A4 page, ranges of a project, suppliers), chosen from the menu, which never changes the data.
 - [`test_update.py`](detail-5.md) — Rule: when a new version of the app is published, the page that is open says so once, and offers to reload.
 - [`test_legal.py`](detail-5.md) — Rule: the legal notice is two touches away, complete in both languages, and offers a public contact.

@@ -2,6 +2,17 @@
 
 [Reference](../../index.md) › [js](../index.md) › [tour](index.md)
 
+### `input.js`
+
+Clicks and keyboard while the tour is open.
+
+- **`tourClick(e)`** — Clicks on the card: next, previous or skip.
+  - `e` `Event` — the DOM event
+- **`tourNext()`** — Next step, or the end.
+- **`tourPrev()`** — Previous step.
+- **`tourKey(e)`** — While the tour is open the keyboard belongs to it: Escape skips, ← → move, Tab stays inside the card.
+  - `e` `Event` — the DOM event
+
 ### `start.js`
 
 Starting and stopping the tour.

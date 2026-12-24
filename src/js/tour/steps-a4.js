@@ -5,24 +5,6 @@
  */
 
 /**
- * Puts the sheet « Ma photo mystère » on screen; in size mode it also ticks two ranges (when you have two) and
- * chooses « Par taille », for the sheet only (nothing is saved), so that the controls of that mode are there.
- * @param {boolean} size - show the settings of the mode « Par taille »
- * @returns {boolean} true when a sheet was opened or changed (the step then waits for the animation)
- */
-function tourScenePa(size) {
-  const top = layers.length ? layers[layers.length - 1] : null, had = !!(top && top.kind === 'pa');
-  if (!had) { tourCloseAll(); if (!pjKinds().length) return true; openLayer('pa', {}); }
-  const P = layers[layers.length - 1];
-  if (!P || P.kind !== 'pa') return true;
-  if (size && P.props.kinds.length < 2 && pjKinds().length >= 2) P.props.kinds = pjKinds().slice(0, 2);
-  if (size) P.props.mode = 'size';
-  P.props.more = true;                                   /* every setting shown */
-  KINDS.pa.update(P);
-  return !had;
-}
-
-/**
  * A row of the settings of the page, found by its title.
  * @param {string} title - the French title of the row
  * @returns {?Element}

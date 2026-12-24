@@ -10,6 +10,15 @@ Rule: the thumbnail of a project opens enlarged when it is touched, and one tap 
 - The enlarged picture fills the sheet; a tap, the cross and Escape all bring the project back.
 - A 150-pixel thumbnail still opens (it is only less sharp).
 
+### `test_tour_file.py`
+
+Rule: the public site serves the texts of the guided tours as a file (visite.js), fetched when a tour starts and kept by the service worker for offline use; the page itself no longer holds them.
+
+- Not in the page, not loaded by someone who has seen the tour; starting it brings the file once.
+- An empty notebook that has seen nothing: the tour opens without a tap.
+- The file cannot be fetched and is not kept yet: a message, and the app stays usable.
+- Once the service worker is installed, the tour is in its cache before anyone started it.
+
 ### `test_tour_themes.py`
 
 Rule: besides the discovery, the guided tour has one tour on each theme (A4 page, ranges of a project, suppliers), chosen from the menu, which never changes the data.

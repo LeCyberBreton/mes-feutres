@@ -11,6 +11,8 @@
  */
 function tourStart(auto, theme) {
   if (TOUR.on) return;
+  const steps = tourBook();
+  if (!steps) { tourFetch(auto, theme); return; }
   tourCloseAll();
   if (ui.hq) { ui.hq = ''; const q = $('[data-in="hq"]'); if (q) q.value = ''; }
   ui.tab = 'col';
@@ -19,7 +21,7 @@ function tourStart(auto, theme) {
   window.scrollTo(0, 0);
   const pc = tourQ('.pcard'); TOUR.pid = pc ? pc.dataset.pid : '';
   TOUR.theme = theme || 'main';
-  TOUR.steps = tourSteps(theme);
+  TOUR.steps = steps(theme);
   const root = document.createElement('div');
   root.id = 'tour'; root.className = 'tour wait c';
   root.innerHTML = `<div class="tour-hole"></div><div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-t" aria-describedby="tour-d" tabindex="-1">
