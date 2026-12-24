@@ -6,7 +6,7 @@ from .screens_page import save
 
 
 def warp(page, path):
-    """Projets, « Ma photo mystère », the photo, « Redresser la photo », then « A4 portrait » and the zone moved down a little."""
+    """Accueil, « Ma photo mystère », the photo, « Redresser la photo », then « A4 portrait » and the zone moved down a little."""
     page.click('[data-act="tab"][data-k="pro"]')
     page.click('.pj-cl[data-act="pa"]')
     page.set_input_files('[data-in="pafile"]', PHOTO)

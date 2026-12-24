@@ -45,9 +45,8 @@ def project(page, path):
         picture = palette_picture(tmp)
         page.click('.bbar [data-act="tab"][data-k="pro"]')
         with page.expect_file_chooser() as chooser:
-            page.click('.fab-pj')
+            page.click('.pj-cl[data-act="pjfind"]')
         chooser.value.set_files(picture)
-        page.click('[data-act="pjnfind"]')
         page.wait_for_selector('.pjr', timeout=60000)
         page.click('.pj-gam .sw[aria-label="Gel"]')
         page.click('[data-act="pjrp"][data-v="size"]')
@@ -59,7 +58,7 @@ def project(page, path):
 
 
 def make_page(page):
-    """Projets, « Ma photo mystère »: gel and acrylic (ticked from the start), by size, the photo; waits for the page (it can take a minute)."""
+    """Accueil, « Ma photo mystère »: gel and acrylic (ticked from the start), by size, the photo; waits for the page (it can take a minute)."""
     page.click('[data-act="tab"][data-k="pro"]')
     page.click('.pj-cl[data-act="pa"]')
     page.click('[data-act="papre"][data-v="%s"]' % PRESET)

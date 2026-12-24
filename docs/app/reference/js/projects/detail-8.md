@@ -2,6 +2,17 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
+### `page-a4-spare.js`
+
+« Ma photo mystère » : the Worker kept between two calculations (its code compiled, the lines and the smoothing of the last photo kept), and the names of the photos that say when those still hold.
+
+- **`PA_SPARE`** — A Worker kept after a calculation, its code already compiled, for the next one (null when none).
+- **`paSpare(w)`** — Keeps a Worker that has finished for the next calculation (or ends it when one is already kept).
+  - `w` `Worker` — the Worker
+- **`PA_PHOTOS`** — A name for each photo given to the calculation (a new one whenever the photo or its straightening changes).
+- **`paPhotoId(img)`** → `number` — The name of a photo, for mysEarlyKey.
+  - `img` `Object` — the photo (image or canvas)
+
 ### `page-a4-run.js`
 
 « Ma photo mystère » : loading the photo and running the calculation.
@@ -83,15 +94,5 @@ The page of a page project: the page to colour (touched, it opens up close), in 
 - **`ACT.pjleg(t, L)`** — Saves the legend page (pages of more than 30 colours) of the open project as an SVG.
 - **`ACT.pjsol(t, L)`** — Opens the solution of the page of the open project, behind its two checks.
 
-### `page-a4-proj-tone.js`
-
-The tone of the lines of a page project, changed after it was saved: the project keeps the tone (`ik`), and the page kept on the device (SVG, PDF, solution) and the thumbnail follow it, also after « Annuler ». Pages made before 2.35 keep their black lines.
-
-- **`paProjToneHTML(p, pg)`** → `string` — The tone swatches above the page of a project ("" while the page is read or when it is elsewhere), or the line that says why the tone cannot change.
-  - `p` `Object` — the project
-  - `pg` `?(Object|number)` — the page kept on the device
-- **`paProjToneSync(L, p)`** — Brings the page kept on the device to the look of its project (tone, numbers of the white zones): SVG, PDF and solution rewritten (same PDF length), kept again; the thumbnail is made again once the page is shown (pg.thumb).
-  - `L` `Layer` — the sheet « proj »
-  - `p` `Object` — the project
 
 [← detail-7.md](detail-7.md) · [detail-9.md →](detail-9.md)

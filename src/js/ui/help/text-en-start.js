@@ -14,13 +14,13 @@ function helpStartEN() {
     <p><b>My markers</b> is your notebook for coloring markers: free, no account, no ads. Each set (GuangNa, Flysea, Languo, Chen Rui…) is stored with all its numbers, shown as dots in the marker’s color.</p>
     <p>For each number, you note how many spares you have <b>in stock</b>, whether it is <b>out of stock</b> (you no longer have it) and whether you want to <b>buy it again</b>. A photo of a coloring page tells you which markers in your collection come closest.</p>
     <p>Your data stays <b>on this device</b>: nothing is sent, nothing is tracked.</p>${legendHTML()}`, true]);
-  a.push(['spark', 'What’s new in version 2.52', `
+  a.push(['spark', 'What’s new in version 2.53', `
     <ul>
-    <li><b>“Large” display</b>: ⋯ › Display enlarges the text and the buttons, with four dots per row.</li>
-    <li><b>Easier to read and to touch</b>: larger text and buttons everywhere, numbers in black or white, markers out of stock always readable.</li>
-    <li><b>Messages stay longer</b>: 5 seconds to read, 12 seconds to undo.</li></ul>`]);
+    <li><b>What would you like to do?</b>: the home screen offers three big choices, find the markers for a coloring page, turn a photo into a coloring page, see your markers.</li>
+    <li><b>Continue</b>: your last project and how far it is wait just below.</li>
+    <li><b>Bottom bar</b>: Home, Markers, Shopping and Menu. The search is in Markers.</li></ul>`]);
   a.push(['search', 'Finding a marker', `
-    <p>On the home screen, tap a set to open it. In the search bar, type a <b>number</b> (e.g. 612), a <b>color</b> (e.g. “blue”) or a word from your <b>notes</b>.</p>
+    <p>In <b>Markers</b> (bottom bar), tap a set to open it. In the search bar, type a <b>number</b> (e.g. 612), a <b>color</b> (e.g. “blue”) or a word from your <b>notes</b>.</p>
     <ul><li>The <b>All · Out of stock · In stock · Buy later</b> buttons (and <b>Favorites</b>, <b>With note</b> when there are some) filter the list.</li>
     <li><b>Color</b> keeps a single family: red, blue, beige…</li>
     <li><b>Hue</b> sorts the dots by color.</li>
@@ -32,7 +32,7 @@ function helpStartEN() {
     <li><b>Buy later</b>: adds it to your shopping list.</li>
     <li><b>Previous / Next</b>: jump to the neighboring number without closing the card.</li></ul>`]);
   a.push(['bag', 'Shopping list', `
-    <p><b>Shopping list</b>, in the bottom bar, gathers the markers that are out of stock and those marked “buy later”.</p>
+    <p><b>Shopping</b>, in the bottom bar, gathers the markers that are out of stock and those marked “buy later”.</p>
     <ul><li><b>− / +</b>: how many of each marker to buy.</li>
     <li><b>Sets to buy</b>: the ones you add from “What to buy?” or from a marker suggestion are on the list too, and in the shared list.</li>
     <li><b>Bought</b>: the marker leaves the list and your stock goes up by the quantity bought. <b>All bought</b> does the same for a whole set. “Undo” fixes a mistake.</li>

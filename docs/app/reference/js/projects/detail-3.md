@@ -2,6 +2,16 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
+### `load.js` (continued)
+
+- **`PJ_THUMB`** — The longest sides tried for the thumbnail kept with a project (the largest that fits first), and the most characters its data URL may have.
+- **`pjThumb(cv)`** → `string` — The thumbnail kept with a project: a JPEG as large as the budget allows, so that it can be enlarged later.
+  - `cv` `HTMLCanvasElement` — the picture
+- **`pjCanvas(file)`** → `Promise<?HTMLCanvasElement>` — Draws a photo file on a canvas (1000 pixels on the longest side at most), once the browser has decoded it.
+  - `file` `File` — the image
+- **`pjLoad(file)`** → `Promise<?{cv: HTMLCanvasElement, det: Detection, exact: boolean, thumb: string}>` — Reads a photo file: canvas, colour detection (as a photograph, or exactly when the picture is a screenshot or a PDF page) and a JPEG thumbnail.
+  - `file` `File` — the image
+
 ### `start.js`
 
 Starting a project from a photo: analysis, first save, photo chooser.
@@ -84,15 +94,5 @@ Layer kind « proj » and the writers of the project.
   - `p` `Object` — the project
   - `rows` `Array` — rows from pjRows()
   - `only` `boolean` — only what has to be bought
-
-### `actions.js`
-
-Handlers of the project sheet.
-
-- **`ACT.pj(t)`** — Opens a project (data-id).
-- **`ACT.pjst(t, L)`** — Sets the status of the project: in progress or done (data-v).
-- **`ACT.pjz(t, L)`** — Zooms the project photo in or out (data-d).
-- **`ACT.pjrm(t, L)`** — Removes a colour from the project (with undo).
-- **`ACT.pjalt(t, L)`** — Lets the person choose another marker for a colour of the project.
 
 [← detail-2.md](detail-2.md) · [detail-4.md →](detail-4.md)

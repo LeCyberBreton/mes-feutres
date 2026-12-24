@@ -4,6 +4,18 @@
 
 ### `page-a4-warp-lock.js` (continued)
 
+- **`paRectQuad(x0, y0, x1, y1, W, H)`** → `number[]` — The four corners of a rectangle given in photo pixels, as fractions (top left, top right, bottom right, bottom left).
+  - `x0` `number` — left
+  - `y0` `number` — top
+  - `x1` `number` — right
+  - `y1` `number` — bottom
+  - `W` `number` — width of the photo
+  - `H` `number` — height of the photo
+- **`paRectFit(q, W, H, r)`** → `number[]` — The largest zone of ratio r centred in the box around four corners (the corners found, the whole photo…).
+  - `q` `number[]` — corners in fractions
+  - `W` `number` — width of the photo
+  - `H` `number` — height of the photo
+  - `r` `number` — width over height
 - **`paRectDiag(q, i, fx, fy, W, H)`** → `number[]` — Corner i of a zone dragged towards a point: it slides along the diagonal from the opposite corner, which stays in place, so the proportions are kept; the zone stays inside the photo and does not become tiny.
   - `q` `number[]` — the zone, in fractions
   - `i` `number` — the corner dragged, 0 to 3
@@ -79,17 +91,6 @@ Layer kind « pa »: the sheet « Ma photo mystère » (photo to a numbered colo
   - `L` `Layer` — the sheet
   - `items` `Array` — the markers
   - `tok` `number` — the token of the run
-
-### `page-a4-spare.js`
-
-« Ma photo mystère » : the Worker kept between two calculations (its code compiled, the lines and the smoothing of the last photo kept), and the names of the photos that say when those still hold.
-
-- **`PA_SPARE`** — A Worker kept after a calculation, its code already compiled, for the next one (null when none).
-- **`paSpare(w)`** — Keeps a Worker that has finished for the next calculation (or ends it when one is already kept).
-  - `w` `Worker` — the Worker
-- **`PA_PHOTOS`** — A name for each photo given to the calculation (a new one whenever the photo or its straightening changes).
-- **`paPhotoId(img)`** → `number` — The name of a photo, for mysEarlyKey.
-  - `img` `Object` — the photo (image or canvas)
 
 
 [← detail-6.md](detail-6.md) · [detail-8.md →](detail-8.md)

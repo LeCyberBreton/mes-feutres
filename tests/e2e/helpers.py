@@ -49,7 +49,7 @@ class AppCase(unittest.TestCase):
 
     def open_page(self, locale='fr-FR', nb=None, theme=None, size=(390, 844), wait='.bbar', section='col'):
         """Opens the app in a new browser profile holding the notebook `nb` (an empty one by default); returns the page.
-        The app opens on Projets; `section` « col » then shows Collection (where most tests start), None keeps Projets."""
+        The app opens on Accueil; `section` « col » then shows Feutres (where most tests start), None keeps Accueil."""
         ctx = self.browser.new_context(viewport={'width': size[0], 'height': size[1]}, locale=locale, accept_downloads=True)
         self.contexts.append(ctx)
         js = "try{ if(!localStorage.getItem('feutres-v1')) localStorage.setItem('feutres-v1', %s); %s }catch(e){}" % (
@@ -67,11 +67,10 @@ class AppCase(unittest.TestCase):
         return page
 
     def scan(self, page, path):
-        """Opens Projets, taps the picture button, gives the picture, chooses « Trouver les feutres », waits for the colours; returns how they were read (the line of the card « Lecture des couleurs »)."""
+        """Opens Accueil, taps « Trouver les feutres d’un coloriage », gives the picture, waits for the colours; returns how they were read (the line of the card « Lecture des couleurs »)."""
         page.click('.bbar [data-act="tab"][data-k="pro"]')
         with page.expect_file_chooser() as chooser:
-            page.click('.fab-pj')
+            page.click('.pj-cl[data-act="pjfind"]')
         chooser.value.set_files(path)
-        page.click('[data-act="pjnfind"]')
         page.wait_for_selector('.pjr', timeout=30000)
         return page.inner_text('.pj-rh small')

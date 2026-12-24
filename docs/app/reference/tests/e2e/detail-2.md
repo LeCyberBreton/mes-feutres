@@ -86,10 +86,12 @@ Rule: a project proposes the ranges (acrylic, alcohol, gel) you tick, one at lea
 
 ### `test_home_nav.py`
 
-Rule: the bottom bar is the only navigation (Projets, Collection, À racheter, Menu, with their numbers), and the picture button of Projets loads a picture, then asks what to make of it.
+Rule: the bottom bar is the only navigation (Accueil, Feutres, Courses, Menu); Accueil always offers three large choices, then the project to go on with, then the others.
 
-- The app opens on Projets; no switch at the top; Projets and Collection are shown by the bar, with the number of projects and sets.
-- Picture button, a photo: two choices of the same size; « Ma photo mystère » opens the sheet with the photo, ready to straighten.
+- The app opens on Accueil, with no search, counter or round button; Feutres brings them.
+- The three choices stay above it; the finished project is with the others; a touch opens the project.
+- ?go=search (a shortcut of the installed app) puts the cursor in the search field, which is not on Accueil.
+- « Transformer ma photo en coloriage » opens the sheet « Ma photo mystère »; the photo given there can be straightened, and the page made.
 
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)

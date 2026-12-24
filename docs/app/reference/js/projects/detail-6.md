@@ -2,6 +2,18 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
+### `page-a4-gam.js`
+
+« Ma photo mystère » : the card « Gammes à combiner » of the settings (several kinds of markers on one page).
+
+- **`paDuo(kinds)`** → `string[]` — Gel and acrylic together when you have both: two opaque inks that go well on one page, and twice as many shades for the gradients. Any other choice of ranges stays as it is.
+  - `kinds` `string[]` — values of MKINDS
+- **`paStartKinds()`** → `string[]` — The kinds a new page starts with: those of the latest project that combines some, else its single kind; gel or acrylic alone becomes both (paDuo).
+- **`paGammesHTML(p)`** → `string` — The card of the settings: a switch for each kind of marker you have, and the glitter option; nothing when you have one kind and no glitter set.
+  - `p` `Object` — the props of the sheet (kinds, touch)
+- **`ACT.pagam(t, L)`** — Adds a range to the page, or takes it out (one at least stays).
+- **`ACT.patouch(t, L)`** — Switches the option « Pailleté en touches » of the page.
+
 ### `page-a4-size.js`
 
 « Ma photo mystère » : the mode « Par taille » (one range for the small zones, another for the large ones): its settings; the threshold is tried on the result, the small zones hatched on the page.
@@ -80,17 +92,5 @@ The small zones hatched right on the page to colour (mode « Par taille »), on 
 - **`PA_WMIN`** — Smallest side of a locked zone, as a share of the smaller side of the photo.
 - **`paWRatio(m)`** → `number` — Width over height of the zone in a mode, or 0 when the corners are free.
   - `m` `string` — the mode: free, a4p or a4l
-- **`paRectQuad(x0, y0, x1, y1, W, H)`** → `number[]` — The four corners of a rectangle given in photo pixels, as fractions (top left, top right, bottom right, bottom left).
-  - `x0` `number` — left
-  - `y0` `number` — top
-  - `x1` `number` — right
-  - `y1` `number` — bottom
-  - `W` `number` — width of the photo
-  - `H` `number` — height of the photo
-- **`paRectFit(q, W, H, r)`** → `number[]` — The largest zone of ratio r centred in the box around four corners (the corners found, the whole photo…).
-  - `q` `number[]` — corners in fractions
-  - `W` `number` — width of the photo
-  - `H` `number` — height of the photo
-  - `r` `number` — width over height
 
 [← detail-5.md](detail-5.md) · [detail-7.md →](detail-7.md)

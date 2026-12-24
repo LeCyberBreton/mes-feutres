@@ -8,7 +8,7 @@
 KINDS.cart = {
   draw(L) {
     L.sheet.classList.add('mid');
-    L.sheet.innerHTML = head(T('À racheter'), '') + '<div class="sh-scroll" data-r="body"></div><div class="cfoot" data-r="foot"></div>';
+    L.sheet.innerHTML = head(T('Courses'), '') + '<div class="sh-scroll" data-r="body"></div><div class="cfoot" data-r="foot"></div>';
     this.update(L);
   },
   update(L) {

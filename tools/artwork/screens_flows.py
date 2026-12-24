@@ -1,8 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres
 """The simple screens of the screenshots (no calculation): what to click, then the picture. Selectors are attributes (data-act, data-r…), never a text, so the same code shoots both languages."""
-from buildlib import config
-
 from . import screens_data
 from .screens_page import save
 
@@ -13,13 +11,13 @@ def scroll_to(page, selector, block='start'):
 
 
 def collection(page):
-    """Shows the Collection side of the home screen (the app opens on Projects)."""
+    """Shows the section Feutres (the app opens on Accueil)."""
     page.click('.bbar [data-act="tab"][data-k="col"]')
     page.wait_for_selector('#app .pcard')
 
 
 def home(page, path):
-    """The home screen: counters, search, the first sets."""
+    """The section Feutres: counters, search, the first sets."""
     collection(page)
     save(page, path)
 
@@ -60,13 +58,8 @@ def cart(page, path):
 
 
 def photo(page, path):
-    """Projets, the picture button: the photo of the guitar, and the two things the app can make of it."""
-    with page.expect_file_chooser() as chooser:
-        page.click('.fab-pj')
-    chooser.value.set_files(config.ROOT + 'docs/img/examples/guitar-photo.jpg')
-    page.wait_for_selector('.pjn-img img')
-    page.wait_for_function("document.querySelector('.pjn-img img').complete")
-    page.wait_for_timeout(400)
+    """Accueil: the three choices, « Continuer »."""
+    page.wait_for_selector('.pj-ask')
     save(page, path)
 
 

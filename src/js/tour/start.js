@@ -54,6 +54,7 @@ function tourStop(fromPop) {
   TOUR.root = TOUR.card = TOUR.hole = null;
   for (const id of ['app', 'layers']) { const e = document.getElementById(id); if (e) e.inert = false; }
   for (const L of layers.slice().reverse()) closeLayer(L, fromPop === true);
+  if (TOUR.auto) ui.tab = 'pro';                                 /* the first visit ends on the three choices */
   window.scrollTo(0, TOUR.y);
   if (TOUR.theme === 'main' && (!flag('t') || !flag('w'))) change({ f: { t: 1, w: 1 } }); else renderHome();
   if (TOUR.auto) toast(T('Visite guidée : relance-la depuis le menu ⋯'));

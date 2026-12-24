@@ -2,8 +2,18 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
-### `actions.js` (continued)
+### `kind.js` (continued)
 
+
+### `actions.js`
+
+Handlers of the project sheet.
+
+- **`ACT.pj(t)`** — Opens a project (data-id).
+- **`ACT.pjst(t, L)`** — Sets the status of the project: in progress or done (data-v).
+- **`ACT.pjz(t, L)`** — Zooms the project photo in or out (data-d).
+- **`ACT.pjrm(t, L)`** — Removes a colour from the project (with undo).
+- **`ACT.pjalt(t, L)`** — Lets the person choose another marker for a colour of the project.
 - **`ACT.pjtap(t, L, e)`** — Touch on the project photo: points at a white (when asked to), selects the nearest colour, or reads and adds a new one.
 - **`ACT.pjmenu(t, L)`** — Opens the ⋯ menu of the project.
 - **`ACT.pjcopy(t, L)`** — Copies what is to buy for the project.
@@ -80,18 +90,5 @@ A project drawn as a picture to share: its thumbnail, its name, then each colour
 - **`pjShareLines(p, rows)`** → `Array<Object>` — The lines of the picture, from the rows of the project.
   - `p` `Object` — the project
   - `rows` `Array` — rows from pjRows()
-- **`pjShareText(c, s, x, y, w)`** — Writes a text cut to a width, with « … » when it is too long.
-  - `c` `CanvasRenderingContext2D` — the context
-  - `s` `string` — the text
-  - `x` `number` — left
-  - `y` `number` — baseline
-  - `w` `number` — the widest it may be
-- **`pjShareLine(c, l, x, y, w, h)`** — Draws one line: the number in its badge (the colour read, for a photo), the marker in its colour, its name and set.
-  - `c` `CanvasRenderingContext2D` — the context
-  - `l` `Object` — a line from pjShareLines
-  - `x` `number` — left
-  - `y` `number` — top
-  - `w` `number` — width of the column
-  - `h` `number` — height of the line
 
 [← detail-3.md](detail-3.md) · [detail-5.md →](detail-5.md)

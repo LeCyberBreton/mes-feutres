@@ -19,16 +19,16 @@ The fixed structure of the home screen and the language button.
 
 ### `bottombar.js`
 
-The bottom bar of the home screen: Projets, Collection, À racheter and Menu.
+The bottom bar of the home screen: Accueil, Feutres, Courses and Menu.
 
-- **`bbTab(k, icon, label)`** → `string` — One section button of the bottom bar: icon, name and how many items the section holds.
+- **`bbTab(k, icon, label)`** → `string` — One section button of the bottom bar: icon and name.
   - `k` `string` — « pro » or « col »
   - `icon` `string` — name of the icon
   - `label` `string` — the section
-- **`bbarHTML()`** → `string` — The bottom bar, the only navigation of the home screen: Projets, Collection, À racheter (with the number of markers to buy) and Menu. À racheter and Menu keep the data-act of the buttons they replaced (tile, hmenu).
-- **`bbarSync(tab, n)`** — Brings the bottom bar up to date: the numbers (projects and sets always, markers to buy when there are some) and the section that is shown.
+- **`bbarHTML()`** → `string` — The bottom bar, the only navigation of the home screen: Accueil, Feutres, Courses (with the number of markers to buy) and Menu. Courses and Menu keep the data-act of the buttons they replaced (tile, hmenu).
+- **`bbarSync(tab, cart)`** — Brings the bottom bar up to date: the markers to buy (when there are some) and the section that is shown.
   - `tab` `string` — « col » or « pro »
-  - `n` `{pro: number, sets: number, cart: number}` — the numbers
+  - `cart` `number` — markers to buy
 
 ### `mosaic.js`
 

@@ -6,6 +6,8 @@
 
 /** Inner SVG markup of each 24×24 line icon, keyed by name (stroke and size are set by ic()). */
 const ICON = {
+  home: '<path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v9.5h12V10"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   bag: '<path d="M5.5 8h13l1 12.5h-15z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
   layers: '<path d="m12 3.5 9 4.8-9 4.8-9-4.8z"/><path d="m3 12.7 9 4.8 9-4.8"/>',
   box: '<path d="M12 3.5 19.5 7.5v9L12 20.5l-7.5-4v-9z"/><path d="m4.5 7.5 7.5 4 7.5-4M12 11.5v9"/>',

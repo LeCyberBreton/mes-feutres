@@ -12,22 +12,21 @@ const html = A.bbarHTML();
 const acts = [...html.matchAll(/<button class="([^"]*)" data-act="(\w+)"(?: data-k="(\w+)")?/g)].map(m => ({ cls: m[1], act: m[2], k: m[3] }));
 const names = h => [...h.matchAll(/<span>([^<]+?)\s*(?:<b|<\/span>)/g)].map(m => m[1].trim());
 
-test('the bar has Projets, Collection, À racheter and Menu, in that order, and no Scanner', () => {
-  assert.deepEqual(names(html), ['Projets', 'Collection', 'À racheter', 'Menu']);
+test('the bar has Accueil, Feutres, Courses and Menu, in that order, and no Scanner', () => {
+  assert.deepEqual(names(html), ['Accueil', 'Feutres', 'Courses', 'Menu']);
   assert.deepEqual(acts.map(a => a.act + (a.k ? ':' + a.k : '')), ['tab:pro', 'tab:col', 'tile:cart', 'hmenu']);
   assert.doesNotMatch(html, /scan/);
 });
 
-test('each section shows its number: projects, sets, markers to buy', () => {
-  assert.match(html, /data-r="pron"/);
-  assert.match(html, /data-r="coln"/);
-  assert.match(html, /data-r="cartn"/);
+test('only Courses shows a number: the markers to buy', () => {
+  assert.deepEqual([...html.matchAll(/data-r="(\w+)"/g)].map(m => m[1]), ['cartn']);
 });
 
-test('every button of the bar has a handler, and the button of Projets too', () => {
+test('every button of the bar has a handler, and the choices of Accueil too', () => {
   for (const { act } of acts) assert.equal(typeof A.ACT[act], 'function', act);
-  assert.equal(typeof A.ACT.pjadd, 'function');
-  assert.equal(typeof A.KINDS.pjnew.draw, 'function');
+  const choices = [...A.pjChoicesHTML().matchAll(/data-act="(\w+)"(?: data-k="(\w+)")?/g)].map(m => m[1] + (m[2] ? ':' + m[2] : ''));
+  assert.deepEqual(choices, ['pjfind', 'pa', 'tab:col']);
+  for (const act of ['pjfind', 'pa']) assert.equal(typeof A.ACT[act], 'function', act);
 });
 
 test('the bar is a labelled navigation', () => {
@@ -36,5 +35,5 @@ test('the bar is a labelled navigation', () => {
 
 test('in English the bar speaks English', () => {
   const E = load({ language: 'en-US' });
-  assert.deepEqual(names(E.bbarHTML()), ['Projects', 'Collection', 'Shopping list', 'Menu']);
+  assert.deepEqual(names(E.bbarHTML()), ['Home', 'Markers', 'Shopping', 'Menu']);
 });
