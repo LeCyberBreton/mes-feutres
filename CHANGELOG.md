@@ -2,6 +2,14 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.49 — 2026-12-24
+
+### Fixed
+- **The app also opens when the network does not answer**: in airplane mode with a VPN on, or with a very weak network, it stayed stuck. It now opens its copy after two to three seconds.
+
+### Under the hood
+- Service worker (`src/html/sw.js`): a time limit for the network (`PATIENCE`), shortened once the network is known to be mute.
+
 ## 2.48 — 2026-12-24
 
 ### Added

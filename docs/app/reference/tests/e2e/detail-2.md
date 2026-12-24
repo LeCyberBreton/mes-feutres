@@ -2,6 +2,9 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
+### `test_gloss_catalog.py` (continued)
+
+
 ### `test_cart_suppliers.py`
 
 Rule: the shopping list can be read by supplier (the cheapest for each marker, or one supplier), with shipping, a comparison and a total that is always shown.
@@ -88,11 +91,5 @@ Rule: the bottom bar is the only navigation (Projets, Collection, À racheter, M
 - The app opens on Projets; no switch at the top; Projets and Collection are shown by the bar, with the number of projects and sets.
 - Picture button, a photo: two choices of the same size; « Ma photo mystère » opens the sheet with the photo, ready to straighten.
 
-### `test_page_a4.py`
-
-Rule: « Ma photo mystère » turns a photo into a numbered page, which can be saved as a PDF or an SVG and kept as a project.
-
-- The page shows, then the PDF and the SVG download as real files.
-- The floating button adds a project and opens it; Échap closes it.
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)

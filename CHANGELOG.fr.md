@@ -2,6 +2,14 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.49 — 2026-12-24
+
+### Corrigé
+- **L’appli s’ouvre aussi quand le réseau ne répond pas** : en mode avion avec un VPN actif, ou avec un réseau très faible, elle restait bloquée. Elle ouvre maintenant sa copie après deux à trois secondes.
+
+### Sous le capot
+- Service worker (`src/html/sw.js`) : délai d’attente du réseau (`PATIENCE`), raccourci une fois le réseau reconnu muet.
+
 ## 2.48 — 2026-12-24
 
 ### Ajouté

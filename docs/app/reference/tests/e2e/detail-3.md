@@ -2,8 +2,12 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
-### `test_page_a4.py` (continued)
+### `test_page_a4.py`
 
+Rule: « Ma photo mystère » turns a photo into a numbered page, which can be saved as a PDF or an SVG and kept as a project.
+
+- The page shows, then the PDF and the SVG download as real files.
+- The floating button adds a project and opens it; Échap closes it.
 - The title and the floating button are translated.
 - A Worker is started (the module is rebuilt from the page script), runs without error and gives the page itself, not the main thread.
 
@@ -89,10 +93,5 @@ Rule: the numbers of the white zones of an A4 page can be hidden above the page 
 
 - Shown at first; hidden at a touch, kept in the project and its PDF; shown again there.
 
-### `test_page_a4_settings.py`
-
-Rule: the settings of the A4 page put the photo first and fold the rarer options; the floating button chooses the photo then computes; the last settings come back; the previous result can be brought back and compared.
-
-- The floating button chooses the photo, then computes; fineness and colours are in view; the other options are folded with a summary.
 
 [← detail-2.md](detail-2.md) · [detail-4.md →](detail-4.md)

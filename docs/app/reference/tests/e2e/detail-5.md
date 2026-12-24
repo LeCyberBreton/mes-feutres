@@ -2,8 +2,12 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
-### `test_thumbnail.py` (continued)
+### `test_thumbnail.py`
 
+Rule: the thumbnail of a project opens enlarged when it is touched, and one tap brings the project back.
+
+- While the photo is in memory the photo itself is shown; once saved the thumbnail is about 360 pixels and under 36 000 characters.
+- The enlarged picture fills the sheet; a tap, the cross and Escape all bring the project back.
 - A 150-pixel thumbnail still opens (it is only less sharp).
 
 ### `test_tour_themes.py`
@@ -31,6 +35,12 @@ Rule: the legal notice is two touches away, complete in both languages, and offe
 
 - In French and in English; no text is left untranslated.
 - Nothing sticks out of a screen 320 pixels wide.
+
+### `test_mute_network.py`
+
+Rule: the app opens in a few seconds when the network never answers (a VPN in airplane mode, a very weak network).
+
+- In French and in English, in less than eight seconds; the notebook is the one saved before.
 
 
 [← detail-4.md](detail-4.md)

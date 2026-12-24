@@ -1,5 +1,5 @@
 /* Mes feutres : fonctionne aussi sans connexion après la première ouverture.
-   Réseau d'abord (toujours la dernière version quand on est en ligne), cache en secours.
+   Réseau d'abord (toujours la dernière version quand on est en ligne), cache en secours si le réseau manque ou ne répond pas.
    SPDX-License-Identifier: AGPL-3.0-only */
 const CACHE = '{{cache}}';
 const FILES = ['./', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'{{files}}];
@@ -18,13 +18,21 @@ self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('feutres-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())
     .then(() => self.clients.matchAll({ type: 'window' })).then(cs => cs.forEach(c => c.postMessage({ build: '{{build}}' }))));
 });
+/* Un réseau peut sembler présent et ne jamais répondre (VPN en mode avion, réseau très faible) : passé ce délai, la copie
+   gardée s'ouvre. Une fois le réseau reconnu muet, les demandes suivantes n'attendent presque plus. */
+const PATIENCE = 2500, MUTE = 60000;
+let muteSince = 0;
+const saved = r => caches.match(r, { ignoreSearch: true }).then(m => m || (r.mode === 'navigate' ? caches.match('./') : undefined));
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
-  e.respondWith(
-    fetch(r).then(res => {
-      if (res && res.ok && res.type === 'basic') { const copy = res.clone(); caches.open(CACHE).then(c => c.put(r, copy)).catch(() => { }); }
-      return res;
-    }).catch(() => caches.match(r, { ignoreSearch: true }).then(m => m || (r.mode === 'navigate' ? caches.match('./') : Response.error())))
-  );
+  const net = fetch(r).then(res => {
+    muteSince = 0;
+    if (res && res.ok && res.type === 'basic') { const copy = res.clone(); caches.open(CACHE).then(c => c.put(r, copy)).catch(() => { }); }
+    return res;
+  });
+  const late = new Promise(ok => setTimeout(ok, Date.now() - muteSince < MUTE ? 200 : PATIENCE)).then(() => saved(r))
+    .then(m => { if (!m) return net; muteSince = Date.now(); return m; });
+  late.catch(() => { });
+  e.respondWith(Promise.race([net, late]).catch(() => saved(r).then(m => m || Response.error())));
 });

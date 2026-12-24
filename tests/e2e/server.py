@@ -6,6 +6,7 @@ import http.server
 import os
 import socketserver
 import threading
+import time
 
 
 def site_headers(folder):
@@ -19,6 +20,13 @@ def site_headers(folder):
 class Handler(http.server.SimpleHTTPRequestHandler):
     """Serves files quietly, with the headers the real host adds."""
     extra = []
+    mute = threading.Event()
+
+    def do_GET(self):
+        """Answers, unless the network is mute: the browser then waits, as behind a VPN with no network."""
+        while self.mute.is_set():
+            time.sleep(0.1)
+        super().do_GET()
 
     def log_message(self, *args):
         """Nothing in the console."""
@@ -35,13 +43,16 @@ class Server:
 
     def __init__(self, folder):
         """Starts serving `folder`."""
-        handler = functools.partial(type('Site', (Handler,), {'extra': site_headers(folder)}), directory=folder)
+        site = type('Site', (Handler,), {'extra': site_headers(folder), 'mute': threading.Event()})
+        self.mute, handler = site.mute, functools.partial(site, directory=folder)
         socketserver.TCPServer.allow_reuse_address = True
+        socketserver.ThreadingTCPServer.daemon_threads = True
         self.httpd = socketserver.ThreadingTCPServer(('127.0.0.1', 0), handler)
         self.url = 'http://127.0.0.1:%d/' % self.httpd.server_address[1]
         threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
 
     def stop(self):
         """Stops serving."""
+        self.mute.clear()
         self.httpd.shutdown()
         self.httpd.server_close()
