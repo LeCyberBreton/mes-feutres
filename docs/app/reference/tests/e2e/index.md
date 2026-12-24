@@ -35,7 +35,7 @@ End-to-end tests: the public site is built, served on a local port and driven in
 - [`test_page_a4_warp_lock.py`](detail-3.md) — Rule: in « A4 portrait » or « A4 paysage », the zone keeps the proportions of an A4 sheet; the inside moves it, a corner slides on the diagonal.
 - [`test_page_a4_project.py`](detail-3.md) — Rule: a project made from a « Ma photo mystère » shows the blank page, saves it again and reads its colours from the page legend; a phone downloads the files.
 - [`test_page_a4_leave.py`](detail-3.md) — Rule: a « Ma photo mystère » that is not yet a project is never closed without asking.
-- [`test_page_a4_solution.py`](detail-3.md) — Rule: the solution of a page (the picture already coloured) is shown only after « are you sure? » and a right sum, from the page and from its project.
+- [`test_page_a4_solution.py`](detail-3.md) — Rule: the solution of a page (the picture already coloured) is shown only after « are you sure? », from the page and from its project.
 - [`test_page_a4_tone.py`](detail-3.md) — Rule: the lines and numbers of an A4 page take a beige or grey tone, chosen above the page without a new calculation, kept for the next page, and changed again from the project (with « Annuler »).
 - [`test_page_a4_white.py`](detail-3.md) — Rule: the numbers of the white zones of an A4 page can be hidden above the page without a new calculation, the choice follows into the project and its PDF, and can be changed there.
 - [`test_page_a4_settings.py`](detail-4.md) — Rule: the settings of the A4 page put the photo first and fold the rarer options; the floating button chooses the photo then computes; the last settings come back; the previous result can be brought back and compared.

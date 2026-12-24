@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file « Ma photo mystère » : the solution (the page as it looks once coloured) and the two playful
- * checks before it is shown: « are you sure? », then a small sum.
+ * @file « Ma photo mystère » : the solution (the page as it looks once coloured) and the
+ * question asked before it is shown: « are you sure? ».
  */
 
 /**
@@ -50,22 +50,7 @@ function paSolBare(svg) {
 }
 
 /**
- * A new small sum: two numbers from 2 to 9.
- * @param {function(): number} [rnd] - random numbers in [0, 1)
- * @returns {{a: number, b: number}}
- */
-const paSolQuiz = (rnd = Math.random) => ({ a: 2 + Math.floor(rnd() * 8), b: 2 + Math.floor(rnd() * 8) });
-
-/**
- * Whether the answer typed is the sum (spaces allowed).
- * @param {{a: number, b: number}} q - the sum
- * @param {string} text - what was typed
- * @returns {boolean}
- */
-const paSolRight = (q, text) => /^\s*\d+\s*$/.test(String(text || '')) && +text === q.a + q.b;
-
-/**
- * Opens the gate of the solution: nothing is shown before the two checks.
+ * Opens the gate of the solution: nothing is shown before the person says yes.
  * @param {string} svg - the solution page
  * @param {string} name - its name, for the file
  * @param {string} page - the blank page, where the zone numbers are read
@@ -73,7 +58,7 @@ const paSolRight = (q, text) => /^\s*\d+\s*$/.test(String(text || '')) && +text 
  */
 function paSolOpen(svg, name, page, leg) {
   if (!svg) { toast(T('Pas de solution pour cette page')); return; }
-  openLayer('pasol', { svg, name, page, leg, step: 'ask', q: paSolQuiz(), miss: 0, url: '', bare: false, nums: false });
+  openLayer('pasol', { svg, name, page, leg, step: 'ask', url: '', bare: false, nums: false });
 }
 
 /**

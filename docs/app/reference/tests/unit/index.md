@@ -86,7 +86,7 @@ Unit tests (node:test): the application files are loaded in Node and single func
 - [`projects-rows.test.js`](detail-9.md) — The rows of a project: the marker to use for each colour, the one it replaces, and how sure the choice is.
 - [`projects-share.test.js`](detail-9.md) — « Partager en image »: the file name of the picture and its lines (number, colour, marker, set).
 - [`projects-size.test.js`](detail-9.md) — The mode « Par taille » of a project made from a photo: zone sizes read on a photo of the whole page, the size class of each colour, and the ranges each class proposes.
-- [`projects-solution.test.js`](detail-9.md) — The solution of a page: the painted label map, its place on the page, and the small sum that guards it.
+- [`projects-solution.test.js`](detail-9.md) — The solution of a page: the painted label map, its place on the page, and its numbers.
 - [`projects-warp-lock.test.js`](detail-10.md) — Straightening with A4 proportions: the zone fitted, a corner slid along the diagonal, the zone moved.
 - [`ui-bottombar.test.js`](detail-10.md) — The bottom bar of the home screen: its four buttons and the handlers behind them.
 - [`ui-home-tabs.test.js`](detail-10.md) — The title of the home screen and the switch between the collection and the projects.

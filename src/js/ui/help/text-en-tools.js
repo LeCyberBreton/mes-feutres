@@ -44,7 +44,7 @@ function helpToolsEN() {
     <li><b>White areas</b>: “Hide the numbers of the white areas” removes the numbers of the areas left blank or colored with a white marker.</li>
     <li>Tap the page to see it larger (<b>×2</b>, <b>×4</b>) and read the smallest numbers before printing.</li>
     <li>The round button (floppy disk) <b>saves the project</b> and opens it: there you find <b>PDF</b>, <b>SVG</b>, <b>Legend</b> (above 30 colors) and the markers to buy again (on an iPhone, “Save to Files”). The ← arrow goes back to the settings without losing the page: <b>Back to the result</b> finds it again, and after a new calculation <b>Other result</b> switches between the two so you keep the better one.</li>
-    <li><b>Solution</b> shows the colored picture, after a question and a little sum; <b>Show the numbers of the areas</b> writes them over the colors, in black or white so they stay readable (tap the picture to zoom). The outlines and the numbers can also be hidden.</li></ul>
+    <li><b>Solution</b> shows the colored picture, after a question; <b>Show the numbers of the areas</b> writes them over the colors, in black or white so they stay readable (tap the picture to zoom). The outlines and the numbers can also be hidden.</li></ul>
     <p>While coloring, <b>tick the numbers</b> in the project (tap the number); <b>At the table</b> shows the markers in large print, in the order of the sets. The share button at the top of the project turns it into a picture to send.</p>
     <p class="tip">The full coloring page of a project stays on this device: it is not in the backup.</p>`]);
   a.push(['bag', 'Ranges, sizes and suppliers', `

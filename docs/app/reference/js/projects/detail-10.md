@@ -4,11 +4,6 @@
 
 ### `page-a4-fab.js` (continued)
 
-- **`paBackHTML(p)`** → `string` — The arrow at the top left of the result: back to the settings, the photo kept.
-  - `p` `Object` — the props of the sheet
-- **`paSave(L)`** — Saves the page as a project, then closes the sheet and opens the project (once the page is kept on the device, so the project shows it at once). Refused while the page is made again or while the markers wait to be shared out.
-  - `L` `Object` — the layer of the sheet
-- **`ACT.paproj(t, L)`** — Saves the page as a project and opens it.
 
 ### `page-a4-more.js`
 
@@ -70,21 +65,20 @@ The page to colour seen up close: the whole page, twice or four times as large, 
 
 ### `page-a4-sol-kind.js`
 
-Layer kind « pasol »: the solution of a page, behind two checks (« sure? », then a sum).
+Layer kind « pasol »: the solution of a page, behind one question (« sure? »).
 
 - **`paSolSw(act, on, label, small)`** → `string` — One switch of the solution.
   - `act` `string` — its action
   - `on` `boolean` — its state
   - `label` `string` — what it does
   - `small` `string` — the line under it
-- **`paSolHTML(p)`** → `string` — What the sheet shows at each step: ask, sum, show.
-  - `p` `Object` — props: step, q (the sum), miss (wrong answers), url (the solution, once shown)
+- **`paSolHTML(p)`** → `string` — What the sheet shows at each step: ask, show.
+  - `p` `Object` — props: step, url (the solution, once shown)
 - **`paSolShown(p)`** → `string` — The solution as shown: whole, with the numbers of the zones, or bare when the outlines and the numbers are hidden.
   - `p` `Object` — props: svg, page, leg, nums, bare
 - **`paSolUrl(p)`** — Points the sheet at the solution as shown (a new address, the old one freed).
   - `p` `Object` — props: svg, page, leg, nums, bare, url
-- **`ACT.pasolyes(t, L)`** — First check passed: on to the sum.
-- **`ACT.pasolok(t, L)`** — Second check: the right sum shows the solution, a wrong one asks another sum.
+- **`ACT.pasolyes(t, L)`** — « Yes »: shows the solution.
 - **`ACT.pasolbare(t, L)`** — Hides or shows the outlines and the numbers of the solution.
 - **`ACT.pasolnum(t, L)`** — Shows or hides the numbers of the zones over the colours (the outlines come back with them).
 - **`ACT.pasolsave(t, L)`** — Saves the solution as shown (with its numbers, or without its outlines) as an SVG file.
@@ -94,5 +88,11 @@ Layer kind « pasol »: the solution of a page, behind two checks (« sure? », 
 
 « Ma photo mystère » : the handlers of the sheet and of the entry buttons.
 
+- **`ACT.pa()`** — Opens the sheet « Ma photo mystère » (needs markers of a known colour).
+- **`ACT.paori(t, L)`** — Chooses the orientation of the page.
+- **`ACT.papre(t, L)`** — Chooses the fineness of the drawing; « Visages » starts from 99 colours, the others get back the number they had.
+- **`ACT.pawarp(t, L)`** — Opens the straightening of the photo (four corners to drag).
+- **`ACT.pawauto(t, L)`** — Proposes the corners of the picture found on its background.
+- **`ACT.pawfull(t, L)`** — Takes the whole photo (corners at the corners; in an A4 mode, the largest zone of the photo).
 
 [← detail-9.md](detail-9.md) · [detail-11.md →](detail-11.md)
