@@ -1,147 +1,191 @@
 <div align="center">
 
-<img src="assets/icon-512.png" width="112" alt="Mes feutres icon: a grid of glowing neon dots on black, with a drawing marker in place of the last dot">
+<a href="https://mes-feutres.lecyberbreton.workers.dev/"><img src="assets/preview.png" width="840" alt="Mes feutres, le carnet gratuit de tes feutres de coloriage : trois rangées de pastilles colorées et numérotées sur fond noir"></a>
 
 # Mes feutres · My markers
 
-**The free notebook for your coloring markers.**<br>
-Know what you own, never run out of a number without noticing, find the right markers for any coloring page from a photo, and turn your own photos into numbered or mystery coloring pages.
+**Tes feutres enfin rangés. Tes photos prêtes à colorier.**<br>
+Le carnet gratuit qui sait quels feutres tu possèdes, trouve les bons pour chaque coloriage,<br>et transforme tes photos en pages numérotées ou mystère.
 
-No account · No ads · No tracking · Works offline · French and English
+<a href="https://mes-feutres.lecyberbreton.workers.dev/"><kbd><br>&nbsp;&nbsp;&nbsp;<b>Ouvrir l’appli</b>&nbsp;&nbsp;&nbsp;<br><br></kbd></a>
 
-**[Open the app](https://mes-feutres.lecyberbreton.workers.dev/)** · [Français](README.fr.md) · [Changelog](CHANGELOG.md) · [Documentation](docs/app/index.md) · [License](LICENSE)
+Sans compte · Sans publicité · Sans suivi · Fonctionne hors connexion · Français et anglais
 
-<br>
-
-<table>
-<tr>
-<td align="center"><img src="docs/img/en/home.png" width="170" alt="Home screen"><br><sub>Your collection</sub></td>
-<td align="center"><img src="docs/img/en/photo.png" width="170" alt="The picture button of Projects: a photo of a guitar and two choices, find its markers or make it a mystery photo"><br><sub>One picture, two uses</sub></td>
-<td align="center"><img src="docs/img/en/marker.png" width="170" alt="A marker with its price at two suppliers; a third one does not sell it"><br><sub>Price per supplier</sub></td>
-<td align="center"><img src="docs/img/en/cart.png" width="170" alt="The shopping list shared between two suppliers, shipping included"><br><sub>List by supplier</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="docs/img/en/project.png" width="170" alt="A project: ranges and sizes"><br><sub>Ranges and sizes</sub></td>
-<td align="center"><img src="docs/img/en/a4.png" width="170" alt="An A4 page chosen by size, small areas hatched"><br><sub>A4 page by size</sub></td>
-<td align="center"><img src="docs/img/en/warp.png" width="170" alt="Straightening the photo of the guitar in A4 portrait: a zone with the proportions of an A4 sheet, darkened around"><br><sub>Frame as A4</sub></td>
-<td align="center"><img src="docs/img/en/solution.png" width="170" alt="The finished picture of the A4 page"><br><sub>The solution</sub></td>
-</tr>
-</table>
+[English](README.en.md) · [Pour commencer](#pour-commencer) · [Nouveautés](CHANGELOG.fr.md) · [Documentation](docs/app/index.md) · [Licence](LICENSE)
 
 </div>
 
-## Why
+## Transforme une photo en coloriage mystère
 
-Sets of 120, 234 or 360 numbered markers are easy to buy and hard to keep track of. Which numbers have run dry? Which marker is the closest to the blue on that coloring page? Is it worth buying a second one?
-
-**Mes feutres** keeps all of that in your pocket: your sets as grids of colored dots, your stock, your shopping list, and a color-matching engine that reads the palette printed on a coloring page and tells you which of *your* markers to use.
-
-## What you can do
-
-- **Know what you have.** Each set is a grid of dots in the color of the marker, with its cap number. Per marker: spares (− / +), out of stock, buy later. Three counters on the home screen cover every set. Search by number (`612`, `BG 181`), color name (`blue`) or a word from your notes; filter by color family or sort by hue.
-- **Everything from the bottom bar.** **Projects**, **Collection**, **Shopping list** and **Menu**, with the number of projects, sets and markers to buy. In Projects, the picture button loads a picture or a photo, then offers to find its markers or to turn it into an A4 coloring page (**My mystery photo**).
-- **Photo to markers.** In **Projects**, tap the picture button and photograph the palette printed on a coloring page (or pick a screenshot or a PDF page). For each color the app suggests the closest marker you own, says how close it is, shows a replacement when the ideal one is out of stock, and puts what is missing on your shopping list. Each page is kept as a project.
-  - A photo is read with an automatic white balance (the paper counts as white); you can read it as photographed or point at a white yourself. A screenshot or a PDF page is read exactly. When two markers are almost as close, the app says it hesitates and shows them side by side.
-  - A project proposes one type at a time (acrylic, alcohol or gel). **What to buy?** suggests the fewest catalogue sets (three at most) that would cover the colors you lack.
-- **Find by color.** Pick a color, type `#RRGGBB` or take it from a photo: your closest markers appear across all your sets, or range by range (the equivalent of a color from one brand to the next).
-- **Shop smartly.** The **shopping list** (*Shopping list* in the bottom bar) gathers what is out of stock and the sets you decide to buy, with quantities and a total always in view. Keep your own **suppliers** (not brands) with shipping costs, give each marker a price and a link per supplier (and switch off *Sold here* where a supplier does not sell it), then choose how the list is read: *Set prices*, *Cheapest* (the markers shared between your suppliers for the lowest total, **shipping included**) or *One supplier only*; a sentence under the choice says what it does. Copy one supplier's order, share the list, or export your color chart as a printable **PDF** or a **CSV**.
-- **Make it yours.** Favorites and notes, a color editor to correct any dot, your own sets, and **Measure my range** (color a swatch with each marker, photograph the sheet, and the app keeps the real color of the ink). Delete a set after a double confirmation; ⋯ › *Deleted sets* puts it back.
-- **Combine ranges, choose by size.** Tick acrylic, gel pens, alcohol… for one coloring; glitter is never chosen by itself, and you swap it in by hand. *By color* takes the closest marker, *by size* gives gel to the small areas and acrylic to the large ones. Guided tours by theme explain it (Menu ⋯ › Guided tours).
-- **My mystery photo.** In **Projects**, turn a photo into a numbered A4 page ready to print (PDF or SVG) with a legend of the markers you own, 6 to 99 colors (above 30, the legend has a page of its own). Choose the level of detail, from *Normal* to *Precise* (small areas, thin light lines kept) and *Ultra* (the smallest areas, for a magnifier), or *Stained glass*; add **mystery coloring** (areas cut into cells of 18 to 3 mm, the picture only shows once colored; at the smallest, the digits are read with a magnifier); **straighten** a photo taken at an angle, or frame it as **A4 portrait** or **A4 landscape** (the zone keeps the proportions of the sheet: drag it to move it, a corner resizes it along the diagonal). Outlines and numbers are **beige or gray** as you like (six tones, which can be changed later in the project) so they stay discreet under the color; a round button saves the project and opens it. The project keeps the blank page, and **Solution** shows the picture already colored, behind an « are you sure? », so the surprise is not spoiled by accident; a switch hides its outlines and numbers.
-- **Color, tick, share.** In a project, tap a number once it is colored: the colors left move to the top, a bar shows the progress and **Mark as finished** closes the project. **At the table** lists its markers in large print, in the order of your boxes. The share button turns a project into a picture (PNG) to send or keep, made on the phone.
-- **Private by design.** No account, no analytics, no network request: your data stays in your browser and your photos never leave your phone. Back up to a file and restore it (opening someone else's backup shows what it would change). Works offline, installs on the home screen, neon, light or automatic theme, French and English, and a one-minute guided tour.
-
-## From a photo to a coloring page
-
-A photo becomes a numbered A4 page (*Precise*, 30 colors asked, 26 found in this photo); the colored version is the solution. As a *mystery coloring* (cells of 6 mm) the picture only shows once colored.
+Choisis une photo. L’appli la découpe en petites zones numérotées, choisit les couleurs **parmi les feutres que tu possèdes** et te donne une page A4 à imprimer. Le dessin se cache parmi les cellules et se révèle à mesure que tu colories.
 
 <table>
-<tr><th>Photo</th><th>Page to color</th><th>Colored</th></tr>
-<tr><td align="center"><img src="docs/img/examples/guitar-photo.jpg" width="110" alt="A black electric guitar lying on a wooden floor"></td><td align="center"><img src="docs/img/examples/guitar-page.png" width="160" alt="The page to color: the outlines of the guitar and of the floor, with numbers and a legend of 26 markers"></td><td align="center"><img src="docs/img/examples/guitar-colored.png" width="160" alt="The same page with every area filled with the color of its marker"></td></tr>
-<tr><td align="center"><sub><i>Mystery coloring</i></sub></td><td align="center"><img src="docs/img/examples/guitar-mystery-page.png" width="160" alt="The mystery page: the guitar is cut into small numbered cells and cannot be seen"></td><td align="center"><img src="docs/img/examples/guitar-mystery-colored.png" width="160" alt="The mystery page colored: the guitar appears"></td></tr>
+<tr>
+<td align="center"><img src="docs/img/examples/guitar-photo.jpg" width="146" alt="Une guitare électrique noire posée sur un parquet"><br><sub>Ta photo</sub></td>
+<td align="center"><img src="docs/img/examples/guitar-mystery-page.png" width="230" alt="La page mystère : la guitare se cache parmi de petites cellules numérotées"><br><sub>La page à imprimer</sub></td>
+<td align="center"><img src="docs/img/examples/guitar-mystery-colored.png" width="230" alt="La page mystère coloriée : la guitare apparaît"><br><sub>Une fois coloriée</sub></td>
+</tr>
 </table>
 
-## Get started
+Tu préfères voir le dessin dès le départ ? Les pages numérotées font cela aussi, de 6 à 99 couleurs, en PDF ou en SVG.
 
-1. Open **<https://mes-feutres.lecyberbreton.workers.dev/>** on your phone.
-2. Install it before entering anything, then always open it from its icon.
-   On a phone, the app offers it and shows the steps (also under ⋯ › *Install the app*).
-   iPhone (Safari): Share › *Add to Home Screen*. Android (Chrome): ⋮ › *Install app*.
-3. Follow the one-minute tour. It starts on its own the first time.
-4. Tap a set, tap a dot, and count your markers. Add your own sets with the **+** button.
-5. Back up from time to time: ⋯ › *Backup and restore*. Without a backup, clearing the browser data or changing phones loses your data.
+## Trois questions, la réponse dans ta poche
 
-Handy links (add them to the address): `?go=cart` shopping list · `?go=out` out of stock · `?go=find` find by color · `?go=search` search · `?go=tour` guided tour.
+<table>
+<tr>
+<td align="center" valign="top" width="33%"><img src="docs/img/fr/set.png" width="220" alt="Un coffret de 360 feutres : des pastilles numérotées avec la réserve, les favoris et les épuisés"><br><br><b>« Est-ce qu’il me reste du 612 ? »</b><br><sub>Chaque coffret est une grille de pastilles colorées, avec ta réserve et tes feutres épuisés.</sub></td>
+<td align="center" valign="top" width="33%"><img src="docs/img/fr/find.png" width="220" alt="Trouver par couleur : un bleu clair et les feutres les plus proches de la collection"><br><br><b>« Quel feutre pour ce bleu ? »</b><br><sub>Photographie la palette d’un coloriage ou choisis une couleur : tes feutres les plus proches s’affichent.</sub></td>
+<td align="center" valign="top" width="33%"><img src="docs/img/fr/cart.png" width="220" alt="La liste à racheter répartie entre deux fournisseurs, port compris"><br><br><b>« Qu’est-ce que je dois racheter ? »</b><br><sub>La liste se remplit avec ce qui est épuisé et trouve la répartition la moins chère, port compris.</sub></td>
+</tr>
+</table>
 
-## Sets included
+Et pendant que tu colories : coche chaque numéro au fur et à mesure, lis tes feutres en grand avec **À la table**, puis partage le projet fini en image.
 
-| Brand and product | Type | Sets | Colors already filled in |
+**Facile à lire, à tout âge.** Textes et boutons sont grands dès le départ, et l’affichage « Grand » (Menu › Affichage) les agrandit encore d’environ 30 %.
+
+## À toi, et rien qu’à toi
+
+Tout se calcule sur ton appareil. **Tes photos et ta collection ne sont jamais envoyées** : pas de compte, pas de serveur qui les garde, pas de mesure d’audience. L’appli est un logiciel libre, donc chacun peut le vérifier.
+
+## Pour commencer
+
+1. Ouvre **<https://mes-feutres.lecyberbreton.workers.dev/>** sur ton téléphone.
+2. Installe-la avant de saisir quoi que ce soit, puis ouvre-la toujours depuis son icône.
+   Sur un téléphone, l’appli te le propose et affiche les étapes (aussi dans ⋯ › *Installer l’application*).
+   iPhone (Safari) : Partager › *Sur l’écran d’accueil*. Android (Chrome) : ⋮ › *Installer l’application*.
+3. Suis la visite d’une minute, qui se lance toute seule la première fois.
+4. Touche un coffret, touche une pastille et compte tes feutres. Ajoute tes coffrets avec le bouton **+**.
+5. Fais une sauvegarde de temps en temps : ⋯ › *Sauvegarde et restauration*. Sans sauvegarde, effacer les données du navigateur ou changer de téléphone fait tout perdre.
+
+Liens pratiques (à ajouter à l’adresse) : `?go=cart` liste de courses · `?go=out` épuisés · `?go=find` trouver par couleur · `?go=search` recherche · `?go=tour` visite guidée.
+
+## Aller plus loin
+
+<details>
+<summary><b>Toutes les fonctions en détail</b></summary>
+
+- **Savoir ce que tu as.** Chaque coffret est une grille de pastilles de la couleur du feutre, avec le numéro de son capuchon. Par feutre : la réserve (− / +), épuisé, acheter plus tard. Trois compteurs sur l’accueil couvrent tous les coffrets. Cherche par numéro (`612`, `BG 181`), nom de couleur (`bleu`) ou mot de tes notes ; filtre par famille de couleur ou trie par teinte.
+- **Tout depuis la barre du bas.** **Projets**, **Collection**, **À racheter** et **Menu**, avec le nombre de projets, de coffrets et de feutres à racheter. Dans Projets, le bouton image charge une image ou une photo, puis propose d’en trouver les feutres ou d’en faire une page A4 à colorier.
+- **De la photo aux feutres.** Dans **Projets**, touche le bouton image et photographie la palette imprimée sur un coloriage (ou choisis une capture d’écran ou une page de PDF). Pour chaque couleur, l’appli propose le feutre le plus proche que tu possèdes, dit à quel point il est proche, propose un remplaçant quand l’idéal est épuisé et met ce qui manque sur ta liste de courses. Chaque page est gardée comme projet.
+  - Une photo est lue avec une balance des blancs automatique (le papier compte pour du blanc) ; tu peux la lire telle que photographiée ou pointer toi-même un blanc. Une capture d’écran ou une page de PDF est lue exactement. Quand deux feutres sont presque aussi proches, l’appli dit qu’elle hésite et les montre côte à côte.
+  - Un projet propose un seul type à la fois (acrylique, alcool ou gel). **Quoi acheter ?** suggère le moins de coffrets du catalogue (trois au plus) qui couvriraient les couleurs qui te manquent.
+- **Trouver par couleur.** Choisis une couleur, tape `#RRGGBB` ou prends-la sur une photo : tes feutres les plus proches apparaissent dans tous tes coffrets, ou gamme par gamme (l’équivalent d’une couleur d’une marque à l’autre).
+- **Acheter malin.** La liste **À racheter** (dans la barre du bas) réunit ce qui est épuisé et les coffrets que tu décides d’acheter, avec les quantités et un total toujours visible. Garde tes **fournisseurs** (distincts des marques) avec leurs frais de port, donne à chaque feutre un prix et un lien par fournisseur (et décoche *Vendu ici* chez celui qui ne le vend pas), puis choisis comment lire la liste : *Prix des coffrets*, *Le moins cher* (les feutres répartis entre tes fournisseurs pour le total le plus bas, **port compris**) ou *Un seul fournisseur* ; une phrase sous le choix dit ce qu’il fait. Copie la commande d’un fournisseur, partage la liste, ou exporte ton nuancier en **PDF** imprimable ou en **CSV**.
+- **Faire à ton idée.** Favoris et notes, éditeur de couleur pour corriger une pastille, tes propres coffrets, et **Mesurer ma gamme** (colorie une pastille avec chaque feutre, photographie la feuille, et l’appli retient la vraie couleur de l’encre). Supprime un coffret après une double confirmation ; ⋯ › *Coffrets supprimés* le remet.
+- **Combiner des gammes, choisir par taille.** Coche acryliques, gel pens, alcool… pour un même coloriage ; le pailleté n’est jamais choisi tout seul, tu l’ajoutes à la main. *Par couleur* prend le feutre le plus proche, *par taille* donne le gel aux petites zones et l’acrylique aux grandes. Des visites guidées par thème l’expliquent (Menu ⋯ › Visites guidées).
+- **Ma photo mystère.** Dans **Projets**, transforme une photo en page A4 numérotée prête à imprimer (PDF ou SVG), avec la légende des feutres que tu possèdes, de 6 à 99 couleurs (au-delà de 30, la légende a sa propre page). Choisis la finesse, de *Normal* à *Précis* (petites zones, traits fins et clairs gardés) et *Ultra* (les plus petites zones, à la loupe), *Vitrail*, ou *Visages* pour les portraits (les visages sont repérés sur l’appareil) ; ajoute le **coloriage mystère** (zones découpées en cellules de 18 à 3 mm, le dessin n’apparaît qu’une fois colorié ; aux plus petites, les chiffres se lisent à la loupe) ; **redresse** une photo prise de biais, ou cadre-la au format **A4 portrait** ou **A4 paysage** (la zone garde les proportions de la feuille : on la déplace en la faisant glisser, un coin l’agrandit selon la diagonale). Contours et chiffres sont **beige ou gris** au choix (six tons, modifiables ensuite dans le projet) pour se faire discrets sous la couleur ; un bouton rond enregistre le projet et l’ouvre. Le projet garde la page vide, et **Solution** montre le dessin déjà colorié, derrière un « tu es sûr ? », pour que la surprise ne soit pas gâchée par accident ; un interrupteur masque ses contours et ses numéros, un autre écrit le numéro de chaque zone sur la couleur.
+- **Colorier, cocher, partager.** Dans un projet, touche un numéro une fois colorié : les couleurs qui restent passent en tête, une barre montre l’avancement et **Marquer terminé** clôt le projet. **À la table** liste ses feutres en gros caractères, dans l’ordre de tes boîtes. Le bouton de partage fait d’un projet une image (PNG) à envoyer ou garder, faite sur le téléphone.
+- **Privé par conception.** Pas de compte, pas d’analyse : tes données restent dans ton navigateur et tes photos ne quittent jamais ton téléphone. Sauvegarde dans un fichier et restaure (ouvrir la sauvegarde d’un autre montre ce qu’elle changerait). Fonctionne hors connexion, s’installe sur l’écran d’accueil, thème néon, clair ou automatique, affichage normal ou « Grand », français et anglais, et une visite guidée d’une minute.
+
+</details>
+
+<details>
+<summary><b>D’autres captures d’écran</b></summary>
+
+<table>
+<tr>
+<td align="center"><img src="docs/img/fr/home.png" width="170" alt="Écran d’accueil : compteurs, recherche et premiers coffrets"><br><sub>Ta collection</sub></td>
+<td align="center"><img src="docs/img/fr/photo.png" width="170" alt="Le bouton image de Projets : une photo de guitare et deux choix, trouver ses feutres ou en faire une photo mystère"><br><sub>Une image, deux usages</sub></td>
+<td align="center"><img src="docs/img/fr/marker.png" width="170" alt="Un feutre avec son prix chez deux fournisseurs ; un troisième ne le vend pas"><br><sub>Prix par fournisseur</sub></td>
+<td align="center"><img src="docs/img/fr/project.png" width="170" alt="Un projet : gammes et tailles"><br><sub>Gammes et tailles</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/img/fr/a4.png" width="170" alt="Une page A4 choisie par taille, petites zones hachurées"><br><sub>Page A4 par taille</sub></td>
+<td align="center"><img src="docs/img/fr/warp.png" width="170" alt="Redresser la photo de la guitare en A4 portrait : une zone aux proportions d’une feuille A4, assombrie autour"><br><sub>Cadrer en A4</sub></td>
+<td align="center"><img src="docs/img/fr/solution.png" width="170" alt="Le dessin fini de la page A4"><br><sub>La solution</sub></td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><b>La même photo en page numérotée simple</b></summary>
+
+Finesse *Précis*, 30 couleurs demandées, 26 trouvées dans cette photo ; la version coloriée est la solution. La page mystère du haut a des cellules de 6 mm.
+
+<table>
+<tr><th>Photo</th><th>Page à colorier</th><th>Coloriée</th></tr>
+<tr><td align="center"><img src="docs/img/examples/guitar-photo.jpg" width="110" alt="Une guitare électrique noire posée sur un parquet"></td><td align="center"><img src="docs/img/examples/guitar-page.png" width="160" alt="La page à colorier : les contours de la guitare et du parquet, avec des numéros et une légende de 26 feutres"></td><td align="center"><img src="docs/img/examples/guitar-colored.png" width="160" alt="La même page avec chaque zone remplie de la couleur de son feutre"></td></tr>
+</table>
+
+</details>
+
+<details>
+<summary><b>Comment les couleurs sont comparées</b></summary>
+
+L’appli convertit les couleurs dans l’espace CIE Lab et mesure l’écart avec **CIEDE2000**, la formule de référence qui suit la façon dont on perçoit les différences. Un écart jusqu’à 3 est présenté comme *quasi identique*, jusqu’à 6 *très proche*, jusqu’à 10 *proche*, jusqu’à 16 *à peu près* ; au-delà, *différent*. Une photo n’est jamais exacte : pour les couleurs lues sur une photo, les mots sont un peu plus généreux (jusqu’à 5 *très proche*, 9 *proche*, 14 *à peu près*). Une photo n’est fidèle que dans la limite de la lumière, de l’appareil et de l’impression : prends-la à la lumière du jour, sans flash, l’appareil bien à plat. Une capture d’écran ou une page de PDF n’a pas cette limite et est lue exactement.
+
+**Comment lit-elle les photos ?** Le lecteur est essayé sur des photos simulées de nuanciers dans 22 conditions (une lampe jaune, l’ombre d’une main, un reflet, du flou, du bruit, une page penchée, une petite page sur une table, un livre ouvert, tout qui va mal à la fois…), avec la bonne réponse connue : il trouve toutes les pastilles dans chacune, avec au plus une fausse détection par page dans la plus dure. Un reflet ou une ombre franche sur une pastille peut encore donner une mauvaise couleur, sans avertissement. **Ce sont des photos simulées, pas de vraies** : le comportement avec ton téléphone et ta lampe reste à essayer. La méthode et les limites sont dans [le banc d’essai](docs/app/architecture/bench.md) (en anglais).
+
+</details>
+
+## Coffrets inclus
+
+**16 coffrets et 1 170 couleurs sont prêts à l’emploi.** Le tien n’y est pas ? Ajoute-le avec ses numéros, quelle que soit la marque.
+
+
+| Marque et produit | Type | Coffrets | Couleurs déjà renseignées |
 |---|---|---|---|
-| GuangNa, acrylic markers | acrylic | 360 (numbers 600–959) and 120 | 360. For the 120, you enter the numbers printed on your caps |
-| Flysea, fine markers 0.7–1 mm (ZX-1805) | acrylic | 164 (001–010, 013–166) | 164 |
-| Languo, gel pens 1 mm | gel | Standard BG 144 and Glitter SG 72 | 144 and 72 |
-| Languo, gel pens 0.6 mm | gel | 234 (1–234) | 234 |
-| Chen Rui, alcohol markers | alcohol | 80 (numbers 1–198 and 12 grays CG, GG, BG, WG) | 80 |
+| GuangNa, marqueurs acryliques | acrylique | 360 (numéros 600–959) | 360 |
+| GuangNa, stylos gel High Gloss 1 mm | gel | 10 coffrets de 12 | 116 |
+| Flysea, marqueurs fins 0,7–1 mm (ZX-1805) | acrylique | 164 (001–010, 013–166) | 164 |
+| Languo, stylos gel 1 mm | gel | Standard BG 144 et Glitter SG 72 | 144 et 72 |
+| Languo, stylo gel 0,6 mm | gel | 234 (1–234) | 234 |
+| Chen Rui, feutres à alcool | alcool | 80 (numéros 1 à 198 et 12 gris CG, GG, BG, WG) | 80 |
 
-The **type** (acrylic, alcohol, gel, other) is my best reading of each product and you can change it from the product sheet (⋯ › Edit the product). A product you add takes it from its name when it says “alcohol”, “acrylic” or “gel”, until you choose one.
+Le **type** (acrylique, alcool, gel, autre) est ma meilleure lecture de chaque produit : tu peux le changer dans la fiche du produit (⋯ › Modifier le produit). Un produit que tu ajoutes le prend dans son nom quand il dit « alcool », « acrylique » ou « gel », jusqu’à ce que tu en choisisses un.
 
-The colors were read from color charts and photos, so they are **approximate**: fix any dot in two taps, and the matching will follow.
+Les couleurs ont été relevées sur des nuanciers et des photos : elles sont **approximatives**. Corrige une pastille en deux touches, et les correspondances suivent.
 
-## How colors are matched
+## Construire depuis les sources
 
-The app converts colors to the CIE Lab space and measures the distance with **CIEDE2000**, the standard formula that follows how people see differences. A distance up to 3 is shown as *almost identical*, up to 6 *very close*, up to 10 *close*, up to 16 *roughly*; beyond that, *different*. A photo is never exact, so for the colors read from a photo the words are a little more generous (up to 5 *very close*, 9 *close*, 14 *roughly*). A photo is only as faithful as its light, the camera and the print: use daylight, no flash, and hold the camera flat. A screenshot or a PDF page has no such limit and is read exactly.
-
-**How well does it read photos?** The reader is tried on simulated photographs of color charts in 22 conditions (a yellow lamp, the shadow of a hand, a glare, blur, noise, a tilted page, a small page on a table, an open book, everything wrong at once…), with the right answer known: it finds every swatch in all of them, with at most one false detection per page in the hardest. A glare or a hard shadow across a swatch can still give a wrong color without any warning. **These are simulated photographs, not real ones**: how the app behaves with your phone and your lamp is still to be tried. The method and the limits are in [the bench](docs/app/architecture/bench.md).
-
-## Build from source
-
-Python 3.9 or later is enough to build the site; there is nothing to install.
+Python 3.9 ou plus récent suffit pour construire le site ; il n’y a rien à installer.
 
 ```sh
-python3 build.py                         # writes the site to dist/public/
-python3 -m http.server -d dist/public    # then open http://localhost:8000
+python3 build.py                         # écrit le site dans dist/public/
+python3 -m http.server -d dist/public    # puis ouvre http://localhost:8000
 ```
 
-`build.py` bundles the small files of `src/` into one `index.html`, together with the service worker, the manifest and the icons. Cloudflare Workers serves `dist/public/`: a GitHub Actions workflow tests, builds and sends it after each merge into `main` (`deploy.yml`, `wrangler.jsonc`). The built site is not kept in the repository: `dist/` is ignored by git.
+`build.py` assemble les petits fichiers de `src/` en un seul `index.html`, avec le service worker, le manifeste et les icônes. Cloudflare Workers sert `dist/public/` : un workflow GitHub Actions le teste, l’assemble et l’envoie après chaque fusion dans `main` (`deploy.yml`, `wrangler.jsonc`). Le site construit n’est pas gardé dans le dépôt : `dist/` est ignoré par git.
 
-| Path | What it holds |
+| Chemin | Contenu |
 |---|---|
-| `src/js/` | the application, in small files grouped by theme: state, model, photo reader, screens, projects, tour |
-| `src/css/`, `src/html/` | the style sheet by theme, and the templates of the page |
-| `src/data/` | the catalogue (one folder per product, one file per set) and the English texts |
-| `tools/` | the build, the icon and preview generators, the translation checks, the documentation generator, the bench of the photo reader |
-| `tests/` | unit tests (Node), structure tests and end-to-end tests (Python and Chromium) |
-| `docs/app/` | the architecture, the rules for development, and the reference of every file and function |
+| `src/js/` | l’application, en petits fichiers rangés par thème : état, modèle, lecteur de photo, écrans, projets, visite |
+| `src/css/`, `src/html/` | la feuille de style par thème, et les modèles de la page |
+| `src/data/` | le catalogue (un dossier par produit, un fichier par coffret) et les textes anglais |
+| `tools/` | la construction, les générateurs d’icônes et d’aperçu, les contrôles de traduction, le générateur de documentation, le banc d’essai du lecteur de photos |
+| `tests/` | tests unitaires (Node), tests de structure et tests de bout en bout (Python et Chromium) |
+| `docs/app/` | l’architecture, les règles de développement et la référence de chaque fichier et fonction (en anglais) |
 
 ```sh
-python3 tests/run.py          # unit and structure tests, a few seconds
-python3 tests/run.py all      # adds the end-to-end tests (needs Playwright and Chromium) and the bench
-python3 tests/run.py bench    # the photo reader on simulated photographed charts, half a minute
-python3 tools/make_docs.py    # rewrites docs/app/reference/ after a change
-python3 tools/make_icons.py   # redraws the icons (needs Playwright, Chromium and Pillow)
-python3 tools/make_backdrop.py   # redraws the line-art backdrops of the themes (src/css/theme/backdrop.css)
+python3 tests/run.py          # tests unitaires et de structure, quelques secondes
+python3 tests/run.py all      # ajoute les tests de bout en bout (Playwright et Chromium) et le banc d’essai
+python3 tests/run.py bench    # le lecteur de photos sur des nuanciers photographiés simulés, une demi-minute
+python3 tools/make_docs.py    # réécrit docs/app/reference/ après une modification
+python3 tools/make_icons.py   # redessine les icônes (Playwright, Chromium et Pillow)
+python3 tools/make_backdrop.py   # redessine les fonds au trait des thèmes (src/css/theme/backdrop.css)
 ```
 
-Every file has at most 100 lines and starts with a comment that says what it is for, there is no inline CSS, and every function is documented. The tests check these rules, which are written down in the [guidelines](docs/app/guidelines/index.md). Start with the [documentation](docs/app/index.md) to find your way.
+Chaque fichier fait 100 lignes au plus et commence par un commentaire qui dit à quoi il sert, il n’y a pas de CSS en ligne et chaque fonction est documentée. Les tests vérifient ces règles, écrites dans les [règles de développement](docs/app/guidelines/index.md). Commence par la [documentation](docs/app/index.md) pour t’y retrouver.
 
-## Contributing
+## Contribuer
 
-Bug reports, ideas and corrections are welcome in the [issues](https://github.com/LeCyberBreton/mes-feutres/issues).
+Signalements, idées et corrections sont les bienvenus dans les [tickets](https://github.com/LeCyberBreton/mes-feutres/issues).
 
-- **A color is off?** Tell us the set, the number and what you see on your marker.
-- **A new set?** Add a file to the folder of its product in `src/data/catalog/` (and list it in the `index.json` of that folder): `{ id, name, nums, colors: { number: "RRGGBB" } }`. Please read the colors from **your own** markers, charts or photos, and do not copy data from other apps or sites unless you have the right to share it. Add the English names to `src/data/i18n/en/catalog.json`, then run `python3 tests/run.py`.
-- **A new language?** The French texts are the keys of the dictionary: start from `src/data/i18n/en/` and `src/js/i18n/`, and read [docs/app/guidelines/i18n.md](docs/app/guidelines/i18n.md).
+- **Une couleur est fausse ?** Indique le coffret, le numéro et ce que tu vois sur ton feutre.
+- **Un nouveau coffret ?** Ajoute un fichier dans le dossier de son produit, dans `src/data/catalog/` (et cite-le dans le `index.json` de ce dossier) : `{ id, name, nums, colors: { numéro: "RRGGBB" } }`. Relève les couleurs sur **tes propres** feutres, nuanciers ou photos, et ne copie pas de données d’autres applis ou sites sans en avoir le droit. Ajoute les noms anglais dans `src/data/i18n/en/catalog.json`, puis lance `python3 tests/run.py`.
+- **Une nouvelle langue ?** Les textes français sont les clés du dictionnaire : pars de `src/data/i18n/en/` et de `src/js/i18n/`, et lis [docs/app/guidelines/i18n.md](docs/app/guidelines/i18n.md).
 
-## Project rules
+## Règles du projet
 
-The rules of the repository (privacy, security, commits, deployment) are written in French in the [specifications](documentation/specs/0_index.md); what is specific to this project is in [20_projet.md](documentation/specs/20_projet.md). Active profiles: [Node.js](documentation/profils/node.md) and [Cloudflare Workers](documentation/profils/cloudflare_workers.md). See also [CONTRIBUTING.md](CONTRIBUTING.md) and, to report a vulnerability, [SECURITY.md](SECURITY.md).
+Les règles du dépôt (confidentialité, sécurité, commits, déploiement) sont dans les [spécifications](documentation/specs/0_index.md) ; ce qui est propre à ce projet est dans [20_projet.md](documentation/specs/20_projet.md). Profils actifs : [Node.js](documentation/profils/node.md) et [Cloudflare Workers](documentation/profils/cloudflare_workers.md). Voir aussi [CONTRIBUTING.md](CONTRIBUTING.md) et, pour signaler une faille, [SECURITY.md](SECURITY.md).
 
-## License
+## Licence
 
-Mes feutres is free software under the **GNU Affero General Public License v3.0** (AGPL-3.0-only): you can use it, study it, change it and share it. If you share a changed version, or run it for others on a server, you must offer them your source code under the same license, and say what you changed. In short, it stays free for everyone. The app has no warranty. Read the full text in [LICENSE](LICENSE), or from the app itself (⋯ › About and license).
+Mes feutres est un logiciel libre sous **licence publique générale GNU Affero v3.0** (AGPL-3.0-only) : tu peux l’utiliser, l’étudier, le modifier et le partager. Si tu partages une version modifiée, ou si tu la fais fonctionner pour d’autres sur un serveur, tu dois leur proposer ton code source sous la même licence et indiquer ce que tu as changé. En bref, il reste libre pour tout le monde. L’appli est fournie sans garantie. Le texte complet est dans [LICENSE](LICENSE) (en anglais, seule version qui fait foi), et dans l’appli elle-même (⋯ › À propos et licence).
 
-Copyright (C) 2026 LeCyberBreton. No third-party library is bundled; the few pieces that come from elsewhere (two small neural networks for the faces, the Helvetica character widths of the PDF exports, a demo photo, test data) are listed in [THIRD-PARTY.md](THIRD-PARTY.md).
+Copyright (C) 2026 LeCyberBreton. Aucune librairie tierce n’est incluse ; les quelques éléments venus d’ailleurs (deux petits réseaux de neurones pour les visages, les largeurs de caractères d’Helvetica des exports PDF, une photo de démonstration, des données de test) sont listés dans [THIRD-PARTY.md](THIRD-PARTY.md).
 
-## Brands
+## Marques
 
-GuangNa, Flysea, Languo, Chen Rui and the other names are used only to say which products the sets describe. They belong to their owners. This project is independent and has no connection with them.
+GuangNa, Flysea, Languo, Chen Rui et les autres noms servent uniquement à dire de quels produits parlent les coffrets. Ils appartiennent à leurs propriétaires. Ce projet est indépendant et n’a aucun lien avec eux.
