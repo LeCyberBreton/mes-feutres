@@ -32,6 +32,7 @@ const ICON = {
   help: '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.8"/><circle cx="12" cy="16.6" r=".6" fill="currentColor"/>',
   book: '<path d="M5 5.5a2 2 0 0 1 2-2h11.5v15H7a2 2 0 0 0-2 2z"/><path d="M5 18.5v-13"/><path d="M9 8h6.5"/>',
   undo: '<path d="M9.5 6 4.5 11l5 5"/><path d="M5 11h9.5a4.5 4.5 0 0 1 0 9H11"/>',
+  film: '<path d="M4 6h16v12H4z"/><path d="m10 9 5 3-5 3z"/>',
   share: '<path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M5 12v7.5h14V12"/>',
   globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.3 2.4 3.5 5.3 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.3-3.5-8.5s1.2-6.1 3.5-8.5z"/>',
   swap: '<path d="M4.5 8.5h13.5l-3.5-3.5"/><path d="M19.5 15.5H6l3.5 3.5"/>',

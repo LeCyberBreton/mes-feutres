@@ -2,8 +2,14 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
-### `page-a4-warp-lock.js` (continued)
+### `page-a4-warp-lock.js`
 
+« Ma photo mystère » : the straightening with the proportions of an A4 sheet (portrait or landscape). The zone is then a rectangle of the photo: a drag inside moves it, a drag on a corner slides that corner along the diagonal, the opposite corner staying in place. Corners in fractions of the photo, as `p.quad`.
+
+- **`PA_WMODE`** — Width over height of the zone in each mode of the straightening (0 = free corners).
+- **`PA_WMIN`** — Smallest side of a locked zone, as a share of the smaller side of the photo.
+- **`paWRatio(m)`** → `number` — Width over height of the zone in a mode, or 0 when the corners are free.
+  - `m` `string` — the mode: free, a4p or a4l
 - **`paRectQuad(x0, y0, x1, y1, W, H)`** → `number[]` — The four corners of a rectangle given in photo pixels, as fractions (top left, top right, bottom right, bottom left).
   - `x0` `number` — left
   - `y0` `number` — top
@@ -87,10 +93,5 @@ Layer kind « pa »: the sheet « Ma photo mystère » (photo to a numbered colo
   - `L` `Layer` — the sheet
 - **`paStop(L)`** — Stops the calculation of a sheet: a new token and the Worker, if any, ended at once.
   - `L` `Layer` — the sheet
-- **`paWorker(L, items, tok)`** → `boolean` — Starts the calculation in a Worker.
-  - `L` `Layer` — the sheet
-  - `items` `Array` — the markers
-  - `tok` `number` — the token of the run
-
 
 [← detail-6.md](detail-6.md) · [detail-8.md →](detail-8.md)

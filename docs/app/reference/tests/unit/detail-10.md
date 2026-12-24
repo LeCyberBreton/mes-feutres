@@ -31,6 +31,17 @@ The bottom bar of the home screen: its four buttons and the handlers behind them
 - the bar is a labelled navigation
 - in English the bar speaks English
 
+### `film-video.test.js`
+
+Unit tests of the video of a page: the order of the colouring, the frame around the page, the spot shown up close and the MP4 file.
+
+- every pixel is coloured once, and all of them by the last frame
+- the markers come one after the other, without the paper nor a marker that colours nothing
+- a page of paper only has no marker and does not fail
+- the page fits between the sentence and the markers, whatever its shape
+- the close-up goes where the numbers are the most, also when they are written small
+- the MP4 file is made of whole boxes and points at its first frame
+
 ### `ui-awake.test.js`
 
 The screen kept on: one lock while a sheet asks for it, let go afterwards, asked again after a refusal.
@@ -81,16 +92,6 @@ The « new version available » banner: when it is offered, only once, and what 
 - « Plus tard » takes the banner off, « Recharger » reloads the page
 - the app looks for a new version each time it comes back to the screen, never while hidden
 - a failing update check is ignored
-
-### `sw-worker.test.js`
-
-The service worker template: it removes its own old caches only, and never keeps an address a host may redirect.
-
-- a new version drops its old caches and leaves those of other applications
-- a network that never answers does not block the app: the copy opens, and the next requests hardly wait
-- without a network the copy opens; without a copy the answer is an error
-- a network that answers gives the latest version, and a slow one is awaited when there is no copy
-- the page is kept under the folder address, not under index.html
 
 
 [← detail-9.md](detail-9.md) · [detail-11.md →](detail-11.md)

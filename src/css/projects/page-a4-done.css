@@ -8,8 +8,9 @@
 .pa-sh .sh-title>[data-r=paback]:empty{display:none}
 .pa-pgw{position:relative}
 .pa-hatch{position:absolute;pointer-events:none;color:var(--find)}
-.pa-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0 0}
+.pa-meta{display:grid;gap:8px;padding:8px 0 0}
 .pa-meta small{color:var(--mute);font-size:.875rem}
+.pa-mb{display:flex;flex-wrap:wrap;gap:8px;padding-right:74px}
 .pa-meta .pillbtn{display:inline-flex;align-items:center;gap:6px;flex:none}
 .pa-meta .pillbtn .ic{width:16px;height:16px}
 .pa-done{padding-bottom:92px}

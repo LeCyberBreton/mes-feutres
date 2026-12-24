@@ -81,18 +81,18 @@ Rule: a calculation is never stopped by a stray touch, and the screen stays on d
 - The browser is told to ask before the page is left, during a calculation and not before.
 - One lock during the calculation, on the page, its project, its solution; none once all is closed.
 
+### `test_page_a4_film.py`
+
+Rule: the page made from a photo can become a video of it colouring itself: made on the device, after a warning that it shows the solution, then saved as an MP4 file.
+
+- A question first; then the video, the screen kept on; the file is an MP4 of 1080 by 1920 and lasts 12 seconds.
+- « Interrompre » goes back to the page to colour, and the video can be asked for again.
+- No button without an encoder; a message and « Réessayer » when the encoder refuses.
+- video.js is not loaded with the page; without a connection the app says so, and the next touch tries again.
+
 ### `test_page_a4_solution.py`
 
 Rule: the solution of a page (the picture already coloured) is shown only after « are you sure? », from the page and from its project.
 
-- « Non » closes the gate; « Oui » shows the coloured page at once, with no numbers; the switch hides the outlines and the legend numbers too.
-- The project of the page opens the same gate and shows the solution.
-
-### `test_page_a4_tone.py`
-
-Rule: the lines and numbers of an A4 page take a beige or grey tone, chosen above the page without a new calculation, kept for the next page, and changed again from the project (with « Annuler »).
-
-- Medium beige at first; a swatch recolours the page with no calculation; the choice is kept on the device; the swatches fit on a narrow phone.
-- In the project the swatches rewrite the page, its files and its thumbnail; « Annuler » goes back; after a reload the page keeps its tone.
 
 [← detail-2.md](detail-2.md) · [detail-4.md →](detail-4.md)

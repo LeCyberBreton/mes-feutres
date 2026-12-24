@@ -2,6 +2,18 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.57 — 2026-12-24
+
+### Ajouté
+- **Ta photo qui se colorie, en vidéo** : une fois la page calculée dans « Ma photo mystère », le bouton **Vidéo** fabrique un film vertical de douze secondes, sans son : la photo devient une page numérotée, puis se colorie feutre après feutre. L’appli prévient d’abord que la vidéo montre la solution. Ensuite, « Partager », « Enregistrer la vidéo » (MP4) ou « Revoir ».
+- La vidéo est faite sur l’appareil, rien n’est envoyé. Le bouton n’apparaît que si le navigateur sait fabriquer une vidéo.
+
+### Modifié
+- Sous la page calculée, « Vidéo » et « Solution » sont sur leur propre ligne, à côté du bouton d’enregistrement et non plus dessous.
+
+### Sous le capot
+- Code de la vidéo dans `src/js/film/` : images dessinées sur un canvas, encodées en H.264 par WebCodecs, puis rangées dans un MP4 écrit à la main, sans dépendance. Il est servi dans `video.js`, chargé à la première demande puis gardé hors connexion : la page publique ne grossit que d’environ 1 Ko.
+
 ## 2.56 — 2026-12-24
 
 ### Ajouté

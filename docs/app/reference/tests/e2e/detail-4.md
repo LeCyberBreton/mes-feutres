@@ -2,8 +2,17 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
-### `test_page_a4_tone.py` (continued)
+### `test_page_a4_solution.py` (continued)
 
+- « Non » closes the gate; « Oui » shows the coloured page at once, with no numbers; the switch hides the outlines and the legend numbers too.
+- The project of the page opens the same gate and shows the solution.
+
+### `test_page_a4_tone.py`
+
+Rule: the lines and numbers of an A4 page take a beige or grey tone, chosen above the page without a new calculation, kept for the next page, and changed again from the project (with « Annuler »).
+
+- Medium beige at first; a swatch recolours the page with no calculation; the choice is kept on the device; the swatches fit on a narrow phone.
+- In the project the swatches rewrite the page, its files and its thumbnail; « Annuler » goes back; after a reload the page keeps its tone.
 - Touching the page opens it whole, then twice and four times as large.
 
 ### `test_page_a4_white.py`
@@ -85,14 +94,5 @@ Rule: a marker is found the way the app names it (« GuangNa 612 »), a link can
 
 - « GuangNa 612 » finds the 612 of GuangNa only.
 - « marche.example » becomes https://marche.example, on the supplier and on a marker.
-- Each choice says what it does; « Le moins cher » is the best total; a marker without a price has « Ajouter un prix », « Acheté » and the ×.
-- Four headings; the theme line says which one is on.
-- A set without numbers: no chips, no search field.
-- « Vendu ici » off: the price of the set no longer counts there and the list sends the marker elsewhere; « Annuler » puts it back.
-
-### `test_projects.py`
-
-Rule: a page scanned from the bottom bar is read the right way (exact for a screenshot, white balance for a photo), and the reading can be changed and undone.
-
 
 [← detail-3.md](detail-3.md) · [detail-5.md →](detail-5.md)

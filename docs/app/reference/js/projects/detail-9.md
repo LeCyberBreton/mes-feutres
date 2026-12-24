@@ -2,6 +2,12 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
+### `page-a4-proj-html.js` (continued)
+
+- **`ACT.pjsvg(t, L)`** — Saves again the SVG of the page of the open project.
+- **`ACT.pjleg(t, L)`** — Saves the legend page (pages of more than 30 colours) of the open project as an SVG.
+- **`ACT.pjsol(t, L)`** — Opens the solution of the page of the open project, behind its two checks.
+
 ### `page-a4-proj-tone.js`
 
 The tone of the lines of a page project, changed after it was saved: the project keeps the tone (`ik`), and the page kept on the device (SVG, PDF, solution) and the thumbnail follow it, also after « Annuler ». Pages made before 2.35 keep their black lines.
@@ -85,11 +91,5 @@ The switch « hide the numbers of the white zones » above a page, and the choic
 - **`paWhiteGet()`** → `boolean` — Whether the numbers of the white zones were hidden the last time.
 - **`paWhiteSet(hide)`** — Keeps the choice.
   - `hide` `boolean` — true to hide the numbers
-- **`paWhiteHTML(svg, hide, act)`** → `string` — The switch, "" for a page without numbers in white zones. With a black lead noted « zones without number » in the legend, hidden white zones have no number either: a line says so.
-  - `svg` `string` — the page shown
-  - `hide` `boolean` — true when they are hidden
-  - `act` `string` — action of the switch (« pawn » before the project, « pjwn » in the project)
-- **`ACT.pawn(t, L)`** — Hides or shows the numbers of the white zones of the page just computed.
-
 
 [← detail-8.md](detail-8.md) · [detail-10.md →](detail-10.md)

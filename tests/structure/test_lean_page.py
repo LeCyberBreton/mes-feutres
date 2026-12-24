@@ -82,7 +82,7 @@ class EnglishFile(unittest.TestCase):
         self.assertIn("const EN_URL = '%s'" % url, html, 'switching to English loads the same address as the start-up')
         with open(self.pub + 'sw.js', encoding='utf-8') as f:
             sw = f.read()
-        self.assertIn("const KEEP = ['./en.js', './visages.js'];", sw, 'kept for offline use')
+        self.assertIn("const KEEP = ['./en.js', './visages.js', './video.js'];", sw, 'kept for offline use')
         self.assertIn('caches.match(r, { ignoreSearch: true })', sw)
 
     def test_the_loader_chooses_the_language_like_the_application(self):
