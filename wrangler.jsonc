@@ -1,8 +1,7 @@
 // Static files only (no server code), built before by the deploy workflow.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // Trial address: the real site is "mes-feutres", set by a later pull request.
-  "name": "mes-feutres-essai",
+  "name": "mes-feutres",
   "compatibility_date": "2026-11-28",
   "workers_dev": true,
   "preview_urls": false,
