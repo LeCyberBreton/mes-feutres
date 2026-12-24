@@ -11,11 +11,11 @@ Four kinds of tests, from the fastest to the most complete. The tests are part o
 | `python3 tests/run.py` | unit and structure tests (seconds) | Python 3, Node 20 or later |
 | `python3 tests/run.py unit` | the unit tests only | Node |
 | `python3 tests/run.py structure` | the rules of the code base, the build, the icons | Python 3, Pillow for the icons |
-| `python3 tests/run.py e2e` | end-to-end tests in Chromium | Playwright and Chromium |
+| `python3 tests/run.py e2e` | end-to-end tests in Chromium | Playwright, and its Chromium or `CHROME_PATH` |
 | `python3 tests/run.py bench` | the [bench](../architecture/bench.md): the photo reader on simulated photographed charts, within `tools/bench/thresholds.json` (half a minute) | Node |
 | `python3 tests/run.py all` | everything | all of the above |
 
-The exit code is 0 when everything that ran passed. The end-to-end tests are skipped, not failed, when Playwright or Chromium is missing (`pip install playwright`, then `playwright install chromium`). One end-to-end file: `python3 -m unittest discover -s tests/e2e -t tests/e2e -p "test_update.py"`.
+The exit code is 0 when everything that ran passed. The end-to-end tests are skipped, not failed, when Playwright or Chromium is missing (`pip install playwright`, then `playwright install chromium`). When the variable `CHROME_PATH` is set, they use the Chrome or Chromium it points to instead of the one Playwright downloads: `CHROME_PATH=/usr/bin/google-chrome python3 tests/run.py e2e`. One end-to-end file: `python3 -m unittest discover -s tests/e2e -t tests/e2e -p "test_update.py"`.
 
 ## Unit tests (`tests/unit/`, Node)
 

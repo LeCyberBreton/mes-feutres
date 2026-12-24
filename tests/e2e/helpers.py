@@ -2,6 +2,7 @@
 # Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres
 """Shared by the end-to-end tests: a test case that drives the app in Chromium (Playwright); the site is built by build_site.py, served by server.py."""
 import json
+import os
 import unittest
 
 from build_site import FLAGS, ROOT, notebook, site      # noqa: F401  (the tests import them from here)
@@ -22,8 +23,9 @@ class AppCase(unittest.TestCase):
             raise unittest.SkipTest('Playwright is not installed')
         cls.pw = sync_playwright().start()
         try:
-            cls.browser = cls.pw.chromium.launch(args=['--no-sandbox'])
-        except Exception as err:                            # no Chromium downloaded: nothing to run
+            # CHROME_PATH: a browser already on the machine; without it, the one Playwright downloaded
+            cls.browser = cls.pw.chromium.launch(executable_path=os.environ.get('CHROME_PATH') or None, args=['--no-sandbox'])
+        except Exception as err:                            # no browser that starts: nothing to run
             cls.pw.stop()
             raise unittest.SkipTest('Chromium cannot start: %s' % str(err)[:80])
         cls.server = Server(cls.folder or site())
