@@ -102,7 +102,7 @@ python3 build.py                         # écrit le site dans dist/public/
 python3 -m http.server -d dist/public    # puis ouvre http://localhost:8000
 ```
 
-`build.py` assemble les petits fichiers de `src/` en un seul `index.html`, avec le service worker, le manifeste et les icônes. Cloudflare Workers sert `dist/public/`, qu’il construit lui-même depuis la branche `main` (`wrangler.jsonc`). Le site construit n’est pas gardé dans le dépôt : `dist/` est ignoré par git.
+`build.py` assemble les petits fichiers de `src/` en un seul `index.html`, avec le service worker, le manifeste et les icônes. Cloudflare Workers sert `dist/public/` : un workflow GitHub Actions le teste, l’assemble et l’envoie après chaque fusion dans `main` (`deploy.yml`, `wrangler.jsonc`). Le site construit n’est pas gardé dans le dépôt : `dist/` est ignoré par git.
 
 | Chemin | Contenu |
 |---|---|

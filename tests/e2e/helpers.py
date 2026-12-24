@@ -6,6 +6,7 @@ import unittest
 
 from build_site import FLAGS, ROOT, notebook, site      # noqa: F401  (the tests import them from here)
 from server import Server
+from strict import KEEP_BLOBS, adapt
 
 
 class AppCase(unittest.TestCase):
@@ -52,7 +53,8 @@ class AppCase(unittest.TestCase):
         js = "try{ if(!localStorage.getItem('feutres-v1')) localStorage.setItem('feutres-v1', %s); %s }catch(e){}" % (
             json.dumps(json.dumps(nb or notebook())), "localStorage.setItem('feutres-theme', '%s');" % theme if theme else '')
         ctx.add_init_script(js)
-        page = ctx.new_page()
+        ctx.add_init_script(KEEP_BLOBS)
+        page = adapt(ctx.new_page())
         page.on('pageerror', lambda e: self.errors.append(('pageerror', str(e))))
         page.on('console', lambda m: self.errors.append((m.type, m.text)) if m.type in ('error', 'warning') else None)
         page.goto(self.server.url + 'index.html')

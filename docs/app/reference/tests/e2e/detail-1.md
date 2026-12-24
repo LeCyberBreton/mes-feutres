@@ -11,11 +11,22 @@ The site under test: the public build, made once per run into a temporary folder
 
 ### `server.py`
 
-A small web server for the end-to-end tests: serves a folder on a free local port, in a thread.
+A small web server for the end-to-end tests: serves a folder on a free local port, in a thread, with the headers of its _headers file.
 
+- **`site_headers(folder)`** — [(name, value)] of the _headers file of the folder (one rule for every address), or nothing.
+- **`Handler`** — Serves files quietly, with the headers the real host adds.
+- **`Handler.log_message(args)`** — Nothing in the console.
+- **`Handler.end_headers()`** — Adds the headers of the site to every answer.
 - **`Server`** — Serves a folder; `url` is the address to open.
 - **`Server.__init__(folder)`** — Starts serving `folder`.
 - **`Server.stop()`** — Stops serving.
+
+### `strict.py`
+
+Lets the tests look into a page that has the strict security policy of the real site, without loosening that policy.
+
+- **`wait_for(page, expression, arg, timeout, polling)`** — page.wait_for_function() without eval() in the page, which the policy forbids: asks again until the answer is true.
+- **`adapt(page)`** — Replaces page.wait_for_function() by wait_for().
 
 ### `helpers.py`
 
@@ -82,16 +93,6 @@ Rule: « Quoi acheter » proposes only the sets you do not own; a set goes on th
 Rule: the GuangNa High Gloss 1 mm gel pens are in the catalogue as ten packs of twelve, with the colours read on the swatch charts.
 
 - Ten packs of twelve; the first one has all its colours, G36 of the second has a number but none.
-
-### `test_cart_suppliers.py`
-
-Rule: the shopping list can be read by supplier (the cheapest for each marker, or one supplier), with shipping, a comparison and a total that is always shown.
-
-- With nothing priced the line is dimmed and asks for a price.
-- Each supplier gets its markers, its price, its shipping and its total; the footer adds them up.
-- The comparison opens with « Un seul fournisseur »; choosing a supplier closes it, reads the list at its prices and lists what it does not sell.
-- « Meilleur total » is a row of the comparison; the swap button of a line moves that marker to another supplier, « Automatique » puts it back.
-- « Tout acheté » of a supplier restocks its markers only; the footer lists the total of each supplier.
 
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

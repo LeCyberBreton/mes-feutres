@@ -17,5 +17,8 @@
     "test:docs": "node --test test/docs/*.test.mjs",
     "test:github": "node --test test/github/*.test.mjs",
     "test:privacy": "node --test test/privacy/*.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
   }
 }

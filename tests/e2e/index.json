@@ -3,6 +3,7 @@
   "order": [
     "build_site.py",
     "server.py",
+    "strict.py",
     "helpers.py",
     "calibrate_case.py",
     "fixtures.py",

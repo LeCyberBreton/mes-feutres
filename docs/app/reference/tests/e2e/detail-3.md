@@ -2,6 +2,17 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
+### `test_page_a4.py` (continued)
+
+- The title and the floating button are translated.
+- A Worker is started (the module is rebuilt from the page script), runs without error and gives the page itself, not the main thread.
+
+### `test_page_a4_buy.py`
+
+Rule: the markers of a page project that are épuisé go on the shopping list from one button at the top of the project.
+
+- With every marker épuisé, one button at the top of the project puts the ones the page uses on the list, then it disappears.
+
 ### `test_page_a4_faces.py`
 
 « Ma photo mystère », mode « Visages »: its place, its 99 colours, its file loaded at the first use, the faces told on the result.
@@ -83,16 +94,5 @@ Rule: the numbers of the white zones of an A4 page can be hidden above the page 
 Rule: the settings of the A4 page put the photo first and fold the rarer options; the floating button chooses the photo then computes; the last settings come back; the previous result can be brought back and compared.
 
 - The floating button chooses the photo, then computes; fineness and colours are in view; the other options are folded with a summary.
-- A page made in « Précis », 20 colours, cells of 9 mm: the next sheet opens on them; « Réglages par défaut » goes back to Normal and 10.
-- « ← » keeps the result: the settings offer to come back to it; after a new page « Autre résultat » goes from one to the other with its settings; the one shown is saved.
-
-### `test_page_a4_size.py`
-
-Rule: the A4 page can combine ranges and choose the markers by size of area (gel for the small areas, acrylic for the large ones), with a threshold that can change.
-
-- « Par taille » shows the range of the small areas (gel) and the one of the large areas; the threshold comes after the calculation.
-- The small zones are hatched on the page itself (no picture in colour), the counts follow the slider, the page is made again for the new threshold without a calculation, and it can only be saved once the sharing out is checked.
-- Saving keeps the two ranges, so the project opens on both.
-
 
 [← detail-2.md](detail-2.md) · [detail-4.md →](detail-4.md)

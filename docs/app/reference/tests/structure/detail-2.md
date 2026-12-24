@@ -34,5 +34,13 @@ Rule: the docs/app folder is complete, up to date, short per page and free of br
 - A first line « # Title » and a link to the page above (the index has no parent).
 - Every link between pages, and from a page to a file of the repository, leads somewhere.
 
+### `test_security_headers.py`
+
+Rule: the public site sends strict security headers, and they allow exactly the scripts and the style of its page.
+
+- The headers the security specification asks for, for every address.
+- No unsafe source and no other site.
+- As many fingerprints as scripts written in the page.
+
 
 [← detail-1.md](detail-1.md)

@@ -2,6 +2,16 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
+### `test_cart_suppliers.py`
+
+Rule: the shopping list can be read by supplier (the cheapest for each marker, or one supplier), with shipping, a comparison and a total that is always shown.
+
+- With nothing priced the line is dimmed and asks for a price.
+- Each supplier gets its markers, its price, its shipping and its total; the footer adds them up.
+- The comparison opens with « Un seul fournisseur »; choosing a supplier closes it, reads the list at its prices and lists what it does not sell.
+- « Meilleur total » is a row of the comparison; the swap button of a line moves that marker to another supplier, « Automatique » puts it back.
+- « Tout acheté » of a supplier restocks its markers only; the footer lists the total of each supplier.
+
 ### `test_calibrate.py`
 
 Rule: « Mesurer ma gamme » reads strokes on white paper, shows what it understood and saves nothing before the person says so.
@@ -84,14 +94,5 @@ Rule: « Ma photo mystère » turns a photo into a numbered page, which can be s
 
 - The page shows, then the PDF and the SVG download as real files.
 - The floating button adds a project and opens it; Échap closes it.
-- The title and the floating button are translated.
-- A Worker is started (the module is rebuilt from the page script), runs without error and gives the page itself, not the main thread.
-
-### `test_page_a4_buy.py`
-
-Rule: the markers of a page project that are épuisé go on the shopping list from one button at the top of the project.
-
-- With every marker épuisé, one button at the top of the project puts the ones the page uses on the list, then it disappears.
-
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)
