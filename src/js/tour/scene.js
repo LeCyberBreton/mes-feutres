@@ -54,3 +54,32 @@ function tourScene(sc) {
  * @returns {boolean}
  */
 const tourVisible = el => !!(el && el.isConnected && el.getBoundingClientRect().width > 0);
+
+/**
+ * The dot the tour talks about: one with a small sign on it if there is one, and never an épuisé
+ * one.
+ * @returns {?Element}
+ */
+function tourDot() {
+  const L = layers[0], root = L && L.kind === 'product' ? L.el : document;
+  const all = $$('.dotb[data-act="mk"]', root), ok = all.filter(b => !$('.dot.out', b));
+  return ok.find(b => $('.br', b)) || ok[0] || all[0] || null;
+}
+
+/**
+ * Puts the sheet « Ma photo mystère » on screen; in size mode it also ticks two ranges (when you have two) and
+ * chooses « Par taille », for the sheet only (nothing is saved), so that the controls of that mode are there.
+ * @param {boolean} size - show the settings of the mode « Par taille »
+ * @returns {boolean} true when a sheet was opened or changed (the step then waits for the animation)
+ */
+function tourScenePa(size) {
+  const top = layers.length ? layers[layers.length - 1] : null, had = !!(top && top.kind === 'pa');
+  if (!had) { tourCloseAll(); if (!pjKinds().length) return true; openLayer('pa', {}); }
+  const P = layers[layers.length - 1];
+  if (!P || P.kind !== 'pa') return true;
+  if (size && P.props.kinds.length < 2 && pjKinds().length >= 2) P.props.kinds = pjKinds().slice(0, 2);
+  if (size) P.props.mode = 'size';
+  P.props.more = true;                                   /* every setting shown */
+  KINDS.pa.update(P);
+  return !had;
+}

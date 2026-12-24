@@ -2,6 +2,25 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.52 — 2026-12-24
+
+### Added
+- **“Large” display** (Menu › Display): text and buttons about 30% larger, four dots per row. The first tour offers it too. The choice stays on the device.
+
+### Changed
+- **Larger text everywhere**: no ordinary text under 14 px any more, and the text you read is now 16 px. The app also follows the text size set in the browser.
+- **Buttons easier to touch**: at least 44 px, including − and + in “To buy”.
+- **Numbers easier to read**: in black or white depending on the color of the marker. A marker out of stock turns pale and keeps its cross, but its number stays sharp.
+- **Messages stay longer**: 5 seconds, and 12 seconds when you can undo.
+- On a phone, the name of a marker in a project goes under its dot, over the full width.
+
+### Fixed
+- The browser’s back step could leave the app when a sheet opened right after another one closed.
+
+### Under the hood
+- Text sizes in `rem`, smallest side of a target in `--tap` (`base/size.css`), setting `feutres-size` (`ui/menu/size.js`).
+- Texts of the guided tours in `visite.js`, loaded when a tour starts and kept for offline use: the public page loses about 11 KB.
+
 ## 2.51 — 2026-12-24
 
 ### Removed

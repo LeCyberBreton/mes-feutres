@@ -3,9 +3,9 @@
 /**
  * @file Product cards of the home screen: image area with its colour mosaic, pills and caption.
  */
-.brand h2{margin:24px 16px 12px;font-size:20px;font-weight:700;letter-spacing:-.2px}
+.brand h2{margin:24px 16px 12px;font-size:1.25rem;font-weight:700;letter-spacing:-.2px}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;padding:0 16px}
-.pcard{position:relative;display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.pcard{position:relative;display:flex;flex-direction:column;align-items:stretch;width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
 .pcard.stack{box-shadow:0 6px 0 -2px var(--card),0 7px 0 -2px var(--line),var(--shadow);margin-bottom:6px}
 .pcard:active{transform:scale(.985)}
 .pimg{
@@ -17,7 +17,7 @@
 .mosaic i.u{background:transparent;box-shadow:none;border:1.5px dashed var(--dash)}
 .pills{position:absolute;top:8px;left:8px;right:8px;display:flex;align-items:center;gap:6px}
 .pill{
-  display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:650;
+  display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:.875rem;font-weight:650;
   background:var(--pill-bg);color:#fff;white-space:nowrap
 }
 .pill.l{display:block;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
@@ -26,6 +26,10 @@
 .pill span{display:inline-flex;align-items:center;gap:3px}
 .pill.l .full{display:inline}
 .pill.l .short{display:none}
+@media (max-width:499px){
+  .pill{padding:4px 6px;letter-spacing:-.3px}
+  .pill.r{gap:4px}
+}
 @media (max-width:439px){
   .pill{padding:4px 7px}
   .pill.l{display:inline-flex}
@@ -35,10 +39,11 @@
 }
 @media (max-width:359px){
   .pills{left:6px;right:6px;gap:4px}
-  .pill{padding:4px 6px;font-size:11px}
-  .pill.r{gap:4px}
+  .pill{padding:4px 5px;letter-spacing:-.4px}
+  .pill.r{gap:3px}
+  .pill span{gap:2px}
   .pill .ic{width:12px;height:12px}
 }
 .ptxt{padding:10px 12px 14px}
-.ptxt b{display:block;font-size:15px;line-height:1.25;font-weight:650}
-.ptxt small{display:block;color:var(--mute);margin-top:4px;font-size:13px}
+.ptxt b{display:block;font-size:1rem;line-height:1.25;font-weight:650}
+.ptxt small{display:block;color:var(--mute);margin-top:4px;font-size:.875rem}

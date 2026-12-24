@@ -15,13 +15,13 @@ function lum(hex) {
 }
 
 /**
- * Readable text colour (white or dark brown) on a background colour.
+ * Readable text colour (white or black) on a background colour.
  * @param {string} hex - background colour
- * @returns {string} "#FFFFFF" or "#2A2522"
+ * @returns {string} "#FFFFFF" or "#000000": one of the two always reaches 4.5:1 (WCAG AA)
  */
 function textOn(hex) {
   const L = lum(hex);
-  return 1.05 / (L + 0.05) >= (L + 0.05) / 0.0707 ? '#FFFFFF' : '#2A2522';
+  return 1.05 / (L + 0.05) >= (L + 0.05) / 0.05 ? '#FFFFFF' : '#000000';
 }
 
 /**

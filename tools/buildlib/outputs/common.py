@@ -20,7 +20,7 @@ def check_neutral(name, text):
 def write_install_files(folder, html, manifest, keep=(), files=()):
     """index.html (stamped with its build number), manifest, service worker, icons, licence and third-party notices of an installable page.
     keep: files of the folder the service worker keeps for offline use on the devices that ask for them; files: more
-    files it keeps on every device from the start (the public site: guide-fr.js)."""
+    files it keeps on every device from the start (the public site: guide-fr.js, visite.js)."""
     html, build = stamp(html)
     tree.write(folder + 'index.html', html)
     tree.write(folder + 'manifest.webmanifest', json.dumps(manifest, ensure_ascii=False, indent=1))

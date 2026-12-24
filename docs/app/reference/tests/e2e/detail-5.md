@@ -2,6 +2,13 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
+### `test_project_size.py`
+
+Rule: a project made from a photo can choose its markers by size of area, from a photo of the whole coloring, with a threshold and a size you can correct.
+
+- Without a photo of the whole coloring no row has a size; the card says what to add.
+- The big circles are large areas; a threshold above their size makes them small; a tap on a size changes one row.
+
 ### `test_thumbnail.py`
 
 Rule: the thumbnail of a project opens enlarged when it is touched, and one tap brings the project back.
@@ -9,6 +16,15 @@ Rule: the thumbnail of a project opens enlarged when it is touched, and one tap 
 - While the photo is in memory the photo itself is shown; once saved the thumbnail is about 360 pixels and under 36 000 characters.
 - The enlarged picture fills the sheet; a tap, the cross and Escape all bring the project back.
 - A 150-pixel thumbnail still opens (it is only less sharp).
+
+### `test_tour_file.py`
+
+Rule: the public site serves the texts of the guided tours as a file (visite.js), fetched when a tour starts and kept by the service worker for offline use; the page itself no longer holds them.
+
+- Not in the page, not loaded by someone who has seen the tour; starting it brings the file once.
+- An empty notebook that has seen nothing: the tour opens without a tap.
+- The file cannot be fetched and is not kept yet: a message, and the app stays usable.
+- Once the service worker is installed, the tour is in its cache before anyone started it.
 
 ### `test_tour_themes.py`
 

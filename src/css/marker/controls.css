@@ -3,15 +3,16 @@
 /**
  * @file Stepper (− n +) and on / off switch.
  */
-.stepper{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;height:46px}
-.stepper button{width:46px;height:44px;display:grid;place-items:center}
+.stepper{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;height:calc(var(--tap) + 3px)}
+.stepper button{width:calc(var(--tap) + 4px);height:var(--tap);display:grid;place-items:center}
 .stepper button:disabled{opacity:.3}
 .stepper .ic{width:20px;height:20px}
-.stepper output{min-width:32px;text-align:center;font-weight:700;font-size:18px}
+.stepper output{min-width:32px;text-align:center;font-weight:700;font-size:1.125rem}
 .sw{position:relative;width:54px;height:32px;border-radius:16px;background:var(--line);transition:background .15s;flex:none}
 .sw::after{
   content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);
   transition:left .15s
 }
+.sw::before{content:"";position:absolute;inset:-8px -4px}
 .sw[aria-checked=true]{background:var(--accent)}
 .sw[aria-checked=true]::after{left:25px}

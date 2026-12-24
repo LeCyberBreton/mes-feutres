@@ -23,6 +23,10 @@ Rules use the tokens (`var(--accent)`) for the colours of the interface, so one 
 
 `ui/menu/theme.js` sets `data-theme` on `<html>`; « auto » follows `prefers-color-scheme` and `boot()` listens for its changes. `base/motion.css` respects « reduce motion ».
 
+## Sizes
+
+Text sizes are in `rem`: they follow the text size of the browser. `base/size.css` holds `--tap`, the smallest side of what a finger touches, and the display « Grand » (`data-size="big"` on `<html>`, set by `ui/menu/size.js`, kept in `localStorage` under `feutres-size`), which enlarges the root size by 30 %. `theme/big.css` puts fewer things side by side in that display. The colour palette (nine columns) is the one place with smaller targets.
+
 ## No inline CSS
 
 No element gets a `style` attribute, no template contains one, and JavaScript never writes to `element.style`. A test fails when `style=`, `.style`, `cssText`, `insertRule`, `<style` or `adoptedStyleSheets` appear in a file of `src/js` outside `src/js/ui/css/`, or when `style=` appears in a template or a style sheet.

@@ -11,8 +11,8 @@
 .rowx .ico.buy{background:var(--accent-tint);color:var(--accent-d)}
 .rowx .ico .ic{width:22px;height:22px}
 .rowx .ico.sw8{box-shadow:inset 0 0 0 1.5px var(--ring);background:var(--c,var(--soft))}
-.rowx .lbl{flex:1;font-size:17px;min-width:0}
-.rowx .lbl small{display:block;color:var(--mute);font-size:13px;margin-top:1px}
+.rowx .lbl{flex:1;font-size:1.0625rem;min-width:0}
+.rowx .lbl small{display:block;color:var(--mute);font-size:.875rem;margin-top:1px}
 .rowx .chev{color:var(--mute)}
 .rowx .ico.fav{background:var(--fav-tint);color:var(--fav-d)}
 .rowx .ico.find{background:var(--soft);color:var(--find)}

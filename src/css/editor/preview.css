@@ -5,17 +5,17 @@
  */
 .edtop{display:flex;align-items:center;gap:16px;padding:12px 16px 4px}
 .edprev{flex:none}
-.edprev .dot{width:92px;font-size:24px}
+.edprev .dot{width:92px;font-size:1.5rem}
 .edinfo{flex:1;min-width:0}
-.hexin{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:0 12px;height:48px}
+.hexin{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:0 12px;height:max(48px,var(--tap))}
 .hexin:focus-within{border-color:var(--accent)}
-.hexin span{color:var(--mute);font-weight:700;font-size:18px}
+.hexin span{color:var(--mute);font-weight:700;font-size:1.125rem}
 .hexin input{
-  flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:19px;font-weight:650;letter-spacing:1px;color:var(--ink);
+  height:100%;flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:1.1875rem;font-weight:650;letter-spacing:1px;color:var(--ink);
   text-transform:uppercase;font-variant-numeric:tabular-nums
 }
 .hexin input:focus-visible{outline:0}
-.edname{margin-top:7px;font-size:13.5px;color:var(--mute);line-height:1.4}
-.edname b{color:var(--ink);font-size:15px;margin-right:8px}
-.lnk{display:inline-flex;align-items:center;gap:5px;margin-top:3px;color:var(--accent-d);font-weight:650;font-size:13.5px}
+.edname{margin-top:7px;font-size:.875rem;color:var(--mute);line-height:1.4}
+.edname b{color:var(--ink);font-size:1rem;margin-right:8px}
+.lnk{min-height:var(--tap);display:inline-flex;align-items:center;gap:5px;margin-top:3px;color:var(--accent-d);font-weight:650;font-size:.875rem}
 .lnk .ic{width:15px;height:15px}

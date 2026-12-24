@@ -33,6 +33,15 @@ Rule: « Par gamme » shows the closest marker of every range, whether you own i
 - Once the set is removed, « Tout » still shows it, marked « à acheter »; « Que j’ai » hides it; « À acheter » keeps only it.
 - The menu offers to put the set on the list or to say you have it.
 
+### `test_readability.py`
+
+Rule: on a phone, no text is under 14 px and what a finger touches is at least 44 px, in both displays; « Grand » enlarges texts and buttons, is offered by the first tour and by the menu, and stays; the numbers of the markers that are out of stock stay readable.
+
+- On an ordinary phone, then on a narrow one.
+- « Grand » enlarges the texts, puts four dots on a row and is still there when the app opens again.
+- The first card holds the two displays; touching « Grand » applies at once, and the next card no longer shows them.
+- The dot turns pale and shows its cross; the number is not faded.
+
 ### `test_suppliers.py`
 
 Rule: the suppliers are a list the person edits, apart from the brands; each marker has a price and a link at each one, the cheapest is marked, and a whole set can share a price.
@@ -83,13 +92,6 @@ Rule: in a project, a touch on a number marks it as coloured (kept, undone by a 
 Rule: a project can be shared as a picture made on the device: a preview first, with or without the thumbnail and the progress, then the apps of the phone or a PNG file.
 
 - The preview comes, the switches draw it again (smaller without the thumbnail), and the file is a PNG 1080 px wide.
-
-### `test_project_size.py`
-
-Rule: a project made from a photo can choose its markers by size of area, from a photo of the whole coloring, with a threshold and a size you can correct.
-
-- Without a photo of the whole coloring no row has a size; the card says what to add.
-- The big circles are large areas; a threshold above their size makes them small; a tap on a size changes one row.
 
 
 [← detail-3.md](detail-3.md) · [detail-5.md →](detail-5.md)

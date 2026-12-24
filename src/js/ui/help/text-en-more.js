@@ -12,6 +12,7 @@ function helpMoreEN() {
   const a = [];
   a.push(['moon', 'Gestures, theme and shortcuts', `
     <ul><li><b>Long press</b> on a dot (or right click on a computer): stock +1 / −1, out of stock, shopping list, favorite, without opening the card.</li>
+    <li>⋯ › <b>Display</b>: Normal, or Large for larger text and buttons. This setting only applies to this device.</li>
     <li>⋯ › <b>Theme</b>: neon (black, bright colors), light or automatic (like the phone). This setting only applies to this device.</li>
     <li>On a computer: the <b>/</b> key puts the cursor in the search bar, and the ← → arrows move from one marker to the next.</li>
     <li>Once the app is installed on Android, a long press on its icon offers shortcuts: To buy, Out of stock, Color, Search.</li></ul>`]);

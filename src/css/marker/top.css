@@ -4,12 +4,12 @@
  * @file Head of the marker sheet: big dot, number, set name and status tag.
  */
 .mk-top{display:flex;gap:16px;align-items:center;padding:8px 16px 4px}
-.mk-top .dot{width:80px;flex:none;font-size:22px}
+.mk-top .dot{width:80px;flex:none;font-size:1.375rem}
 .mk-top .mkt{flex:1;min-width:0}
-.mk-top h3{font-size:23px;font-weight:700;letter-spacing:-.2px}
-.mk-top p{color:var(--mute);font-size:15px;margin-top:1px}
-.mk-top p.sm{font-size:13.5px}
+.mk-top h3{font-size:1.4375rem;font-weight:700;letter-spacing:-.2px}
+.mk-top p{color:var(--mute);font-size:1rem;margin-top:1px}
+.mk-top p.sm{font-size:.875rem}
 .tag{
-  display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--out);color:var(--out-ink);
+  display:inline-block;font-size:.875rem;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--out);color:var(--out-ink);
   margin-right:6px;vertical-align:1px
 }

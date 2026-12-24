@@ -47,6 +47,11 @@ def french_help(path):
     return path.startswith(config.FR_HELP)
 
 
+def tour_steps(path):
+    """Whether a file of src/js/ belongs to the steps of the guided tours."""
+    return path.startswith(config.TOUR_STEPS)
+
+
 def face_code(path):
     """Whether a file of src/js/ belongs to the « Visages » mode."""
     return path.startswith(config.FACE_CODE)

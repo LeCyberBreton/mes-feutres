@@ -28,7 +28,7 @@ A sheet that closes calls `dynDrop(prefix)` for its live rules (`closeLayer` doe
 3. A literal colour is acceptable only when it must not follow the theme: a white or black outline over a photo or a colour, a translucent shadow.
 4. Something that exists only in the dark theme goes in `src/css/theme/neon.css`, selected with `:root:not([data-theme="light"])`.
 5. A new token is defined in **both** token files, with a value that is readable in each theme.
-6. Check the result in both themes (the menu, « Thème »), and with the text size and « reduce motion » settings of the device.
+6. Check the result in both themes (the menu, « Thème »), and with the display « Grand » (at 390 and 320 px wide), the text size and « reduce motion » settings of the device.
 
 ## Classes and states
 
@@ -41,7 +41,8 @@ A sheet that closes calls `dynDrop(prefix)` for its live rules (`closeLayer` doe
 
 - Every control has a visible label or an `aria-label` written with `T()`.
 - Never rely on colour alone: a marker that is out of stock also shows a cross, a favourite also shows a star.
-- Keep a visible focus; keep touch targets large enough for a thumb.
+- Keep a visible focus; keep touch targets at least `var(--tap)` wide and high (44 px, more when the texts grow).
+- Write text sizes in `rem`, never in `px`, and never under `.875rem` (14 px): they follow the browser and the display « Grand ».
 - Respect `prefers-reduced-motion` (`base/motion.css` turns animations off).
 
 ## Files

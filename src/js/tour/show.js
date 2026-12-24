@@ -36,6 +36,7 @@ function tourRender(i) {
   $('.tour-bar i', c).className = dynPct('w', 'width', Math.round((i + 1) / n * 100));
   $('#tour-t', c).textContent = st.title;
   $('#tour-d', c).textContent = st.text;
+  tourSizes(c, !!st.size);
   $('[data-t="prev"]', c).hidden = i === 0;
   $('[data-t="skip"]', c).hidden = last;
   $('[data-t="next"]', c).textContent = st.ok || T('Suivant');
@@ -44,6 +45,16 @@ function tourRender(i) {
   if (el) tourReveal(el);
   tourPlace();
   try { $('[data-t="next"]', c).focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+}
+
+/**
+ * Shows or hides the choice of the display in the card.
+ * @param {Element} c - the card
+ * @param {boolean} on - whether the step offers it
+ */
+function tourSizes(c, on) {
+  $('.tour-szl', c).hidden = $('.tour-sz', c).hidden = !on;
+  $('.tour-sz', c).innerHTML = on ? sizeSegHTML() : '';
 }
 
 /**

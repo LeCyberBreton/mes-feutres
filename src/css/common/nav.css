@@ -3,8 +3,8 @@
 /**
  * @file Previous / next row at the bottom of a sheet.
  */
-.navrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 10px 14px;color:var(--mute);font-size:14.5px}
-.navrow button{padding:8px 10px;border-radius:12px;display:inline-flex;align-items:center;gap:4px}
+.navrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 10px 14px;color:var(--mute);font-size:.9375rem}
+.navrow button{min-height:var(--tap);padding:8px 10px;border-radius:12px;display:inline-flex;align-items:center;gap:4px}
 .navrow button:active{background:var(--soft)}
-.navrow .ic{width:18px;height:18px}
+.navrow .ic{width:1.125rem;height:1.125rem}
 .navrow button:disabled{opacity:.3;pointer-events:none}

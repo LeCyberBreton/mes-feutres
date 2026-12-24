@@ -7,20 +7,20 @@
 .dotb:active .dot{transform:scale(.93)}
 .dot{
   display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:var(--c);color:var(--t);font-weight:700;
-  font-size:clamp(11px,3.7vw,16px);font-variant-numeric:tabular-nums;letter-spacing:-.2px;box-shadow:inset 0 0 0 1.5px var(--ring);
+  font-size:clamp(14px,3.9vw,1.125rem);font-variant-numeric:tabular-nums;letter-spacing:-.2px;box-shadow:inset 0 0 0 1.5px var(--ring);
   transition:transform .08s
 }
 .dot.unk{background:var(--soft);color:var(--mute);box-shadow:none;border:2px dashed var(--dash)}
-.dot.out{opacity:.36;filter:grayscale(.5)}
+.dot.out:not(.unk){background:color-mix(in srgb,var(--c) 38%,var(--bg));color:var(--ink)}
 .dotb i{
   position:absolute;display:grid;place-items:center;border-radius:999px;font-style:normal;font-weight:700;line-height:1;border:2px solid var(--bg);
   pointer-events:none
 }
-.dotb .br{top:-6px;right:-6px;min-width:23px;height:23px;padding:0 5px;font-size:12px;background:var(--reserve);color:var(--reserve-ink)}
-.dotb .bo{top:-6px;right:-6px;width:23px;height:23px;font-size:15px;background:var(--out);color:var(--out-ink)}
-.dotb .bb{bottom:-5px;right:-5px;width:23px;height:23px;background:var(--accent);color:var(--accent-ink)}
-.dotb .bb .ic{width:12px;height:12px;stroke-width:2.4}
+.dotb .br{top:-6px;right:-6px;min-width:1.5rem;height:1.5rem;padding:0 4px;font-size:.875rem;background:var(--reserve);color:var(--reserve-ink)}
+.dotb .bo{top:-6px;right:-6px;width:1.5rem;height:1.5rem;font-size:1.125rem;background:var(--out);color:var(--out-ink)}
+.dotb .bb{bottom:-5px;right:-5px;width:1.5rem;height:1.5rem;background:var(--accent);color:var(--accent-ink)}
+.dotb .bb .ic{width:.8125rem;height:.8125rem;stroke-width:2.4}
 .ic.fill{fill:currentColor}
 .dotb{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-.dotb .bf{top:-6px;left:-6px;width:21px;height:21px;background:var(--fav);color:var(--fav-ink)}
-.dotb .bf .ic{width:11px;height:11px;stroke-width:1.5}
+.dotb .bf{top:-6px;left:-6px;width:1.375rem;height:1.375rem;background:var(--fav);color:var(--fav-ink)}
+.dotb .bf .ic{width:.75rem;height:.75rem;stroke-width:1.5}

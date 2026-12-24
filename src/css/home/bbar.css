@@ -3,24 +3,24 @@
 /**
  * @file The bottom bar of the home screen: Collection, Scanner (the large button), Courses and Menu.
  */
-:root{--bbh:64px}
+:root{--bbh:max(64px,4rem)}
 .bbar{
   position:fixed;left:50%;bottom:0;z-index:6;width:100%;max-width:640px;transform:translateX(-50%);height:calc(var(--bbh) + env(safe-area-inset-bottom));
   padding:0 8px env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:2px;
   background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line)
 }
 .bb{
-  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:54px;border-radius:16px;color:var(--mute);
-  font-size:11.5px;font-weight:650;line-height:1
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:calc(var(--bbh) - 8px);border-radius:16px;color:var(--mute);
+  font-size:clamp(14px,.875rem,4.1vw);font-weight:650;line-height:1
 }
-.bb .ic{width:24px;height:24px}
+.bb .ic{width:1.5rem;height:1.5rem}
 .bb:active{background:var(--soft)}
 .bb[aria-current=page]{color:var(--ink)}
 .bb>span{max-width:100%;padding:2px 0 1px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bb[aria-current=page]::after{content:"";position:absolute;bottom:2px;left:50%;width:18px;height:3px;margin-left:-9px;border-radius:2px;background:var(--accent)}
-.bbn{font-weight:700;font-variant-numeric:tabular-nums}
+.bbn{position:absolute;top:0;left:calc(50% + .625rem);padding:1px 5px;border-radius:999px;background:var(--soft);color:var(--ink);font-size:clamp(14px,.875rem,18px);line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums}
 .bbn:empty{display:none}
-.bbn.buy{display:inline-block;min-width:17px;padding:1px 4px;border-radius:9px;background:var(--accent);color:var(--accent-ink);font-size:10.5px}
+.bbn.buy{background:var(--accent);color:var(--accent-ink)}
 .bbn.buy:empty{display:none}
 body:has(.homesearch input:focus) :is(.bbar,.fab){display:none}
 @media (min-width:640px){

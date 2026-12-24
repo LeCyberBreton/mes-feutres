@@ -4,6 +4,7 @@
     "kind.js",
     "language.js",
     "theme.js",
+    "size.js",
     "quick.js"
   ]
 }

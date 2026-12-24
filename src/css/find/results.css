@@ -4,10 +4,10 @@
  * @file Find-by-colour sheet: sticky colour header, result list.
  */
 .fhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 0}
-.fhead h4{font-size:14px;letter-spacing:.1px;color:var(--mute);font-weight:700}
+.fhead h4{font-size:.875rem;letter-spacing:.1px;color:var(--mute);font-weight:700}
 .fstick{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line);padding-bottom:4px}
 .fres{padding-top:6px}
 .rg-ctl{padding:10px 16px 0}
 .rg-sp{height:8px}
-.seg.sm button{font-size:12.5px;padding:7px 2px}
+.seg.sm button{font-size:.875rem;padding:4px 2px}
 .nb.buy .dot{outline:2px dashed var(--dash);outline-offset:2px}

@@ -9,11 +9,11 @@ const assert = require('node:assert/strict');
 const { load } = require('./loader');
 const A = load();
 
-test('textOn returns white on dark colours and dark ink on light colours', () => {
+test('textOn returns white on dark colours and black on light colours', () => {
   assert.equal(A.textOn('000000'), '#FFFFFF');
   assert.equal(A.textOn('0000FF'), '#FFFFFF');
-  assert.equal(A.textOn('FFFFFF'), '#2A2522');
-  assert.equal(A.textOn('FFFF00'), '#2A2522');
+  assert.equal(A.textOn('FFFFFF'), '#000000');
+  assert.equal(A.textOn('FFFF00'), '#000000');
   assert.ok(A.lum('FFFFFF') > A.lum('808080') && A.lum('808080') > A.lum('000000'));
 });
 

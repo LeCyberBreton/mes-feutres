@@ -1,0 +1,9 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file The sizes: texts are in rem, so they follow the text size of the browser and the display « Grand »; --tap is the
+ * smallest side of what a finger touches (44 px, more when the texts grow).
+ */
+:root{--tap:clamp(44px,2.75rem,60px)}
+:root[data-size="big"]{font-size:130%}
+@media (max-width:344px){:root[data-size="big"]{font-size:118%;--tap:46px}}

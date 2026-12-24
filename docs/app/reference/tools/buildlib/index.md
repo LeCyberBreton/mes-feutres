@@ -6,7 +6,7 @@ The build of Mes feutres: reads the sources (src/), assembles the single-file pa
 
 ## Sub-folders
 
-- [`sources/`](sources/index.md) — Reads the sources of the application: JavaScript, CSS, catalogue and English dictionary. *(6 files, 20 items)*
+- [`sources/`](sources/index.md) — Reads the sources of the application: JavaScript, CSS, catalogue and English dictionary. *(6 files, 22 items)*
 - [`page/`](page/index.md) — Assembling the page: templates, head tags, manifest and service worker. *(7 files, 17 items)*
 - [`outputs/`](outputs/index.md) — The two outputs of the build: standalone folder with its zip, public site. *(3 files, 5 items)*
 

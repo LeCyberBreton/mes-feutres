@@ -5,17 +5,6 @@
  */
 
 /**
- * The dot the tour talks about: one with a small sign on it if there is one, and never an épuisé
- * one.
- * @returns {?Element}
- */
-function tourDot() {
-  const L = layers[0], root = L && L.kind === 'product' ? L.el : document;
-  const all = $$('.dotb[data-act="mk"]', root), ok = all.filter(b => !$('.dot.out', b));
-  return ok.find(b => $('.br', b)) || ok[0] || all[0] || null;
-}
-
-/**
  * The steps of a tour: the scene the app must be in, the real control to outline, the title and the text.
  * @param {string} [theme] - "a4", "ranges" or "shop" for a tour on one theme; the first discovery otherwise
  * @returns {Array<Object>}
@@ -33,7 +22,7 @@ function tourStepsMain() {
   const card = tourQ('.pcard'), P = card && M.pmap[card.dataset.pid];
   const hasDot = !!(P && P.sets[0] && P.sets[0].list.length);
   const A = [];
-  A.push({ scene: 'home', ok: T('Commencer'),
+  A.push({ scene: 'home', size: true, ok: T('Commencer'),
     title: T('Bienvenue dans Mes feutres'),
     text: T('Ton carnet de feutres de coloriage : numéros, couleurs, réserve et courses. Cette visite dure une minute et ne modifie rien.') });
   A.push({ scene: 'home', el: () => tourQ('.bbar'),

@@ -95,4 +95,4 @@ White balance with a reference white (what a tap on something white does).
 - with a grey white, greys stay grey
 
 
-[← index.md](index.md) · [detail-2.md →](detail-2.md)
+[← index-2.md](index-2.md) · [detail-2.md →](detail-2.md)

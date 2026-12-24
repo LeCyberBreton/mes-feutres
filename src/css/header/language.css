@@ -6,15 +6,14 @@
 .statrow{display:flex;align-items:center;gap:10px;margin-top:8px}
 .statrow .stat{flex:1;min-width:0;margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .langbtn{
-  flex:none;display:inline-flex;align-items:center;gap:5px;height:26px;margin:-4px 0;padding:0 11px 0 8px;border-radius:13px;background:var(--soft);
-  color:var(--ink);font-size:12px;font-weight:700;letter-spacing:.3px
+  flex:none;display:inline-flex;align-items:center;gap:5px;height:var(--tap);margin:-6px 0;padding:0 14px 0 10px;border-radius:999px;background:var(--soft);
+  color:var(--ink);font-size:.875rem;font-weight:700;letter-spacing:.3px
 }
-.langbtn .ic{width:15px;height:15px}
+.langbtn .ic{width:1.125rem;height:1.125rem}
 .langbtn:active{filter:brightness(.94)}
 .sh-title .langbtn{margin:0 2px 0 0}
 @media (max-width:344px){
-  .title h1{font-size:24px}
+  .title h1{font-size:1.5rem}
   .title{gap:6px}
-  .top-row .ibtn{width:40px;height:40px}
   .top-row{gap:2px}
 }

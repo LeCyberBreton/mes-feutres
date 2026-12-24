@@ -2,6 +2,25 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.52 — 2026-12-24
+
+### Ajouté
+- **Affichage « Grand »** (Menu › Affichage) : textes et boutons agrandis d’environ 30 %, quatre pastilles par ligne. La visite de départ le propose aussi. Le choix reste sur l’appareil.
+
+### Modifié
+- **Textes plus grands partout** : plus aucun texte courant sous 14 px, et les textes à lire passent à 16 px. L’appli suit aussi la taille de texte réglée dans le navigateur.
+- **Boutons plus faciles à toucher** : au moins 44 px, y compris − et + dans « À racheter ».
+- **Numéros plus lisibles** : en noir ou en blanc selon la couleur du feutre. Un feutre épuisé pâlit et garde sa croix, mais son numéro reste net.
+- **Messages plus longs à l’écran** : 5 secondes, et 12 secondes quand on peut annuler.
+- Sur téléphone, le nom du feutre d’un projet passe sous sa pastille, sur toute la largeur.
+
+### Corrigé
+- Le retour du navigateur pouvait quitter l’appli quand une fenêtre s’ouvrait juste après la fermeture d’une autre.
+
+### Sous le capot
+- Tailles de texte en `rem`, taille minimale d’une cible dans `--tap` (`base/size.css`), réglage `feutres-size` (`ui/menu/size.js`).
+- Textes des visites guidées dans `visite.js`, chargé au départ d’une visite et gardé hors connexion : la page publique perd environ 11 Ko.
+
 ## 2.51 — 2026-12-24
 
 ### Supprimé

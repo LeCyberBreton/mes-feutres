@@ -25,7 +25,7 @@ CIELAB and the CIEDE2000 distance, against the published reference pairs.
 
 Colour vocabulary and display helpers: contrast, lightness shift, names and families.
 
-- textOn returns white on dark colours and dark ink on light colours
+- textOn returns white on dark colours and black on light colours
 - shiftL lightens or darkens and stays inside 3..97 %
 - colorName gives the plain-language name, in French
 - every colour belongs to one of the known families, and the sort key orders hues
