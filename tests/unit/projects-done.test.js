@@ -43,3 +43,11 @@ test('« À la table » lists the markers in the order of the boxes', () => {
   const p = { id: 'p', a: 1, m: 3, g: 'acrylic', p: [nums[2], nums[0], nums[1]].map((n, k) => [A.markerByKey('gn-360:' + n).color.replace('#', ''), 'gn-360:' + n, null, null, k + 1]) };
   assert.deepEqual(A.pjTableRows(p).map(r => r.use.m.num), nums);
 });
+
+test('a small card says « 7 sur 18 », the wide one adds « coloriées », and a project not started its number of colours', () => {
+  const p = { id: 'p', n: 'Bateau', p: Array.from({ length: 18 }, (_, i) => ['AABBCC', '', i, i]), dn: {} };
+  assert.match(A.pjCard(p), /<small>18 couleurs<\/small>/);
+  for (let i = 0; i < 7; i++) p.dn[i + ',' + i] = 1;
+  assert.match(A.pjCard(p), /<small>7 sur 18<\/small>/);
+  assert.match(A.pjCard(p, 'pj-go'), /<small>7 sur 18 coloriées<\/small>/);
+});

@@ -2,7 +2,9 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
-### `load.js` (continued)
+### `load.js`
+
+Reading a photo file: canvas, colour detection and thumbnail.
 
 - **`PJ_THUMB`** — The longest sides tried for the thumbnail kept with a project (the largest that fits first), and the most characters its data URL may have.
 - **`pjThumb(cv)`** → `string` — The thumbnail kept with a project: a JPEG as large as the budget allows, so that it can be enlarged later.
@@ -90,9 +92,5 @@ Layer kind « proj » and the writers of the project.
   - `L` `Layer` — the sheet of the project
   - `patch` `Object` — fields of the project
   - `msg` `string` — message (none: no undo)
-- **`pjText(p, rows, only)`** → `string` — The project as text to copy.
-  - `p` `Object` — the project
-  - `rows` `Array` — rows from pjRows()
-  - `only` `boolean` — only what has to be bought
 
 [← detail-2.md](detail-2.md) · [detail-4.md →](detail-4.md)

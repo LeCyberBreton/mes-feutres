@@ -50,6 +50,17 @@ class HomeNav(helpers.AppCase):
         page.wait_for_selector('.sheet input[data-in="pjname"]')
         self.assertEqual(page.input_value('.sheet input[data-in="pjname"]'), 'Le chat de Martin')
 
+    def test_the_progress_under_a_thumbnail_is_never_cut(self):
+        """« 45 sur 99 » fits under the small cards, on an ordinary and a narrow phone, in both displays."""
+        many = [['AABBCC', '', i, i] for i in range(99)]
+        projects = dict(PROJECTS, c={'n': 'Bateau', 'st': 0, 'at': 3, 'p': many, 'dn': {'%d,%d' % (i, i): 1 for i in range(45)}})
+        for size in ((390, 844), (320, 640)):
+            page = self.open_page(nb=helpers.notebook(j=projects), section=None, size=size)
+            for display in ('normal', 'big'):
+                page.evaluate('d => { document.documentElement.dataset.size = d; }', display)
+                self.assertEqual(page.locator('.pj-scroll small').all_inner_texts(), ['18 couleurs', '45 sur 99'])
+                self.assertEqual(page.eval_on_selector_all('.pj-scroll small', 'l => l.filter(e => e.scrollWidth > e.clientWidth).length'), 0, (size, display))
+
     def test_the_shortcut_to_the_search_shows_feutres(self):
         """?go=search (a shortcut of the installed app) puts the cursor in the search field, which is not on Accueil."""
         page = self.open_page(section=None)

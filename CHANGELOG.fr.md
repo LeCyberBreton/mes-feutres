@@ -2,6 +2,11 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.55 — 2026-12-24
+
+### Modifié
+- **Avancement sur les cartes de projets** : sous chaque miniature de « Mes autres projets », « 7 sur 18 » s’affiche en entier. Le texte était coupé (« 7 sur 18 col… »). « Continuer » garde la phrase complète.
+
 ## 2.54 — 2026-12-24
 
 ### Ajouté

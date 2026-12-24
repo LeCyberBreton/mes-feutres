@@ -4,6 +4,7 @@
 
 ### `projects-solution.test.js` (continued)
 
+- the picture goes just after the white page and the numbers are taken away
 - the bare solution loses the frame, the outlines, the zone numbers and the legend numbers, and keeps the picture and the names
 - the numbers of the zones come back on the solution, black on light colours and white on dark ones
 - black or white, a number has a contrast of 4.5 or more on every grey
@@ -93,6 +94,5 @@ Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, i
 - plural follows French (0 and 1 are singular) and English (only 1) rules
 - r2 rounds to two decimals; fmtNum formats with the language of the page
 - rid gives distinct ids starting with u
-- hostOf returns the host without www, or the text itself when it is not a URL
 
 [← detail-9.md](detail-9.md) · [detail-11.md →](detail-11.md)

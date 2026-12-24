@@ -11,4 +11,4 @@ Every file of the application is described here: what the folder is for, what ea
 - [data](data/index.md) — The catalogue of markers and the English dictionary *(66 files, 0 items)*
 - [html](html/index.md) — The page templates the build fills in *(5 files, 7 items)*
 - [tools](tools/index.md) — The build and the maintenance tools (and build.py at the root) *(76 files, 240 items)*
-- [tests](tests/index.md) — The unit, structure and end-to-end tests *(163 files, 714 items)*
+- [tests](tests/index.md) — The unit, structure and end-to-end tests *(163 files, 716 items)*
