@@ -89,7 +89,7 @@ Unit tests (node:test): the application files are loaded in Node and single func
 - [`projects-solution.test.js`](detail-9.md) — The solution of a page: the painted label map, its place on the page, and its numbers.
 - [`projects-warp-lock.test.js`](detail-10.md) — Straightening with A4 proportions: the zone fitted, a corner slid along the diagonal, the zone moved.
 - [`ui-bottombar.test.js`](detail-10.md) — The bottom bar of the home screen: its four buttons and the handlers behind them.
-- [`ui-home-tabs.test.js`](detail-10.md) — The title of the home screen and the switch between the collection and the projects.
+- [`ui-home-tabs.test.js`](detail-10.md) — The title of the home screen and the switch between Accueil and Feutres.
 - [`ui-install.test.js`](detail-10.md) — Installing on a phone: which browser it is, when the invitation shows, and the steps that go with it.
 - [`ui-size.test.js`](detail-10.md) — Reading in comfort: a number is readable on every colour of the catalogue, and the display « Grand » is kept.
 - [`ui-update.test.js`](detail-10.md) — The « new version available » banner: when it is offered, only once, and what its two buttons do.

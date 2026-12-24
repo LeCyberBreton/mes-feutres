@@ -25,7 +25,7 @@ End-to-end tests: the public site is built, served on a local port and driven in
 - [`test_english_file.py`](detail-2.md) — Rule: the English translations are a file (en.js) that the public site loads only for readers whose language is English, or when they switch to English.
 - [`test_guide_file.py`](detail-2.md) — Rule: the public site serves the French guide as a file (guide-fr.js), fetched the first time the guide opens and kept by the service worker for offline use; the page itself no longer holds it.
 - [`test_kinds.py`](detail-2.md) — Rule: a project proposes the ranges (acrylic, alcohol, gel) you tick, one at least, glitter apart; the kind of a product can be changed.
-- [`test_home_nav.py`](detail-2.md) — Rule: the bottom bar is the only navigation (Projets, Collection, À racheter, Menu, with their numbers), and the picture button of Projets loads a picture, then asks what to make of it.
+- [`test_home_nav.py`](detail-2.md) — Rule: the bottom bar is the only navigation (Accueil, Feutres, Courses, Menu); Accueil always offers three large choices, then the project to go on with, then the others.
 - [`test_page_a4.py`](detail-3.md) — Rule: « Ma photo mystère » turns a photo into a numbered page, which can be saved as a PDF or an SVG and kept as a project.
 - [`test_page_a4_buy.py`](detail-3.md) — Rule: the markers of a page project that are épuisé go on the shopping list from one button at the top of the project.
 - [`test_page_a4_faces.py`](detail-3.md) — « Ma photo mystère », mode « Visages »: its place, its 99 colours, its file loaded at the first use, the faces told on the result.

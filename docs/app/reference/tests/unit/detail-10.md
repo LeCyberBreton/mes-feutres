@@ -24,18 +24,18 @@ Straightening with A4 proportions: the zone fitted, a corner slid along the diag
 
 The bottom bar of the home screen: its four buttons and the handlers behind them.
 
-- the bar has Projets, Collection, À racheter and Menu, in that order, and no Scanner
-- each section shows its number: projects, sets, markers to buy
-- every button of the bar has a handler, and the button of Projets too
+- the bar has Accueil, Feutres, Courses and Menu, in that order, and no Scanner
+- only Courses shows a number: the markers to buy
+- every button of the bar has a handler, and the choices of Accueil too
 - the bar is a labelled navigation
 - in English the bar speaks English
 
 ### `ui-home-tabs.test.js`
 
-The title of the home screen and the switch between the collection and the projects.
+The title of the home screen and the switch between Accueil and Feutres.
 
 - the title is the mark, then « Mes » and « feutres » as two words
-- the app opens on the projects
+- the app opens on Accueil
 - the sections have a handler, and a search always shows the collection
 - in English the title speaks English
 - the counters keep their three buttons

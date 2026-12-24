@@ -5,8 +5,6 @@
  */
 
 Object.assign(IN, {
-  /** A photo chosen to start a project. */
-  pjfile(el) { const f = el.files && el.files[0]; el.value = ''; if (f) pjStart(f); },
   /** Project name field. */
   pjname(el) { const L = layerOf(el), p = L && pjGet(L.props.id); if (!p) return; const v = el.value.trim().slice(0, 80); if (v !== (p.n || '')) change({ j: { [p.id]: { n: v } } }); },
   /** Project notes field. */

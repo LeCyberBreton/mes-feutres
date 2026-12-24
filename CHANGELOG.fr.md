@@ -2,6 +2,20 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.53 — 2026-12-24
+
+### Ajouté
+- **Accueil « Que veux-tu faire ? »** : trois grands choix toujours présents, trouver les feutres d’un coloriage, transformer ma photo en coloriage, voir mes feutres.
+- **Continuer** : le dernier projet non terminé et son avancement (« 7 sur 18 coloriées »), avant les autres projets.
+
+### Modifié
+- **Barre du bas** : Accueil, Feutres, Courses et Menu remplacent Projets, Collection, À racheter et Menu. Seul « Courses » garde un nombre.
+- La recherche, les trois compteurs et le bouton + sont dans « Feutres ».
+- La première visite guidée se termine sur l’accueil.
+
+### Supprimé
+- Le bouton image et sa question « Que faire de cette image ? » : les deux usages sont directement sur l’accueil.
+
 ## 2.52 — 2026-12-24
 
 ### Ajouté

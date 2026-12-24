@@ -54,14 +54,19 @@ Handlers are registered as `ACT.name = function …` and `IN.name = …`, groupe
 
 ## Home screen
 
-`home/skeleton.js` writes the fixed structure once; `renderHome()` (`home/render.js`) fills its regions: the title (`home/brand.js`: mark, word-mark), the three counters drawn as pills (épuisés, en réserve, à racheter), then, for the section that is shown (`ui.tab`, `col` or `pro`; a search always shows the collection, see `homeTab()`), either the tour invitation, the backup reminder and the product cards grouped by brand (collection) or the call to action and the grid of projects (projects). The bottom bar (`bottombar.js`: Projets · Collection · À racheter · Menu) is the only navigation: `bbarSync()` writes the number of projects, of sets and of markers to buy, and marks the section shown with `aria-current`. `body[data-tab]` mirrors the section so that the style sheet shows the right add button: `+` (a new set) on the collection, the picture button on the projects. That one (`ACT.pjadd`) opens the photo chooser, then the sheet `pjnew` (`projects/new.js`), which asks what to make of the picture: find the markers of a printed colour chart (`pjStart`) or an A4 page (`paLoad` in the sheet `pa`).
+`home/skeleton.js` writes the fixed structure once; `renderHome()` (`home/render.js`) fills its regions for the section that is shown (`ui.tab`; a search always shows the markers, see `homeTab()`):
+
+- **Accueil** (`pro`, when the app opens; `projects/home.js`): « Que veux-tu faire ? » and three large choices, always there (find the markers of a coloring page, `ACT.pjfind`; turn a photo into a page, `ACT.pa`; see the markers), then « Continuer » with the newest project that is not finished and how far it is, then the other projects.
+- **Feutres** (`col`): the search, the three counters (épuisés, en réserve, à racheter), the tour invitation, the backup reminder, the product cards grouped by brand and the round `+` button (a new set).
+
+The bottom bar (`bottombar.js`: Accueil · Feutres · Courses · Menu) is the only navigation: `bbarSync()` writes the number of markers to buy and marks the section with `aria-current`. `body[data-tab]` mirrors the section, so that the style sheet hides on Accueil what belongs to Feutres.
 
 ## Other screen services
 
 - `toast(message, undo)`: a message at the bottom, with an optional « Annuler » button.
 - `head(title, sub, extra)`: the header shared by the sheets (grab bar, title, close button).
 - `ui/update/`: the « new version available » banner (see [build and offline use](build-and-pwa.md)).
-- `tour/`: the guided tours outline real controls and never change the data: the discovery of the app (`steps.js`) and one tour by theme (`steps-a4.js`, `steps-ranges.js`, `steps-shop.js`), chosen from Menu › Visites guidées (`choose.js`). A step names the scene it needs (`scene.js`: home, product, marker, projects, pa, pa-size, proj, editset, sup); a step whose control is not there is passed.
+- `tour/`: the guided tours outline real controls and never change the data: the discovery of the app (`steps.js`) and one tour by theme (`steps-a4.js`, `steps-ranges.js`, `steps-shop.js`), chosen from Menu › Visites guidées (`choose.js`). A step names the scene it needs (`scene.js`: home, col, product, marker, projects, pa, pa-size, proj, editset, sup); a step whose control is not there is passed.
 
 ## Writing markup
 

@@ -14,7 +14,7 @@ function renderHomeBody() {
 function renderHome() {
   const t = totals(), pro = homeTab() === 'pro';
   document.body.dataset.tab = pro ? 'pro' : 'col';
-  bbarSync(homeTab(), { pro: pjAll().length, sets: M.prods.reduce((n, P) => n + P.sets.length, 0), cart: t.cart });
+  bbarSync(homeTab(), t.cart);
   setR(document, 'tiles', tilesHTML(t));
   setR(document, 'inst', instCardHTML());
   setR(document, 'tour', pro ? '' : tourInviteHTML());

@@ -22,7 +22,7 @@ function helpToolsEN() {
     <p class="tip">For a faithful photo: daylight, no flash, camera held flat.</p>`]);
   a.push(['camera', 'Finding the markers for a coloring page', `
     <p>Many coloring pages have a <b>palette of color dots</b> printed above the drawing. Take a photo of it: the app reads the colors and looks, across <b>all your sets</b>, for the markers that come closest.</p>
-    <ul><li>In <b>Projects</b> (bottom bar), tap the picture button, take or pick a photo, then « Find the markers for a coloring page » (or ⋯ › Photo of a color chart).</li>
+    <ul><li>In <b>Home</b> (bottom bar), tap “Find the markers for a coloring page”, then take or pick a photo (or ⋯ › Photo of a color chart).</li>
     <li>Each dot that is found gets a suggested marker, with how close it is. If the closest one is <b>out of stock</b>, the app suggests the one you still have.</li>
     <li><b>⇄</b> picks another marker, <b>✕</b> removes a color, and tapping the photo adds a dot that was missed.</li>
     <li><b>Color reading</b>, under the project name: <b>Auto</b> takes the paper as white and corrects the lamp and the shadows, <b>Manual</b> lets you tap something white on the photo, <b>None</b> keeps the camera’s colors. For a screenshot or a PDF, choose <b>Screenshot</b>: the colors are exact. These settings only work while the photo is open. For a project made with <b>My mystery photo</b>, it shows the numbered palette of the page, and the blank page is shown at the top of the project, ready to be saved again.</li>
@@ -33,7 +33,7 @@ function helpToolsEN() {
     <p>On a marker’s card, <b>Similar colors</b> shows its neighbors in all your sets.</p>
     <p class="tip">For a faithful reading: daylight, no flash, page held flat. The photo is analyzed on your phone and is not sent anywhere.</p>`]);
   a.push(['palette', 'My mystery photo', `
-    <p>A photo becomes a numbered page to color with your markers, ready to print. In <b>Projects</b>, tap the picture button, choose a photo, then <b>My mystery photo</b>.</p>
+    <p>A photo becomes a numbered page to color with your markers, ready to print. In <b>Home</b>, tap <b>Turn my photo into a coloring page</b>, then choose a photo.</p>
     <ul><li>The photo comes first, then <b>Detail</b> and <b>Number of colors</b>; the rest (ranges, orientation, mystery coloring, stock) is folded under <b>More options</b>, summed up in one line. The round button chooses the photo, then <b>creates the page</b>. Your last settings come back for the next page; <b>Default settings</b> clears them.</li>
     <li><b>Straighten</b>: in <b>Free</b>, drag the 4 corners onto the edges of the picture; in <b>A4 portrait</b> or <b>A4 landscape</b>, frame a zone with the proportions of a sheet.</li>
     <li><b>Detail</b>: from <b>Normal</b> to <b>Ultra</b>, more and more detail and smaller digits (have a magnifier at hand). <b>Stained glass</b> suits drawings with black outlines. <b>Faces</b> finds the faces on your phone, gives them most of the colors and simplifies the background; irises, pupils and teeth keep a marker of their own, and the small circle without a number in the eye stays white: it is the reflection that brings the look to life. For softer skin, tick several ranges: there are more skin tones then. The larger the face on the page, the more detail it gets: crop with <b>Straighten</b>.</li>

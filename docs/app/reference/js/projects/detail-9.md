@@ -2,8 +2,16 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
-### `page-a4-proj-tone.js` (continued)
+### `page-a4-proj-tone.js`
 
+The tone of the lines of a page project, changed after it was saved: the project keeps the tone (`ik`), and the page kept on the device (SVG, PDF, solution) and the thumbnail follow it, also after « Annuler ». Pages made before 2.35 keep their black lines.
+
+- **`paProjToneHTML(p, pg)`** → `string` — The tone swatches above the page of a project ("" while the page is read or when it is elsewhere), or the line that says why the tone cannot change.
+  - `p` `Object` — the project
+  - `pg` `?(Object|number)` — the page kept on the device
+- **`paProjToneSync(L, p)`** — Brings the page kept on the device to the look of its project (tone, numbers of the white zones): SVG, PDF and solution rewritten (same PDF length), kept again; the thumbnail is made again once the page is shown (pg.thumb).
+  - `L` `Layer` — the sheet « proj »
+  - `p` `Object` — the project
 - **`paProjThumb(L, p)`** — Makes the thumbnail of the project again from the page shown, once it is drawn (after a change of tone).
   - `L` `Layer` — the sheet « proj »
   - `p` `Object` — the project
@@ -83,16 +91,5 @@ The switch « hide the numbers of the white zones » above a page, and the choic
   - `act` `string` — action of the switch (« pawn » before the project, « pjwn » in the project)
 - **`ACT.pawn(t, L)`** — Hides or shows the numbers of the white zones of the page just computed.
 
-### `page-a4-fab.js`
-
-The floating button of the A4 page: in the settings, « Choisir une photo » then « Calculer la page »; on the result, ✓ to check the sharing out of the markers, then the floppy disk that saves the project and opens it; and the arrow back to the settings.
-
-- **`paFabHTML(p)`** → `string` — The floating button of the sheet, for its current step ("" when there is none).
-  - `p` `Object` — the props of the sheet
-- **`paBackHTML(p)`** → `string` — The arrow at the top left of the result: back to the settings, the photo kept.
-  - `p` `Object` — the props of the sheet
-- **`paSave(L)`** — Saves the page as a project, then closes the sheet and opens the project (once the page is kept on the device, so the project shows it at once). Refused while the page is made again or while the markers wait to be shared out.
-  - `L` `Object` — the layer of the sheet
-- **`ACT.paproj(t, L)`** — Saves the page as a project and opens it.
 
 [← detail-8.md](detail-8.md) · [detail-10.md →](detail-10.md)

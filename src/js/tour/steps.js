@@ -27,14 +27,14 @@ function tourStepsMain() {
     text: T('Ton carnet de feutres de coloriage : numéros, couleurs, réserve et courses. Cette visite dure une minute et ne modifie rien.') });
   A.push({ scene: 'home', el: () => tourQ('.bbar'),
     title: T('Tout part de la barre du bas'),
-    text: T('Projets, Collection, À racheter et Menu. Les chiffres comptent tes projets, tes coffrets et les feutres à racheter.') });
-  A.push({ scene: 'home', el: () => tourQ('.homesearch'),
+    text: T('Accueil pour commencer, Feutres pour ta collection, Courses pour ce qu’il faut acheter, et Menu pour le reste.') });
+  A.push({ scene: 'col', el: () => tourQ('.homesearch'),
     title: T('Retrouve un feutre'),
     text: T('Tape un numéro, une couleur (« bleu ») ou un mot de tes notes : la recherche parcourt tous tes coffrets. La palette, à droite, classe tes feutres selon une couleur choisie ou photographiée.') });
-  A.push({ scene: 'home', el: () => tourQ('[data-r="tiles"]'),
+  A.push({ scene: 'col', el: () => tourQ('[data-r="tiles"]'),
     title: T('Ton stock d’un coup d’œil'),
     text: T('Épuisés, en réserve, à racheter : ces trois pastilles comptent tous tes coffrets. Touches-en une pour voir la liste.') });
-  if (card) A.push({ scene: 'home', el: () => tourQ('.pcard'),
+  if (card) A.push({ scene: 'col', el: () => tourQ('.pcard'),
     title: T('Un produit, ses coffrets'),
     text: T('Touche une carte pour voir toutes les pastilles de ses coffrets. La visite en ouvre une pour toi.') });
   if (hasDot) {
@@ -51,9 +51,9 @@ function tourStepsMain() {
       title: T('Une note par feutre'),
       text: T('Écris ce que tu veux : elle s’enregistre toute seule et la recherche la retrouve. Dessous, « Couleurs proches » montre ses voisins dans tous tes coffrets.') });
   }
-  A.push({ scene: 'projects', el: () => tourQ('.fab-pj'),
-    title: T('Une image, deux usages'),
-    text: T('Dans Projets, ce bouton charge une image ou une photo. Choisis ensuite : trouver les feutres d’un coloriage (l’appli lit la palette imprimée et cherche les plus proches dans tous tes coffrets) ou en faire une page A4 numérotée à colorier. Des visites par thème l’expliquent (Menu › Visites guidées).') });
+  A.push({ scene: 'projects', el: () => tourQ('.pj-ask'),
+    title: T('Trois grands choix'),
+    text: T('Sur l’accueil : trouver les feutres d’un coloriage à partir d’une photo de sa palette, transformer ta photo en coloriage numéroté, ou voir tes feutres. Dessous, « Continuer » rouvre ton dernier projet.') });
   A.push({ scene: 'home', el: () => tourQ('.bbar [data-k="cart"]'),
     title: T('Ta liste de courses'),
     text: T('Les feutres épuisés et ceux à racheter s’y retrouvent, avec quantité, prix et lien. « Acheté » remet ta réserve à jour, et tu peux partager la liste.') });

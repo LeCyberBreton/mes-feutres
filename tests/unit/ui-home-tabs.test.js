@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file The title of the home screen and the switch between the collection and the projects.
+ * @file The title of the home screen and the switch between Accueil and Feutres.
  */
 'use strict';
 const test = require('node:test');
@@ -16,7 +16,7 @@ test('the title is the mark, then « Mes » and « feutres » as two words', () 
   assert.equal((h.match(/<circle class="d\d"/g) || []).length, 6);
 });
 
-test('the app opens on the projects', () => {
+test('the app opens on Accueil', () => {
   assert.equal(load().ui.tab, 'pro');
 });
 

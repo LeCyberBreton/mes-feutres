@@ -6,7 +6,7 @@ Projects built from a photo, and the calibration of your own markers (« Mesurer
 
 ## Files
 
-- `home.css` — Projects on the home screen: call-to-action card, strip of thumbnails.
+- `home.css` — Projects on the home screen: the three choices, « Continuer », the other projects.
 - `sheet.css` — Project sheet: photo with rings, zoom bar, name, colour rows and needs.
 - `read.css` — The card « Lecture des couleurs » of a project: the summary line, the two choices and the explanation.
 - `compare.css` — The « Hésitation » line under a colour and the sheet « Comparer ».

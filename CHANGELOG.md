@@ -2,6 +2,20 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.53 — 2026-12-24
+
+### Added
+- **Home screen “What would you like to do?”**: three big choices, always there: find the markers for a coloring page, turn my photo into a coloring page, see my markers.
+- **Continue**: the last unfinished project and how far it is (“7 of 18 colored”), before the other projects.
+
+### Changed
+- **Bottom bar**: Home, Markers, Shopping and Menu replace Projects, Collection, Shopping list and Menu. Only “Shopping” keeps a number.
+- The search, the three counters and the + button are in “Markers”.
+- The first guided tour ends on the home screen.
+
+### Removed
+- The picture button and its question “What to do with this picture?”: both uses are now directly on the home screen.
+
 ## 2.52 — 2026-12-24
 
 ### Added

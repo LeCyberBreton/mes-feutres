@@ -34,8 +34,8 @@ Handlers for navigation: open a sheet, close, tiles, language.
 - **`ACT.bkopen()`** — Opens the backup sheet.
 - **`ACT.tile(t)`** — Opens the list behind a home tile (data-k: out, res or cart).
 - **`ACT.find()`** — Opens « Trouver par couleur ».
-- **`ACT.tab(t)`** — Bottom bar « Projets » or « Collection » (data-k: pro or col): clears the search, shows the section, back to the top.
-- **`ACT.pjadd()`** — The button of the Projets page: chooses a picture, then what to do with it.
+- **`ACT.tab(t)`** — « Accueil » or « Feutres », in the bottom bar and on the home screen (data-k: pro or col): clears the search, shows the section, back to the top.
+- **`ACT.pjfind()`** — « Trouver les feutres d’un coloriage »: opens the photo chooser.
 - **`ACT.lang()`** — Opens the language menu.
 - **`ACT.mi(t, L)`** — Closes the menu and runs the action of the item that was touched (data-i).
 - **`ACT.newset()`** — Opens the « new set » form, then the sheet of the new product.

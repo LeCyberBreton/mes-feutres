@@ -4,6 +4,19 @@
 
 ### `share-draw.js` (continued)
 
+- **`pjShareText(c, s, x, y, w)`** — Writes a text cut to a width, with « … » when it is too long.
+  - `c` `CanvasRenderingContext2D` — the context
+  - `s` `string` — the text
+  - `x` `number` — left
+  - `y` `number` — baseline
+  - `w` `number` — the widest it may be
+- **`pjShareLine(c, l, x, y, w, h)`** — Draws one line: the number in its badge (the colour read, for a photo), the marker in its colour, its name and set.
+  - `c` `CanvasRenderingContext2D` — the context
+  - `l` `Object` — a line from pjShareLines
+  - `x` `number` — left
+  - `y` `number` — top
+  - `w` `number` — width of the column
+  - `h` `number` — height of the line
 - **`pjShareDraw(p, rows, pic, prog)`** → `HTMLCanvasElement` — The picture of a project, on a new canvas.
   - `p` `Object` — the project
   - `rows` `Array` — rows from pjRows()
@@ -51,7 +64,6 @@ Layer kind « pjbuy » : the sets of the catalogue to buy to cover a project.
 
 Input handlers of the project sheet.
 
-- **`IN.pjfile(el)`** — A photo chosen to start a project.
 - **`IN.pjname(el)`** — Project name field.
 - **`IN.pjnotes(el)`** — Project notes field.
 
@@ -80,18 +92,6 @@ Input handlers of the project sheet.
   - `p` `Object` — the props of the sheet
 - **`paFileName(ext)`** → `string` — A file name for the page: the language and today's date.
   - `ext` `string` — "pdf" or "svg"
-
-### `page-a4-gam.js`
-
-« Ma photo mystère » : the card « Gammes à combiner » of the settings (several kinds of markers on one page).
-
-- **`paDuo(kinds)`** → `string[]` — Gel and acrylic together when you have both: two opaque inks that go well on one page, and twice as many shades for the gradients. Any other choice of ranges stays as it is.
-  - `kinds` `string[]` — values of MKINDS
-- **`paStartKinds()`** → `string[]` — The kinds a new page starts with: those of the latest project that combines some, else its single kind; gel or acrylic alone becomes both (paDuo).
-- **`paGammesHTML(p)`** → `string` — The card of the settings: a switch for each kind of marker you have, and the glitter option; nothing when you have one kind and no glitter set.
-  - `p` `Object` — the props of the sheet (kinds, touch)
-- **`ACT.pagam(t, L)`** — Adds a range to the page, or takes it out (one at least stays).
-- **`ACT.patouch(t, L)`** — Switches the option « Pailleté en touches » of the page.
 
 
 [← detail-4.md](detail-4.md) · [detail-6.md →](detail-6.md)

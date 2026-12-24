@@ -29,15 +29,15 @@ Object.assign(ACT, {
   tile(t) { const k = t.dataset.k; if (k === 'cart') openLayer('cart'); else openLayer('list', { mode: k }); },
   /** Opens « Trouver par couleur ». */
   find() { openLayer('find', {}); },
-  /** Bottom bar « Projets » or « Collection » (data-k: pro or col): clears the search, shows the section, back to the top. */
+  /** « Accueil » or « Feutres », in the bottom bar and on the home screen (data-k: pro or col): clears the search, shows the section, back to the top. */
   tab(t) {
     const q = $('[data-in="hq"]');
     if (q && q.value) q.value = '';
     ui.hq = ''; ui.tab = t.dataset.k === 'pro' ? 'pro' : 'col'; renderHome();
     window.scrollTo({ top: 0 });
   },
-  /** The button of the Projets page: chooses a picture, then what to do with it. */
-  pjadd() { pickImage(f => openLayer('pjnew', { file: f })); },
+  /** « Trouver les feutres d’un coloriage »: opens the photo chooser. */
+  pjfind() { pjPick(); },
   /** Opens the language menu. */
   lang() { openLangMenu(); },
   /** Closes the menu and runs the action of the item that was touched (data-i). */

@@ -2,8 +2,17 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
-### `page-a4-fab.js` (continued)
+### `page-a4-fab.js`
 
+The floating button of the A4 page: in the settings, « Choisir une photo » then « Calculer la page »; on the result, ✓ to check the sharing out of the markers, then the floppy disk that saves the project and opens it; and the arrow back to the settings.
+
+- **`paFabHTML(p)`** → `string` — The floating button of the sheet, for its current step ("" when there is none).
+  - `p` `Object` — the props of the sheet
+- **`paBackHTML(p)`** → `string` — The arrow at the top left of the result: back to the settings, the photo kept.
+  - `p` `Object` — the props of the sheet
+- **`paSave(L)`** — Saves the page as a project, then closes the sheet and opens the project (once the page is kept on the device, so the project shows it at once). Refused while the page is made again or while the markers wait to be shared out.
+  - `L` `Object` — the layer of the sheet
+- **`ACT.paproj(t, L)`** — Saves the page as a project and opens it.
 
 ### `page-a4-more.js`
 
@@ -84,15 +93,5 @@ Layer kind « pasol »: the solution of a page, behind one question (« sure? »
 - **`ACT.pasolsave(t, L)`** — Saves the solution as shown (with its numbers, or without its outlines) as an SVG file.
 - **`ACT.pasolbig(t, L)`** — Opens the solution up close (×2, ×4), to read the smallest numbers.
 
-### `page-a4-actions.js`
-
-« Ma photo mystère » : the handlers of the sheet and of the entry buttons.
-
-- **`ACT.pa()`** — Opens the sheet « Ma photo mystère » (needs markers of a known colour).
-- **`ACT.paori(t, L)`** — Chooses the orientation of the page.
-- **`ACT.papre(t, L)`** — Chooses the fineness of the drawing; « Visages » starts from 99 colours, the others get back the number they had.
-- **`ACT.pawarp(t, L)`** — Opens the straightening of the photo (four corners to drag).
-- **`ACT.pawauto(t, L)`** — Proposes the corners of the picture found on its background.
-- **`ACT.pawfull(t, L)`** — Takes the whole photo (corners at the corners; in an A4 mode, the largest zone of the photo).
 
 [← detail-9.md](detail-9.md) · [detail-11.md →](detail-11.md)

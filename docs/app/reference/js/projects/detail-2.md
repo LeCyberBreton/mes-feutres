@@ -76,21 +76,23 @@ The numbers already coloured in a project: one touch on a number marks it, the r
 
 ### `home.js`
 
-The call to action and the strip of projects on the home screen.
+The home screen « Que veux-tu faire ? »: the three choices, the project to go on with, then the other projects.
 
-- **`projHomeHTML()`** → `string` — The call to action, then the strip of projects, on the home screen.
+- **`pjChoice(icon, title, text)`** → `string` — What a choice shows: icon, title, a few words, arrow.
+  - `icon` `string` — name of the icon
+  - `title` `string` — the choice
+  - `text` `string` — a few words under the title
+- **`pjChoicesHTML()`** → `string` — The three choices, always there: find the markers of a coloring page, turn a photo into a page, see the markers.
+- **`pjFar(p)`** → `string` — How far a project is: « 7 sur 18 coloriées » once a colour is ticked, otherwise the number of colours.
+  - `p` `Object` — the project
+- **`pjCard(p, cls)`** → `string` — A project: its thumbnail (ticked once finished), its name, how far it is.
+  - `p` `Object` — the project
+  - `cls` `string` — « pj-go » for the wide card of the project to go on with
+- **`projHomeHTML()`** → `string` — The home screen: the choices, « Continuer » with the newest project that is not finished, then the others.
 
 ### `load.js`
 
 Reading a photo file: canvas, colour detection and thumbnail.
-
-- **`PJ_THUMB`** — The longest sides tried for the thumbnail kept with a project (the largest that fits first), and the most characters its data URL may have.
-- **`pjThumb(cv)`** → `string` — The thumbnail kept with a project: a JPEG as large as the budget allows, so that it can be enlarged later.
-  - `cv` `HTMLCanvasElement` — the picture
-- **`pjCanvas(file)`** → `Promise<?HTMLCanvasElement>` — Draws a photo file on a canvas (1000 pixels on the longest side at most), once the browser has decoded it.
-  - `file` `File` — the image
-- **`pjLoad(file)`** → `Promise<?{cv: HTMLCanvasElement, det: Detection, exact: boolean, thumb: string}>` — Reads a photo file: canvas, colour detection (as a photograph, or exactly when the picture is a screenshot or a PDF page) and a JPEG thumbnail.
-  - `file` `File` — the image
 
 
 [← detail-1.md](detail-1.md) · [detail-3.md →](detail-3.md)

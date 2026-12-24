@@ -17,9 +17,9 @@ const tourPaRow = title => $$('.pa-row', tourTop()).find(r => { const b = $('b',
  */
 function tourStepsA4() {
   const A = [];
-  A.push({ scene: 'projects', el: () => tourQ('.fab-pj'), ok: T('Commencer'),
+  A.push({ scene: 'projects', el: () => tourQ('.pj-cl[data-act="pa"]'), ok: T('Commencer'),
     title: T('Une photo, une page à colorier'),
-    text: T('Touche ce bouton, choisis une photo puis « Ma photo mystère » : elle devient une page numérotée à imprimer, avec la légende des feutres que tu as. Le calcul se fait sur ton téléphone et la photo ne le quitte pas.') });
+    text: T('Touche ce choix, puis prends ou choisis une photo : elle devient une page numérotée à imprimer, avec la légende des feutres que tu as. Le calcul se fait sur ton téléphone et la photo ne le quitte pas.') });
   A.push({ scene: 'pa',
     title: T('Redresser et cadrer la photo'),
     text: T('Une fois la photo choisie, « Redresser » corrige une photo prise de biais : en Libre, tu poses les 4 coins sur les bords de l’image. En A4 portrait ou A4 paysage, la zone garde les proportions d’une feuille : glisse-la pour la déplacer, tire un coin pour l’agrandir.') });
