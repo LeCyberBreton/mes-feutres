@@ -11,15 +11,8 @@ Object.assign(ACT, {
   filt(t, L) { L.props.f = t.dataset.f; KINDS.product.update(L); const b = $('[data-r="body"]', L.el); if (b) b.scrollTop = 0; },
   /** Toggles number order / hue order. */
   sort(t, L) { L.props.sort = L.props.sort === 'hue' ? 'num' : 'hue'; KINDS.product.update(L); },
-  /** Opens the colour-family menu of a product sheet. */
-  fam(t, L) {
-    const set = curSet(L); if (!set) return;
-    const fc = famCounts(set), items = [];
-    const pick = id => () => { L.props.fam = id; KINDS.product.update(L); const b = $('[data-r="body"]', L.el); if (b) b.scrollTop = 0; };
-    if (L.props.fam) items.push({ t: T('Toutes les couleurs'), i: 'x', fn: pick('') });
-    for (const id of Object.keys(FAM)) if (fc[id]) items.push({ t: famLabel(id), s: plural(fc[id], T('feutre'), T('feutres')), c: FAM[id], fn: pick(id) });
-    openMenu(items, T('Filtrer par couleur'));
-  },
+  /** Keeps one colour family (data-f); the same one again, or none, shows every colour. */
+  fam(t, L) { const f = t.dataset.f; L.props.fam = f === L.props.fam ? '' : f; KINDS.product.update(L); },
   /** Opens the ⋯ menu of a product sheet. */
   pmenu(t, L) {
     const P = M.pmap[L.props.pid], set = curSet(L); if (!P) return;

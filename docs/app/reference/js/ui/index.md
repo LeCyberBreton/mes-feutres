@@ -10,8 +10,8 @@ Everything drawn on screen: layers (sheets), the home screen, each sheet kind, t
 - [`core/`](core/index.md) — The screen machinery: layer stack, history (Android back), regions, toast, sheet head and the render loop. *(9 files, 20 items)*
 - [`shared/`](shared/index.md) — Pieces of markup used by several screens: dots, number labels. *(1 files, 2 items)*
 - [`home/`](home/index.md) — The home screen: header and title, section switch, search, counters, product cards, backup reminder. *(9 files, 17 items)*
-- [`product/`](product/index.md) — The product sheet: its sets, filter chips and the grid of dots. *(4 files, 5 items)*
-- [`marker/`](marker/index.md) — The marker card: stock, favourite, colour, note and nearby colours. *(4 files, 9 items)*
+- [`product/`](product/index.md) — The product sheet: its sets, filter chips and the grid of dots. *(5 files, 6 items)*
+- [`marker/`](marker/index.md) — The marker card: the stock and what to buy; under « Plus », favourite, colour, prices, note and nearby colours. *(5 files, 13 items)*
 - [`photo/`](photo/index.md) — Picking a colour on a photo or a screenshot (tab « Photo » of the colour editor). *(3 files, 8 items)*
 - [`editor/`](editor/index.md) — The colour editor shared by the marker colour sheet, « Trouver par couleur » and the quick colour mode. *(6 files, 10 items)*
 - [`find/`](find/index.md) — Find by colour: choose a colour, see the closest markers of every set, as a list or range by range. *(3 files, 7 items)*
@@ -23,7 +23,7 @@ Everything drawn on screen: layers (sheets), the home screen, each sheet kind, t
 - [`forms/`](forms/index.md) — Generic form sheet and the forms built on it (new set, edit set, rename product). *(5 files, 8 items)*
 - [`export/`](export/index.md) — The export sheet (PDF and CSV). *(1 files, 0 items)*
 - [`backup/`](backup/index.md) — The backup sheet: export, restore and merge. *(3 files, 6 items)*
-- [`actions/`](actions/index.md) — Click handlers (ACT, keyed by data-act) and input handlers (IN, keyed by data-in), grouped by screen. *(13 files, 99 items)*
+- [`actions/`](actions/index.md) — Click handlers (ACT, keyed by data-act) and input handlers (IN, keyed by data-in), grouped by screen. *(13 files, 100 items)*
 - [`sets/`](sets/index.md) — Taking a set out of the collection (a sheet that asks twice), bringing it back, and what to do with a set you do not have. *(5 files, 13 items)*
 - [`prices/`](prices/index.md) — The suppliers (shops and sites, not brands): their list and the forms that edit them, and the price and link of each marker at each of them. *(3 files, 17 items)*
 - [`update/`](update/index.md) — The « new version available » banner of the web and installed builds: it watches the service worker and offers a reload. *(3 files, 9 items)*

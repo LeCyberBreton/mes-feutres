@@ -3,6 +3,7 @@
   "order": [
     "set.js",
     "chips.js",
+    "families.js",
     "body.js",
     "kind.js"
   ]

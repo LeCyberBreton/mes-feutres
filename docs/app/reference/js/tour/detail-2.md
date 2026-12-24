@@ -2,7 +2,9 @@
 
 [Reference](../../index.md) › [js](../index.md) › [tour](index.md)
 
-### `place.js` (continued)
+### `place.js`
+
+Places the spotlight and the card around the control.
 
 - **`tourPlace()`** — Places the spotlight around the control and the card next to it (or in the middle when there is no control).
 

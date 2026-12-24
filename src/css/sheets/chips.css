@@ -23,3 +23,10 @@
 .chip.on .mdot{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
 .chip.sm{padding:4px 12px;font-size:.875rem}
 .chip.sm .ic{width:14px;height:14px}
+.fams-h{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:var(--tap);padding:4px 16px 0;color:var(--mute)}
+.fams-h b{color:var(--ink)}
+.fams{display:flex;gap:10px;overflow-x:auto;padding:6px 16px 10px;scrollbar-width:none}
+.fams::-webkit-scrollbar{display:none}
+.famb{flex:none;display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:var(--c);color:var(--t);box-shadow:inset 0 0 0 1.5px var(--ring)}
+.famb[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.famb .ic{width:1.5rem;height:1.5rem;stroke-width:3}

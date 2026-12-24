@@ -31,6 +31,8 @@ class Readability(helpers.AppCase):
         self.check(page, 'set')
         page.click('.dotb[data-num="602"]')
         self.check(page, 'marker')
+        page.click('[data-act="mkmore"]')
+        self.check(page, 'marker, more')
         for _ in range(2):
             page.keyboard.press('Escape')
             page.wait_for_timeout(400)

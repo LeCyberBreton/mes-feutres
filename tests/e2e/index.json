@@ -38,6 +38,7 @@
     "test_product_kinds.py",
     "test_range.py",
     "test_readability.py",
+    "test_marker_card.py",
     "test_suppliers.py",
     "test_list_fixes.py",
     "test_ergonomics.py",

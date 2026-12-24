@@ -31,7 +31,9 @@ KINDS.product = {
     setR(L.el, 'sets', P.sets.map(s => { const t = setStats(s); return `<button class="setc${set && s.id === set.id ? ' on' : ''}" data-act="setsel" data-sid="${esc(s.id)}"><b>${esc(s.name)}</b>${s.tag ? `<small class="tg">${esc(s.tag)}</small>` : ''}<small>${plural(t.total, T('feutre'), T('feutres'))}${t.out ? ' · ' + plural(t.out, T('épuisé'), T('épuisés')) : ''}${t.res ? ' · ' + T('{0} en réserve', t.res) : ''}</small></button>`; }).join('') || `<div class="hint">${T('Aucun coffret.')}</div>`);
     setR(L.el, 'chips', chipsHTML(L, set));
     const q = $('label.search', L.el); if (q) q.hidden = !(set && set.list.length);          /* nothing to look for in an empty set */
+    const row = $('.fams', L.el), x = row ? row.scrollLeft : 0;                              /* the row of colours stays where it was */
     setR(L.el, 'body', productBody(L, set));
+    if (x && $('.fams', L.el)) $('.fams', L.el).scrollLeft = x;
   }
 };
 

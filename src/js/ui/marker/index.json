@@ -1,9 +1,10 @@
 {
-  "about": "The marker card: stock, favourite, colour, note and nearby colours.",
+  "about": "The marker card: the stock and what to buy; under « Plus », favourite, colour, prices, note and nearby colours.",
   "order": [
     "near.js",
     "note.js",
     "prices.js",
+    "html.js",
     "kind.js"
   ]
 }

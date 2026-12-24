@@ -14,25 +14,25 @@ function helpStartFR() {
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>
     <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>${legendHTML()}`, true]);
-  a.push(['spark', 'Nouveautés de la version 2.53', `
+  a.push(['spark', 'Nouveautés de la version 2.54', `
     <ul>
-    <li><b>Que veux-tu faire ?</b> : l’accueil propose trois grands choix, trouver les feutres d’un coloriage, transformer une photo en coloriage, voir tes feutres.</li>
-    <li><b>Continuer</b> : ton dernier projet et son avancement t’attendent juste dessous.</li>
-    <li><b>Barre du bas</b> : Accueil, Feutres, Courses et Menu. La recherche est dans Feutres.</li></ul>`]);
+    <li><b>Choisis une couleur</b> : au-dessus des pastilles d’un coffret, touche un rond pour ne voir que les rouges, les bleus, les beiges…</li>
+    <li><b>Fiche d’un feutre plus simple</b> : sa couleur en très grand, sa réserve, « Je ne l’ai plus » et « À acheter ». Le reste est sous <b>Plus</b>.</li></ul>`]);
   a.push(['search', 'Retrouver un feutre', `
     <p>Dans <b>Feutres</b> (barre du bas), touche un coffret pour l’ouvrir. Dans la barre de recherche, tape un <b>numéro</b> (ex. 612), une <b>couleur</b> (ex. « bleu ») ou un mot de tes <b>notes</b>.</p>
     <ul><li>Les boutons <b>Tous · Épuisés · En réserve · À acheter</b> (et <b>Favoris</b>, <b>Avec note</b> quand il y en a) filtrent la liste.</li>
-    <li><b>Couleur</b> ne garde qu’une famille : rouge, bleu, beige…</li>
+    <li>La rangée <b>Choisis une couleur</b>, au-dessus des pastilles, ne garde qu’une famille : rouge, bleu, beige… Touche la même pour tout revoir.</li>
     <li><b>Teinte</b> range les pastilles par couleur.</li>
     <li>Les trois pastilles sous le titre montrent d’un coup tous les feutres épuisés, en réserve ou à racheter, tous coffrets confondus.</li></ul>`]);
   a.push(['layers', 'Noter son stock', `
     <p>Touche une pastille pour ouvrir sa fiche :</p>
     <ul><li><b>En réserve</b> : les boutons − et + comptent tes exemplaires de rechange.</li>
     <li><b>Je ne l’ai plus</b> : le feutre est marqué épuisé (pastille pâle avec une croix). « Je l’ai de nouveau » annule.</li>
-    <li><b>Acheter plus tard</b> : l’ajoute à ta liste de courses.</li>
+    <li><b>À acheter</b> : l’ajoute à ta liste de courses.</li>
+    <li><b>Plus</b> : favori, couleur, prix, note et couleurs proches.</li>
     <li><b>Précédent / Suivant</b> : passe au numéro voisin sans fermer la fiche.</li></ul>`]);
   a.push(['bag', 'Liste de courses', `
-    <p><b>Courses</b>, dans la barre du bas, rassemble les feutres épuisés et ceux marqués « acheter plus tard ».</p>
+    <p><b>Courses</b>, dans la barre du bas, rassemble les feutres épuisés et ceux marqués « À acheter ».</p>
     <ul><li><b>− / +</b> : la quantité à racheter de chaque feutre.</li>
     <li><b>Coffrets à acheter</b> : ceux que tu ajoutes depuis « Quoi acheter ? » ou depuis une proposition de feutre sont aussi dans la liste, et dans la liste partagée.</li>
     <li><b>Acheté</b> : le feutre sort de la liste et ta réserve augmente de la quantité achetée. <b>Tout acheté</b> en fait autant pour un coffret entier. « Annuler » rattrape une erreur.</li>

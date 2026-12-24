@@ -6,7 +6,7 @@ The marker sheet and the similar colours.
 
 ## Files
 
-- `top.css` — Head of the marker sheet: big dot, number, set name and status tag.
+- `top.css` — Head of the marker sheet: back, large dot, name of the colour, stock, main buttons.
 - `rows.css` — Card of rows (reserve, to buy, favourite, colour) with round icons and the colour swatch.
 - `controls.css` — Stepper (− n +) and on / off switch.
 - `near.css` — Similar colours: horizontal list of dots with their distance and the « more » tile.

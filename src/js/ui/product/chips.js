@@ -23,8 +23,6 @@ function chipsHTML(L, set) {
   if (t.fav) defs.push(['fav', ic('star', 'fill') + T('Favoris'), t.fav]);
   if (t.note) defs.push(['note', T('Avec note'), t.note]);
   if (t.known < t.total) defs.push(['nocol', T('Sans couleur'), t.total - t.known]);
-  const fam = L.props.fam;
   return defs.map(([k, l, n]) => `<button class="chip${L.props.f === k ? ' on' : ''}" data-act="filt" data-f="${k}">${l} <em>${n}</em></button>`).join('') +
-    (t.known ? `<button class="chip${fam ? ' on' : ''}" data-act="fam">${fam ? `<i class="mdot s${ccs(FAM[fam])}"></i>${famLabel(fam)}` : T('Couleur')}${ic('caret')}</button>` : '') +
     `<button class="chip ghost${L.props.sort === 'hue' ? ' on' : ''}" data-act="sort">${ic('palette')}${T('Teinte')}</button>`;
 }

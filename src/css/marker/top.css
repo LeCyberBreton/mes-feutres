@@ -1,14 +1,21 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 /* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
 /**
- * @file Head of the marker sheet: big dot, number, set name and status tag.
+ * @file Head of the marker sheet: back, large dot, name of the colour, stock, main buttons.
  */
-.mk-top{display:flex;gap:16px;align-items:center;padding:8px 16px 4px}
-.mk-top .dot{width:80px;flex:none;font-size:1.375rem}
-.mk-top .mkt{flex:1;min-width:0}
-.mk-top h3{font-size:1.4375rem;font-weight:700;letter-spacing:-.2px}
-.mk-top p{color:var(--mute);font-size:1rem;margin-top:1px}
-.mk-top p.sm{font-size:.875rem}
+.mk-back{padding:4px 16px 0}
+.mk-back .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px 8px 12px}
+.mk-back .ic{width:1.125rem;height:1.125rem}
+.mk-top{padding:4px 16px 0;text-align:center}
+.mk-top .dot{width:clamp(120px,min(42vw,22vh),190px);margin:0 auto 12px;font-size:clamp(2rem,11vw,3rem)}
+.mk-top h3{font-size:1.625rem;font-weight:750;letter-spacing:-.2px;line-height:1.2}
+.mk-top h3 .ic{width:1.25rem;height:1.25rem;margin-left:8px;color:var(--fav-d);vertical-align:-1px}
+.mk-top p{color:var(--mute);font-size:1rem;margin-top:3px}
+.mk-top .mk-note{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink);overflow-wrap:anywhere}
+.mk-stock{padding:14px 16px 0}
+.mk-stock>span{display:block;padding-bottom:6px;color:var(--mute);font-weight:650}
+.mk-acts{display:grid;gap:10px;padding:16px 16px 0}
+[data-r=mkp] .pad{padding-top:10px}
 .tag{
   display:inline-block;font-size:.875rem;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--out);color:var(--out-ink);
   margin-right:6px;vertical-align:1px

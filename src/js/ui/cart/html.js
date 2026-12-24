@@ -22,7 +22,7 @@ const cartQtyHTML = (m, at, mid) => `<span class="qs"><button class="qb" data-ac
  */
 function cartUnpricedHTML(m) {
   const at = `data-set="${esc(m.set.id)}" data-num="${esc(m.num)}"`;
-  return `<div class="li"><span class="dot${m.color ? ccs(m.color) : ' unk'}">${numHTML(m.num)}</span><div class="tx"><b>${esc(m.set.product.brand)} ${esc(m.num)}</b><small>${m.o ? `<span class="tg o">${T('Épuisé')}</span>` : ''}<button class="chipb dim" data-act="mk" ${at}>${ic('plus')}${T('Ajouter un prix')}</button></small>${cartQtyHTML(m, at)}</div>
+  return `<div class="li"><span class="dot${m.color ? ccs(m.color) : ' unk'}">${numHTML(m.num)}</span><div class="tx"><b>${esc(m.set.product.brand)} ${esc(m.num)}</b><small>${m.o ? `<span class="tg o">${T('Épuisé')}</span>` : ''}<button class="chipb dim" data-act="mk" data-more="1" ${at}>${ic('plus')}${T('Ajouter un prix')}</button></small>${cartQtyHTML(m, at)}</div>
     <div class="acts"><button class="pillbtn main" data-act="cbought" ${at}>${T('Acheté')}</button></div></div>`;
 }
 

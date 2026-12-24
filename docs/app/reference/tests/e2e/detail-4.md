@@ -42,6 +42,15 @@ Rule: on a phone, no text is under 14 px and what a finger touches is at least 4
 - The first card holds the two displays; touching « Grand » applies at once, and the next card no longer shows them.
 - The dot turns pale and shows its cross; the number is not faded.
 
+### `test_marker_card.py`
+
+Rule: the card of a marker shows its colour in large, its stock, « Je ne l'ai plus » and « À acheter »; the rest waits under « Plus ». Above the dots of a set, one touch on a colour keeps that family.
+
+- Name of the colour, note and star on top; the rest hidden, then shown, and it stays unfolded on the next marker.
+- « À acheter » puts the marker on the list, a second touch takes it off.
+- What can replace it is not folded under « Plus ».
+- The line says the colour and how many; the row stays where it was; « Toutes les couleurs » brings the 360 back.
+
 ### `test_suppliers.py`
 
 Rule: the suppliers are a list the person edits, apart from the brands; each marker has a price and a link at each one, the cheapest is marked, and a whole set can share a price.
@@ -58,7 +67,7 @@ Rule: a price typed with its currency is kept, a text that is not a price is rep
 - « 1,50 € » is saved as 1.5; « abc » shows a message and stays in the field so it can be corrected.
 - « 4,90 € » becomes 4.9; « quatre » is refused with a message.
 - The form opens on the supplier that gives the set a price, follows the supplier chosen, and emptied it removes the price.
-- The marker leaves the list and the counter, stays épuisé; « Acheter plus tard » puts it back.
+- The marker leaves the list and the counter, stays épuisé; « À acheter » puts it back.
 
 ### `test_ergonomics.py`
 
@@ -85,13 +94,5 @@ Rule: a page scanned from the bottom bar is read the right way (exact for a scre
 Rule: in a project, a touch on a number marks it as coloured (kept, undone by a second touch); the rows still to colour come first; « À la table » shows the markers in large print, in the order of the boxes, and ticks them too; once all is coloured the project can be marked as finished.
 
 - The first number ticked goes to the end and counts; a reload keeps it; ticking all offers « Marquer terminé ».
-- « À la table » lists every colour, ticks one, and the project shows it ticked.
-
-### `test_project_share.py`
-
-Rule: a project can be shared as a picture made on the device: a preview first, with or without the thumbnail and the progress, then the apps of the phone or a PNG file.
-
-- The preview comes, the switches draw it again (smaller without the thumbnail), and the file is a PNG 1080 px wide.
-
 
 [← detail-3.md](detail-3.md) · [detail-5.md →](detail-5.md)

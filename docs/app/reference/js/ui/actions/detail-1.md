@@ -24,7 +24,7 @@ Handlers for navigation: open a sheet, close, tiles, language.
 
 - **`ACT.prod(t)`** — Opens the product sheet of a card (data-pid; data-sid; data-q keeps the home search).
 - **`ACT.close(t, L)`** — Closes the sheet the button is in.
-- **`ACT.mk(t)`** — Opens the marker card of a dot (data-set, data-num).
+- **`ACT.mk(t)`** — Opens the marker card of a dot (data-set, data-num; data-more: with « Plus » unfolded, to reach a price or a note).
 - **`ACT.help()`** — Opens the user guide.
 - **`ACT.tour()`** — Starts the guided tour.
 - **`ACT.tours()`** — Opens the choice of guided tours.
@@ -66,7 +66,7 @@ Handlers of the product sheet.
 - **`ACT.setsel(t, L)`** — Selects another set in a product sheet.
 - **`ACT.filt(t, L)`** — Applies a filter chip (data-f).
 - **`ACT.sort(t, L)`** — Toggles number order / hue order.
-- **`ACT.fam(t, L)`** — Opens the colour-family menu of a product sheet.
+- **`ACT.fam(t, L)`** — Keeps one colour family (data-f); the same one again, or none, shows every colour.
 - **`ACT.pmenu(t, L)`** — Opens the ⋯ menu of a product sheet.
 - **`ACT.qc(t, L)`** — Starts the quick colour mode on the current set, at the first marker without a colour.
 - **`ACT.addset(t, L)`** — Opens the « new set » form for the current product.
@@ -77,7 +77,8 @@ Handlers of the product sheet.
 Handlers of the marker card.
 
 - **`ACT.adj(t, L)`** — Changes the reserve of the open marker by data-d.
-- **`ACT.buy(t, L)`** — Toggles « acheter plus tard » for the open marker.
+- **`ACT.buy(t, L)`** — Toggles « À acheter » for the open marker.
+- **`ACT.mkmore(t, L)`** — « Plus »: unfolds or folds the rest of the card.
 - **`ACT.fav(t, L)`** — Toggles the favourite star of the open marker.
 - **`ACT.out(t, L)`** — Marks the open marker as épuisé (with undo).
 - **`ACT.unout(t, L)`** — Marks the open marker as available again (with undo).
@@ -93,6 +94,5 @@ Handlers of the colour editor and the quick colour mode.
 - **`ACT.ctab(t, L)`** — Switches the editor tab (data-t).
 - **`ACT.cpal(t, L)`** — Picks a palette colour in the editor (data-hex).
 - **`ACT.crestore(t, L)`** — Puts back the colour the editor started with.
-- **`ACT.phz(t, L)`** — Zooms the photo in or out (data-d).
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

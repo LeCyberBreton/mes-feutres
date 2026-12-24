@@ -61,12 +61,16 @@ Handlers are registered as `ACT.name = function …` and `IN.name = …`, groupe
 
 The bottom bar (`bottombar.js`: Accueil · Feutres · Courses · Menu) is the only navigation: `bbarSync()` writes the number of markers to buy and marks the section with `aria-current`. `body[data-tab]` mirrors the section, so that the style sheet hides on Accueil what belongs to Feutres.
 
+## A set and a marker
+
+The sheet of a set (`ui/product/`) shows the sets, the search, the filters, then the row of colours (`families.js`: one button per colour family, `ACT.fam`) and the dots. The card of a marker (`ui/marker/`) shows the essential (`html.js`: colour, stock, « Je ne l'ai plus », « À acheter »), the replacements when it is out of stock, and folds the rest under « Plus » (`props.more`, `ACT.mkmore`). A link that leads to a price or a note opens it unfolded (`data-more`).
+
 ## Other screen services
 
 - `toast(message, undo)`: a message at the bottom, with an optional « Annuler » button.
 - `head(title, sub, extra)`: the header shared by the sheets (grab bar, title, close button).
 - `ui/update/`: the « new version available » banner (see [build and offline use](build-and-pwa.md)).
-- `tour/`: the guided tours outline real controls and never change the data: the discovery of the app (`steps.js`) and one tour by theme (`steps-a4.js`, `steps-ranges.js`, `steps-shop.js`), chosen from Menu › Visites guidées (`choose.js`). A step names the scene it needs (`scene.js`: home, col, product, marker, projects, pa, pa-size, proj, editset, sup); a step whose control is not there is passed.
+- `tour/`: the guided tours outline real controls and never change the data: the discovery of the app (`steps.js`) and one tour by theme (`steps-a4.js`, `steps-ranges.js`, `steps-shop.js`), chosen from Menu › Visites guidées (`choose.js`). A step names the scene it needs (`scene.js`: home, col, product, marker, marker-more, projects, pa, pa-size, proj, editset, sup); a step whose control is not there is passed.
 
 ## Writing markup
 

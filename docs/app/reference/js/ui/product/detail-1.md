@@ -19,11 +19,19 @@ The filter chips of a product sheet.
   - `L` `Layer` — the sheet (layer) the function works on
   - `set` `?MarkerSet` — the set shown
 
+### `families.js`
+
+The row of colours above the dots of a set: one touch keeps the markers of that colour.
+
+- **`famsHTML(L, set)`** → `string` — The row « Choisis une couleur »: a round button per colour family the set holds; nothing with fewer than two.
+  - `L` `Layer` — the product sheet
+  - `set` `MarkerSet` — the set shown
+
 ### `body.js`
 
 The body of a product sheet: reminder, grid of dots, hints.
 
-- **`productBody(L, set)`** → `string` — Body of a product sheet: colour reminder, grid of dots and hints.
+- **`productBody(L, set)`** → `string` — Body of a product sheet: row of colours, colour reminder, grid of dots and hints.
   - `L` `Layer` — the sheet (layer) the function works on
   - `set` `?MarkerSet` — the set shown
 

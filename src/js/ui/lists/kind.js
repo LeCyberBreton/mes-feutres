@@ -9,7 +9,7 @@
  * @param {Marker} m - the marker (see mInfo)
  * @returns {string}
  */
-const noteLineHTML = m => `<div class="nline">${dotHTML(m)}<button class="ntext" data-act="mk" data-set="${esc(m.set.id)}" data-num="${esc(m.num)}"><b>${esc(m.set.product.brand)} ${esc(m.num)}</b><span>${esc(m.note)}</span></button></div>`;
+const noteLineHTML = m => `<div class="nline">${dotHTML(m)}<button class="ntext" data-act="mk" data-more="1" data-set="${esc(m.set.id)}" data-num="${esc(m.num)}"><b>${esc(m.set.product.brand)} ${esc(m.num)}</b><span>${esc(m.note)}</span></button></div>`;
 
 /** Layer kind "list": épuisés, en réserve, favourites or notes, depending on props.mode. */
 KINDS.list = {
@@ -29,6 +29,6 @@ KINDS.list = {
       h += `<div class="glabel">${esc(P.brand)} <small>${esc(P.name)} · ${esc(setFull(s))} · ${arr.length}</small></div>` + (md === 'note' ? arr.map(noteLineHTML).join('') : `<div class="grid sm">${arr.map(dotHTML).join('')}</div>`);
     }
     setR(L.el, 'sub', md === 'out' ? plural(n, T('feutre épuisé'), T('feutres épuisés')) : md === 'fav' ? plural(n, T('feutre favori'), T('feutres favoris')) : md === 'note' ? plural(n, T('feutre avec une note'), T('feutres avec une note')) : T('{0} · {1} de rechange', plural(n, T('référence'), T('références')), plural(sum, T('pièce'), T('pièces'))));
-    setR(L.el, 'body', h || `<p class="empty">${md === 'out' ? T('Aucun feutre épuisé.') : md === 'fav' ? T('Aucun favori pour l’instant. Touche « Favori » sur la fiche d’un feutre.') : md === 'note' ? T('Aucune note pour l’instant. Tu peux en écrire une sur la fiche d’un feutre.') : T('Rien en réserve pour l’instant.')}</p>`);
+    setR(L.el, 'body', h || `<p class="empty">${md === 'out' ? T('Aucun feutre épuisé.') : md === 'fav' ? T('Aucun favori pour l’instant. Il est sous « Plus », sur la fiche d’un feutre.') : md === 'note' ? T('Aucune note pour l’instant. Tu peux en écrire une sur la fiche d’un feutre.') : T('Rien en réserve pour l’instant.')}</p>`);
   }
 };
