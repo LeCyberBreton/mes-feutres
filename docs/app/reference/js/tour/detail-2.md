@@ -2,11 +2,15 @@
 
 [Reference](../../index.md) › [js](../index.md) › [tour](index.md)
 
+### `place.js` (continued)
+
+- **`tourPlace()`** — Places the spotlight around the control and the card next to it (or in the middle when there is no control).
+
 ### `input.js`
 
 Clicks and keyboard while the tour is open.
 
-- **`tourClick(e)`** — Clicks on the card: next, previous or skip.
+- **`tourClick(e)`** — Clicks on the card: next, previous, skip, or a display (first step).
   - `e` `Event` — the DOM event
 - **`tourNext()`** — Next step, or the end.
 - **`tourPrev()`** — Previous step.

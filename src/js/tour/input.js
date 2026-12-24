@@ -5,7 +5,7 @@
  */
 
 /**
- * Clicks on the card: next, previous or skip.
+ * Clicks on the card: next, previous, skip, or a display (first step).
  * @param {Event} e - the DOM event
  */
 function tourClick(e) {
@@ -16,6 +16,7 @@ function tourClick(e) {
   if (a === 'next') tourNext();
   else if (a === 'prev') tourPrev();
   else if (a === 'skip') tourStop();
+  else { setSize(a); tourSizes(TOUR.card, true); tourPlace(); $(`[data-t="${a}"]`, TOUR.card).focus(); }
 }
 
 /** Next step, or the end. */

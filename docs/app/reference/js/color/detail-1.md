@@ -68,7 +68,7 @@ Luminance, readable text colour on a background and lightness shifts.
 
 - **`lum(hex)`** → `number` — Relative luminance (0–1) of a colour, WCAG formula.
   - `hex` `string` — colour as "RRGGBB" (no #)
-- **`textOn(hex)`** → `string` — Readable text colour (white or dark brown) on a background colour.
+- **`textOn(hex)`** → `string` — Readable text colour (white or black) on a background colour.
   - `hex` `string` — background colour
 - **`shiftL(hex, d)`** → `string` — The colour made lighter (d > 0) or darker (d < 0), lightness kept between 3 and 97.
   - `hex` `string` — colour as "RRGGBB" (no #)

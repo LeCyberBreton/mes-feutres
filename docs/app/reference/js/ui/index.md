@@ -7,7 +7,7 @@ Everything drawn on screen: layers (sheets), the home screen, each sheet kind, t
 ## Sub-folders
 
 - [`css/`](css/index.md) — Styling decided at run time (colours of markers, percentages, stacking). The code never writes a style attribute: it asks this folder for a class or a live rule in one dedicated stylesheet. *(4 files, 11 items)*
-- [`core/`](core/index.md) — The screen machinery: layer stack, history (Android back), regions, toast, sheet head and the render loop. *(9 files, 19 items)*
+- [`core/`](core/index.md) — The screen machinery: layer stack, history (Android back), regions, toast, sheet head and the render loop. *(9 files, 20 items)*
 - [`shared/`](shared/index.md) — Pieces of markup used by several screens: dots, number labels. *(1 files, 2 items)*
 - [`home/`](home/index.md) — The home screen: header and title, section switch, search, counters, product cards, backup reminder. *(9 files, 17 items)*
 - [`product/`](product/index.md) — The product sheet: its sets, filter chips and the grid of dots. *(4 files, 5 items)*
@@ -19,7 +19,7 @@ Everything drawn on screen: layers (sheets), the home screen, each sheet kind, t
 - [`lists/`](lists/index.md) — The lists opened from the home tiles and the menu: épuisés, réserve, favourites, notes. *(1 files, 1 items)*
 - [`cart/`](cart/index.md) — The shopping list sheet: the markers to buy and the sets to buy. *(5 files, 14 items)*
 - [`help/`](help/index.md) — Help: first-visit welcome, legend, the user guide (FR / EN) the about sheet and the legal notice. *(14 files, 19 items)*
-- [`menu/`](menu/index.md) — Menus: the generic menu sheet, language, theme and the long-press quick menu. *(4 files, 12 items)*
+- [`menu/`](menu/index.md) — Menus: the generic menu sheet, language, theme and the long-press quick menu. *(5 files, 19 items)*
 - [`forms/`](forms/index.md) — Generic form sheet and the forms built on it (new set, edit set, rename product). *(5 files, 8 items)*
 - [`export/`](export/index.md) — The export sheet (PDF and CSV). *(1 files, 0 items)*
 - [`backup/`](backup/index.md) — The backup sheet: export, restore and merge. *(3 files, 6 items)*

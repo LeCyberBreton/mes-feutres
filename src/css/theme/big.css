@@ -1,0 +1,15 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Mes feutres — Copyright (C) 2026 LeCyberBreton — https://github.com/LeCyberBreton/mes-feutres */
+/**
+ * @file The display « Grand »: fewer things side by side, so that the larger texts have room.
+ */
+:root[data-size="big"] .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+:root[data-size="big"] .dot{font-size:clamp(18px,5.6vw,1.375rem)}
+:root[data-size="big"] :is(.nb,.li,.lg,.nline,.pj-dot,.cal-row,.tb-l) .dot{font-size:1rem}
+:root[data-size="big"] :is(.sh-title h2,.mk-top h3){font-size:1.25rem}
+:root[data-size="big"] .wm h1{font-size:1.5rem}
+:root[data-size="big"] :is(.note,.rowx,.fhead,.sh-title,.seg){flex-wrap:wrap}
+:root[data-size="big"] :is(.note>div,.rowx .lbl,.sh-title .tt){flex-basis:6.5rem}
+:root[data-size="big"] .seg button{flex:1 1 auto;padding:4px 7px}
+:root[data-size="big"] .pj-scroll{grid-template-columns:repeat(2,minmax(0,1fr))}
+:root[data-size="big"] .fstick{position:static}

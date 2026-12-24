@@ -4,9 +4,9 @@
  * @file boot(): theme, first render, then the data of this device. Called last.
  */
 
-/** Applies the theme, draws the first screen, then loads the data of this device. */
+/** Applies the theme and the display, draws the first screen, then loads the data of this device. */
 function boot() {
-  applyTheme();
+  applyTheme(); applySize();
   try { const mq = matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', () => { if (getTheme() === 'auto') applyTheme(); }); } catch (e) { /* old browser */ }
   $('#app').innerHTML = SKELETON();
   renderAll(); renderStatus();

@@ -9,7 +9,7 @@
 .pa-warp .hint2{flex:none;padding:0;text-align:center}
 /* the padding keeps the handles of the corners inside the stage; the minimum is for very low screens */
 .pa-wmode{flex:none;display:flex;justify-content:center;margin-top:10px}
-.pa-wmode button{white-space:nowrap}
+.pa-wmode button{flex:none;padding:4px 12px;white-space:nowrap}
 .pa-stage{flex:1;min-height:180px;margin:12px 0 16px;container-type:size;display:flex;align-items:center;justify-content:center}
 .pa-wbox{position:relative;flex:none;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
 @supports (width:1cqh){.pa-wbox{width:min(100cqw,100cqh * var(--pa-r,1))}}
@@ -19,14 +19,16 @@
 .pa-wbox polygon{fill:none;stroke:var(--find);stroke-width:.6;vector-effect:non-scaling-stroke}
 .pa-lock polygon{pointer-events:all;cursor:move}
 .pa-h{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid var(--find);background:rgba(255,255,255,.35);box-shadow:0 1px 4px rgba(0,0,0,.4);touch-action:none;cursor:grab}
+.pa-h::after{content:"";position:absolute;inset:-10px}
 .pa-wacts{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:12px}
-.pa-wacts .btn{min-height:44px;padding:8px 10px;font-size:15px;line-height:1.2}
+.pa-wacts .btn{min-height:var(--tap);padding:8px 10px;font-size:1rem;line-height:1.2}
 @media (orientation:landscape) and (max-height:520px){
   .pa-warp{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto auto minmax(0,1fr);column-gap:20px}
-  .pa-warp .hint2{grid-column:2;grid-row:1;font-size:13px}
+  .pa-warp .hint2{grid-column:2;grid-row:1;font-size:.875rem}
   .pa-wmode{grid-column:2;grid-row:2;margin-top:8px}
-  .pa-wmode button{padding-left:8px;padding-right:8px;font-size:13px}
+  .pa-wmode button{padding-left:8px;padding-right:8px;font-size:.875rem}
   .pa-stage{grid-column:1;grid-row:1 / span 3;margin:15px 0;min-height:0}
+  .pa-h::after{inset:-3px}
   .pa-wacts{grid-column:2;grid-row:3;align-content:end}
-  .pa-wacts .btn{min-height:40px;font-size:14px}
+  .pa-wacts .btn{font-size:.875rem}
 }

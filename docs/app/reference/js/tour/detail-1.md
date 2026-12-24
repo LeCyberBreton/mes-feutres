@@ -84,14 +84,15 @@ Shows one step: text, progress and scrolling the control into view.
   - `dir` `number` — direction travelled: 1 or −1
 - **`tourRender(i)`** — Writes the text, progress and buttons of a step, then places the card.
   - `i` `number` — step index
+- **`tourSizes(c, on)`** — Shows or hides the choice of the display in the card.
+  - `c` `Element` — the card
+  - `on` `boolean` — whether the step offers it
 - **`tourReveal(el)`** — Brings the control into view; when neither side has room for the card, puts it as high as it can go.
   - `el` `Element` — the element
 
 ### `place.js`
 
 Places the spotlight and the card around the control.
-
-- **`tourPlace()`** — Places the spotlight around the control and the card next to it (or in the middle when there is no control).
 
 
 [← index.md](index.md) · [detail-2.md →](detail-2.md)

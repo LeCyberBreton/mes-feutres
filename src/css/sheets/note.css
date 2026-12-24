@@ -5,7 +5,7 @@
  */
 .note{
   display:flex;align-items:center;gap:12px;margin:8px 16px 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);
-  border-radius:16px;font-size:14px
+  border-radius:16px;font-size:.875rem
 }
 .note>div{flex:1}
 .note span{color:var(--mute)}

@@ -51,6 +51,14 @@ Installing on a phone: which browser it is, when the invitation shows, and the s
 - an in-app browser is sent to Safari or Chrome, and a computer gets the address and both lists of steps
 - only an iPhone with data already entered is told to back it up first
 
+### `ui-size.test.js`
+
+Reading in comfort: a number is readable on every colour of the catalogue, and the display « Grand » is kept.
+
+- the number of every marker of the catalogue has a contrast of at least 4.5 with its colour
+- the display is Normal until « Grand » is chosen, and anything unknown is Normal
+- a message leaves the time to read it, and more when it can be undone
+
 ### `ui-update.test.js`
 
 The « new version available » banner: when it is offered, only once, and what its two buttons do.
@@ -86,7 +94,5 @@ Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, i
 - r2 rounds to two decimals; fmtNum formats with the language of the page
 - rid gives distinct ids starting with u
 - hostOf returns the host without www, or the text itself when it is not a URL
-- stamp is today as YYYY-MM-DD, where the person is
 
-
-[← detail-9.md](detail-9.md)
+[← detail-9.md](detail-9.md) · [detail-11.md →](detail-11.md)

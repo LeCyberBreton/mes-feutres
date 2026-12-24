@@ -57,6 +57,7 @@ openLayer() / askClose() / closeLayer(): create and remove a sheet.
 
 The toast message with its optional « Annuler » button.
 
+- **`TOAST_READ`** — How long a message stays, in milliseconds: the time to read it, and to decide when it offers « Annuler ».
 - **`toastTimer`** — Timer that hides the toast.
 - **`toast(msg, undo)`** — Shows a message at the bottom of the screen, with an optional « Annuler » button.
   - `msg` `string` — the message

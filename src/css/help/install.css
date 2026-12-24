@@ -3,9 +3,9 @@
 /**
  * @file The install sheet: numbered steps, the address to copy and the warning about data already entered.
  */
-.inst{padding:6px 16px 22px;font-size:15px;line-height:1.5}
+.inst{padding:6px 16px 22px;font-size:1rem;line-height:1.5}
 .inst p{margin:12px 0}
-.inst h3{margin:20px 0 0;font-size:16px}
+.inst h3{margin:20px 0 0;font-size:1rem}
 .inst-steps{margin:12px 0;padding:0;list-style:none;counter-reset:inst}
 .inst-steps li{
   display:flex;align-items:flex-start;gap:12px;margin:10px 0;padding:13px 14px;background:var(--card);border:1px solid var(--line);

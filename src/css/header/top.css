@@ -8,15 +8,15 @@
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)
 }
 .top-row{display:flex;align-items:center;gap:6px}
-.ibtn{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ibtn{position:relative;width:var(--tap);height:var(--tap);border-radius:50%;display:grid;place-items:center;flex:none}
 .ibtn:active{background:var(--soft)}
-.ibtn.s{width:40px;height:40px;background:var(--soft)}
-.ibtn .ic{width:24px;height:24px}
-.ibtn.s .ic{width:20px;height:20px}
+.ibtn.s{background:var(--soft)}
+.ibtn .ic{width:1.5rem;height:1.5rem}
+.ibtn.s .ic{width:1.25rem;height:1.25rem}
 .nbadge{
   position:absolute;top:1px;right:0;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--out);color:var(--out-ink);
-  font-size:12px;font-weight:700;display:grid;place-items:center;border:2px solid var(--bg)
+  font-size:.875rem;font-weight:700;display:grid;place-items:center;border:2px solid var(--bg)
 }
 .nbadge:empty{display:none}
-.stat{font-size:12.5px;color:var(--mute);min-height:18px;margin-top:-2px}
+.stat{font-size:.875rem;color:var(--mute);min-height:18px;margin-top:-2px}
 .stat.err{color:var(--out)}

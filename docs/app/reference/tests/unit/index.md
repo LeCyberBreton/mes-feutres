@@ -91,8 +91,8 @@ Unit tests (node:test): the application files are loaded in Node and single func
 - [`ui-bottombar.test.js`](detail-10.md) — The bottom bar of the home screen: its four buttons and the handlers behind them.
 - [`ui-home-tabs.test.js`](detail-10.md) — The title of the home screen and the switch between the collection and the projects.
 - [`ui-install.test.js`](detail-10.md) — Installing on a phone: which browser it is, when the invitation shows, and the steps that go with it.
+- [`ui-size.test.js`](detail-10.md) — Reading in comfort: a number is readable on every colour of the catalogue, and the display « Grand » is kept.
 - [`ui-update.test.js`](detail-10.md) — The « new version available » banner: when it is offered, only once, and what its two buttons do.
 - [`sw-worker.test.js`](detail-10.md) — The service worker template: it removes its own old caches only, and never keeps an address a host may redirect.
-- [`util.test.js`](detail-10.md) — Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, ids, URLs and dates.
 
-[detail-1.md →](detail-1.md)
+[index-2.md →](index-2.md)

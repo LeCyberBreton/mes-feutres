@@ -26,7 +26,7 @@ function tourStart(auto, theme) {
   root.id = 'tour'; root.className = 'tour wait c';
   root.innerHTML = `<div class="tour-hole"></div><div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-t" aria-describedby="tour-d" tabindex="-1">
     <div class="tour-meta"><span class="tour-n"></span><span class="tour-bar" aria-hidden="true"><i></i></span></div>
-    <div class="tour-txt" aria-live="polite"><h3 id="tour-t"></h3><p id="tour-d"></p></div>
+    <div class="tour-txt" aria-live="polite"><h3 id="tour-t"></h3><p id="tour-d"></p><p class="tour-szl">${T('Taille des textes et des boutons')}</p><div class="seg tour-sz"></div></div>
     <div class="tour-btns"><button type="button" class="tour-skip" data-t="skip" aria-label="${T('Passer la visite')}">${T('Passer')}</button><span class="sp"></span>
       <button type="button" class="ibtn s" data-t="prev" aria-label="${T('Précédent')}">${ic('back')}</button><button type="button" class="btn sm" data-t="next"></button></div></div>`;
   document.body.appendChild(root);

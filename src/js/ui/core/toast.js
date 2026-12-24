@@ -4,6 +4,9 @@
  * @file The toast message with its optional « Annuler » button.
  */
 
+/** How long a message stays, in milliseconds: the time to read it, and to decide when it offers « Annuler ». */
+const TOAST_READ = 5000, TOAST_UNDO = 12000;
+
 /** Timer that hides the toast. */
 let toastTimer = null;
 
@@ -21,5 +24,5 @@ function toast(msg, undo) {
     el.appendChild(b);
   }
   el.classList.toggle('act', !!undo); el.classList.add('on');
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on', 'act'), undo ? 6500 : 1900);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on', 'act'), undo ? TOAST_UNDO : TOAST_READ);
 }

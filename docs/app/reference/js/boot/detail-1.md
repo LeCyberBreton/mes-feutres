@@ -19,7 +19,7 @@ Opens the page requested by ?go= (shortcuts of the installed app).
 
 boot(): theme, first render, then the data of this device. Called last.
 
-- **`boot()`** — Applies the theme, draws the first screen, then loads the data of this device.
+- **`boot()`** — Applies the theme and the display, draws the first screen, then loads the data of this device.
 
 
 [← index.md](index.md)

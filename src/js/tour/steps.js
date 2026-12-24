@@ -22,7 +22,7 @@ function tourStepsMain() {
   const card = tourQ('.pcard'), P = card && M.pmap[card.dataset.pid];
   const hasDot = !!(P && P.sets[0] && P.sets[0].list.length);
   const A = [];
-  A.push({ scene: 'home', ok: T('Commencer'),
+  A.push({ scene: 'home', size: true, ok: T('Commencer'),
     title: T('Bienvenue dans Mes feutres'),
     text: T('Ton carnet de feutres de coloriage : numéros, couleurs, réserve et courses. Cette visite dure une minute et ne modifie rien.') });
   A.push({ scene: 'home', el: () => tourQ('.bbar'),

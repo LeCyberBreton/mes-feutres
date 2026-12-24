@@ -16,8 +16,8 @@
 .sh-head{flex:none;padding:4px 0 2px}
 .sh-title{display:flex;align-items:center;gap:8px;padding:2px 16px 8px}
 .sh-title .tt{flex:1;min-width:0}
-.sh-title h2{font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-.2px}
-.sh-title p{color:var(--mute);font-size:15px;margin-top:2px}
+.sh-title h2{font-size:1.375rem;line-height:1.2;font-weight:700;letter-spacing:-.2px}
+.sh-title p{color:var(--mute);font-size:1rem;margin-top:2px}
 .sh-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .sh-head .search{margin:0 16px}
 .sheet.mid{min-height:52vh;min-height:52dvh}

@@ -12,6 +12,7 @@ function helpMoreFR() {
   const a = [];
   a.push(['moon', 'Gestes, thème et raccourcis', `
     <ul><li><b>Appui long</b> sur une pastille (ou clic droit sur un ordinateur) : réserve +1 / −1, épuisé, courses, favori, sans ouvrir la fiche.</li>
+    <li>⋯ › <b>Affichage</b> : Normal, ou Grand pour des textes et des boutons plus grands. Ce réglage ne concerne que cet appareil.</li>
     <li>⋯ › <b>Thème</b> : néon (noir, couleurs fluo), clair ou automatique (comme le téléphone). Ce réglage ne concerne que cet appareil.</li>
     <li>Sur un ordinateur : la touche <b>/</b> place le curseur dans la recherche, et les flèches ← → passent d’un feutre à l’autre.</li>
     <li>Une fois l’appli installée sur Android, un appui long sur son icône propose des raccourcis : À racheter, Épuisés, Couleur, Recherche.</li></ul>`]);

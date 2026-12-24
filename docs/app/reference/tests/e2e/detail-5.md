@@ -2,6 +2,13 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
+### `test_project_size.py`
+
+Rule: a project made from a photo can choose its markers by size of area, from a photo of the whole coloring, with a threshold and a size you can correct.
+
+- Without a photo of the whole coloring no row has a size; the card says what to add.
+- The big circles are large areas; a threshold above their size makes them small; a tap on a size changes one row.
+
 ### `test_thumbnail.py`
 
 Rule: the thumbnail of a project opens enlarged when it is touched, and one tap brings the project back.

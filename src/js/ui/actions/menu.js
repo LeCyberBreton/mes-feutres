@@ -26,6 +26,7 @@ Object.assign(ACT, {
     if (instPossible()) it.push({ t: T('Installer l’application'), s: T('Sur l’écran d’accueil de ton téléphone'), i: 'down', fn: () => openLayer('install') });
     it.push({ t: T('Notice d’utilisation'), i: 'book', fn: () => openLayer('help') });
     it.push({ t: T('Visites guidées'), s: T('Découverte et visites par thème'), k: 'buy', i: 'compass', fn: tourChoose });
+    it.push({ t: T('Affichage'), s: sizeLabel(getSize()), i: 'expand', fn: () => openSizeMenu() });
     it.push({ t: T('Thème'), s: themeLabel(getTheme()), i: 'moon', fn: () => openThemeMenu() });
     it.push({ t: 'Langue · Language', i: 'globe', fn: () => openLangMenu() });
     it.push({ t: T('À propos et licence'), i: 'info', fn: () => openLayer('about') });

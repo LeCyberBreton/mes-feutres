@@ -33,6 +33,20 @@ Theme: neon, light or automatic.
   - `t` `string` — "neon", "light" or "auto"
 - **`openThemeMenu()`** — Opens the theme menu.
 
+### `size.js`
+
+Display of the texts and buttons: Normal or Grand, kept on this device.
+
+- **`SIZE_KEY`** — localStorage key of the display.
+- **`getSize()`** → `string` — The chosen display (Normal until the person chooses).
+- **`applySize()`** — Applies the chosen display to the page (data-size).
+- **`setSize(z)`** — Saves and applies a display.
+  - `z` `string` — "normal" or "big"
+- **`sizeLabel(z)`** → `string` — Name of a display.
+  - `z` `string` — "normal" or "big"
+- **`openSizeMenu()`** — Opens the choice of the display.
+- **`sizeSegHTML()`** → `string` — The two displays as a pair of buttons (first step of the guided tour).
+
 ### `quick.js`
 
 The menu opened by a long press on a dot.
