@@ -19,6 +19,8 @@ Object.assign(ACT, {
   tours() { tourChoose(); },
   /** Opens the About sheet. */
   about() { openLayer('about'); },
+  /** Opens the legal notice. */
+  legal() { openLayer('legal'); },
   /** Dismisses the tour invitation for good (flags t and w). */
   tourno() { change({ f: { t: 1, w: 1 } }); },
   /** Opens the backup sheet. */

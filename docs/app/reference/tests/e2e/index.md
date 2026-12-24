@@ -52,5 +52,6 @@ End-to-end tests: the public site is built, served on a local port and driven in
 - [`test_thumbnail.py`](detail-4.md) — Rule: the thumbnail of a project opens enlarged when it is touched, and one tap brings the project back.
 - [`test_tour_themes.py`](detail-5.md) — Rule: besides the discovery, the guided tour has one tour on each theme (A4 page, ranges of a project, suppliers), chosen from the menu, which never changes the data.
 - [`test_update.py`](detail-5.md) — Rule: when a new version of the app is published, the page that is open says so once, and offers to reload.
+- [`test_legal.py`](detail-5.md) — Rule: the legal notice is two touches away, complete in both languages, and offers a public contact.
 
 [detail-1.md →](detail-1.md)

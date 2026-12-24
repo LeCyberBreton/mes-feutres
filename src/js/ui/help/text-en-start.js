@@ -14,10 +14,9 @@ function helpStartEN() {
     <p><b>My markers</b> is your notebook for coloring markers: free, no account, no ads. Each set (GuangNa, Flysea, Languo, Chen Rui…) is stored with all its numbers, shown as dots in the marker’s color.</p>
     <p>For each number, you note how many spares you have <b>in stock</b>, whether it is <b>out of stock</b> (you no longer have it) and whether you want to <b>buy it again</b>. A photo of a coloring page tells you which markers in your collection come closest.</p>
     <p>Your data stays <b>on this device</b>: nothing is sent, nothing is tracked.</p>${legendHTML()}`, true]);
-  a.push(['spark', 'What’s new in version 2.47', `
+  a.push(['spark', 'What’s new in version 2.48', `
     <ul>
-    <li><b>Softer gradients</b> in “My mystery photo” (Precise, Ultra, Stained glass, and the background of Faces): markers of closer shades are used on the same page. It has a few more areas.</li>
-    <li><b>Gel and acrylic together by default</b> when you have both: twice as many shades. To keep a single one, open “More options” and untick the other.</li></ul>`]);
+    <li><b>Legal notice and data</b>: ⋯ › About and license says who publishes and hosts the app, what happens to your data and how to write to the publisher. The link to the <b>source code</b> is back there.</li></ul>`]);
   a.push(['search', 'Finding a marker', `
     <p>On the home screen, tap a set to open it. In the search bar, type a <b>number</b> (e.g. 612), a <b>color</b> (e.g. “blue”) or a word from your <b>notes</b>.</p>
     <ul><li>The <b>All · Out of stock · In stock · Buy later</b> buttons (and <b>Favorites</b>, <b>With note</b> when there are some) filter the list.</li>

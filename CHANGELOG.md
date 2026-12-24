@@ -2,6 +2,16 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.48 — 2026-12-24
+
+### Added
+- **Legal notice and data** (Menu › About and license): who publishes and hosts the app, what happens to your data, your rights and how to write to the publisher.
+- **Source code**: the link is back in “About”.
+
+### Under the hood
+- Strict security headers, written by the build (`_headers`); the end-to-end tests run with them.
+- The app has a single storage mode, the device. Nothing changes in the notebooks already saved.
+
 ## 2.47 — 2026-12-22
 
 ### Changed

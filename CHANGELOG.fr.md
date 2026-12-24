@@ -2,6 +2,16 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.48 — 2026-12-24
+
+### Ajouté
+- **Mentions légales et données** (Menu › À propos et licence) : qui publie et héberge l’appli, ce que deviennent tes données, tes droits et comment écrire à l’éditeur.
+- **Code source** : le lien est de retour dans « À propos ».
+
+### Sous le capot
+- En-têtes de sécurité stricts, écrits par le build (`_headers`) ; les tests de bout en bout tournent avec.
+- L’appli n’a plus qu’un mode de stockage, celui de l’appareil. Rien ne change dans les carnets déjà enregistrés.
+
 ## 2.47 — 2026-12-22
 
 ### Modifié

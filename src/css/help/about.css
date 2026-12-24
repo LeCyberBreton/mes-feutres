@@ -5,11 +5,13 @@
  */
 .about{padding:6px 16px 22px}
 .about p{margin:12px 0;font-size:15px;line-height:1.5}
+.about .sec{padding-left:0;padding-right:0}
 .about .fine{color:var(--mute);font-size:13px}
 .abtn{
   display:flex;align-items:center;gap:12px;margin:10px 0;padding:13px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;
   color:var(--ink);text-decoration:none
 }
+button.abtn{width:100%;font:inherit;text-align:left}
 .abtn:active{background:var(--soft)}
 .abtn>.ic:first-child{color:var(--find);width:24px;height:24px}
 .abtn>.ic:last-child{color:var(--mute);width:20px;height:20px}

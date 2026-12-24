@@ -76,9 +76,15 @@ The user guide in English, part 3: gestures, sets, backup and installation.
 
 ### `about.js`
 
-Layer kind « about »: version and licence.
+Layer kind « about »: version, licence, source code and way to the legal notice.
 
 - **`LICENSE_URL`** — Address of the licence text.
+- **`SOURCE_URL`** — Address of the source code: the licence asks for it to be offered to the people who use the site.
+- **`aboutLink(href, icon, title, sub)`** → `string` — A row that opens another site in a new tab.
+  - `href` `string` — the address
+  - `icon` `string` — name of the icon
+  - `title` `string` — first line
+  - `sub` `string` — second line
 
 
 [← index.md](index.md)
