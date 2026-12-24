@@ -5,6 +5,7 @@
     "head.py",
     "manifest.py",
     "stamp.py",
+    "security.py",
     "sw.py",
     "assemble.py"
   ]

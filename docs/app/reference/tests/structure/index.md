@@ -21,5 +21,6 @@ Structure tests (Python unittest): they check the rules of the code base, not th
 - [`test_images.py`](detail-2.md) — Rule: the pictures of docs/img weigh on every clone of the repository for good, so only those that are used are kept, and they stay light.
 - [`test_icons.py`](detail-2.md) — Rule: the icons have the sizes the manifest announces, wear the colours of the interface and, for the maskable one, keep their art in the safe zone.
 - [`test_documentation.py`](detail-2.md) — Rule: the docs/app folder is complete, up to date, short per page and free of broken links.
+- [`test_security_headers.py`](detail-2.md) — Rule: the public site sends strict security headers, and they allow exactly the scripts and the style of its page.
 
 [detail-1.md →](detail-1.md)

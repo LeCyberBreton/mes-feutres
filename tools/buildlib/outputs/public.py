@@ -5,7 +5,7 @@ import os
 import shutil
 
 from .. import config, tree
-from ..page import assemble, manifest
+from ..page import assemble, manifest, security
 from .common import check_neutral, write_install_files
 
 
@@ -26,5 +26,5 @@ def build(parts, private_seed):
     if os.path.isdir(config.ROOT + 'docs/img'):
         shutil.copytree(config.ROOT + 'docs/img', folder + 'docs/img')
     shutil.copy(config.ASSETS + 'preview.png', folder + 'preview.png')
-    tree.write(folder + '.nojekyll', '')
+    tree.write(folder + '_headers', security.headers_file(tree.read(folder + 'index.html')))
     print('public bytes', len(html.encode()), '| version', parts['version'])

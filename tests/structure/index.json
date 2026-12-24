@@ -15,6 +15,7 @@
     "test_trim.py",
     "test_images.py",
     "test_icons.py",
-    "test_documentation.py"
+    "test_documentation.py",
+    "test_security_headers.py"
   ]
 }

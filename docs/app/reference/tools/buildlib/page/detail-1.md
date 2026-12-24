@@ -31,6 +31,14 @@ The build number: ties a page to the service worker that was made with it.
 
 - **`stamp(html)`** — Gives an installable page its build number (the first eight characters of the hash of the page with the slot still in place) and returns (page with the number, number). The service worker carries the same number, so the page can tell when the worker that took over is not the one that served it.
 
+### `security.py`
+
+The _headers file of the public site: security headers, with the fingerprints of the scripts and the style written in the page.
+
+- **`fingerprint(text)`** — The source expression that allows one inline script or style, and nothing else.
+- **`policy(html)`** — The Content-Security-Policy of a page. The fingerprint of the empty style is for ui/css/sheet.js on older browsers; blob: is for the Workers of « Ma photo mystère » and for the pictures made on the device.
+- **`headers_file(html)`** — The text of _headers (html: the final page, build number included).
+
 ### `sw.py`
 
 The service worker: opens the app without a network after the first visit.

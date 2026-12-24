@@ -76,7 +76,7 @@ class Build(unittest.TestCase):
         sw = content(pub + 'sw.js').decode('utf-8')
         names += [n.lstrip('./').split('?')[0] for n in re.findall(r"'(\./[^']*)'", sw.split('const FILES')[1].split(';')[0]) if n != './']
         self.assertEqual([n for n in names if not os.path.exists(pub + n)], [])
-        for must in ('LICENSE', '.nojekyll', 'preview.png'):
+        for must in ('LICENSE', '_headers', 'preview.png'):
             self.assertTrue(os.path.exists(pub + must), must)
 
 

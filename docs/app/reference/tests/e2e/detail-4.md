@@ -2,6 +2,19 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
+### `test_page_a4_settings.py` (continued)
+
+- A page made in « Précis », 20 colours, cells of 9 mm: the next sheet opens on them; « Réglages par défaut » goes back to Normal and 10.
+- « ← » keeps the result: the settings offer to come back to it; after a new page « Autre résultat » goes from one to the other with its settings; the one shown is saved.
+
+### `test_page_a4_size.py`
+
+Rule: the A4 page can combine ranges and choose the markers by size of area (gel for the small areas, acrylic for the large ones), with a threshold that can change.
+
+- « Par taille » shows the range of the small areas (gel) and the one of the large areas; the threshold comes after the calculation.
+- The small zones are hatched on the page itself (no picture in colour), the counts follow the slider, the page is made again for the new threshold without a calculation, and it can only be saved once the sharing out is checked.
+- Saving keeps the two ranges, so the project opens on both.
+
 ### `test_product_kinds.py`
 
 Rule: the kind of a product (acrylic, alcohol, gel) can be changed, and a new product takes it from its name.
@@ -81,18 +94,5 @@ Rule: the thumbnail of a project opens enlarged when it is touched, and one tap 
 
 - While the photo is in memory the photo itself is shown; once saved the thumbnail is about 360 pixels and under 36 000 characters.
 - The enlarged picture fills the sheet; a tap, the cross and Escape all bring the project back.
-- A 150-pixel thumbnail still opens (it is only less sharp).
-
-### `test_tour_themes.py`
-
-Rule: besides the discovery, the guided tour has one tour on each theme (A4 page, ranges of a project, suppliers), chosen from the menu, which never changes the data.
-
-- Four tours are listed, with a line that says what each one is about.
-- It opens the sheet, shows the ranges, the choice by size and the threshold, and ends with the solution; nothing is saved.
-- With a project: the card of ranges, the choice by size, and the type of a set.
-- No project: the first step says to scan a palette, the steps whose controls are missing are passed.
-- The card « Où l'acheter », the price for a whole set, the list of suppliers, and the menu.
-- The choice and the first step are translated.
-
 
 [← detail-3.md](detail-3.md) · [detail-5.md →](detail-5.md)

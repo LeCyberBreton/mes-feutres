@@ -11,7 +11,7 @@ How the small files become one page, the two outputs, the service worker and the
 | Folder | Role |
 |---|---|
 | `sources/` | reads the JavaScript, the CSS, the catalogue and the English dictionary (`js.py`, `css.py`, `data.py`); `parts.py` loads them once |
-| `page/` | assembles the page: templates (`render.py`), head tags (`head.py`), manifest (`manifest.py`), build number (`stamp.py`), service worker (`sw.py`), the page and its public variant (`assemble.py`) |
+| `page/` | assembles the page: templates (`render.py`), head tags (`head.py`), manifest (`manifest.py`), build number (`stamp.py`), security headers (`security.py`), service worker (`sw.py`), the page and its public variant (`assemble.py`) |
 | `outputs/` | writes the two outputs: `standalone.py`, `public.py` |
 | `tree.py` | reads a folder through its `index.json` files: **the order of the `order` lists is the order of the build** |
 
@@ -27,7 +27,7 @@ What happens to the sources:
 | Output | For | Differences |
 |---|---|---|
 | `dist/standalone/` + `feutres-autonome.zip` | a private copy, to be put online by hand | the seed data in place |
-| `dist/public/` | the public site (Cloudflare Workers) | `SEED` is `null` (an empty notebook), link-preview tags, screenshots, `.nojekyll`; the English dictionary and the English guide (`ui/help/text-en*.js`) are the file `en.js`, loaded by a tag of the head only when the language is English (`loadEnglish()` when you switch to English), not cached ahead by the service worker so that French readers never download it: an English page asks the worker to keep it (`keepEnglish()`), and the next version's worker takes it again on that device; the French guide (`ui/help/text-fr*.js`) is the file `guide-fr.js`, loaded when the guide opens (`helpLoadFR()`) and cached by the worker at install for everyone (`files` of `sw_js`), so the guide works offline |
+| `dist/public/` | the public site (Cloudflare Workers) | `SEED` is `null` (an empty notebook), link-preview tags, screenshots, `_headers`; the English dictionary and the English guide (`ui/help/text-en*.js`) are the file `en.js`, loaded by a tag of the head only when the language is English (`loadEnglish()` when you switch to English), not cached ahead by the service worker so that French readers never download it: an English page asks the worker to keep it (`keepEnglish()`), and the next version's worker takes it again on that device; the French guide (`ui/help/text-fr*.js`) is the file `guide-fr.js`, loaded when the guide opens (`helpLoadFR()`) and cached by the worker at install for everyone (`files` of `sw_js`), so the guide works offline |
 
 The standalone output exists only next to the private `seed_stock.json`, which is never published (see [privacy and release](../guidelines/privacy-and-release.md)). Build-time slots are plain markers in the code: `/*SEED*/null` (becomes the seed or stays `null`), `/*EN*/{}/*END*/`. A build asserts that each slot exists exactly once, and that the public page contains no seed and none of the forbidden wording.
 
@@ -40,7 +40,11 @@ The standalone output exists only next to the private `seed_stock.json`, which i
 
 ## Hosting
 
-`wrangler.jsonc` describes a Cloudflare Worker that holds static files only, served at <https://mes-feutres.lecyberbreton.workers.dev/>: `npx wrangler deploy` runs `python3 build.py`, then sends `dist/public/`. The code is pushed to GitHub first, then deployed, by the link between the repository and the Worker or by hand (see [privacy and release](../guidelines/privacy-and-release.md)). The host redirects `/index.html` to `/`, and a redirected answer cannot serve a navigation: the worker therefore keeps the page under `./` only.
+`wrangler.jsonc` describes a Cloudflare Worker that holds static files only, served at <https://mes-feutres.lecyberbreton.workers.dev/>: the deploy workflow runs `python3 build.py`, then `wrangler deploy` sends `dist/public/` after each merge into `main` (see [privacy and release](../guidelines/privacy-and-release.md)). The host redirects `/index.html` to `/`, and a redirected answer cannot serve a navigation: the worker therefore keeps the page under `./` only.
+
+## Security headers
+
+`page/security.py` writes `_headers`, which the host reads. The content security policy allows the files of the site, the pictures and Workers made on the device (`blob:`), and the inline scripts and style of the page by their fingerprints, computed at each build: an inline script or a `style` attribute added by anyone else does not run. The end-to-end tests serve the site with the same headers.
 
 ## Installable app
 

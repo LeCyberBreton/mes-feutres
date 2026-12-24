@@ -9,10 +9,10 @@ What must never be published, and how a version is released. Checked by `test_re
 - **The data belongs to the person.** It stays on their device (`localStorage`). Nothing is sent anywhere: the photo reader, the PDF and the CSV all run on the device.
 - **The public build holds no personal data.** `SEED` is `null` in `dist/public/`, so the public page is an empty notebook. `build.py` fails if the private seed appears in it.
 - **`seed_stock.json` is private.** It is the maintainer's sample data: listed in `.gitignore`, never committed, never copied into a test, a screenshot or a document. Tests use invented collections.
-- **`dist/` is git-ignored.** The public site is copied to the repository root at release (see below), never committed from `dist/`.
+- **`dist/` is git-ignored.** The public site is built by the deploy workflow, never committed.
 - **No secret** in any file: no token, key or password. A test scans for the usual patterns. Never paste a token into a command that is logged.
 - **No other application's name, code or data.** The code, the tests and these pages do not name the application the first colours were read from (a test searches for it), and nothing of it is copied: the code is written from the problem. The catalogue colours are approximate, and the person's own colour always wins.
-- **Licence**: AGPL-3.0-only. Every source file carries the two licence lines, `LICENSE` is copied into every output and the About sheet links to the license text. Nothing the app shows or serves links to the repository, which is meant to be private.
+- **Licence**: AGPL-3.0-only. Every source file carries the two licence lines, `LICENSE` is copied into every output and the About sheet links to the license text.
 - **Third-party material**: anything that comes from elsewhere (data, a picture, a table of numbers) gets a credit next to it and a line in `THIRD-PARTY.md`, which is copied next to `LICENSE`. Code is only mixed in under a licence compatible with the AGPL (MIT, BSD, Apache-2.0…), and only after checking it.
 - **No dependency at run time.** Do not add a library, a font, an analytics script or a remote image: the page works offline and calls no server.
 
@@ -28,8 +28,8 @@ The version is written once in `src/js/data/config.js` (`APP_VER`) and at the to
 4. Run `python3 tests/run.py all`. **Everything must pass before anything is published.**
 5. Build with `python3 build.py`, open `dist/public/index.html` and look at it in both themes and both languages, on a phone-sized window.
 6. Commit the sources with a message that says what changed for the person.
-7. **Push to GitHub** (`LeCyberBreton/mes-feutres`): push a branch, then merge it into `main`. Only push what passed the tests. The code always goes to GitHub **first**: nothing is deployed that is not on `main`.
-8. **Deploy** to <https://mes-feutres.lecyberbreton.workers.dev/> (Worker `mes-feutres`). If the repository is linked to the Worker in the Cloudflare dashboard, the push to `main` starts the build: check that it succeeds. If no build starts, deploy by hand from a clean, up-to-date copy of `main`: `npx wrangler login` (once), then `npx wrangler deploy`.
+7. **Push a branch and open a pull request.** Merge it only when every check is green.
+8. **Merging deploys**: the workflow `.github/workflows/deploy.yml` runs the checks and the tests again, builds the site and sends it to the Worker named in `wrangler.jsonc`. Each version on the host carries the identifier of its commit. To go back, use *Deployments* › *Rollback* on the host, then correct the repository.
 9. **Check the site**: open `sw.js?v=<anything new>` at that address and compare the cache name (`feutres-…`) with the one in `dist/public/sw.js` built from the same commit, then check the version in the About sheet.
 10. Check the update on a phone that already has the app. Opening or reloading it online gives the new version at once (the worker answers network first), so **no banner** shows and the About sheet already reads the new number: that is the normal case. The banner « Nouvelle version disponible » only shows on a page that was **already open on the old version** (an installed app left in the background) when it comes back to the screen; « Recharger » then loads the new version. To see it, keep the old version open while the new one is published.
 
