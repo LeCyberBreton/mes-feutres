@@ -44,7 +44,7 @@ Object.assign(ACT, {
   /** Back to the settings, keeping the photo, and the result aside (see page-a4-prev.js). */
   paagain(t, L) { const p = L.props; if (p.step === 'done' && p.res) p.prev = paSnap(p); paStop(L); p.step = 'set'; paFree(L); KINDS.pa.update(L); },
   /** Opens the solution of the page, behind its two checks. */
-  pasol(t, L) { paSolOpen(paSolOf(L.props), T('Ma photo mystère')); }
+  pasol(t, L) { const p = L.props, r = p.res || {}; paSolOpen(paSolOf(p), T('Ma photo mystère'), r.svg, r.leg); }
 });
 
 Object.assign(IN, {

@@ -5,6 +5,8 @@
 ### `projects-solution.test.js` (continued)
 
 - the bare solution loses the frame, the outlines, the zone numbers and the legend numbers, and keeps the picture and the names
+- the numbers of the zones come back on the solution, black on light colours and white on dark ones
+- black or white, a number has a contrast of 4.5 or more on every grey
 - the sum uses two numbers from 2 to 9, and only the right total opens the solution
 
 ### `projects-warp-lock.test.js`

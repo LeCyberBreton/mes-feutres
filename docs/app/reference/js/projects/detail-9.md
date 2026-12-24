@@ -27,11 +27,26 @@
 - **`paSolRight(q, text)`** → `boolean` — Whether the answer typed is the sum (spaces allowed).
   - `q` `{a: number, b: number}` — the sum
   - `text` `string` — what was typed
-- **`paSolOpen(svg, name)`** — Opens the gate of the solution: nothing is shown before the two checks.
+- **`paSolOpen(svg, name, page, leg)`** — Opens the gate of the solution: nothing is shown before the two checks.
   - `svg` `string` — the solution page
   - `name` `string` — its name, for the file
+  - `page` `string` — the blank page, where the zone numbers are read
+  - `leg` `string` — its legend page, when it has one
 - **`paSolOf(p)`** → `string` — The solution of the page of the sheet « pa », made the first time it is asked for.
   - `p` `Object` — the props of the sheet (res, solSvg)
+
+### `page-a4-sol-nums.js`
+
+The zone numbers over the coloured solution: read again from the blank page, so that the pages already kept have them too, each one in black or white, whichever reads better on its colour.
+
+- **`paSolHexes(svg)`** → `Object<string, string>` — The colour of each number of a page, read in its legend.
+  - `svg` `string` — the SVG texts that may hold the legend (page, legend page)
+- **`paSolDigits(svg)`** → `Array<{n: string, use: string}>` — The numbers drawn on a page: its digits, put together when they follow each other on one line.
+  - `svg` `string` — the blank page (from mysSvg); the numbers of the white zones are left out when hidden
+- **`paSolNums(sol, svg, leg)`** → `string` — The solution with the number of each zone, black or white according to the colour under it: above a luminance of 0.179 black reads better, below it white does, and the contrast is never under 4.5.
+  - `sol` `string` — the solution page (from paSolSvg)
+  - `svg` `string` — the blank page it comes from
+  - `leg` `string` — its legend page, when the legend is not on the page
 
 ### `page-a4-tone.js`
 
@@ -79,20 +94,5 @@ The floating button of the A4 page: in the settings, « Choisir une photo » the
 
 - **`paFabHTML(p)`** → `string` — The floating button of the sheet, for its current step ("" when there is none).
   - `p` `Object` — the props of the sheet
-- **`paBackHTML(p)`** → `string` — The arrow at the top left of the result: back to the settings, the photo kept.
-  - `p` `Object` — the props of the sheet
-- **`paSave(L)`** — Saves the page as a project, then closes the sheet and opens the project (once the page is kept on the device, so the project shows it at once). Refused while the page is made again or while the markers wait to be shared out.
-  - `L` `Object` — the layer of the sheet
-- **`ACT.paproj(t, L)`** — Saves the page as a project and opens it.
-
-### `page-a4-more.js`
-
-« Plus d'options » of the A4 page: ranges and the mode « Par taille », orientation, mystery cut, markers in stock only, and back to the default settings; folded, one line says what they are.
-
-- **`paMoreSum(p)`** → `string` — What the folded options are set to, in a few words.
-  - `p` `Object` — the props of the sheet
-- **`paMoreHTML(p)`** → `string` — The folded options: a button with the summary, and when it is open, every other setting.
-  - `p` `Object` — the props of the sheet (more: open)
-- **`ACT.pamore(t, L)`** — Opens or folds « Plus d'options ».
 
 [← detail-8.md](detail-8.md) · [detail-10.md →](detail-10.md)

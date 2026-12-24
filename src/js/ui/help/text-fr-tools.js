@@ -44,7 +44,7 @@ function helpToolsFR() {
     <li><b>Zones blanches</b> : « Masquer les numéros des zones blanches » enlève les numéros des zones à laisser en papier ou à colorier avec un feutre blanc.</li>
     <li>Touche la page pour la voir en grand (<b>×2</b>, <b>×4</b>) et lire les plus petits chiffres avant d’imprimer.</li>
     <li>Le bouton rond (disquette) <b>enregistre le projet</b> et l’ouvre : tu y trouves <b>PDF</b>, <b>SVG</b>, <b>Légende</b> (au-delà de 30 couleurs) et les feutres à racheter (sur iPhone, « Enregistrer dans Fichiers »). La flèche ← revient aux réglages sans perdre la page : <b>Revenir au résultat</b> la retrouve, et après un nouveau calcul, <b>Autre résultat</b> passe de l’une à l’autre pour garder la meilleure.</li>
-    <li><b>Solution</b> montre le dessin colorié, après une question et un petit calcul ; les contours et les numéros peuvent être masqués.</li></ul>
+    <li><b>Solution</b> montre le dessin colorié, après une question et un petit calcul ; <b>Afficher les numéros des zones</b> les écrit sur les couleurs, en noir ou en blanc pour rester lisibles (touche l’image pour zoomer). Les contours et les numéros peuvent aussi être masqués.</li></ul>
     <p>Pendant le coloriage, <b>coche les numéros</b> dans le projet (touche le numéro) ; <b>À la table</b> montre les feutres en gros, dans l’ordre des coffrets. Le bouton de partage en haut du projet en fait une image à envoyer.</p>
     <p class="tip">Le coloriage complet d’un projet reste sur cet appareil : il n’est pas dans la sauvegarde.</p>`]);
   a.push(['bag', 'Gammes, tailles et fournisseurs', `

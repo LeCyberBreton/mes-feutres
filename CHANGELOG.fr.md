@@ -2,6 +2,17 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.50 — 2026-12-24
+
+### Ajouté
+- **Numéros sur la solution** de « Ma photo mystère » : « Afficher les numéros des zones » écrit le numéro de chaque zone sur le dessin colorié, en noir ou en blanc selon la couleur, pour rester lisible. Marche aussi avec les projets déjà enregistrés. « Enregistrer la solution » garde les numéros affichés.
+
+### Modifié
+- **Solution en grand** : elle s’agrandit maintenant ×2 et ×4, comme la page à colorier.
+
+### Sous le capot
+- `page-a4-sol-nums.js` relit les chiffres de la page vierge et les couleurs de sa légende : rien de nouveau n’est enregistré. Contraste d’au moins 4,5 entre le numéro et sa couleur.
+
 ## 2.49 — 2026-12-24
 
 ### Corrigé

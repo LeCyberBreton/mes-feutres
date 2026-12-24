@@ -38,5 +38,5 @@ Object.assign(ACT, {
   /** Saves the legend page (pages of more than 30 colours) of the open project as an SVG. */
   pjleg(t, L) { const pg = L.props.pg; if (pg && pg.leg) deliver(paFileName('svg').replace('.svg', LANG === 'en' ? '-legend.svg' : '-legende.svg'), 'image/svg+xml', pg.leg); },
   /** Opens the solution of the page of the open project, behind its two checks. */
-  pjsol(t, L) { const pg = L.props.pg, p = pjGet(L.props.id); if (pg && pg.sol && p) paSolOpen(pg.sol, pjName(p)); }
+  pjsol(t, L) { const pg = L.props.pg, p = pjGet(L.props.id); if (pg && pg.sol && p) paSolOpen(pg.sol, pjName(p), pg.svg, pg.leg); }
 });

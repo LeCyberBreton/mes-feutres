@@ -2,8 +2,23 @@
 
 [Reference](../../index.md) › [js](../index.md) › [projects](index.md)
 
-### `page-a4-more.js` (continued)
+### `page-a4-fab.js` (continued)
 
+- **`paBackHTML(p)`** → `string` — The arrow at the top left of the result: back to the settings, the photo kept.
+  - `p` `Object` — the props of the sheet
+- **`paSave(L)`** — Saves the page as a project, then closes the sheet and opens the project (once the page is kept on the device, so the project shows it at once). Refused while the page is made again or while the markers wait to be shared out.
+  - `L` `Object` — the layer of the sheet
+- **`ACT.paproj(t, L)`** — Saves the page as a project and opens it.
+
+### `page-a4-more.js`
+
+« Plus d'options » of the A4 page: ranges and the mode « Par taille », orientation, mystery cut, markers in stock only, and back to the default settings; folded, one line says what they are.
+
+- **`paMoreSum(p)`** → `string` — What the folded options are set to, in a few words.
+  - `p` `Object` — the props of the sheet
+- **`paMoreHTML(p)`** → `string` — The folded options: a button with the summary, and when it is open, every other setting.
+  - `p` `Object` — the props of the sheet (more: open)
+- **`ACT.pamore(t, L)`** — Opens or folds « Plus d'options ».
 - **`ACT.padefault(t, L)`** — Back to the settings of a first page (and forgets the ones kept on this device).
 
 ### `page-a4-prefs.js`
@@ -57,39 +72,27 @@ The page to colour seen up close: the whole page, twice or four times as large, 
 
 Layer kind « pasol »: the solution of a page, behind two checks (« sure? », then a sum).
 
+- **`paSolSw(act, on, label, small)`** → `string` — One switch of the solution.
+  - `act` `string` — its action
+  - `on` `boolean` — its state
+  - `label` `string` — what it does
+  - `small` `string` — the line under it
 - **`paSolHTML(p)`** → `string` — What the sheet shows at each step: ask, sum, show.
   - `p` `Object` — props: step, q (the sum), miss (wrong answers), url (the solution, once shown)
-- **`paSolShown(p)`** → `string` — The solution as shown: whole, or bare when the outlines and the numbers are hidden.
-  - `p` `Object` — props: svg, bare
+- **`paSolShown(p)`** → `string` — The solution as shown: whole, with the numbers of the zones, or bare when the outlines and the numbers are hidden.
+  - `p` `Object` — props: svg, page, leg, nums, bare
 - **`paSolUrl(p)`** — Points the sheet at the solution as shown (a new address, the old one freed).
-  - `p` `Object` — props: svg, bare, url
+  - `p` `Object` — props: svg, page, leg, nums, bare, url
 - **`ACT.pasolyes(t, L)`** — First check passed: on to the sum.
 - **`ACT.pasolok(t, L)`** — Second check: the right sum shows the solution, a wrong one asks another sum.
 - **`ACT.pasolbare(t, L)`** — Hides or shows the outlines and the numbers of the solution.
-- **`ACT.pasolsave(t, L)`** — Saves the solution as shown (with or without its outlines and numbers) as an SVG file.
-- **`ACT.pasolbig(t, L)`** — Opens the solution as large as the screen allows.
+- **`ACT.pasolnum(t, L)`** — Shows or hides the numbers of the zones over the colours (the outlines come back with them).
+- **`ACT.pasolsave(t, L)`** — Saves the solution as shown (with its numbers, or without its outlines) as an SVG file.
+- **`ACT.pasolbig(t, L)`** — Opens the solution up close (×2, ×4), to read the smallest numbers.
 
 ### `page-a4-actions.js`
 
 « Ma photo mystère » : the handlers of the sheet and of the entry buttons.
-
-- **`ACT.pa()`** — Opens the sheet « Ma photo mystère » (needs markers of a known colour).
-- **`ACT.paori(t, L)`** — Chooses the orientation of the page.
-- **`ACT.papre(t, L)`** — Chooses the fineness of the drawing; « Visages » starts from 99 colours, the others get back the number they had.
-- **`ACT.pawarp(t, L)`** — Opens the straightening of the photo (four corners to drag).
-- **`ACT.pawauto(t, L)`** — Proposes the corners of the picture found on its background.
-- **`ACT.pawfull(t, L)`** — Takes the whole photo (corners at the corners; in an A4 mode, the largest zone of the photo).
-- **`ACT.pawmode(t, L)`** — Chooses the zone of the straightening: free corners, A4 portrait or A4 landscape (proportions locked).
-- **`ACT.pawok(t, L)`** — Straightens the photo with the chosen corners.
-- **`ACT.pawback(t, L)`** — Back to the settings without straightening.
-- **`ACT.pacol(t, L)`** — Chooses the number of colours.
-- **`ACT.pacell(t, L)`** — Chooses the cell size of the mystery cut (0 = no cut).
-- **`ACT.pastock(t, L)`** — Switches « only the markers I have in stock ».
-- **`ACT.pastart(t, L)`** — Starts the calculation.
-- **`ACT.pacancel(t, L)`** — Cancels the calculation.
-- **`ACT.paagain(t, L)`** — Back to the settings, keeping the photo, and the result aside (see page-a4-prev.js).
-- **`ACT.pasol(t, L)`** — Opens the solution of the page, behind its two checks.
-- **`IN.pafile(el)`** — A photo chosen for the page.
 
 
 [← detail-9.md](detail-9.md) · [detail-11.md →](detail-11.md)
