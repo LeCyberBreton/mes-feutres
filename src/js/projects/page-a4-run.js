@@ -32,7 +32,6 @@ let paResN = 0;
 function paDone(L, tok, res) {
   const p = L.props;
   if (p.tok !== tok || !L.el.isConnected) return;
-  paAwake(L, false);
   if (!res.sol && res.labels && res.draw) res.sol = mysSolution(res);       /* computed on the main thread */
   if (res.leg == null) res.leg = res.draw ? mysSvgLeg(res.draw) : '';
   res.n = ++paResN;                                   /* which result the Worker keeps (size mode) */
@@ -55,7 +54,7 @@ function paRunMain(L, items, tok) {
   };
   mysBuildAsync(p.img, items, paOptions(p), hook).then(res => paDone(L, tok, res)).catch(e => {
     if (p.tok !== tok || !L.el.isConnected || (e && e.message === 'cancel')) return;
-    paAwake(L, false); p.step = 'set'; KINDS.pa.update(L); toast(T('Calcul impossible avec cette photo'));
+    p.step = 'set'; KINDS.pa.update(L); toast(T('Calcul impossible avec cette photo'));
   });
 }
 
@@ -70,7 +69,6 @@ function paRun(L) {
   if (p.preset === 'face' && !window.__FACES && PA_FACE_URL) { paFaceLoad(L); return; }
   paStop(L); paPrefPut(p); const tok = ++p.tok;
   Object.assign(p, { step: 'busy', n: 1, of: mysStages().length, beat: Date.now(), gap: 0 }); paFree(L); KINDS.pa.update(L);
-  paAwake(L, true);
   if (!paWorker(L, items, tok)) paRunMain(L, items, tok);
 }
 

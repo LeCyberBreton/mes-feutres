@@ -72,6 +72,15 @@ Rule: a « Ma photo mystère » that is not yet a project is never closed withou
 - « Fermer sans enregistrer » closes both sheets and adds no project.
 - The floating button stays in view at the bottom right, over no button; it saves without a question and opens the project, whose cross closes at once.
 
+### `test_page_a4_halt.py`
+
+Rule: a calculation is never stopped by a stray touch, and the screen stays on during it and while the page or its solution is shown.
+
+- Cross, Escape, dimmed background and back button ask; « Continuer » keeps the calculation; « Arrêter et fermer » closes.
+- The calculation ends behind the question: the page shows, with nothing over it.
+- The browser is told to ask before the page is left, during a calculation and not before.
+- One lock during the calculation, on the page, its project, its solution; none once all is closed.
+
 ### `test_page_a4_solution.py`
 
 Rule: the solution of a page (the picture already coloured) is shown only after « are you sure? », from the page and from its project.
@@ -85,13 +94,5 @@ Rule: the lines and numbers of an A4 page take a beige or grey tone, chosen abov
 
 - Medium beige at first; a swatch recolours the page with no calculation; the choice is kept on the device; the swatches fit on a narrow phone.
 - In the project the swatches rewrite the page, its files and its thumbnail; « Annuler » goes back; after a reload the page keeps its tone.
-- Touching the page opens it whole, then twice and four times as large.
-
-### `test_page_a4_white.py`
-
-Rule: the numbers of the white zones of an A4 page can be hidden above the page without a new calculation, the choice follows into the project and its PDF, and can be changed there.
-
-- Shown at first; hidden at a touch, kept in the project and its PDF; shown again there.
-
 
 [← detail-2.md](detail-2.md) · [detail-4.md →](detail-4.md)

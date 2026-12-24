@@ -5,6 +5,7 @@
     "kinds.js",
     "history.js",
     "regions.js",
+    "awake.js",
     "layers.js",
     "toast.js",
     "status.js",

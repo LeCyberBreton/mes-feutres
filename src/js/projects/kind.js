@@ -44,7 +44,9 @@ KINDS.proj = {
     setR(L.el, up ? 'pcartup' : 'pcart', pjCartHTML(rows)); setR(L.el, up ? 'pcart' : 'pcartup', '');
     if (p.a) paProjView(L, p); else pjPhoto(L, rows);
     const nm = $('[data-in="pjname"]', L.el); if (nm && document.activeElement !== nm && nm.value !== (p.n || '')) nm.value = p.n || '';
+    awakeSync();
   },
+  awake(L) { return !!(L.props.busy || (pjGet(L.props.id) || {}).a); },     /* a photo being read, or a page to colour */
   close(L) {                                              /* keep what was typed even if the field never lost focus */
     if (L.props.pg && L.props.pg.url) URL.revokeObjectURL(L.props.pg.url);
     const p = pjGet(L.props.id); if (!p) return;

@@ -2,6 +2,16 @@
 
 [Reference](../../index.md) › [tests](../index.md) › [e2e](index.md)
 
+### `test_page_a4_tone.py` (continued)
+
+- Touching the page opens it whole, then twice and four times as large.
+
+### `test_page_a4_white.py`
+
+Rule: the numbers of the white zones of an A4 page can be hidden above the page without a new calculation, the choice follows into the project and its PDF, and can be changed there.
+
+- Shown at first; hidden at a touch, kept in the project and its PDF; shown again there.
+
 ### `test_page_a4_settings.py`
 
 Rule: the settings of the A4 page put the photo first and fold the rarer options; the floating button chooses the photo then computes; the last settings come back; the previous result can be brought back and compared.
@@ -84,15 +94,5 @@ Rule: a marker is found the way the app names it (« GuangNa 612 »), a link can
 
 Rule: a page scanned from the bottom bar is read the right way (exact for a screenshot, white balance for a photo), and the reading can be changed and undone.
 
-- The first reading depends on the picture; a screenshot gives its colours exactly.
-- Photo, then Capture d’écran: the line changes; « Annuler » brings the first reading back.
-- « Aucune » reads the colours as photographed; « Manuelle » waits for a tap on something white.
-- The row says the second marker is almost as close; « Comparer » shows both; choosing one keeps it.
-
-### `test_project_done.py`
-
-Rule: in a project, a touch on a number marks it as coloured (kept, undone by a second touch); the rows still to colour come first; « À la table » shows the markers in large print, in the order of the boxes, and ticks them too; once all is coloured the project can be marked as finished.
-
-- The first number ticked goes to the end and counts; a reload keeps it; ticking all offers « Marquer terminé ».
 
 [← detail-3.md](detail-3.md) · [detail-5.md →](detail-5.md)

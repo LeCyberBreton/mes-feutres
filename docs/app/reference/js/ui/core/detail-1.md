@@ -14,7 +14,7 @@ Screen state: the search text, the open layers and the layer counter.
 
 The registry of layer kinds. Each kind (product, marker, cart…) adds draw / update / close to it.
 
-- **`KINDS`** — Registry of layer kinds: KINDS[kind].draw(L) builds a sheet, .update(L) refreshes it, .close(L) (optional) cleans up, .ask(L) (optional) returns true to hold a close asked by the person.
+- **`KINDS`** — Registry of layer kinds: KINDS[kind].draw(L) builds a sheet, .update(L) refreshes it, .close(L) (optional) cleans up, .ask(L) (optional) returns true to hold a close asked by the person, .awake(L) (optional) returns true while the screen must stay on.
 
 ### `history.js`
 
@@ -38,6 +38,15 @@ Region rendering: find the layer of an element and rewrite a [data-r] region onl
   - `root` `ParentNode` — element that contains the region
   - `name` `string` — region name
   - `html` `string` — HTML markup
+
+### `awake.js`
+
+The screen stays on while a sheet asks for it (awake hook of its kind): one lock for the whole app.
+
+- **`AWAKE`** — The lock held (lock), a request on its way (asking), and whether the browser refuses or cannot (no).
+- **`awakeNo(no)`** — Notes whether the screen can be kept on; when that changes, the sheets concerned say so.
+  - `no` `boolean` — true when the browser refused
+- **`awakeSync()`** — Asks for the lock or lets it go, according to the open sheets (also those under another one). Called when a sheet opens, changes or closes, when the app comes back to the screen (the browser drops the lock when it leaves), and at each touch: a request refused before may be accepted then.
 
 ### `layers.js`
 

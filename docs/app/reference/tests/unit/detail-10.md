@@ -31,6 +31,16 @@ The bottom bar of the home screen: its four buttons and the handlers behind them
 - the bar is a labelled navigation
 - in English the bar speaks English
 
+### `ui-awake.test.js`
+
+The screen kept on: one lock while a sheet asks for it, let go afterwards, asked again after a refusal.
+
+- one lock for several sheets, let go when none asks for it any more
+- a sheet closed while the lock was on its way does not keep the screen on
+- a refusal is known, and the next touch asks again
+- the lock dropped when the app leaves the screen is taken again when it comes back
+- a page to colour keeps the screen on, a project read from a chart does not
+
 ### `ui-home-tabs.test.js`
 
 The title of the home screen and the switch between Accueil and Feutres.
@@ -82,17 +92,5 @@ The service worker template: it removes its own old caches only, and never keeps
 - a network that answers gives the latest version, and a slow one is awaited when there is no copy
 - the page is kept under the folder address, not under index.html
 
-### `util.test.js`
-
-Generic helpers: HTML escaping, object guards, text folding, plurals, numbers, ids, URLs and dates.
-
-- esc escapes the five HTML characters and tolerates null
-- clone makes an independent deep copy
-- isObj is true for plain objects only
-- unsafeKey blocks the names that reach the prototype
-- fold removes accents and case, for searching
-- plural follows French (0 and 1 are singular) and English (only 1) rules
-- r2 rounds to two decimals; fmtNum formats with the language of the page
-- rid gives distinct ids starting with u
 
 [← detail-9.md](detail-9.md) · [detail-11.md →](detail-11.md)

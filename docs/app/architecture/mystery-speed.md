@@ -20,8 +20,9 @@ version must give the same page to the byte**.
   at boot. A band reads `mysSmoothReach` extra rows each side, an upper bound of how far the
   smoothing looks, so its rows are exact. On two processors the bands were slower (no processor left
   for the compiler and the page): none there.
-- The screen is kept on during the calculation (`projects/page-a4-awake.js`); a calculation that
-  stays silent after the phone slept starts again.
+- The screen is kept on during the calculation (`ui/core/awake.js`); a calculation that stays silent
+  after the phone slept starts again (`projects/page-a4-awake.js`), and closing its sheet asks first
+  (`projects/page-a4-halt.js`).
 
 ## In the module
 

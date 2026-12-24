@@ -79,7 +79,7 @@ The small zones hatched right on the page to colour (mode « Par taille »), on 
 - **`paStageName(n, p)`** → `string` — What a stage of the calculation does, in a few words (the stages of mysStages, in order).
   - `n` `number` — the stage, from 1
   - `p` `Object` — the props of the sheet
-- **`paBusyHTML(p)`** → `string` — The calculation step: the stage and what it does, a progress bar and a cancel button.
+- **`paBusyHTML(p)`** → `string` — The calculation step: the stage and what it does, a progress bar, what to do meanwhile and a cancel button.
   - `p` `Object` — the props of the sheet
 - **`paDoneHTML(p)`** → `string` — The result step: the tone, the page (touched, it opens enlarged), its figures and the solution; the floating button saves.
   - `p` `Object` — the props of the sheet

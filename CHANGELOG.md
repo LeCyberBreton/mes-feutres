@@ -2,6 +2,15 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.56 — 2026-12-24
+
+### Added
+- **A question before a calculation is stopped**: tapping beside the window, the cross, Escape or the back button asks “Stop working on this photo?” while the calculation goes on. The browser also asks before the page is left or reloaded, when it can.
+- **The screen stays on** while a photo is turned into a page, and as long as a coloring page, its project or its solution is shown, as in “At the table”. If the browser refuses, the calculation screen says so.
+
+### Under the hood
+- One screen lock for the whole app (`ui/core/awake.js`), asked for again when the app comes back and at each touch if it was refused.
+
 ## 2.55 — 2026-12-24
 
 ### Changed

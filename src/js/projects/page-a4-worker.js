@@ -48,7 +48,7 @@ function paFaceLoad(L) {
  * @param {Layer} L - the sheet
  */
 function paStop(L) {
-  L.props.tok++; paAwake(L, false);
+  L.props.tok++;
   if (L.props.worker) { L.props.worker.terminate(); L.props.worker = null; }
 }
 

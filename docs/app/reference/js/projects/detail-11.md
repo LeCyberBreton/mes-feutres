@@ -33,5 +33,15 @@
 - **`ACT.pakeep(t, L)`** — Creates the project, then closes the question and the page.
 - **`ACT.padrop(t, L)`** — Closes the question and the page, which is lost.
 
+### `page-a4-halt.js`
+
+« Ma photo mystère » : the question put before a calculation is stopped by closing its sheet or the app.
+
+- **`paAskHalt(L)`** → `boolean` — Asks before the sheet is closed during a calculation, which goes on behind the question.
+  - `L` `Layer` — the sheet « pa »
+- **`paHaltOver(L)`** — Takes the question away once the calculation it is about has ended.
+  - `L` `Layer` — the sheet « pa »
+- **`ACT.pahalt(t, L)`** — Stops the calculation and closes the sheet (which may then ask about an earlier page not saved).
+
 
 [← detail-10.md](detail-10.md)

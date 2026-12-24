@@ -14,9 +14,10 @@ function helpStartFR() {
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>
     <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>${legendHTML()}`, true]);
-  a.push(['spark', 'Nouveautés de la version 2.55', `
+  a.push(['spark', 'Nouveautés de la version 2.56', `
     <ul>
-    <li><b>Avancement de tes projets</b> : sur l’accueil, chaque projet commencé montre en entier où tu en es sous sa miniature, par exemple « 7 sur 18 ».</li></ul>`]);
+    <li><b>Calcul protégé</b> : si tu touches à côté de la fenêtre pendant le calcul d’une photo, l’appli demande avant de l’arrêter.</li>
+    <li><b>Écran allumé</b> : il ne se met plus en veille pendant un calcul, ni quand un coloriage ou sa solution est affiché.</li></ul>`]);
   a.push(['search', 'Retrouver un feutre', `
     <p>Dans <b>Feutres</b> (barre du bas), touche un coffret pour l’ouvrir. Dans la barre de recherche, tape un <b>numéro</b> (ex. 612), une <b>couleur</b> (ex. « bleu ») ou un mot de tes <b>notes</b>.</p>
     <ul><li>Les boutons <b>Tous · Épuisés · En réserve · À acheter</b> (et <b>Favoris</b>, <b>Avec note</b> quand il y en a) filtrent la liste.</li>
