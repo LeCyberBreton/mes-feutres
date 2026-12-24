@@ -81,9 +81,6 @@ The picture of a project enlarged: the sheet that opens when its thumbnail is to
 - **`pjTableLine(r, k)`** → `string` — One line of « À la table »: the number of the page, the marker in large print, and the tick.
   - `r` `Object` — a row from pjRows()
   - `k` `number` — its place in the list (for colours without a number)
-- **`pjTableAwake(L, on)`** — Keeps the screen on while « À la table » is open (when the browser allows it), and again when it comes back.
-  - `L` `Object` — the layer
-  - `on` `boolean` — ask for it, or let it go
 - **`ACT.pjtable(t, L)`** — Opens « À la table » for the open project.
 
 ### `share-draw.js`

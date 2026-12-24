@@ -29,7 +29,10 @@ KINDS.pa = {
     if (p.step === 'warp') paWarpWire(L);
     setR(L.el, 'paback', paBackHTML(p)); setR(L.el, 'pafab', paFabHTML(p));
     if (p.step === 'done') paHatchDraw(L);
+    if (p.step !== 'busy') paHaltOver(L);
+    awakeSync();
   },
-  ask(L) { return paAskLeave(L); },
+  ask(L) { return paAskHalt(L) || paAskLeave(L); },
+  awake: L => L.props.step === 'busy' || L.props.step === 'done',
   close(L) { paStop(L); paFree(L); }
 };

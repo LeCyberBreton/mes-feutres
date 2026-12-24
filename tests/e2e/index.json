@@ -30,6 +30,7 @@
     "test_page_a4_warp_lock.py",
     "test_page_a4_project.py",
     "test_page_a4_leave.py",
+    "test_page_a4_halt.py",
     "test_page_a4_solution.py",
     "test_page_a4_tone.py",
     "test_page_a4_white.py",

@@ -80,6 +80,7 @@
     "projects-solution.test.js",
     "projects-warp-lock.test.js",
     "ui-bottombar.test.js",
+    "ui-awake.test.js",
     "ui-home-tabs.test.js",
     "ui-install.test.js",
     "ui-size.test.js",

@@ -39,27 +39,12 @@ function pjTableLine(r, k) {
     `<span class="tb-t"><span>${name}</span><small>${m ? esc(T('coffret')) + ' ' + esc(setShort(m.set)) : ''}</small></span><span class="tb-c">${ic('check')}</span></button>`;
 }
 
-/**
- * Keeps the screen on while « À la table » is open (when the browser allows it), and again when it comes back.
- * @param {Object} L - the layer
- * @param {boolean} on - ask for it, or let it go
- */
-function pjTableAwake(L, on) {
-  const p = L.props;
-  if (!on || !L.el.isConnected) { if (p.lock) p.lock.release().catch(() => { }); p.lock = null; return; }
-  if (p.lock || document.hidden || !navigator.wakeLock) return;
-  navigator.wakeLock.request('screen').then(l => { if (L.el.isConnected) p.lock = l; else l.release().catch(() => { }); }).catch(() => { });
-}
-
 /** Layer kind "pjtable": « À la table » for a project (props: id). */
 KINDS.pjtable = {
   draw(L) {
     const p = pjGet(L.props.id); if (!p) { closeLayer(L); return; }
     L.sheet.classList.add('tall', 'tb-sh');
     L.sheet.innerHTML = head(esc(pjName(p)), T('À la table : les feutres dans l’ordre des coffrets')) + '<div class="sh-scroll"><div data-r="tbprog"></div><div class="tb-list" data-r="tblist"></div><div class="sp26"></div></div>';
-    L.props.vis = () => { if (!document.hidden) { L.props.lock = null; pjTableAwake(L, true); } };
-    document.addEventListener('visibilitychange', L.props.vis);
-    pjTableAwake(L, true);
     this.update(L);
   },
   update(L) {
@@ -68,7 +53,7 @@ KINDS.pjtable = {
     setR(L.el, 'tbprog', `<p class="tb-p">${T('Colorié : {0} sur {1}', done, rows.length)}</p>`);
     setR(L.el, 'tblist', rows.map(pjTableLine).join(''));
   },
-  close(L) { pjTableAwake(L, false); document.removeEventListener('visibilitychange', L.props.vis); }
+  awake: () => true
 };
 
 Object.assign(ACT, {

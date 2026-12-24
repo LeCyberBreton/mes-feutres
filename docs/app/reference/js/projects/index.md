@@ -51,7 +51,7 @@ Projects: a photo of a printed colour chart becomes a list of the closest marker
 - [`page-a4-worker.js`](detail-7.md) — « Ma photo mystère » : the calculation in a Web Worker, built from the module's own source text.
 - [`page-a4-spare.js`](detail-8.md) — « Ma photo mystère » : the Worker kept between two calculations (its code compiled, the lines and the smoothing of the last photo kept), and the names of the photos that say when those still hold.
 - [`page-a4-run.js`](detail-8.md) — « Ma photo mystère » : loading the photo and running the calculation.
-- [`page-a4-awake.js`](detail-8.md) — « Ma photo mystère » : the screen stays on during the calculation, and a calculation that a phone stopped while asleep starts again when the screen comes back.
+- [`page-a4-awake.js`](detail-8.md) — « Ma photo mystère » : a calculation that a phone stopped while asleep starts again when the screen comes back (what keeps the screen on is ui/core/awake.js).
 - [`page-a4-keep.js`](detail-8.md) — « Ma photo mystère » : the blank page of a project (SVG and PDF), kept on this device. The notebook (S) stays small and is shared by backups and devices; the page is too large for it, so it lives in IndexedDB, under the id of its project. Everything resolves (never rejects): without IndexedDB the project simply has no page to show.
 - [`page-a4-proj.js`](detail-8.md) — « Ma photo mystère » : the project made from a page (its thumbnail is the blank page, its colours are the numbered palette of the page) and what the project sheet shows of it.
 - [`page-a4-proj-html.js`](detail-8.md) — The page of a page project: the page to colour (touched, it opens up close), in the tone chosen, and one row of short buttons: PDF, SVG, legend (second page) and solution.
@@ -68,5 +68,6 @@ Projects: a photo of a printed colour chart becomes a list of the closest marker
 - [`page-a4-sol-kind.js`](detail-10.md) — Layer kind « pasol »: the solution of a page, behind one question (« sure? »).
 - [`page-a4-actions.js`](detail-11.md) — « Ma photo mystère » : the handlers of the sheet and of the entry buttons.
 - [`page-a4-leave.js`](detail-11.md) — « Ma photo mystère » : the question put before a page that is not yet a project is closed.
+- [`page-a4-halt.js`](detail-11.md) — « Ma photo mystère » : the question put before a calculation is stopped by closing its sheet or the app.
 
 [detail-1.md →](detail-1.md)

@@ -34,15 +34,12 @@
 
 ### `page-a4-awake.js`
 
-« Ma photo mystère » : the screen stays on during the calculation, and a calculation that a phone stopped while asleep starts again when the screen comes back.
+« Ma photo mystère » : a calculation that a phone stopped while asleep starts again when the screen comes back (what keeps the screen on is ui/core/awake.js).
 
 - **`PA_STALL`** — How long (ms, at least) a calculation may stay silent after the screen comes back before it starts again.
-- **`paAwake(L, on)`** — Keeps the screen on while the page is calculated, or lets it sleep again; nothing when the browser cannot.
-  - `L` `Layer` — the sheet
-  - `on` `boolean` — true while the calculation runs
 - **`paBeat(L)`** — Notes that the calculation is alive (a message of the Worker or a stage on the main thread) and the longest silence seen, which sets how long to wait after a sleep.
   - `L` `Layer` — the sheet
-- **`paWake(L)`** — The screen came back during a calculation: the screen is kept on again, and when the calculation says nothing for a while (the phone stopped it in its sleep), it starts again from the beginning.
+- **`paWake(L)`** — The screen came back during a calculation: when the calculation says nothing for a while (the phone stopped it in its sleep), it starts again from the beginning.
   - `L` `Layer` — the sheet
 
 ### `page-a4-keep.js`

@@ -14,7 +14,7 @@ Every screen above the home screen is a **sheet**, kept in the array `layers` (b
 | `closeLayer(L)` | removes it, drops its run-time CSS rules (`dynDrop`), calls `KINDS[kind].close(L)` if there is one |
 | `layerOf(element)` | the layer an element belongs to, or `null` |
 
-A **kind** is an object that its own file registers in `KINDS`: `draw(L)` builds the sheet, `update(L)` refreshes it, `close(L)` (optional) cleans up. `L.props` holds what the kind needs (`sid`, `num`…). A kind whose subject has disappeared (a deleted marker) closes its own layer.
+A **kind** is an object that its own file registers in `KINDS`: `draw(L)` builds the sheet, `update(L)` refreshes it, `close(L)` (optional) cleans up, `ask(L)` (optional) holds a close to put a question, `awake(L)` (optional) says that the screen must stay on (`core/awake.js`: one Wake Lock, held while any open sheet asks for it). `L.props` holds what the kind needs (`sid`, `num`…). A kind whose subject has disappeared (a deleted marker) closes its own layer.
 
 ```js
 KINDS.cart = {

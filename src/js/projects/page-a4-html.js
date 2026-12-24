@@ -46,11 +46,11 @@ const paStageName = (n, p) => ({
 })[mysStages()[n - 1]] || '';
 
 /**
- * The calculation step: the stage and what it does, a progress bar and a cancel button.
+ * The calculation step: the stage and what it does, a progress bar, what to do meanwhile and a cancel button.
  * @param {Object} p - the props of the sheet
  * @returns {string}
  */
-const paBusyHTML = p => `<div class="pa-busy"><p>${T('Calcul en cours · étape {0} sur {1}', p.n || 1, p.of || 9)}<br><small>${paStageName(p.n || 1, p)}</small></p><progress max="${p.of || 9}" value="${p.n || 1}"></progress></div><div class="pad"><button class="btn ghost" data-act="pacancel">${T('Interrompre le calcul')}</button></div>`;
+const paBusyHTML = p => `<div class="pa-busy"><p>${T('Calcul en cours · étape {0} sur {1}', p.n || 1, p.of || 9)}<br><small>${paStageName(p.n || 1, p)}</small></p><progress max="${p.of || 9}" value="${p.n || 1}"></progress><p class="hint2">${AWAKE.no ? T('Reste dans l’appli et touche l’écran de temps en temps : ton téléphone peut se mettre en veille.') : T('L’écran reste allumé. Reste dans l’appli jusqu’à la fin.')}</p></div><div class="pad"><button class="btn ghost" data-act="pacancel">${T('Interrompre le calcul')}</button></div>`;
 
 /**
  * The result step: the tone, the page (touched, it opens enlarged), its figures and the solution; the

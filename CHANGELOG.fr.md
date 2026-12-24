@@ -2,6 +2,15 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.56 — 2026-12-24
+
+### Ajouté
+- **Confirmation avant d’arrêter un calcul** : toucher à côté de la fenêtre, la croix, Échap ou le bouton retour demande « Arrêter le calcul ? » pendant que le calcul continue. Le navigateur demande aussi avant de quitter ou de recharger la page, quand il le permet.
+- **Écran toujours allumé** pendant le calcul d’une photo et tant qu’un coloriage, son projet ou sa solution est affiché, comme dans « À la table ». Si le navigateur le refuse, l’écran de calcul le dit.
+
+### Sous le capot
+- Un seul verrou d’écran pour toute l’appli (`ui/core/awake.js`), redemandé au retour dans l’appli et à chaque toucher s’il a été refusé.
+
 ## 2.55 — 2026-12-24
 
 ### Modifié

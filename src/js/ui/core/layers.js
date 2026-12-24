@@ -19,6 +19,7 @@ function openLayer(kind, props) {
   document.body.classList.add('no-scroll');
   histSync(true);
   KINDS[kind].draw(L);
+  awakeSync();
   return L;
 }
 
@@ -44,5 +45,6 @@ function closeLayer(L, fromPop) {
   layers.splice(i, 1); L.el.remove(); dynDrop('.ly' + L.id + ' ');
   if (!layers.length) document.body.classList.remove('no-scroll');
   const k = KINDS[L.kind]; if (k && k.close) k.close(L);
+  awakeSync();
   if (!fromPop) histSync(false);
 }

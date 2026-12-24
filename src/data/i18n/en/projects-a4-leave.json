@@ -3,5 +3,11 @@
   "Ce coloriage n’est pas encore enregistré : sans projet, il sera perdu.": "This page is not saved yet: without a project, it will be lost.",
   "Enregistrer le projet et fermer": "Save the project and close",
   "Fermer sans enregistrer": "Close without saving",
-  "Revenir au coloriage": "Back to the page"
+  "Revenir au coloriage": "Back to the page",
+  "Arrêter le calcul ?": "Stop working on this photo?",
+  "Le calcul continue derrière cette question. Si tu l’arrêtes, il faudra le recommencer.": "The work goes on behind this question. If you stop it, you will have to start again.",
+  "Continuer le calcul": "Keep going",
+  "Arrêter et fermer": "Stop and close",
+  "L’écran reste allumé. Reste dans l’appli jusqu’à la fin.": "The screen stays on. Stay in the app until the end.",
+  "Reste dans l’appli et touche l’écran de temps en temps : ton téléphone peut se mettre en veille.": "Stay in the app and touch the screen now and then: your phone may go to sleep."
 }

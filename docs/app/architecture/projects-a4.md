@@ -22,7 +22,7 @@ The share button of the project sheet opens « pjshare » (`share.js`): `pjShare
 
 ## Numbers ticked and « À la table » (2.37)
 
-`done.js` keeps the colours already coloured in `dn` (key `n12` on a page, `x,y` on a photo, so a removed or re-read colour keeps its tick); `pjRows` gives `row.dn`, the rows still to colour come first, and a bar shows the progress with « Marquer terminé » once all are ticked. `table.js` (« pjtable ») lists the same rows in large print, in the order of the boxes (`M.prods` → sets → `list`), and keeps the screen on (Wake Lock, asked again when the page comes back).
+`done.js` keeps the colours already coloured in `dn` (key `n12` on a page, `x,y` on a photo, so a removed or re-read colour keeps its tick); `pjRows` gives `row.dn`, the rows still to colour come first, and a bar shows the progress with « Marquer terminé » once all are ticked. `table.js` (« pjtable ») lists the same rows in large print, in the order of the boxes (`M.prods` → sets → `list`), and keeps the screen on, like every sheet that shows a page (see [screens](screens.md)).
 
 ## Next
 
