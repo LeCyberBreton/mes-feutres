@@ -22,7 +22,6 @@ commit, et dans GitHub Actions, avant chaque fusion.
 | `test/github/settings.mjs` | Réglages GitHub attendus ; listes lues dans [la spec](3_reglages_github.md) |
 | `test/github/check-settings.mjs` | Compare un dépôt réel à ces réglages, en lecture seule |
 | `test/github/settings.test.mjs` | Teste ces règles avec un dépôt fictif |
-| `examples/*/*.test.mjs` | Teste les exemples de code que les projets peuvent reprendre ([JOU-014](17_journalisation.md#journaux-de-sécurité)) |
 
 Les contrôles n'utilisent que Node.js (version 22 ou plus), sans
 dépendance externe. Node.js sert uniquement d'outil de vérification : le
@@ -107,7 +106,7 @@ pas lui-même les mots qu'il interdit.
 | `privacy / files` | PR et `main` | Tests des règles et analyse de tous les fichiers |
 | `privacy / commits` | PR | Chaque commit de la PR |
 | `privacy / pull request text` | PR ouverte ou modifiée | Titre et description de la PR ([PR-013](7_pull_requests.md#contenu-dune-pr)) |
-| `docs / check` | PR et `main` | Tests des règles de documentation, de réglages et des exemples, analyse de la documentation |
+| `docs / check` | PR et `main` | Tests des règles de documentation et de réglages, analyse de la documentation |
 | `workflows / lint` | PR et `main` | Syntaxe (`actionlint`) et sécurité (`zizmor`) des workflows ([CHA-023](9_dependances.md#actions-github)) |
 | `dependency review` | PR | Dépendances vulnérables ajoutées ([CHA-011](9_dependances.md#mises-à-jour)) |
 | `scorecard analysis` (facultatif) | Chaque semaine, `main`, changement de règle de branche | Note OpenSSF Scorecard des pratiques de sécurité ([CHA-030](9_dependances.md#évaluation)) |
@@ -128,7 +127,6 @@ npm run privacy:scan   # analyse tous les fichiers suivis
 npm run test:docs      # teste les règles de la documentation
 npm run docs:check     # vérifie liens, ancres et identifiants
 npm run test:github    # teste les règles de réglages GitHub
-npm run test:examples  # teste les exemples de code (examples/)
 npm run github:check   # compare les réglages du dépôt réel (réseau, `gh`)
 ```
 

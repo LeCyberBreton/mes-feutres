@@ -1,0 +1,55 @@
+# Le projet Mes feutres
+
+Ce fichier fixe ce qui est propre à ce projet : son périmètre, les données
+qu'il manipule et les décisions prises en application des autres specs.
+
+## Périmètre
+
+- **PROJ-001** L'application est un site statique, gratuit et sans compte :
+  aucun code ne s'exécute côté serveur.
+- **PROJ-002** Le projet n'a pas d'activité commerciale. Si cela change, le
+  règlement sur la cyber-résilience est à réexaminer
+  ([INC-050](18_incidents.md#obligations-propres-à-un-produit-commercial)).
+
+## Sécurité
+
+- **PROJ-003** Le niveau visé est le **niveau 1** de l'ASVS 5.0
+  ([SEC-001](4_securite.md#niveau-visé)). Les chapitres sur
+  l'authentification, les sessions, les jetons, les bases de données et
+  WebRTC ne s'appliquent pas : l'application n'en utilise aucun
+  ([SEC-002](4_securite.md#niveau-visé)).
+
+## Données
+
+- **PROJ-004** L'application NE DOIT envoyer aucune donnée de la personne à
+  un serveur. Registre des traitements
+  ([RGPD-010](5_donnees_personnelles.md#registre-et-durée-de-conservation)) :
+
+| Donnée | Finalité | Base légale | Conservation | Stockage |
+| --- | --- | --- | --- | --- |
+| Carnet : réserve, notes, projets, miniatures, réglages | Faire fonctionner l'application | Aucun traitement par le mainteneur : les données ne quittent pas l'appareil | Jusqu'à l'effacement par la personne | Navigateur de la personne |
+| Photos choisies pour une page à colorier | Calcul de la page | Idem | Le temps du calcul ; la page seulement si la personne la garde | Navigateur de la personne |
+| Adresse IP de connexion | Acheminer les pages | Intérêt légitime (fournir le site) | Fixée par l'hébergeur | Cloudflare, sous-traitant |
+
+## Journaux
+
+- **PROJ-005** Le projet ne tient aucun journal et n'active pas ceux de
+  l'hébergeur : les durées et les alertes de
+  [JOU-020 et JOU-030](17_journalisation.md#conservation-accès-et-intégrité)
+  sont sans objet.
+
+## Décisions
+
+- **PROJ-006** Le catalogue cite de vraies marques de feutres : c'est l'objet
+  de l'application, pas une donnée de test. [CONF-044](2_confidentialite.md#données-de-test-et-exemples)
+  s'applique à tout le reste. L'application précise qu'elle est indépendante
+  de ces marques.
+- **PROJ-007** La mise en ligne passe par GitHub Actions
+  ([DEP-020](8_deploiement.md#déploiement-automatique)). L'intégration Git de
+  l'hébergeur n'est pas utilisée, car elle publie l'identifiant de compte
+  ([CONF-012](2_confidentialite.md#secrets-et-identifiants-techniques)).
+
+## Reste à faire avant la mise en ligne
+
+- Mentions légales et information des personnes
+  ([DRO-001 et DRO-002](19_droits_et_information.md#informer-les-personnes)).

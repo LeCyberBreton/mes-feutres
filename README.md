@@ -1,34 +1,30 @@
-# project-template
+# Mes feutres
 
-Modèle de dépôt pour démarrer des applications sur une base standardisée,
-conçue selon les bonnes pratiques de cybersécurité, de confidentialité et de
-protection des données personnelles.
+Carnet gratuit de feutres de coloriage : réserve, feutres épuisés, liste de
+courses, recherche par couleur, et transformation d'une photo en page
+numérotée à colorier. Sans compte et utilisable hors connexion.
 
-## Utilisation
+Adresse : <https://mes-feutres.lecyberbreton.workers.dev/>
 
-1. Cliquer sur **Use this template** pour créer un nouveau dépôt.
-2. Suivre [la liste de démarrage](documentation/specs/12_nouveau_projet.md).
-3. Consulter [l'index des spécifications](documentation/specs/0_index.md)
-   et activer [les profils techniques](documentation/profils/0_index.md)
-   utiles.
+## Données
 
-Le modèle n'impose aucun langage ni hébergeur. Seul Node.js est nécessaire,
-pour faire tourner les contrôles de confidentialité.
+Tout reste dans le navigateur de la personne : rien n'est envoyé à un
+serveur. Détail dans [la spec du projet](documentation/specs/20_projet.md).
 
-## Principes
+## Technologies
 
-- **Confidentialité d'abord** : aucune donnée personnelle, aucun secret,
-  aucune trace du poste de travail dans le dépôt
-  ([critères](documentation/specs/2_confidentialite.md)).
-- **Spécifications comme source de vérité** : chaque règle est écrite une
-  seule fois dans `documentation/specs` et vérifiée automatiquement
-  dans `test/privacy`, `test/docs` et `test/github`.
-- **Gratuité** : uniquement des services utilisables dans leur offre gratuite.
+- JavaScript, HTML et CSS, sans bibliothèque dans l'application.
+- Python 3 pour assembler le site, Node.js pour les contrôles et les tests.
+- Hébergement de fichiers statiques sur Cloudflare Workers.
+
+Profils actifs : [Node.js](documentation/profils/node.md) et
+[Cloudflare Workers](documentation/profils/cloudflare_workers.md).
 
 ## Contribuer et signaler une faille
 
 - [Guide de contribution](CONTRIBUTING.md)
 - [Politique de sécurité](SECURITY.md)
+- [Index des spécifications](documentation/specs/0_index.md)
 
 ## Licence
 
