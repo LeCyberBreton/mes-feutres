@@ -30,6 +30,7 @@ qu'il manipule et les décisions prises en application des autres specs.
 | Carnet : réserve, notes, projets, miniatures, réglages | Faire fonctionner l'application | Aucun traitement par le mainteneur : les données ne quittent pas l'appareil | Jusqu'à l'effacement par la personne | Navigateur de la personne |
 | Photos choisies pour une page à colorier | Calcul de la page | Idem | Le temps du calcul ; la page seulement si la personne la garde | Navigateur de la personne |
 | Adresse IP de connexion | Acheminer les pages | Intérêt légitime (fournir et protéger le site) | Fixée par l'hébergeur | Cloudflare, sous-traitant situé aux États-Unis ; transfert encadré par son accord de traitement (clauses contractuelles types) |
+| Rapport d'erreur réseau, seulement si la connexion au site échoue : adresse demandée, type d'erreur, durée, navigateur | Repérer les pannes d'accès au site | Intérêt légitime (fournir et protéger le site) | Fixée par l'hébergeur, qui indique ne pas conserver l'adresse IP avec le rapport | Cloudflare, comme ci-dessus |
 
 ## Journaux
 
@@ -37,6 +38,10 @@ qu'il manipule et les décisions prises en application des autres specs.
   l'hébergeur : les durées et les alertes de
   [JOU-020 et JOU-030](17_journalisation.md#conservation-accès-et-intégrité)
   sont sans objet.
+- **PROJ-011** L'hébergeur ajoute de lui-même aux réponses les en-têtes `nel`
+  et `report-to`, qui demandent au navigateur de lui signaler les échecs de
+  connexion. Le projet ne les active pas et ne lit pas ces rapports. S'ils
+  cessent ou changent, le registre et l'écran de PROJ-008 sont mis à jour.
 
 ## Décisions
 

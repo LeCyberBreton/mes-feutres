@@ -2,6 +2,14 @@
 
 All notable changes to **Mes feutres · My markers**. [Français](CHANGELOG.fr.md)
 
+## 2.58 — 2026-12-28
+
+### Added
+- **Network error reports**: “Legal notice and data” explains that, if the connection to the site fails, your browser may send a technical report to the host, what it contains and why. Your notebook and your photos are never part of it.
+
+### Under the hood
+- These reports come from the `nel` and `report-to` headers that Cloudflare adds to the responses: the app does not turn them on and works as before. The data register (`20_projet.md`) lists them.
+
 ## 2.57 — 2026-12-24
 
 ### Added

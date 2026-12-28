@@ -18,6 +18,7 @@ KINDS.legal = {
       `<p>${T('Tu en es maître : « Sauvegarde et restauration » les exporte, et effacer les données du site dans ton navigateur les supprime.')}</p>` +
       `<h4 class="sec">${T('Ta connexion au site')}</h4>` +
       `<p>${T('Pour t’envoyer les pages, l’hébergeur reçoit ton adresse IP, comme pour tout site web. But : fournir le site et le protéger (intérêt légitime). L’éditeur ne tient aucun journal ; la durée de conservation est fixée par l’hébergeur.')}</p>` +
+      `<p>${T('Si la connexion au site échoue, ton navigateur peut envoyer à l’hébergeur un rapport technique : adresse demandée, type d’erreur, durée, navigateur utilisé. L’hébergeur le demande pour repérer les pannes ; ton navigateur retient cette consigne sept jours après ta dernière visite. Ce rapport ne contient ni ton carnet ni tes photos, et l’hébergeur indique ne pas conserver ton adresse IP avec lui.')}</p>` +
       `<p>${T('L’hébergeur peut traiter cette adresse hors de l’Union européenne, dans le cadre de son accord de traitement des données et des clauses contractuelles types de la Commission européenne.')}</p>` +
       `<h4 class="sec">${T('Tes droits')}</h4>` +
       `<p>${T('Tu peux demander l’accès à tes données, leur rectification, leur effacement ou la limitation de leur usage, et t’y opposer. Réponse sous un mois. Si elle ne te convient pas, tu peux saisir la CNIL.')}</p>` +

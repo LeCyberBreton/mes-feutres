@@ -23,8 +23,8 @@ class Legal(helpers.AppCase):
 
     def test_the_notice_names_the_publisher_the_host_and_the_rights(self):
         """In French and in English; no text is left untranslated."""
-        for locale, words in (('fr-FR', ('LeCyberBreton', 'Cloudflare, Inc.', 'adresse IP', 'CNIL', 'sous un mois')),
-                              ('en-US', ('LeCyberBreton', 'Cloudflare, Inc.', 'IP address', 'CNIL', 'within a month'))):
+        for locale, words in (('fr-FR', ('LeCyberBreton', 'Cloudflare, Inc.', 'adresse IP', 'rapport technique', 'CNIL', 'sous un mois')),
+                              ('en-US', ('LeCyberBreton', 'Cloudflare, Inc.', 'IP address', 'technical report', 'CNIL', 'within a month'))):
             text = self.notice(locale).locator('.about').last.inner_text()
             for word in words:
                 self.assertIn(word, text, locale)

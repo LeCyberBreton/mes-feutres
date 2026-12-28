@@ -2,6 +2,14 @@
 
 Tous les changements notables de **Mes feutres · My markers**. [English](CHANGELOG.md)
 
+## 2.58 — 2026-12-28
+
+### Ajouté
+- **Rapports d’erreur réseau** : « Mentions légales et données » explique que, si la connexion au site échoue, ton navigateur peut envoyer un rapport technique à l’hébergeur, ce qu’il contient et pourquoi. Ni ton carnet ni tes photos n’en font partie.
+
+### Sous le capot
+- Ces rapports viennent des en-têtes `nel` et `report-to` que Cloudflare ajoute aux réponses : l’appli ne les active pas et son fonctionnement ne change pas. Le registre des données (`20_projet.md`) les mentionne.
+
 ## 2.57 — 2026-12-24
 
 ### Ajouté
