@@ -14,9 +14,9 @@ function helpStartFR() {
     <p><b>Mes feutres</b> est ton carnet de feutres de coloriage : gratuit, sans compte, sans publicité. Chaque coffret (GuangNa, Flysea, Languo, Chen Rui…) est rangé avec tous ses numéros, sous forme de pastilles de la couleur du feutre.</p>
     <p>Pour chaque numéro, tu notes combien d’exemplaires tu as <b>en réserve</b>, s’il est <b>épuisé</b> (tu ne l’as plus) et si tu veux le <b>racheter</b>. Une photo de coloriage te dit quels feutres de ta collection s’en approchent le plus.</p>
     <p>Tes données restent <b>sur cet appareil</b> : rien n’est envoyé, rien n’est suivi.</p>${legendHTML()}`, true]);
-  a.push(['spark', 'Nouveautés de la version 2.57', `
+  a.push(['spark', 'Nouveautés de la version 2.58', `
     <ul>
-    <li><b>Ta photo qui se colorie, en vidéo</b> : une fois la page calculée dans « Ma photo mystère », touche <b>Vidéo</b>. Douze secondes à enregistrer ou à partager, fabriquées sur ton téléphone.</li></ul>`]);
+    <li><b>Rapports d’erreur réseau</b> : la page « Mentions légales et données » (⋯ › À propos) explique ce que ton navigateur peut signaler à l’hébergeur quand la connexion au site échoue. Ni ton carnet ni tes photos n’en font partie.</li></ul>`]);
   a.push(['search', 'Retrouver un feutre', `
     <p>Dans <b>Feutres</b> (barre du bas), touche un coffret pour l’ouvrir. Dans la barre de recherche, tape un <b>numéro</b> (ex. 612), une <b>couleur</b> (ex. « bleu ») ou un mot de tes <b>notes</b>.</p>
     <ul><li>Les boutons <b>Tous · Épuisés · En réserve · À acheter</b> (et <b>Favoris</b>, <b>Avec note</b> quand il y en a) filtrent la liste.</li>
